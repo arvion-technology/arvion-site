@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Arvion Technologies · Product engineering studio in Kathmandu</title>
+<meta name="description" content="Arvion Technologies is a product engineering studio in Kathmandu, Nepal. We design, build and ship web platforms, mobile apps, APIs, cloud and AI features. Two products live, 42 open-source projects, 10 languages." />
+<meta name="color-scheme" content="dark" />
+<meta property="og:title" content="Arvion Technologies" />
+<meta property="og:description" content="A product engineering studio in Kathmandu. Web, mobile, cloud, payments and AI, built to ship." />
+<meta property="og:image" content="assets/img/poster.jpg" />
+<meta property="og:type" content="website" />
+<link rel="icon" href="assets/img/prism-a.svg" type="image/svg+xml" />
+<link rel="preload" href="assets/video/bg.webm" as="video" type="video/webm" />
+<link rel="preload" href="assets/video/bg.mp4" as="video" type="video/mp4" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="scroll-progress" aria-hidden="true"></div>
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+
+<header class="nav" id="top">
+  <a class="brand" href="#top" aria-label="Arvion Technologies home">
+    <span class="brand-mark"><img src="assets/img/prism-a.svg" alt="" width="30" height="30" /></span>
+    <span class="brand-word">ARVION</span>
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#work">Work</a>
+    <a href="#services">Services</a>
+    <a href="#stack">Stack</a>
+    <a href="#process">Process</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="btn small gold" href="mailto:hello@arviontech.net?subject=Project%20enquiry">Start a project</a>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="hero-video" aria-hidden="true">
+      <video autoplay muted loop playsinline preload="auto" poster="assets/img/poster.jpg">
+        <source src="assets/video/bg.webm" type="video/webm" />
+        <source src="assets/video/bg.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-shade"></div>
+    </div>
+    <div class="hero-inner">
+      <p class="eyebrow reveal">Arvion Technologies · Kathmandu, Nepal</p>
+      <h1 class="reveal">We build software<br /><span class="gold">that ships.</span></h1>
+      <p class="lede reveal">A product engineering studio. Web platforms, mobile apps, APIs, cloud and AI features. Two products live in Nepal, 42 open-source projects, and a process you can watch before you spend a rupee.</p>
+      <div class="hero-cta reveal">
+        <a class="btn gold" href="mailto:hello@arviontech.net?subject=Project%20enquiry">Start a project</a>
+        <a class="btn ghost" href="#work">See the work</a>
+      </div>
+      <div class="hero-stats reveal" role="list">
+        <div class="stat"><span class="num" data-count="42">0</span><span class="lbl">open-source projects</span></div>
+        <div class="stat"><span class="num" data-count="10">0</span><span class="lbl">languages</span></div>
+        <div class="stat"><span class="num" data-count="2">0</span><span class="lbl">products in production</span></div>
+        <div class="stat"><span class="num" data-count="46">0</span><span class="lbl">public repositories</span></div>
+      </div>
+    </div>
+    <a class="scroll-cue" href="#work" aria-label="Scroll to work"><span></span></a>
+  </section>
+
+  <section class="work section" id="work">
+    <div class="section-head reveal">
+      <p class="eyebrow">Selected work</p>
+      <h2>Real products, running today.</h2>
+      <p class="sub">Two products live in Nepal. The rest are working samples with tests, CI and an honest README. Every card opens the thing itself.</p>
+    </div>
+    <div class="work-grid">
+      <a class="work-card reveal" href="https://gharkosewa.com" target="_blank" rel="noopener" data-gif="assets/img/gharkosathi.png">
+        <div class="work-media"><img src="assets/img/gharkosathi.png" alt="GharKo Sathi" loading="lazy" /><span class="tag live">Live</span></div>
+        <div class="work-body"><h3>GharKo Sathi</h3><p>KYC-verified home services with escrow payments and dispute resolution. Customer app, partner app, admin.</p><span class="work-link">gharkosewa.com ↗</span></div>
+      </a>
+      <a class="work-card reveal" href="https://hamrosajhabazaar.com" target="_blank" rel="noopener">
+        <div class="work-media"><img src="assets/img/bazaar.png" alt="Hamro Sajha Bazaar" loading="lazy" /><span class="tag live">Live</span></div>
+        <div class="work-body"><h3>Hamro Sajha Bazaar</h3><p>Nine-category national marketplace with seller verification, escrow and buyer protection.</p><span class="work-link">hamrosajhabazaar.com ↗</span></div>
+      </a>
+      <a class="work-card reveal" href="https://arvion-technology.github.io/labs/demos/pulse/demo/" target="_blank" rel="noopener" data-gif="assets/img/pulse.gif">
+        <div class="work-media"><img src="assets/img/pulse.png" alt="Pulse analytics" loading="lazy" /><span class="tag">Analytics</span></div>
+        <div class="work-body"><h3>Pulse</h3><p>Ordered funnels, retention cohorts and a live event stream over a seeded dataset.</p><span class="work-link">Live demo ↗</span></div>
+      </a>
+      <a class="work-card reveal" href="https://arvion-technology.github.io/labs/demos/notewise/demo/" target="_blank" rel="noopener" data-gif="assets/img/notewise.gif">
+        <div class="work-media"><img src="assets/img/notewise.png" alt="Notewise editor" loading="lazy" /><span class="tag">Documents</span></div>
+        <div class="work-body"><h3>Notewise</h3><p>A block editor with slash commands, nesting and Markdown round-trip.</p><span class="work-link">Live demo ↗</span></div>
+      </a>
+      <a class="work-card reveal" href="https://arvion-technology.github.io/labs/demos/whiteboard/demo/" target="_blank" rel="noopener" data-gif="assets/img/whiteboard.gif">
+        <div class="work-media"><img src="assets/img/whiteboard.png" alt="Canvas whiteboard" loading="lazy" /><span class="tag">Whiteboard</span></div>
+        <div class="work-body"><h3>Canvas</h3><p>An infinite canvas with connectors, live cursors and PNG and SVG export.</p><span class="work-link">Live demo ↗</span></div>
+      </a>
+      <a class="work-card reveal" href="https://arvion-technology.github.io/labs/demos/storefront/demo/" target="_blank" rel="noopener" data-gif="assets/img/storefront.gif">
+        <div class="work-media"><img src="assets/img/storefront.png" alt="Bazaar Store" loading="lazy" /><span class="tag">Commerce</span></div>
+        <div class="work-body"><h3>Bazaar Store</h3><p>Cart pricing, promos, stock reservation and an order state machine.</p><span class="work-link">Live demo ↗</span></div>
+      </a>
+      <a class="work-card reveal" href="https://arvion-technology.github.io/labs/demos/relay/demo/" target="_blank" rel="noopener" data-gif="assets/img/relay.gif">
+        <div class="work-media"><img src="assets/img/relay.png" alt="Relay support agent" loading="lazy" /><span class="tag">AI support</span></div>
+        <div class="work-body"><h3>Relay</h3><p>Cited answers, tool calls and a human hand-off, deterministic and evaluated.</p><span class="work-link">Live demo ↗</span></div>
+      </a>
+      <a class="work-card reveal" href="https://arvion-technology.github.io/labs/demos/atlas-portal/demo/" target="_blank" rel="noopener" data-gif="assets/img/atlas-portal.gif">
+        <div class="work-media"><img src="assets/img/atlas-portal.png" alt="Atlas portal" loading="lazy" /><span class="tag">Next.js</span></div>
+        <div class="work-body"><h3>Atlas Portal</h3><p>Server components, typed route handlers and a static export, in Next.js 15.</p><span class="work-link">Live demo ↗</span></div>
+      </a>
+    </div>
+    <div class="section-foot reveal"><a class="btn ghost" href="https://arvion-technology.github.io/labs/" target="_blank" rel="noopener">All 42 projects →</a></div>
+  </section>
+
+  <section class="services section" id="services">
+    <div class="section-head reveal">
+      <p class="eyebrow">What we do</p>
+      <h2>End to end, or the part you are missing.</h2>
+    </div>
+    <div class="service-grid">
+      <div class="service reveal"><span class="num">01</span><h3>Web platforms</h3><p>Products and marketplaces, dashboards and admin tools, server-rendered where it matters, with the API behind it.</p></div>
+      <div class="service reveal"><span class="num">02</span><h3>Mobile apps</h3><p>Flutter and React Native from the first screen to store release, with offline data and payments.</p></div>
+      <div class="service reveal"><span class="num">03</span><h3>APIs and backend</h3><p>NestJS, Node, Python, PostgreSQL, queues and background jobs, built to be operated, not just deployed.</p></div>
+      <div class="service reveal"><span class="num">04</span><h3>Cloud and delivery</h3><p>AWS, Docker, Kubernetes, CI/CD, observability and cost control, with a runbook you can follow.</p></div>
+      <div class="service reveal"><span class="num">05</span><h3>Payments and integrations</h3><p>eSewa, Khalti, Stripe, Razorpay, SMS and OTP, KYC providers, ERP and CRM integration.</p></div>
+      <div class="service reveal"><span class="num">06</span><h3>AI features</h3><p>Retrieval over your documents, extraction, drafting and evaluation harnesses with honest fallbacks.</p></div>
+    </div>
+  </section>
+
+  <section class="stack section" id="stack">
+    <div class="section-head reveal">
+      <p class="eyebrow">Stack</p>
+      <h2>One studio, ten languages.</h2>
+      <p class="sub">We reach for the tool that fits, then we test it. Not the other way round.</p>
+    </div>
+    <div class="marquee reveal" aria-hidden="true">
+      <div class="marquee-track">
+        <span>TypeScript</span><span>JavaScript</span><span>React</span><span>Next.js</span><span>Vue</span><span>Rust</span><span>Go</span><span>C#</span><span>.NET</span><span>Java</span><span>PHP</span><span>Python</span><span>Dart</span><span>Flutter</span><span>NestJS</span><span>PostgreSQL</span><span>Docker</span><span>Kubernetes</span><span>Terraform</span>
+      </div>
+    </div>
+    <p class="stack-note reveal">The gallery filters by language, so you can see the Rust CLI, the Go gateway, the C# API and the PHP ledger, each with its own tests and a live demo.</p>
+  </section>
+
+  <section class="process section" id="process">
+    <div class="section-head reveal">
+      <p class="eyebrow">How we work</p>
+      <h2>A process you can watch.</h2>
+    </div>
+    <div class="process-grid">
+      <div class="step reveal"><span class="step-num">01</span><h3>Discover</h3><p>Two weeks, fixed price. We map the business flow, the data and the risks before writing production code.</p></div>
+      <div class="step reveal"><span class="step-num">02</span><h3>Architect</h3><p>A written note you keep: system diagram, data model, failure modes and the deployment.</p></div>
+      <div class="step reveal"><span class="step-num">03</span><h3>Build</h3><p>Working software every week behind a demo link, so the scope hardens against something you can use.</p></div>
+      <div class="step reveal"><span class="step-num">04</span><h3>Operate</h3><p>Tests, CI, security review, runbooks and a handover you can run without us.</p></div>
+    </div>
+  </section>
+
+  <section class="contact section" id="contact">
+    <div class="contact-glow" aria-hidden="true"></div>
+    <div class="section-head reveal">
+      <p class="eyebrow">Contact</p>
+      <h2>Tell us what you are building.</h2>
+      <p class="sub">We reply to every message, usually within one business day. If it is not a fit, we say so and point you somewhere better.</p>
+    </div>
+    <div class="contact-actions reveal">
+      <a class="btn gold lg" href="mailto:hello@arviontech.net?subject=Project%20enquiry">hello@arviontech.net</a>
+      <a class="btn ghost lg" href="https://arviontech.net" target="_blank" rel="noopener">arviontech.net</a>
+      <a class="btn ghost lg" href="https://arvion-technology.github.io/labs/assets/arvion-company-profile.pdf" target="_blank" rel="noopener">Company profile (PDF)</a>
+    </div>
+    <div class="contact-meta reveal">
+      <p><strong>Arvion Technologies Pvt. Ltd.</strong><br />Ward No. 32, Tinkune, Kathmandu, Nepal</p>
+      <p>PAN 6236009191</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-row">
+    <a class="brand" href="#top">
+      <span class="brand-mark"><img src="assets/img/prism-a.svg" alt="" width="24" height="24" /></span>
+      <span class="brand-word">ARVION</span>
+    </a>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="https://arvion-technology.github.io/labs/" target="_blank" rel="noopener">Labs</a><a href="https://github.com/arvion-technology" target="_blank" rel="noopener">GitHub</a><a href="mailto:hello@arviontech.net">Email</a>
+    </nav>
+  </div>
+  <div class="footer-note">Arvion Technologies Pvt. Ltd. · Tinkune, Kathmandu, Nepal · PAN 6236009191 · © 2026</div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
