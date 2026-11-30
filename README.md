@@ -29,13 +29,16 @@ Live: https://arvion-technology.github.io/arvion-site/
 
 ## Build
 
+The HTML files in this folder are the source. There is no page generator.
+
 ```bash
-node _factory/scripts/build-company-site.mjs        # regenerates all 12 HTML pages
-bash _factory/scripts/build-advantage-pdf.sh        # re-captures screenshots and the PDF
+node _factory/scripts/sync-shared.mjs          # copy the nav + footer from index.html into every page
+bash _factory/scripts/build-advantage-pdf.sh    # re-capture screenshots and rebuild the PDF
 ```
 
-Never hand-edit the generated HTML: change `_factory/scripts/build-company-site.mjs`
-(shared shell, page bodies, `TEAM`, `CASES`, `SERVICES`, `IMG`) and rebuild.
+The navigation and footer live in `index.html` and are synced outward, so a phone number or
+nav change is made once and pushed to all pages. Everything else is edited in the page file
+that owns it.
 
 ## Themes and modes
 
@@ -57,9 +60,14 @@ Never hand-edit the generated HTML: change `_factory/scripts/build-company-site.
 
 ## Changelog
 
+- **Round 8** Every text-only card row now carries a photograph (home services, deliverables,
+  the four habits, the three engagement models, the contact steps), and the process page is a
+  visual **waterfall**: six stages cascading with a photo, a number, the deliverable and a
+  duration each. The build script was lost to a bad edit while making this change, so the HTML
+  is now the source and a small `sync-shared.mjs` keeps the nav and footer in one place.
 - **Round 7** Accessibility: footer labels are no longer headings (removes the only heading
   skips), theme icons hidden from screen readers, Escape closes the mobile menu and returns
-  focus, form fields get a visible focus ring. README rewritten as a changelog.
+  focus, form fields get a visible focus ring.
 - **Round 6** Copy audit: "two products in production" corrected to "products of ours"
   (both are pre-launch), repository and language counts verified against the GitHub API
   and corrected to 42 catalogue projects and 11 languages. 404 page rebuilt with a link
