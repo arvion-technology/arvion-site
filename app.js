@@ -203,6 +203,26 @@
     });
   }
 
+  /* ---------- theme toggle (dark / light) ---------- */
+  const themeBtn = document.querySelector(".theme-toggle");
+  const rootEl = document.documentElement;
+  const themeQS = new URLSearchParams(location.search).get("theme");
+  if (themeQS === "light" || themeQS === "dark") rootEl.dataset.theme = themeQS;
+  if (themeBtn) {
+    const syncTheme = () => {
+      const light = rootEl.dataset.theme === "light";
+      themeBtn.setAttribute("aria-pressed", String(light));
+      themeBtn.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
+    };
+    syncTheme();
+    themeBtn.addEventListener("click", () => {
+      const next = rootEl.dataset.theme === "light" ? "dark" : "light";
+      rootEl.dataset.theme = next;
+      try { localStorage.setItem("arvion-theme", next); } catch (e) { /* private mode */ }
+      syncTheme();
+    });
+  }
+
   /* ---------- marquee: duplicate for a seamless loop ---------- */
   const track = document.querySelector(".marquee-track");
   if (track) track.innerHTML += track.innerHTML;

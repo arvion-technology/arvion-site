@@ -9,7 +9,8 @@
 <meta name="author" content="Arvion Technologies Pvt. Ltd." />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <link rel="canonical" href="https://arvion-technology.github.io/arvion-site/work.html" />
-<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#070a12" />
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("arvion-theme")||"dark";}catch(e){document.documentElement.dataset.theme="dark";}</script>
 <meta property="og:site_name" content="Arvion Technologies" />
 <meta property="og:title" content="Portfolio: Marketplaces, Apps and Engineering Case Studies | Arvion Technologies" />
 <meta property="og:description" content="Two products in production and forty-two tested engineering samples. Ghar Ko Sathi home services and Hamro Sajha Bazaar marketplace, owned and operated by Arvion Technologies in Nepal." />
@@ -33,15 +34,21 @@
 
 <header class="nav" id="top">
   <a class="brand" href="index.html" aria-label="Arvion Technologies home">
-    <img class="brand-lockup" src="assets/img/lockup-white.png" alt="Arvion Technologies" width="233" height="44" />
+    <img class="brand-lockup lockup-dark" src="assets/img/lockup-gold.png" alt="Arvion Technologies" width="233" height="44" />
+    <img class="brand-lockup lockup-light" src="assets/img/lockup-navy.png" alt="Arvion Technologies" width="233" height="44" />
   </a>
   <nav class="nav-links" aria-label="Primary">
     <a href="services.html">Services</a>
     <a href="work.html" class="active">Work</a>
     <a href="about.html">About</a>
+    <a href="people.html">People</a>
     <a href="process.html">Process</a>
     <a href="contact.html">Contact</a>
   </nav>
+  <button class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false">
+    <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+    <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20.5 14.2A8.6 8.6 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z"/></svg>
+  </button>
   <a class="btn gold small nav-cta" href="contact.html">Start a project</a>
   <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
     <span></span><span></span><span></span>
@@ -50,6 +57,7 @@
     <a href="services.html">Services</a>
     <a href="work.html" class="active">Work</a>
     <a href="about.html">About</a>
+    <a href="people.html">People</a>
     <a href="process.html">Process</a>
     <a href="contact.html">Contact</a>
     <a class="mobile-cta" href="contact.html">Start a project</a>
@@ -209,11 +217,12 @@
 <footer class="footer">
   <div class="footer-top">
     <div class="footer-brand">
-      <img src="assets/img/arvion-logo-white.png" alt="Arvion Technologies" width="139" height="92" />
+      <img class="logo-dark" src="assets/img/arvion-logo-gold.png" alt="Arvion Technologies" width="139" height="92" />
+      <img class="logo-light" src="assets/img/arvion-logo.png" alt="Arvion Technologies" width="139" height="92" />
       <p>A product engineering studio building and operating software for founders and growing businesses in Nepal, Australia and beyond.</p>
       <div class="footer-contact">
         <a href="mailto:info@arviontech.net">info@arviontech.net</a>
-        <a href="mailto:hello@arviontech.net">hello@arviontech.net</a>
+        <span class="footer-reg">Reg. No. 390704/82/83</span>
       </div>
     </div>
     <div class="footer-cols">
@@ -221,7 +230,7 @@
         <a href="services.html">Web platforms</a><a href="services.html">Mobile apps</a><a href="services.html">APIs and backend</a><a href="services.html">Cloud and DevOps</a><a href="services.html">Payments and integrations</a><a href="services.html">AI features</a>
       </div>
       <div class="fcol"><h4>Company</h4>
-        <a href="work.html">Our work</a><a href="process.html">How we work</a><a href="about.html">About</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a>
+        <a href="work.html">Our work</a><a href="about.html">About</a><a href="people.html">People</a><a href="process.html">How we work</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a>
       </div>
       <div class="fcol"><h4>Elsewhere</h4>
         <a href="https://github.com/arvion-technology" target="_blank" rel="noopener">GitHub</a>
