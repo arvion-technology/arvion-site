@@ -921,3 +921,5 @@ table.compare.measure td.area::before { content: none; }
 .prose p:last-child { margin-bottom: 0; }
 .prose a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
 .deliver-grid .deliver ul.check { margin-top: 10px; }
+.plat-grid b a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--gold-2); }
+.plat-grid b a:hover { color: var(--gold); }
