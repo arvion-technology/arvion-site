@@ -632,3 +632,4 @@ select.input { appearance: none; }
 
 .footer-reg { font-size: 12px; color: var(--muted-2); }
 .person-loc { color: var(--muted-2) !important; font-size: 12.5px !important; }
+.people-grid.solo { grid-template-columns: minmax(0, 720px); }
