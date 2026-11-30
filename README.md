@@ -25,6 +25,7 @@ Live: https://arvion-technology.github.io/arvion-site/
 | `careers.html` | How hiring works, what you get, internships |
 | `404.html` | Not found, with a "pick a door" grid |
 | `assets/arvion-website-advantage.pdf` | Nine-page comparison document |
+| `assets/arvion-competitor-comparison.pdf` | Six-page measured comparison against nine studios in Nepal, Australia and worldwide |
 | `assets/video/ring.mp4` | Six-second seamless loop of the work ring |
 
 ## Build
@@ -58,7 +59,23 @@ that owns it.
 - Field performance on the live site (Chrome, cold cache): largest paint 0.70 to 1.12 s,
   layout shift at most 0.0038, zero third-party requests.
 
+## Competitor measurements
+
+`_factory/scripts/measure-competitors.mjs` loads a list of studio home pages in headless Chrome
+via the DevTools protocol and records largest contentful paint, layout shift, request count,
+script count and third-party request count. The raw runs are kept in
+`_factory/docs/competitor-measurements*.json` and the document that reads them is
+`_factory/docs/competitor-comparison.html`. Re-run it before quoting any competitor number,
+because sites change: one candidate domain (luminary.com.au) had already turned into an
+unrelated casino site when this was measured.
+
 ## Changelog
+
+- **Round 9** Samjhana Gharti Magar is shown as an intern who joined the team. The platform
+  list grew to twelve, including Firebase, Vercel, AWS, Docker and Kubernetes, Terraform,
+  Supabase and Redis, with the crypto rails still excluded. A new measured competitor PDF
+  compares nine studios (Nepal, Australia, global) on paint, requests, scripts and third-party
+  requests, including the numbers that do not flatter us.
 
 - **Round 8** Every text-only card row now carries a photograph (home services, deliverables,
   the four habits, the three engagement models, the contact steps), and the process page is a
