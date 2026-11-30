@@ -34,7 +34,7 @@
   --line-strong: rgba(255, 255, 255, 0.16);
   --text: #eef2fb;
   --muted: #9aa4b8;
-  --muted-2: #6c7688;
+  --muted-2: #8b96aa;
   --gold: #f5c26b;
   --gold-2: #d9a24a;
   --green: #7ee2a8;
@@ -560,7 +560,7 @@ select.input { appearance: none; }
   --line-strong: rgba(24, 20, 14, 0.20);
   --text: #17130d;
   --muted: #4f483c;
-  --muted-2: #7a7161;
+  --muted-2: #6d6555;
   --gold: #855514;
   --gold-2: #a87a2c;
   --green: #1d6e47;
@@ -836,3 +836,5 @@ table.compare tr:last-child td { border-bottom: 0; }
   .log-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 46%; }
   .log-badge { white-space: nowrap; }
 }
+table.compare.measure td { font-variant-numeric: tabular-nums; }
+table.compare.measure td.area::before { content: none; }

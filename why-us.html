@@ -122,11 +122,23 @@
       <h2>Measured, not estimated.</h2>
     </div>
     <div class="stats-band reveal">
-      <div class="stat"><span class="num">93 KB</span><span class="lbl">HTML, CSS and JS, uncompressed</span></div>
-      <div class="stat"><span class="num">2.1 MB</span><span class="lbl">first visit, 1.9 MB of it the hero video</span></div>
-      <div class="stat"><span class="num">WebP</span><span class="lbl">every photograph, lazy loaded</span></div>
-      <div class="stat"><span class="num">0</span><span class="lbl">external requests, fonts included</span></div>
+      <div class="stat"><span class="num">1.0 s</span><span class="lbl">largest contentful paint, home page</span></div>
+      <div class="stat"><span class="num">0.00</span><span class="lbl">layout shift on home and work</span></div>
+      <div class="stat"><span class="num">19</span><span class="lbl">requests to paint the home page</span></div>
+      <div class="stat"><span class="num">0</span><span class="lbl">third-party requests, measured</span></div>
     </div>
+    <div class="table-wrap reveal" style="margin-top:18px">
+      <table class="compare measure">
+        <thead><tr><th>Page</th><th>Largest paint</th><th>Layout shift</th><th>Requests</th><th>Transfer</th></tr></thead>
+        <tbody>
+          <tr><td class="area">Home</td><td>1.02 s</td><td>0.0002</td><td>19</td><td>2.6 MB</td></tr>
+          <tr><td class="area">Work</td><td>0.74 s</td><td>0</td><td>21</td><td>2.8 MB</td></tr>
+          <tr><td class="area">Why us</td><td>1.12 s</td><td>0.0038</td><td>17</td><td>2.3 MB</td></tr>
+          <tr><td class="area">Contact</td><td>0.70 s</td><td>0</td><td>15</td><td>2.1 MB</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="people-note reveal" style="margin-top:12px">Measured from a cold cache in Chrome 155 over the public internet, November 2026. The hero video is 1.9 MB of every transfer; without it the pages come in under 800 KB.</p>
     <div class="deliver-grid" style="margin-top:18px">
       <div class="deliver reveal" data-tilt><h3>Accessibility</h3><p>One h1 per page, landmark regions, keyboard-visible focus, descriptive alt text, and a motion-off path that disables tilt, parallax and the marquee.</p></div>
       <div class="deliver reveal" data-tilt><h3>Search structure</h3><p>Unique title and description per page, canonical URLs, Open Graph and Twitter cards, and JSON-LD for the company, the website, the services, the FAQ and breadcrumbs.</p></div>
