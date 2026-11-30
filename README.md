@@ -28,6 +28,24 @@ Live: https://arvion-technology.github.io/arvion-site/
 | `assets/arvion-competitor-comparison.pdf` | Six-page measured comparison against nine studios in Nepal, Australia and worldwide |
 | `assets/video/ring.mp4` | Six-second seamless loop of the work ring |
 
+## Hosting
+
+The site is deployed twice from the same files:
+
+- **GitHub Pages** — https://arvion-technology.github.io/arvion-site/ (push to `main`)
+- **Cloudflare Pages** — project `arvion-portal`, https://arvion-portal.pages.dev and
+  https://new.arviontech.net (custom domain; the apex `arviontech.net` still serves the old site)
+
+Cloudflare deploy:
+
+```bash
+export CLOUDFLARE_API_TOKEN=...   # Account -> Cloudflare Pages -> Edit
+bash _factory/scripts/deploy-cloudflare.sh
+```
+
+Cloudflare Pages serves clean URLs, so `/people.html` redirects to `/people`. The `_headers`
+file is applied by Pages (security and cache headers) and ignored by GitHub Pages.
+
 ## Build
 
 The HTML files in this folder are the source. There is no page generator.
