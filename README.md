@@ -33,8 +33,10 @@ Live: https://arvion-technology.github.io/arvion-site/
 The site is deployed twice from the same files:
 
 - **GitHub Pages** — https://arvion-technology.github.io/arvion-site/ (push to `main`)
-- **Cloudflare Pages** — project `arvion-portal`, https://arvion-portal.pages.dev and
-  https://new.arviontech.net (custom domain; the apex `arviontech.net` still serves the old site)
+- **Cloudflare Pages** — project `arvion-portal`, serving **https://arviontech.net** (apex) and
+  www. The previous site is preserved on `old.arviontech.net` (Pages project `arvion`) and on
+  `arvion-site.pages.dev`. Canonical URLs, `sitemap.xml` and `robots.txt` all point at the apex,
+  and Pages serves clean URLs (`/services`, not `/services.html`).
 
 Cloudflare deploy:
 

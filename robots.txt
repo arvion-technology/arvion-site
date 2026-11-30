@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://arvion-technology.github.io/arvion-site/sitemap.xml
+Sitemap: https://arviontech.net/sitemap.xml
