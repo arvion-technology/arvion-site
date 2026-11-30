@@ -894,3 +894,17 @@ table.compare.measure td.area::before { content: none; }
 .plat-grid b { font-family: var(--font-display); font-weight: 600; font-size: 15px; color: var(--text); letter-spacing: .01em; }
 @media (max-width: 1000px) { .plat-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 520px) { .plat-grid { grid-template-columns: 1fr; } }
+
+/* ================= highlight row ================= */
+.highlight-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.highlight-card {
+  display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: inherit;
+  border: 1px solid var(--gold-2); border-radius: 16px; padding: 22px 22px 24px;
+  background: linear-gradient(160deg, rgba(245,194,107,.12), rgba(245,194,107,.02) 60%), var(--surface);
+  transition: border-color .3s ease, transform .3s ease;
+}
+.highlight-card:hover { border-color: var(--gold); }
+.hl-k { font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+.highlight-card b { font-family: var(--font-display); font-weight: 600; font-size: clamp(18px, 1.9vw, 22px); line-height: 1.2; }
+.highlight-card span:last-child { color: var(--muted); font-size: 13px; line-height: 1.5; }
+@media (max-width: 900px) { .highlight-row { grid-template-columns: 1fr; } }
