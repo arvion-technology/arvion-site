@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>eSewa or Khalti? Payment Gateways for Nepal | Arvion</title>
+<meta name="description" content="eSewa and Khalti compared for Nepali products: what both do well, eight things that differ, the integration rules that matter, and when to add Stripe." />
+<meta name="keywords" content="esewa vs khalti, payment gateway Nepal comparison, esewa integration Nepal, khalti integration, Nepali payment gateway for apps, payment gateway merchant Nepal" />
+<meta name="author" content="Arvion Technologies Pvt. Ltd." />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+<link rel="canonical" href="https://arviontech.net/esewa-vs-khalti-payment-gateway-nepal" />
+<meta name="theme-color" content="#070a12" />
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("arvion-theme")||"dark";}catch(e){document.documentElement.dataset.theme="dark";}</script>
+<meta property="og:site_name" content="Arvion Technologies" />
+<meta property="og:title" content="eSewa or Khalti? Payment Gateways for Nepal | Arvion" />
+<meta property="og:description" content="eSewa and Khalti compared for Nepali products: what both do well, eight things that differ, the integration rules that matter, and when to add Stripe." />
+<meta property="og:image" content="https://arviontech.net/assets/img/og/home.jpg" />
+<meta property="og:url" content="https://arviontech.net/esewa-vs-khalti-payment-gateway-nepal" />
+<meta property="og:type" content="article" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="eSewa or Khalti? Payment Gateways for Nepal | Arvion" />
+<meta name="twitter:description" content="eSewa and Khalti compared for Nepali products: what both do well, eight things that differ, the integration rules that matter, and when to add Stripe." />
+<meta name="twitter:image" content="https://arviontech.net/assets/img/og/home.jpg" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"ProfessionalService","alternateName":["Arvion","Arvion Technologies Pvt. Ltd.","Arvion Tech"],"name":"Arvion Technologies","legalName":"Arvion Technologies Pvt. Ltd.","url":"https://arviontech.net","logo":"https://arviontech.net/assets/img/icons/icon-512.png","image":"https://arviontech.net/assets/img/hero-poster.jpg","email":"info@arviontech.net","description":"Arvion Technologies is a product engineering studio building and operating web platforms, mobile apps, APIs, cloud systems and AI features. Engineering in Kathmandu, Nepal, with a registered entity in Australia.","address":{"@type":"PostalAddress","streetAddress":"Ward No. 32, Tinkune","addressLocality":"Kathmandu","addressCountry":"NP","addressRegion":"Bagmati"},"areaServed":["Nepal","Australia","United Kingdom","Europe","United States"],"knowsAbout":["digital marketing","search engine optimisation","software development in Kathmandu","web development","mobile app development","cloud engineering","DevOps","payments integration","AI features","UX design","quality engineering"],"sameAs":["https://github.com/arvion-technology","https://arvion-technology.github.io/labs/"],"vatID":"PAN 623600191","geo":{"@type":"GeoCoordinates","latitude":27.6869,"longitude":85.3393}},{"@context":"https://schema.org","@type":"Article","headline":"eSewa or Khalti: a practical comparison for Nepali products","description":"A practical comparison of eSewa and Khalti for Nepali products: what both do well, where they differ, the integration checklist that matters more than the choice, and when to add Stripe.","url":"https://arviontech.net/esewa-vs-khalti-payment-gateway-nepal","author":{"@type":"Organization","name":"Arvion Technologies Pvt. Ltd."},"publisher":{"@type":"Organization","name":"Arvion Technologies Pvt. Ltd.","url":"https://arviontech.net/"},"datePublished":"2026-12-01","dateModified":"2026-12-01"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can we accept both eSewa and Khalti?","acceptedAnswer":{"@type":"Answer","text":"Yes, and most consumer products in Nepal should. They share the same shape — redirect or QR, then a server-side confirmation — so the second integration is mostly configuration and testing, not a new subsystem."}},{"@type":"Question","name":"Which one should we start with?","acceptedAnswer":{"@type":"Answer","text":"Start with the wallet your customers already use. If you have no data, ask your first twenty customers which app they have money in; that answer beats any comparison table."}},{"@type":"Question","name":"Do we still need a card gateway?","acceptedAnswer":{"@type":"Answer","text":"If you sell to people outside Nepal, yes. Stripe handles international cards, disputes and multi-currency, which the domestic wallets are not built for. Many products run both rails behind one checkout."}},{"@type":"Question","name":"What causes most payment bugs?","acceptedAnswer":{"@type":"Answer","text":"Not the gateway — the integration. Callbacks that are not idempotent, missing server-side signature checks, no reconciliation against settlement, and a customer screen that does not show the true state of the payment."}},{"@type":"Question","name":"How long does an integration take?","acceptedAnswer":{"@type":"Answer","text":"A straightforward checkout is days of work. Marketplaces with payouts, fees and refunds take longer, and the plan should say which is which before anyone writes code."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://arviontech.net/"},{"@type":"ListItem","position":2,"name":"Payment integration in Nepal","item":"https://arviontech.net/payment-integration-nepal"},{"@type":"ListItem","position":3,"name":"eSewa or Khalti","item":"https://arviontech.net/esewa-vs-khalti-payment-gateway-nepal"}]}]</script>
+<link rel="icon" type="image/svg+xml" href="favicon-a.svg" />
+<link rel="icon" href="favicon-a.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/icons/arvion-a-32.png" />
+<link rel="icon" type="image/png" sizes="96x96" href="assets/img/icons/arvion-a-96.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/img/icons/apple-touch-icon.png?v=2" />
+<link rel="manifest" href="site.webmanifest" />
+<link rel="preload" href="assets/img/lockup-white.png" as="image" />
+<link rel="stylesheet" href="styles.css" />
+
+<link rel="preload" href="assets/img/lockup-white.png" as="image" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="scroll-progress" aria-hidden="true"></div>
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <a class="brand" href="index.html" aria-label="Arvion Technologies home">
+    <img class="brand-lockup lockup-dark" src="assets/img/lockup-gold.png" alt="Arvion Technologies" width="233" height="44" />
+    <img class="brand-lockup lockup-light" src="assets/img/lockup-navy.png" alt="Arvion Technologies" width="233" height="44" />
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="services.html">Services</a>
+    <a href="work.html">Work</a>
+    <a href="about.html">About</a>
+    <a href="people.html">People</a>
+    <a href="process.html">Process</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <button class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false">
+    <svg class="icon-sun" aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+    <svg class="icon-moon" aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20.5 14.2A8.6 8.6 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z"/></svg>
+  </button>
+  <a class="btn gold small nav-cta" href="contact.html">Start a project</a>
+  <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <a href="services.html">Services</a>
+    <a href="work.html">Work</a>
+    <a href="about.html">About</a>
+    <a href="people.html">People</a>
+    <a href="process.html">Process</a>
+    <a href="contact.html">Contact</a>
+    <a class="mobile-cta" href="contact.html">Start a project</a>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero hero-page">
+  <div class="hero-video" aria-hidden="true">
+    <video muted loop playsinline preload="none" data-hero-video poster="assets/img/hero-poster.webp">
+      <source src="assets/video/hero.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-shade"></div>
+  </div>
+  <canvas class="hero-particles" aria-hidden="true"></canvas>
+  <div class="hero-page-inner">
+    <div class="hero-split-copy">
+      <p class="eyebrow reveal">Guide</p>
+      <h1 class="reveal">eSewa or Khalti?<br />A practical comparison.</h1>
+      <p class="lede reveal">Both wallets work. What breaks Nepali products is how the payment is confirmed, recorded and reconciled — so compare the integration, not just the logo on the button.</p>
+      <div class="hero-cta reveal"><a class="btn gold" href="contact.html">Talk about payments</a><a class="btn ghost" href="payment-integration-nepal.html">Our payment work</a></div>
+      <div class="hero-meta reveal"><div><b>2</b><span>wallets compared</span></div><div><b>8</b><span>things that differ</span></div><div><b>6</b><span>integration rules</span></div><div><b>1 day</b><span>reply time</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="section-head reveal">
+    <p class="eyebrow">The short answer</p>
+    <h2>The choice matters less than the integration.</h2>
+    <p class="sub">Both wallets work. What breaks products is how the payment is confirmed, recorded and reconciled.</p>
+  </div>
+  <div class="prose reveal">
+    <p>eSewa and Khalti are the two wallets most Nepali customers expect, and both support the flows a product needs: a redirect or a QR, a payment confirmation, and a settlement report. For most products the honest answer to "which one" is "whichever your customers already use, and probably both".</p>
+    <p>What differs is the operational detail: onboarding documents, sandbox behaviour, webhook reliability, refund paths and how readable the settlement export is. Those are the questions worth asking before you sign, not the logo on the checkout button.</p>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="section-head reveal">
+    <p class="eyebrow">Where they differ</p>
+    <h2>Seven things to compare, in the order they bite.</h2>
+    <p class="sub">Ask each provider for current terms — fees and flows change. These are the axes that matter.</p>
+  </div>
+  <div class="deliver-grid">
+    <article class="deliver reveal"><h3>Merchant onboarding</h3><p>Company registration, PAN, bank account and sometimes a signed agreement. Ask how long approval takes, because it gates your launch.</p></article>
+    <article class="deliver reveal"><h3>Integration shape</h3><p>Redirect, hosted form, QR or in-app SDK. Match it to your product: a redirect in a mobile app loses users; a QR on desktop is awkward.</p></article>
+    <article class="deliver reveal"><h3>Sandbox</h3><p>A test environment that behaves like production, with test credentials and a way to simulate failure. This is where integration time is won or lost.</p></article>
+    <article class="deliver reveal"><h3>Webhook reliability</h3><p>Whether the confirmation is pushed to you, how it is signed, whether it retries, and whether you can replay one. Never trust the browser redirect alone.</p></article>
+    <article class="deliver reveal"><h3>Refunds</h3><p>Full and partial, API or dashboard, and what the customer sees. Refund handling is where most integrations are weakest.</p></article>
+    <article class="deliver reveal"><h3>Settlement</h3><p>When money reaches your bank, what the statement looks like, and whether a machine-readable export exists. Spreadsheets do not reconcile themselves.</p></article>
+    <article class="deliver reveal"><h3>Support</h3><p>A named contact and a documented escalation path when a payment is stuck on a Friday evening. Ask for it before you need it.</p></article>
+    <article class="deliver reveal"><h3>Reporting</h3><p>Per-transaction references you can join to your own ledger. Without them, month-end becomes an argument.</p></article>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="section-head reveal">
+    <p class="eyebrow">The checklist</p>
+    <h2>What the integration must do, whichever gateway you pick.</h2>
+  </div>
+  <div class="prose reveal">
+    <p><strong>Verify on the server.</strong> The signature check happens in your backend, never in the browser. A client-side confirmation is a suggestion.</p>
+    <p><strong>Make every callback idempotent.</strong> The same webhook will arrive twice. Your handler must treat the second one as a no-op rather than a second order.</p>
+    <p><strong>Keep your own ledger.</strong> Record every attempt with the gateway reference, amount, currency and state. Your database is the source of truth; the gateway is a witness.</p>
+    <p><strong>Reconcile monthly.</strong> Compare your ledger, the gateway settlement report and the bank statement. Differences get flagged, not buried.</p>
+    <p><strong>Show the customer the truth.</strong> Pending is a state. A screen that says "paid" before confirmation arrives will produce support tickets and double payments.</p>
+    <p><strong>Test the ugly paths.</strong> Timeout, cancelled payment, wrong amount, refund after settlement, and the user who pays twice. Write them down as test cases, not as hopes.</p>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="section-head reveal">
+    <p class="eyebrow">Beyond the wallets</p>
+    <h2>When to add Stripe, and when not to.</h2>
+  </div>
+  <div class="prose reveal">
+    <p>If any part of your revenue comes from outside Nepal, you need a card gateway. Stripe covers international cards, 3-D Secure, disputes and multiple currencies, with an API that is easier to test than most domestic integrations.</p>
+    <p>Running both is normal: wallets for domestic customers, cards for everyone else, one checkout component with two payment methods behind it. The extra work is mostly in the ledger, where two currencies and two settlement cycles have to be reconciled without hand-written spreadsheets.</p>
+  </div>
+</section>
+<section class="section faq" id="faq">
+  <div class="section-head reveal">
+    <p class="eyebrow">Questions</p>
+    <h2>What buyers ask us first.</h2>
+    <p class="sub">Something else? Email <a href="mailto:info@arviontech.net">info@arviontech.net</a> and a senior engineer will answer.</p>
+  </div>
+  <div class="faq-list">
+    <details class="faq-item reveal" open>
+      <summary>Can we accept both eSewa and Khalti?</summary>
+      <p>Yes, and most consumer products in Nepal should. They share the same shape — redirect or QR, then a server-side confirmation — so the second integration is mostly configuration and testing, not a new subsystem.</p>
+    </details>
+    <details class="faq-item reveal">
+      <summary>Which one should we start with?</summary>
+      <p>Start with the wallet your customers already use. If you have no data, ask your first twenty customers which app they have money in; that answer beats any comparison table.</p>
+    </details>
+    <details class="faq-item reveal">
+      <summary>Do we still need a card gateway?</summary>
+      <p>If you sell to people outside Nepal, yes. Stripe handles international cards, disputes and multi-currency, which the domestic wallets are not built for. Many products run both rails behind one checkout.</p>
+    </details>
+    <details class="faq-item reveal">
+      <summary>What causes most payment bugs?</summary>
+      <p>Not the gateway — the integration. Callbacks that are not idempotent, missing server-side signature checks, no reconciliation against settlement, and a customer screen that does not show the true state of the payment.</p>
+    </details>
+    <details class="faq-item reveal">
+      <summary>How long does an integration take?</summary>
+      <p>A straightforward checkout is days of work. Marketplaces with payouts, fees and refunds take longer, and the plan should say which is which before anyone writes code.</p>
+    </details>
+  </div>
+</section>
+<section class="cta-band">
+  <div class="cta-glow" aria-hidden="true"></div>
+  <div class="cta-inner reveal">
+    <p class="eyebrow">Next step</p>
+    <h2>Payments that survive the ugly paths.</h2>
+    <p class="sub">Tell us how money moves through your product and we will write down the flow, the failure cases and the reconciliation before anyone writes code.</p>
+    <div class="cta-actions">
+      <a class="btn gold lg" href="contact.html">Start a project</a>
+      <a class="btn ghost lg" href="mailto:info@arviontech.net">info@arviontech.net</a>
+    </div>
+  </div>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <img class="logo-dark" src="assets/img/arvion-logo-gold.png" alt="Arvion Technologies" width="139" height="92" />
+      <img class="logo-light" src="assets/img/arvion-logo.png" alt="Arvion Technologies" width="139" height="92" />
+      <p>A product engineering studio building and operating software for founders and growing businesses in Nepal, Australia and beyond.</p>
+      <div class="footer-contact">
+        <a href="mailto:info@arviontech.net">info@arviontech.net</a>
+        <span class="footer-reg">Reg. No. 390704/82/83</span>
+      </div>
+    </div>
+    <div class="footer-cols">
+      <div class="fcol"><p class="fcol-title">Services</p>
+        <a href="services.html">Web platforms</a><a href="services.html">Mobile apps</a><a href="services.html">APIs and backend</a><a href="services.html">Cloud and DevOps</a><a href="services.html">Payments and integrations</a><a href="services.html">AI features</a><a href="software-development-company-kathmandu.html">Software development in Kathmandu</a><a href="mobile-app-development-nepal.html">Mobile app development in Nepal</a><a href="digital-marketing-kathmandu.html">Digital marketing in Kathmandu</a><a href="cloud-devops-nepal.html">Cloud and DevOps in Nepal</a><a href="payment-integration-nepal.html">Payment integration in Nepal</a><a href="ai-development-nepal.html">AI development in Nepal</a><a href="software-outsourcing-nepal.html">Software outsourcing to Nepal</a><a href="web-development-kathmandu.html">Web development in Kathmandu</a><a href="press-kit.html">Press kit</a><a href="how-to-choose-software-development-company-nepal.html">How to choose a software company</a><a href="software-development-cost-nepal.html">What software development costs</a><a href="esewa-vs-khalti-payment-gateway-nepal.html">eSewa or Khalti: payments compared</a>
+      </div>
+      <div class="fcol"><p class="fcol-title">Company</p>
+        <a href="work.html">Our work</a><a href="about.html">About</a><a href="people.html">People</a><a href="process.html">How we work</a><a href="careers.html">Careers</a><a href="case-ghar-ko-sathi.html">Case: Ghar Ko Sathi</a><a href="case-hamro-sajha-bazaar.html">Case: Hamro Sajha Bazaar</a><a href="contact.html">Contact</a>
+      </div>
+      <div class="fcol"><p class="fcol-title">Elsewhere</p>
+        <a href="https://github.com/arvion-technology" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://arvion-technology.github.io/labs/" target="_blank" rel="noopener">Labs and 42 projects</a>
+        <a href="https://arviontech.net" target="_blank" rel="noopener">arviontech.net</a>
+        <a href="why-us.html">Why this site is different</a>
+        <a href="assets/arvion-website-advantage.pdf">Comparison PDF</a>
+        <a href="assets/arvion-competitor-comparison.pdf">Measured against the field (PDF)</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Arvion Technologies Pvt. Ltd. · Reg. No. 390704/82/83 · PAN 623600191 · Registered Australian entity</span>
+    <span class="footer-loc">Kathmandu · Australia · London · Finland · USA · Footage from Pexels</span>
+  </div>
+</footer>
+</body>
+</html>
