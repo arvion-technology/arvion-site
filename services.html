@@ -32,13 +32,14 @@
 <div class="cursor-dot" aria-hidden="true"></div>
 <div class="cursor-ring" aria-hidden="true"></div>
 
+<a class="skip" href="#main">Skip to content</a>
 <header class="nav" id="top">
   <a class="brand" href="index.html" aria-label="Arvion Technologies home">
     <img class="brand-lockup lockup-dark" src="assets/img/lockup-gold.png" alt="Arvion Technologies" width="233" height="44" />
     <img class="brand-lockup lockup-light" src="assets/img/lockup-navy.png" alt="Arvion Technologies" width="233" height="44" />
   </a>
   <nav class="nav-links" aria-label="Primary">
-    <a href="services.html" class="active">Services</a>
+    <a href="services.html" class="active" aria-current="page">Services</a>
     <a href="work.html">Work</a>
     <a href="about.html">About</a>
     <a href="people.html">People</a>
@@ -63,7 +64,7 @@
     <a class="mobile-cta" href="contact.html">Start a project</a>
   </div>
 </header>
-<main>
+<main id="main">
 
 <section class="hero hero-page">
   <div class="hero-video" aria-hidden="true">
@@ -90,7 +91,9 @@
   <section class="section">
     <div class="service-detail-list">
       
-      <article class="service-detail reveal">
+      <article class="service-detail reveal" data-tilt>
+        <div class="sd-thumb"><img src="assets/img/ctx/web.webp" alt="Web platforms at Arvion Technologies" loading="lazy" width="640" height="400" /></div>
+        <div class="sd-main">
         <div class="sd-head"><span class="sd-k">WEB</span><h2>Web platforms</h2></div>
         <div class="sd-cols">
           <div class="sd-left">
@@ -99,8 +102,11 @@
           </div>
           <ul class="check"><li>Product and marketplace front ends</li><li>Server rendering where it matters</li><li>Design systems and admin tools</li><li>Performance budgets and Lighthouse targets</li></ul>
         </div>
+        </div>
       </article>
-      <article class="service-detail reveal">
+      <article class="service-detail reveal" data-tilt>
+        <div class="sd-thumb"><img src="assets/img/ctx/mobile.webp" alt="Mobile apps at Arvion Technologies" loading="lazy" width="640" height="400" /></div>
+        <div class="sd-main">
         <div class="sd-head"><span class="sd-k">APP</span><h2>Mobile apps</h2></div>
         <div class="sd-cols">
           <div class="sd-left">
@@ -109,8 +115,11 @@
           </div>
           <ul class="check"><li>One codebase, two stores</li><li>Offline-first data and sync</li><li>Push, deep links and payments</li><li>Store review and release management</li></ul>
         </div>
+        </div>
       </article>
-      <article class="service-detail reveal">
+      <article class="service-detail reveal" data-tilt>
+        <div class="sd-thumb"><img src="assets/img/ctx/api.webp" alt="APIs and backend at Arvion Technologies" loading="lazy" width="640" height="400" /></div>
+        <div class="sd-main">
         <div class="sd-head"><span class="sd-k">API</span><h2>APIs and backend</h2></div>
         <div class="sd-cols">
           <div class="sd-left">
@@ -119,8 +128,11 @@
           </div>
           <ul class="check"><li>Domain models and migrations</li><li>Queues, jobs and schedules</li><li>Third-party integrations</li><li>Rate limits and audit trails</li></ul>
         </div>
+        </div>
       </article>
-      <article class="service-detail reveal">
+      <article class="service-detail reveal" data-tilt>
+        <div class="sd-thumb"><img src="assets/img/ctx/servers.webp" alt="Cloud and DevOps at Arvion Technologies" loading="lazy" width="640" height="400" /></div>
+        <div class="sd-main">
         <div class="sd-head"><span class="sd-k">OPS</span><h2>Cloud and DevOps</h2></div>
         <div class="sd-cols">
           <div class="sd-left">
@@ -129,8 +141,11 @@
           </div>
           <ul class="check"><li>Infrastructure as code</li><li>CI/CD with tests before deploy</li><li>Monitoring, alerting and runbooks</li><li>Cost review and right sizing</li></ul>
         </div>
+        </div>
       </article>
-      <article class="service-detail reveal">
+      <article class="service-detail reveal" data-tilt>
+        <div class="sd-thumb"><img src="assets/img/ctx/payments.webp" alt="Payments and integrations at Arvion Technologies" loading="lazy" width="640" height="400" /></div>
+        <div class="sd-main">
         <div class="sd-head"><span class="sd-k">PAY</span><h2>Payments and integrations</h2></div>
         <div class="sd-cols">
           <div class="sd-left">
@@ -139,8 +154,11 @@
           </div>
           <ul class="check"><li>Server-side payment verification</li><li>Escrow and payout flows</li><li>KYC and document checks</li><li>SMS, OTP and notification rails</li></ul>
         </div>
+        </div>
       </article>
-      <article class="service-detail reveal">
+      <article class="service-detail reveal" data-tilt>
+        <div class="sd-thumb"><img src="assets/img/ctx/ai.webp" alt="AI features at Arvion Technologies" loading="lazy" width="640" height="400" /></div>
+        <div class="sd-main">
         <div class="sd-head"><span class="sd-k">AI</span><h2>AI features</h2></div>
         <div class="sd-cols">
           <div class="sd-left">
@@ -149,8 +167,11 @@
           </div>
           <ul class="check"><li>Retrieval over your own documents</li><li>Cited answers with tool calls</li><li>Evaluation harnesses and fallbacks</li><li>Cost and latency budgets</li></ul>
         </div>
+        </div>
       </article>
-      <article class="service-detail reveal">
+      <article class="service-detail reveal" data-tilt>
+        <div class="sd-thumb"><img src="assets/img/ctx/ux.webp" alt="Product and UX design at Arvion Technologies" loading="lazy" width="640" height="400" /></div>
+        <div class="sd-main">
         <div class="sd-head"><span class="sd-k">UX</span><h2>Product and UX design</h2></div>
         <div class="sd-cols">
           <div class="sd-left">
@@ -159,8 +180,11 @@
           </div>
           <ul class="check"><li>Interviews and journey maps</li><li>Clickable prototypes</li><li>Component libraries</li><li>Accessibility review</li></ul>
         </div>
+        </div>
       </article>
-      <article class="service-detail reveal">
+      <article class="service-detail reveal" data-tilt>
+        <div class="sd-thumb"><img src="assets/img/ctx/qa.webp" alt="Quality engineering at Arvion Technologies" loading="lazy" width="640" height="400" /></div>
+        <div class="sd-main">
         <div class="sd-head"><span class="sd-k">QA</span><h2>Quality engineering</h2></div>
         <div class="sd-cols">
           <div class="sd-left">
@@ -168,6 +192,7 @@
             <div class="svc-stack"><span>CI</span><span>API testing</span><span>End-to-end</span></div>
           </div>
           <ul class="check"><li>Unit and integration tests</li><li>Contract and API tests</li><li>End-to-end browser runs</li><li>Release reports</li></ul>
+        </div>
         </div>
       </article>
     </div>
@@ -180,7 +205,7 @@
     <p class="sub">The work looks like this: a checkout that holds under load, an app that works on a bad connection, a rack that pages someone when a disk fills.</p>
   </div>
   <div class="photo-grid ">
-    <figure class="photo reveal" data-tilt><img src="assets/img/ctx/web.webp" alt="A developer writing code on a laptop" loading="lazy" /><figcaption>Product front ends in React, Next.js and Vue, with a performance budget on every page.</figcaption></figure><figure class="photo reveal" data-tilt><img src="assets/img/ctx/mobile.webp" alt="A phone showing an app interface in hand" loading="lazy" /><figcaption>Mobile apps in Flutter and React Native, offline first where the network is not guaranteed.</figcaption></figure><figure class="photo reveal" data-tilt><img src="assets/img/ctx/cloud.webp" alt="Network and server cabling in a data centre" loading="lazy" /><figcaption>Cloud and DevOps: infrastructure as code, CI/CD, monitoring and a runbook you keep.</figcaption></figure><figure class="photo reveal" data-tilt><img src="assets/img/ctx/design.webp" alt="Wireframe sketches in a notebook next to a phone" loading="lazy" /><figcaption>Product and UX design: flows agreed on paper before anyone writes a screen.</figcaption></figure><figure class="photo reveal" data-tilt><img src="assets/img/ctx/payments.webp" alt="A card reader and phone used for a payment" loading="lazy" /><figcaption>Payments and integrations: server-verified eSewa, Khalti, Stripe and bank rails.</figcaption></figure><figure class="photo reveal" data-tilt><img src="assets/img/ctx/qa.webp" alt="A code editor showing a test suite" loading="lazy" /><figcaption>Quality engineering: tests in CI, contract tests and release reports.</figcaption></figure>
+    <figure class="photo reveal" data-tilt data-parallax><img src="assets/img/ctx/web.webp" alt="A developer writing code on a laptop" loading="lazy" width="1600" height="900" /><figcaption>Product front ends in React, Next.js and Vue, with a performance budget on every page.</figcaption></figure><figure class="photo reveal" data-tilt data-parallax><img src="assets/img/ctx/mobile.webp" alt="A phone showing an app interface in hand" loading="lazy" width="1600" height="900" /><figcaption>Mobile apps in Flutter and React Native, offline first where the network is not guaranteed.</figcaption></figure><figure class="photo reveal" data-tilt data-parallax><img src="assets/img/ctx/cloud.webp" alt="Network and server cabling in a data centre" loading="lazy" width="1600" height="900" /><figcaption>Cloud and DevOps: infrastructure as code, CI/CD, monitoring and a runbook you keep.</figcaption></figure><figure class="photo reveal" data-tilt data-parallax><img src="assets/img/ctx/design.webp" alt="Wireframe sketches in a notebook next to a phone" loading="lazy" width="1600" height="900" /><figcaption>Product and UX design: flows agreed on paper before anyone writes a screen.</figcaption></figure><figure class="photo reveal" data-tilt data-parallax><img src="assets/img/ctx/payments.webp" alt="A card reader and phone used for a payment" loading="lazy" width="1600" height="900" /><figcaption>Payments and integrations: server-verified eSewa, Khalti, Stripe and bank rails.</figcaption></figure><figure class="photo reveal" data-tilt data-parallax><img src="assets/img/ctx/qa.webp" alt="A code editor showing a test suite" loading="lazy" width="1600" height="900" /><figcaption>Quality engineering: tests in CI, contract tests and release reports.</figcaption></figure>
   </div>
 </section>
 
@@ -256,7 +281,8 @@
         <a href="https://github.com/arvion-technology" target="_blank" rel="noopener">GitHub</a>
         <a href="https://arvion-technology.github.io/labs/" target="_blank" rel="noopener">Labs and 42 projects</a>
         <a href="https://arviontech.net" target="_blank" rel="noopener">arviontech.net</a>
-        <a href="assets/arvion-website-advantage.pdf">Website comparison (PDF)</a>
+        <a href="why-us.html">Why this site is different</a>
+        <a href="assets/arvion-website-advantage.pdf">Comparison PDF</a>
       </div>
     </div>
   </div>

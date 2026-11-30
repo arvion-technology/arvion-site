@@ -242,6 +242,28 @@
     });
   }
 
+  /* ---------- parallax on photo bands ---------- */
+  const parallaxEls = Array.from(document.querySelectorAll("[data-parallax]"));
+  if (parallaxEls.length && !reduceMotion) {
+    let ticking = false;
+    const updateParallax = () => {
+      const vh = window.innerHeight;
+      parallaxEls.forEach((el) => {
+        const img = el.querySelector("img");
+        if (!img) return;
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -80 || r.top > vh + 80) return;
+        const progress = (r.top + r.height / 2 - vh / 2) / vh;
+        img.style.transform = `translate3d(0, ${(progress * 18).toFixed(1)}px, 0) scale(1.07)`;
+      });
+      ticking = false;
+    };
+    const onScrollParallax = () => { if (!ticking) { ticking = true; requestAnimationFrame(updateParallax); } };
+    window.addEventListener("scroll", onScrollParallax, { passive: true });
+    window.addEventListener("resize", onScrollParallax, { passive: true });
+    updateParallax();
+  }
+
   /* ---------- marquee: duplicate for a seamless loop ---------- */
   const track = document.querySelector(".marquee-track");
   if (track) track.innerHTML += track.innerHTML;
