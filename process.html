@@ -25,7 +25,10 @@
 <meta name="twitter:image" content="https://arviontech.net/assets/img/og/process.jpg" />
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"ProfessionalService","alternateName":["Arvion","Arvion Technologies Pvt. Ltd.","Arvion Tech"],"name":"Arvion Technologies","legalName":"Arvion Technologies Pvt. Ltd.","url":"https://arviontech.net","logo":"https://arviontech.net/assets/img/arvion-logo.png","image":"https://arviontech.net/assets/img/hero-poster.jpg","email":"info@arviontech.net","description":"Arvion Technologies is a product engineering studio building and operating web platforms, mobile apps, APIs, cloud systems and AI features. Engineering in Kathmandu, Nepal, with a registered entity in Australia.","address":{"@type":"PostalAddress","streetAddress":"Ward No. 32, Tinkune","addressLocality":"Kathmandu","addressCountry":"NP"},"areaServed":["Nepal","Australia","United Kingdom","Europe","United States"],"knowsAbout":["digital marketing","search engine optimisation","software development in Kathmandu","web development","mobile app development","cloud engineering","DevOps","payments integration","AI features","UX design","quality engineering"],"sameAs":["https://github.com/arvion-technology","https://arvion-technology.github.io/labs/"],"vatID":"PAN 623600191"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do you work with clients outside Nepal?","acceptedAnswer":{"@type":"Answer","text":"Yes. Our engineering team is in Kathmandu and we have a registered Australian entity. Regional leads in Australia, London, Finland and the USA give you a local contact, and we schedule overlap hours that suit your time zone."}},{"@type":"Question","name":"Who owns the code?","acceptedAnswer":{"@type":"Answer","text":"You do. On payment for each milestone, the source code, documentation and accounts for your product are yours. We work in your repository from day one."}},{"@type":"Question","name":"How do you price projects?","acceptedAnswer":{"@type":"Answer","text":"After a short discovery we give a fixed price per milestone. For ongoing work we offer a monthly team rate. We do not bill for surprises we should have seen."}},{"@type":"Question","name":"How will I know how the project is going?","acceptedAnswer":{"@type":"Answer","text":"Every week you get a working demo, and every project has a dated build log listing what was done, what was decided and what is next."}},{"@type":"Question","name":"Can you take over an existing codebase?","acceptedAnswer":{"@type":"Answer","text":"Yes. We start with an Audit & Rescue engagement so we both know what we are inheriting before committing to a roadmap."}},{"@type":"Question","name":"Do you sign NDAs?","acceptedAnswer":{"@type":"Answer","text":"Yes, before you share anything confidential."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://arviontech.net/"},{"@type":"ListItem","position":2,"name":"Process","item":"https://arviontech.net/process.html"}]}]</script>
 <link rel="icon" href="favicon.ico" sizes="any" />
-<link rel="icon" href="assets/img/arvion-mark.png" type="image/png" />
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/icons/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="96x96" href="assets/img/icons/favicon-96.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/img/icons/apple-touch-icon.png" />
+<link rel="manifest" href="site.webmanifest" />
 <link rel="preload" href="assets/img/lockup-white.png" as="image" />
 <link rel="stylesheet" href="styles.css" />
 </head>
@@ -70,7 +73,7 @@
 
 <section class="hero hero-page">
   <div class="hero-video" aria-hidden="true">
-    <video autoplay muted loop playsinline preload="auto" poster="assets/img/hero-poster.jpg">
+    <video muted loop playsinline preload="none" data-hero-video poster="assets/img/hero-poster.webp">
       <source src="assets/video/hero.mp4" type="video/mp4" />
     </video>
     <div class="hero-shade"></div>
@@ -90,7 +93,7 @@
   <section class="section">
     <div class="waterfall">
       <article class="wf-step reveal" style="--i:0">
-        <figure class="wf-media"><img src="assets/img/ctx/meeting.webp" alt="A discovery call with the client team" loading="lazy" width="640" height="400" /><span class="wf-num">01</span></figure>
+        <figure class="wf-media"><img src="assets/img/ctx/meeting.webp" alt="A discovery call with the client team" loading="lazy" width="640" height="400"  srcset="assets/img/rs/ctx-meeting-480.webp 480w, assets/img/rs/ctx-meeting-800.webp 800w, assets/img/rs/ctx-meeting-1200.webp 1200w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 420px" decoding="async" /><span class="wf-num">01</span></figure>
         <div class="wf-body">
           <h3>Discover</h3>
           <p>Goals, users, constraints and what success looks like. We read the existing code, talk to the people who use it and write down the risks.</p>
@@ -98,7 +101,7 @@
         </div>
       </article>
       <article class="wf-step reveal" style="--i:1">
-        <figure class="wf-media"><img src="assets/img/ctx/design.webp" alt="Wireframes and a written scope on paper" loading="lazy" width="640" height="400" /><span class="wf-num">02</span></figure>
+        <figure class="wf-media"><img src="assets/img/ctx/design.webp" alt="Wireframes and a written scope on paper" loading="lazy" width="640" height="400"  srcset="assets/img/rs/ctx-design-480.webp 480w, assets/img/rs/ctx-design-800.webp 800w, assets/img/rs/ctx-design-1200.webp 1200w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 420px" decoding="async" /><span class="wf-num">02</span></figure>
         <div class="wf-body">
           <h3>Shape</h3>
           <p>Architecture options, scope, milestones and risks. You get a fixed-scope proposal with a price per milestone before any build starts.</p>
@@ -106,7 +109,7 @@
         </div>
       </article>
       <article class="wf-step reveal" style="--i:2">
-        <figure class="wf-media"><img src="assets/img/ctx/ux.webp" alt="A designer sketching an app flow" loading="lazy" width="640" height="400" /><span class="wf-num">03</span></figure>
+        <figure class="wf-media"><img src="assets/img/ctx/ux.webp" alt="A designer sketching an app flow" loading="lazy" width="640" height="400"  srcset="assets/img/rs/ctx-ux-480.webp 480w, assets/img/rs/ctx-ux-800.webp 800w, assets/img/rs/ctx-ux-1200.webp 1200w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 420px" decoding="async" /><span class="wf-num">03</span></figure>
         <div class="wf-body">
           <h3>Design</h3>
           <p>User flows, prototypes and the UI system. We test the flow with real people before writing screens.</p>
@@ -114,7 +117,7 @@
         </div>
       </article>
       <article class="wf-step reveal" style="--i:3">
-        <figure class="wf-media"><img src="assets/img/ctx/web.webp" alt="A developer writing production code" loading="lazy" width="640" height="400" /><span class="wf-num">04</span></figure>
+        <figure class="wf-media"><img src="assets/img/ctx/web.webp" alt="A developer writing production code" loading="lazy" width="640" height="400"  srcset="assets/img/rs/ctx-web-480.webp 480w, assets/img/rs/ctx-web-800.webp 800w, assets/img/rs/ctx-web-1200.webp 1200w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 420px" decoding="async" /><span class="wf-num">04</span></figure>
         <div class="wf-body">
           <h3>Build</h3>
           <p>Weekly increments, code review and documentation. Every week ends with a working demo and a build log entry.</p>
@@ -122,7 +125,7 @@
         </div>
       </article>
       <article class="wf-step reveal" style="--i:4">
-        <figure class="wf-media"><img src="assets/img/ctx/qa.webp" alt="A test suite passing in a code editor" loading="lazy" width="640" height="400" /><span class="wf-num">05</span></figure>
+        <figure class="wf-media"><img src="assets/img/ctx/qa.webp" alt="A test suite passing in a code editor" loading="lazy" width="640" height="400"  srcset="assets/img/rs/ctx-qa-480.webp 480w, assets/img/rs/ctx-qa-800.webp 800w, assets/img/rs/ctx-qa-1200.webp 1200w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 420px" decoding="async" /><span class="wf-num">05</span></figure>
         <div class="wf-body">
           <h3>Prove</h3>
           <p>Functional, integration, security and performance checks. Nothing goes to production on hope.</p>
@@ -130,7 +133,7 @@
         </div>
       </article>
       <article class="wf-step reveal" style="--i:5">
-        <figure class="wf-media"><img src="assets/img/ctx/cloud.webp" alt="Cloud infrastructure and server cabling" loading="lazy" width="640" height="400" /><span class="wf-num">06</span></figure>
+        <figure class="wf-media"><img src="assets/img/ctx/cloud.webp" alt="Cloud infrastructure and server cabling" loading="lazy" width="640" height="400"  srcset="assets/img/rs/ctx-cloud-480.webp 480w, assets/img/rs/ctx-cloud-800.webp 800w, assets/img/rs/ctx-cloud-1200.webp 1200w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 420px" decoding="async" /><span class="wf-num">06</span></figure>
         <div class="wf-body">
           <h3>Launch and operate</h3>
           <p>Deployment, monitoring, handover and support. You get the runbook and the training to run it without us.</p>
@@ -156,7 +159,7 @@
     <p class="sub">Discovery is a conversation and a document. Build is a demo every Friday and a log entry every day. Prove is a release report before anything ships.</p>
   </div>
   <div class="photo-grid ">
-    <figure class="photo reveal" data-tilt data-parallax><img src="assets/img/ctx/meeting.webp" alt="A team discussing around a whiteboard" loading="lazy" width="1600" height="900" /><figcaption>Discovery and planning: the scope is argued out loud before it is written down.</figcaption></figure><figure class="photo reveal" data-tilt data-parallax><img src="assets/img/ctx/qa.webp" alt="A code editor showing tests" loading="lazy" width="1600" height="900" /><figcaption>Build and prove: tests run before the demo, not after the invoice.</figcaption></figure><figure class="photo reveal" data-tilt data-parallax><img src="assets/img/ctx/web.webp" alt="A developer at a laptop writing code" loading="lazy" width="1600" height="900" /><figcaption>Ship and operate: deploy, watch, and write down what happened.</figcaption></figure>
+    <figure class="photo reveal" data-tilt data-parallax><img src="assets/img/ctx/meeting.webp" alt="A team discussing around a whiteboard" loading="lazy" width="1600" height="900"  srcset="assets/img/rs/ctx-meeting-480.webp 480w, assets/img/rs/ctx-meeting-800.webp 800w, assets/img/rs/ctx-meeting-1200.webp 1200w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 420px" decoding="async" /><figcaption>Discovery and planning: the scope is argued out loud before it is written down.</figcaption></figure><figure class="photo reveal" data-tilt data-parallax><img src="assets/img/ctx/qa.webp" alt="A code editor showing tests" loading="lazy" width="1600" height="900"  srcset="assets/img/rs/ctx-qa-480.webp 480w, assets/img/rs/ctx-qa-800.webp 800w, assets/img/rs/ctx-qa-1200.webp 1200w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 420px" decoding="async" /><figcaption>Build and prove: tests run before the demo, not after the invoice.</figcaption></figure><figure class="photo reveal" data-tilt data-parallax><img src="assets/img/ctx/web.webp" alt="A developer at a laptop writing code" loading="lazy" width="1600" height="900"  srcset="assets/img/rs/ctx-web-480.webp 480w, assets/img/rs/ctx-web-800.webp 800w, assets/img/rs/ctx-web-1200.webp 1200w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 420px" decoding="async" /><figcaption>Ship and operate: deploy, watch, and write down what happened.</figcaption></figure>
   </div>
 </section>
 

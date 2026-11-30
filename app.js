@@ -96,18 +96,33 @@
     });
   }
 
-  /* ---------- sample card GIF hover (load the GIF on first hover only) ---------- */
-  document.querySelectorAll(".sample-card[data-gif]").forEach((card) => {
-    const img = card.querySelector(".sample-media img");
-    const still = img.src;
-    const gif = card.dataset.gif;
-    let requested = false;
-    card.addEventListener("mouseenter", () => {
-      if (!requested) { requested = true; img.src = gif; }
-      else img.src = gif;
-    });
-    card.addEventListener("mouseleave", () => { img.src = still; });
-    card.addEventListener("touchstart", () => { if (!requested) { requested = true; img.src = gif; } }, { passive: true });
+  /* ---------- sample card hover preview (a short muted video, built on first hover) ---------- */
+  document.querySelectorAll(".sample-card[data-loop]").forEach((card) => {
+    const media = card.querySelector(".sample-media");
+    if (!media) return;
+    const src = card.dataset.loop;
+    let video = null;
+    const show = () => {
+      if (!video) {
+        video = document.createElement("video");
+        video.className = "sample-video";
+        video.src = src;
+        video.muted = true;
+        video.loop = true;
+        video.playsInline = true;
+        video.setAttribute("aria-hidden", "true");
+        video.preload = "none";
+        media.appendChild(video);
+      }
+      const p = video.play();
+      if (p && p.catch) p.catch(() => {});
+      media.classList.add("is-playing");
+    };
+    const hide = () => { if (video) video.pause(); media.classList.remove("is-playing"); };
+    card.addEventListener("mouseenter", show);
+    card.addEventListener("mouseleave", hide);
+    card.addEventListener("focus", show);
+    card.addEventListener("blur", hide);
   });
 
   /* ---------- FAQ: close siblings on open ---------- */
@@ -265,6 +280,23 @@
   }
 
   /* ---------- section videos: load and play only when visible ---------- */
+  /* ---------- hero video: paint the poster first, fetch the film when the machine is idle ---------- */
+  const heroVideo = document.querySelector("video[data-hero-video]");
+  if (heroVideo) {
+    const small = window.matchMedia("(max-width: 720px)").matches;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const saveData = !!(navigator.connection && navigator.connection.saveData);
+    if (!small && !calm && !saveData) {
+      const start = () => {
+        heroVideo.load();
+        const p = heroVideo.play();
+        if (p && p.catch) p.catch(() => {});
+      };
+      if ("requestIdleCallback" in window) window.requestIdleCallback(start, { timeout: 2500 });
+      else window.setTimeout(start, 800);
+    }
+  }
+
   const lazyVideos = Array.from(document.querySelectorAll("video[data-autoplay]"));
   if (lazyVideos.length && "IntersectionObserver" in window) {
     const vio = new IntersectionObserver((entries) => {
@@ -315,10 +347,10 @@
   const moverImg = document.getElementById("mover-img");
   if (moverImg) {
     const SLIDES = [
-      { img: "assets/img/pulse.png", url: "app.arvion.dev / dashboard", cap: "<b>Pulse, analytics.</b> Funnels, retention cohorts and live events, built from one ordered event log." },
-      { img: "assets/img/notewise.png", url: "notewise.app / editor", cap: "<b>Notewise, documents.</b> A block tree you can nest and undo, with a clean Markdown round-trip." },
-      { img: "assets/img/storefront.png", url: "store.arvion.dev / checkout", cap: "<b>Bazaar Store, commerce.</b> Cart pricing, stock reservation and an order state machine." },
-      { img: "assets/img/bazaar.png", url: "hamrosajhabazaar.com", cap: "<b>Hamro Sajha Bazaar, marketplace.</b> Verified sellers, escrow and buyer protection across Nepal." },
+      { img: "assets/img/pulse.webp", url: "app.arvion.dev / dashboard", cap: "<b>Pulse, analytics.</b> Funnels, retention cohorts and live events, built from one ordered event log." },
+      { img: "assets/img/notewise.webp", url: "notewise.app / editor", cap: "<b>Notewise, documents.</b> A block tree you can nest and undo, with a clean Markdown round-trip." },
+      { img: "assets/img/storefront.webp", url: "store.arvion.dev / checkout", cap: "<b>Bazaar Store, commerce.</b> Cart pricing, stock reservation and an order state machine." },
+      { img: "assets/img/bazaar.webp", url: "hamrosajhabazaar.com", cap: "<b>Hamro Sajha Bazaar, marketplace.</b> Verified sellers, escrow and buyer protection across Nepal." },
     ];
     const steps = Array.from(document.querySelectorAll(".mstep"));
     const url = document.getElementById("mover-url");

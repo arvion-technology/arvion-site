@@ -89,6 +89,18 @@ script count and third-party request count. The raw runs are kept in
 because sites change: one candidate domain (luminary.com.au) had already turned into an
 unrelated casino site when this was measured.
 
+## Performance notes
+
+- Card and band images ship as three WebP widths (480/800/1200) with `srcset`/`sizes`, so a phone
+  fetches roughly 480px instead of a 1600px file.
+- The four hover previews are H.264 loops (`assets/img/*.mp4`, 119 to 216 KB each) instead of GIFs
+  (0.9 to 3.6 MB each); the video element is created on hover only.
+- The hero film is 718 KB, `preload="none"`, with a 28 KB WebP poster; the poster paints first and
+  the video is fetched when the machine is idle. Mobile and reduced-motion users get the poster only.
+- Unused heavy files were deleted (a spare 1.9 MB video, 2560px PNGs, full-page screenshots).
+- Icons: `favicon.ico`, 32/96 PNG, `apple-touch-icon`, 192/512 PNG, a maskable 512 and
+  `site.webmanifest`, all generated from the gold mark on the night-sky background.
+
 ## Changelog
 
 - **Round 9** Samjhana Gharti Magar is shown as an intern who joined the team. The platform
