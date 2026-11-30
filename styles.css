@@ -923,3 +923,9 @@ table.compare.measure td.area::before { content: none; }
 .deliver-grid .deliver ul.check { margin-top: 10px; }
 .plat-grid b a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--gold-2); }
 .plat-grid b a:hover { color: var(--gold); }
+
+/* ================= breadcrumbs ================= */
+.crumbs { margin: 0; padding: 26px clamp(20px, 6vw, 90px) 0; font-size: 12px; letter-spacing: .02em; color: var(--muted-2); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.crumbs a { color: var(--muted); text-decoration: none; border-bottom: 1px solid transparent; }
+.crumbs a:hover { color: var(--gold); border-bottom-color: var(--gold-2); }
+.crumbs span[aria-current] { color: var(--text); }
