@@ -700,3 +700,39 @@ select.input { appearance: none; }
   .flow { grid-template-columns: 1fr; }
   .photo img { height: 200px; }
 }
+
+/* ================= split hero with 3D device stack ================= */
+.hero-page-inner.split { display: grid; grid-template-columns: 1.02fr .98fr; gap: clamp(24px, 4vw, 60px); align-items: center; }
+.hero-split-copy { min-width: 0; }
+.hero-stack {
+  position: relative; height: clamp(280px, 34vw, 420px);
+  perspective: 1200px; transform-style: preserve-3d;
+  transition: transform .3s ease;
+}
+.stack-frame { position: absolute; border: 1px solid var(--line-strong); border-radius: 14px; overflow: hidden; background: var(--surface); box-shadow: 0 50px 90px -40px rgba(0,0,0,.75); transform-style: preserve-3d; }
+.stack-frame.browser-mini { width: 74%; left: 0; top: 6%; transform: rotateY(9deg) rotateX(4deg) rotateZ(-1.2deg); animation: floatA 9s ease-in-out infinite; }
+.stack-frame.browser-mini img { display: block; width: 100%; height: auto; }
+.stack-frame.phone { width: 30%; right: 2%; bottom: 0; border-radius: 22px; border-width: 5px; border-color: #1b2540; transform: rotateY(-11deg) rotateX(3deg) rotateZ(2deg); animation: floatB 8s ease-in-out infinite; }
+.stack-frame.phone img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+@keyframes floatA { 0%,100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+@keyframes floatB { 0%,100% { translate: 0 0; } 50% { translate: 0 12px; } }
+@media (max-width: 1000px) { .hero-page-inner.split { grid-template-columns: 1fr; } .hero-stack { display: none; } }
+
+/* ================= 3D tilt ================= */
+[data-tilt] { transition: transform .35s cubic-bezier(.2,.7,.3,1); will-change: transform; }
+[data-tilt]:hover { z-index: 3; }
+@media (prefers-reduced-motion: reduce) { [data-tilt], .stack-frame { transition: none !important; animation: none !important; } }
+
+/* ================= photo bands ================= */
+.photo-grid.two { grid-template-columns: repeat(2, 1fr); }
+.photo-grid.two .photo img { height: 300px; }
+.card-photo { width: 100%; height: 130px; object-fit: cover; border-radius: 10px; margin-bottom: 12px; display: block; }
+@media (max-width: 1000px) { .photo-grid.two { grid-template-columns: 1fr; } }
+
+/* split hero tuning */
+.hero-page-inner.split { grid-template-columns: 1.26fr .74fr; }
+.hero-page-inner.split h1 { font-size: clamp(26px, 2.9vw, 40px); line-height: 1.08; }
+.hero-page-inner.split .hero-meta { gap: clamp(14px, 2vw, 32px); }
+.stack-frame.browser-mini { width: 70%; }
+.stack-frame.phone { width: 27%; right: 0; }
+@media (max-width: 1200px) { .hero-page-inner.split .hero-meta { grid-template-columns: repeat(2, auto); } }

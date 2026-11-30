@@ -73,12 +73,18 @@
     <div class="hero-shade"></div>
   </div>
   <canvas class="hero-particles" aria-hidden="true"></canvas>
-  <div class="hero-page-inner">
-    <p class="eyebrow reveal">Services</p>
-    <h1 class="reveal">Everything a product needs,<br />from first sketch to 2am pager.</h1>
-    <p class="lede reveal">One senior team covers design, engineering, cloud and quality, so nothing is lost between hand-offs and one group is accountable for the result.</p>
-    <div class="hero-cta reveal"><a class="btn gold" href="contact.html">Start a project</a><a class="btn ghost" href="process.html">See the process</a></div>
-    <div class="hero-meta reveal"><div><b>8</b><span>service areas</span></div><div><b>10</b><span>languages</span></div><div><b>Fixed</b><span>price per milestone</span></div><div><b>1 day</b><span>reply time</span></div></div>
+  <div class="hero-page-inner split">
+    <div class="hero-split-copy">
+      <p class="eyebrow reveal">Services</p>
+      <h1 class="reveal">Everything a product needs,<br />from first sketch to 2am pager.</h1>
+      <p class="lede reveal">One senior team covers design, engineering, cloud and quality, so nothing is lost between hand-offs and one group is accountable for the result.</p>
+      <div class="hero-cta reveal"><a class="btn gold" href="contact.html">Start a project</a><a class="btn ghost" href="process.html">See the process</a></div>
+      <div class="hero-meta reveal"><div><b>8</b><span>service areas</span></div><div><b>10</b><span>languages</span></div><div><b>Fixed</b><span>price per milestone</span></div><div><b>1 day</b><span>reply time</span></div></div>
+    </div>
+    
+  <div class="hero-stack" data-tilt aria-hidden="true">
+    <div class="stack-frame browser-mini"><div class="browser-bar"><i></i><i></i><i></i><span>store.arvion.dev / checkout</span></div><img src="assets/img/storefront.png" alt="" loading="lazy" /></div><div class="stack-frame phone"><img src="assets/img/gharkosathi.png" alt="" loading="lazy" /></div>
+  </div>
   </div>
 </section>
   <section class="section">
@@ -166,6 +172,18 @@
       </article>
     </div>
   </section>
+  
+<section class="section tight">
+  <div class="section-head reveal">
+    <p class="eyebrow">In practice</p>
+    <h2>From a screen to a server.</h2>
+    <p class="sub">The work looks like this: a checkout that holds under load, an app that works on a bad connection, a rack that pages someone when a disk fills.</p>
+  </div>
+  <div class="photo-grid ">
+    <figure class="photo reveal" data-tilt><img src="assets/img/ctx/web.webp" alt="A developer writing code on a laptop" loading="lazy" /><figcaption>Product front ends in React, Next.js and Vue, with a performance budget on every page.</figcaption></figure><figure class="photo reveal" data-tilt><img src="assets/img/ctx/mobile.webp" alt="A phone showing an app interface in hand" loading="lazy" /><figcaption>Mobile apps in Flutter and React Native, offline first where the network is not guaranteed.</figcaption></figure><figure class="photo reveal" data-tilt><img src="assets/img/ctx/cloud.webp" alt="Network and server cabling in a data centre" loading="lazy" /><figcaption>Cloud and DevOps: infrastructure as code, CI/CD, monitoring and a runbook you keep.</figcaption></figure><figure class="photo reveal" data-tilt><img src="assets/img/ctx/design.webp" alt="Wireframe sketches in a notebook next to a phone" loading="lazy" /><figcaption>Product and UX design: flows agreed on paper before anyone writes a screen.</figcaption></figure><figure class="photo reveal" data-tilt><img src="assets/img/ctx/payments.webp" alt="A card reader and phone used for a payment" loading="lazy" /><figcaption>Payments and integrations: server-verified eSewa, Khalti, Stripe and bank rails.</figcaption></figure><figure class="photo reveal" data-tilt><img src="assets/img/ctx/qa.webp" alt="A code editor showing a test suite" loading="lazy" /><figcaption>Quality engineering: tests in CI, contract tests and release reports.</figcaption></figure>
+  </div>
+</section>
+
   <section class="section tight">
     <div class="section-head reveal">
       <p class="eyebrow">Included</p>
@@ -173,10 +191,10 @@
       <p class="sub">The same four things whether the project is a two-week audit or a year-long platform.</p>
     </div>
     <div class="deliver-grid">
-      <div class="deliver reveal"><span class="diff-num">01</span><h3>Tests in CI</h3><p>Unit, integration and contract tests that run on every change, with a report you can read.</p></div>
-      <div class="deliver reveal"><span class="diff-num">02</span><h3>A weekly demo</h3><p>Working software behind a link, so you can use it and change your mind before scope hardens.</p></div>
-      <div class="deliver reveal"><span class="diff-num">03</span><h3>A dated build log</h3><p>Decisions, gotchas and what we chose not to do, written beside the code.</p></div>
-      <div class="deliver reveal"><span class="diff-num">04</span><h3>A runbook and handover</h3><p>Deployment, monitoring, backups and a walkthrough you can replay.</p></div>
+      <div class="deliver reveal" data-tilt><span class="diff-num">01</span><h3>Tests in CI</h3><p>Unit, integration and contract tests that run on every change, with a report you can read.</p></div>
+      <div class="deliver reveal" data-tilt><span class="diff-num">02</span><h3>A weekly demo</h3><p>Working software behind a link, so you can use it and change your mind before scope hardens.</p></div>
+      <div class="deliver reveal" data-tilt><span class="diff-num">03</span><h3>A dated build log</h3><p>Decisions, gotchas and what we chose not to do, written beside the code.</p></div>
+      <div class="deliver reveal" data-tilt><span class="diff-num">04</span><h3>A runbook and handover</h3><p>Deployment, monitoring, backups and a walkthrough you can replay.</p></div>
     </div>
   </section>
 
@@ -187,9 +205,9 @@
       <p class="sub">Pick the shape that fits the stage you are at. Every option includes tests in CI, a weekly demo and a dated build log.</p>
     </div>
     <div class="eng-grid">
-      <article class="eng reveal"><h3>Fixed scope</h3><p>A defined product with milestones and a price per milestone. Best for a new build or a clear upgrade.</p><ul class="check"><li>Written scope and risk list</li><li>Price fixed per milestone</li><li>Demo and build log every week</li></ul></article>
-      <article class="eng reveal"><h3>Monthly team</h3><p>A senior squad inside your team, billed monthly. Best for continuous delivery after launch.</p><ul class="check"><li>Your backlog, our engineers</li><li>Overlap hours for your time zone</li><li>Monthly review and roadmap</li></ul></article>
-      <article class="eng reveal"><h3>Audit and rescue</h3><p>A short, fixed engagement that tells you what you own and what it costs to fix.</p><ul class="check"><li>Code and infrastructure review</li><li>Risk-ranked findings</li><li>Costed remediation plan</li></ul></article>
+      <article class="eng reveal" data-tilt><h3>Fixed scope</h3><p>A defined product with milestones and a price per milestone. Best for a new build or a clear upgrade.</p><ul class="check"><li>Written scope and risk list</li><li>Price fixed per milestone</li><li>Demo and build log every week</li></ul></article>
+      <article class="eng reveal" data-tilt><h3>Monthly team</h3><p>A senior squad inside your team, billed monthly. Best for continuous delivery after launch.</p><ul class="check"><li>Your backlog, our engineers</li><li>Overlap hours for your time zone</li><li>Monthly review and roadmap</li></ul></article>
+      <article class="eng reveal" data-tilt><h3>Audit and rescue</h3><p>A short, fixed engagement that tells you what you own and what it costs to fix.</p><ul class="check"><li>Code and infrastructure review</li><li>Risk-ranked findings</li><li>Costed remediation plan</li></ul></article>
     </div>
   </section>
 
@@ -238,6 +256,7 @@
         <a href="https://github.com/arvion-technology" target="_blank" rel="noopener">GitHub</a>
         <a href="https://arvion-technology.github.io/labs/" target="_blank" rel="noopener">Labs and 42 projects</a>
         <a href="https://arviontech.net" target="_blank" rel="noopener">arviontech.net</a>
+        <a href="assets/arvion-website-advantage.pdf">Website comparison (PDF)</a>
       </div>
     </div>
   </div>
