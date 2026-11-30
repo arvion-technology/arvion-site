@@ -875,3 +875,22 @@ table.compare.measure td.area::before { content: none; }
   .wf-step::after { display: none; }
 }
 .card-media.service-media { aspect-ratio: 16 / 7; margin-bottom: 12px; }
+
+/* ================= competitor profile ================= */
+.profile-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.profile-card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 26px 24px; }
+.profile-card h3 { font-size: 17px; margin-bottom: 14px; }
+.profile-card.them h3 { color: var(--muted); }
+.profile-card .check li { font-size: 13.5px; }
+.profile-card.them .check li::before { background: var(--muted-2); }
+@media (max-width: 820px) { .profile-cols { grid-template-columns: 1fr; } }
+
+/* ================= platforms grid ================= */
+.plat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.plat-grid span {
+  display: flex; flex-direction: column; gap: 4px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--surface); padding: 14px 16px; font-size: 12.5px; line-height: 1.45; color: var(--muted);
+}
+.plat-grid b { font-family: var(--font-display); font-weight: 600; font-size: 15px; color: var(--text); letter-spacing: .01em; }
+@media (max-width: 1000px) { .plat-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .plat-grid { grid-template-columns: 1fr; } }
