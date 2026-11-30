@@ -4,7 +4,7 @@ The company site for [Arvion Technologies](https://arviontech.net), a product en
 studio in Kathmandu, Nepal, with a registered entity in Australia.
 
 Static HTML, CSS and JavaScript. Self-hosted fonts, no external requests, no analytics,
-no cookies. Fourteen pages, two themes (dark and day), one generator that builds them all.
+no cookies. Twelve pages, two themes (dark and day), one generator that builds them all.
 
 Live: https://arvion-technology.github.io/arvion-site/
 
@@ -30,7 +30,7 @@ Live: https://arvion-technology.github.io/arvion-site/
 ## Build
 
 ```bash
-node _factory/scripts/build-company-site.mjs        # regenerates all 14 HTML pages
+node _factory/scripts/build-company-site.mjs        # regenerates all 12 HTML pages
 bash _factory/scripts/build-advantage-pdf.sh        # re-captures screenshots and the PDF
 ```
 
