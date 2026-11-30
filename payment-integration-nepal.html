@@ -92,6 +92,47 @@
     </div>
   </div>
 </section>
+<section class="section tight">
+  <div class="section-head reveal">
+    <p class="eyebrow">The rails</p>
+    <h2>Every way money moves.</h2>
+    <p class="sub">Domestic wallets, international cards and the reconciliation between them.</p>
+  </div>
+  <div class="deliver-grid">
+      <article class="deliver reveal" data-tilt>
+        <h3>eSewa</h3>
+        <p>Nepal's largest wallet, integrated server side.</p>
+        <ul class="check"><li>Signature verification</li><li>Idempotent callbacks</li><li>Settlement matching</li></ul>
+      </article>
+      <article class="deliver reveal" data-tilt>
+        <h3>Khalti</h3>
+        <p>Wallet and QR payments for consumer apps.</p>
+        <ul class="check"><li>Server-side confirmation</li><li>Refund flow</li><li>Failure handling</li></ul>
+      </article>
+      <article class="deliver reveal" data-tilt>
+        <h3>Stripe</h3>
+        <p>Cards for international customers.</p>
+        <ul class="check"><li>Payment intents</li><li>3-D Secure</li><li>Webhooks and disputes</li></ul>
+      </article>
+      <article class="deliver reveal" data-tilt>
+        <h3>Ledger</h3>
+        <p>One source of truth for what was charged and what settled.</p>
+        <ul class="check"><li>Double-entry records</li><li>Reconciliation job</li><li>Monthly report</li></ul>
+      </article>
+  </div>
+    <p class="people-note reveal">Payments are also covered on the <a href="mobile-app-development-nepal.html">mobile app page</a>.</p>
+</section>
+
+<section class="section tight">
+  <div class="section-head reveal">
+    <p class="eyebrow">Failure is the test</p>
+    <h2>What happens when the network drops mid-payment.</h2>
+  </div>
+  <div class="prose reveal">
+      <p>A payment flow that only works when everything goes right is not a payment flow. The interesting cases are the timeout, the double callback, the refund after settlement and the user who pays twice because the screen did not update.</p>
+      <p>Each of those has a defined answer: idempotency keys, reconciliation against the gateway, and a customer-visible state that matches the ledger. We test them deliberately, with the gateway sandbox and with recorded traffic, before launch.</p>
+  </div>
+</section>
 <section class="section faq" id="faq">
   <div class="section-head reveal">
     <p class="eyebrow">Questions</p>
@@ -151,10 +192,10 @@
     </div>
     <div class="footer-cols">
       <div class="fcol"><p class="fcol-title">Services</p>
-        <a href="services.html">Web platforms</a><a href="services.html">Mobile apps</a><a href="services.html">APIs and backend</a><a href="services.html">Cloud and DevOps</a><a href="services.html">Payments and integrations</a><a href="services.html">AI features</a><a href="software-development-company-kathmandu.html">Software development in Kathmandu</a><a href="mobile-app-development-nepal.html">Mobile app development in Nepal</a><a href="digital-marketing-kathmandu.html">Digital marketing in Kathmandu</a><a href="cloud-devops-nepal.html">Cloud and DevOps in Nepal</a><a href="payment-integration-nepal.html">Payment integration in Nepal</a><a href="ai-development-nepal.html">AI development in Nepal</a>
+        <a href="services.html">Web platforms</a><a href="services.html">Mobile apps</a><a href="services.html">APIs and backend</a><a href="services.html">Cloud and DevOps</a><a href="services.html">Payments and integrations</a><a href="services.html">AI features</a><a href="software-development-company-kathmandu.html">Software development in Kathmandu</a><a href="mobile-app-development-nepal.html">Mobile app development in Nepal</a><a href="digital-marketing-kathmandu.html">Digital marketing in Kathmandu</a><a href="cloud-devops-nepal.html">Cloud and DevOps in Nepal</a><a href="payment-integration-nepal.html">Payment integration in Nepal</a><a href="ai-development-nepal.html">AI development in Nepal</a><a href="software-outsourcing-nepal.html">Software outsourcing to Nepal</a><a href="web-development-kathmandu.html">Web development in Kathmandu</a><a href="press-kit.html">Press kit</a>
       </div>
       <div class="fcol"><p class="fcol-title">Company</p>
-        <a href="work.html">Our work</a><a href="about.html">About</a><a href="people.html">People</a><a href="process.html">How we work</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a>
+        <a href="work.html">Our work</a><a href="about.html">About</a><a href="people.html">People</a><a href="process.html">How we work</a><a href="careers.html">Careers</a><a href="contact.html" class="active" aria-current="page">Contact</a>
       </div>
       <div class="fcol"><p class="fcol-title">Elsewhere</p>
         <a href="https://github.com/arvion-technology" target="_blank" rel="noopener">GitHub</a>
