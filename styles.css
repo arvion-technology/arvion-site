@@ -285,7 +285,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; line-height
 .footer-brand p { color: var(--muted); font-size: 13.5px; max-width: 38ch; }
 .footer-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .fcol { display: flex; flex-direction: column; gap: 9px; }
-.fcol h4 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-2); margin-bottom: 4px; }
+.fcol .fcol-title { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-2); margin-bottom: 4px; }
 .fcol a { font-size: 13.5px; color: var(--muted); transition: color .2s ease; }
 .fcol a:hover { color: var(--gold); }
 .footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; border-top: 1px solid var(--line); padding-top: 22px; color: var(--muted-2); font-size: 12.5px; }
@@ -385,7 +385,8 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; line-height
   border: 1px solid var(--line-strong); border-radius: 10px; padding: 12px 14px; width: 100%;
   transition: border-color .2s ease, box-shadow .2s ease;
 }
-.input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(245,194,107,.15); }
+.input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(245,194,107,.15); }
+.input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 textarea.input { resize: vertical; min-height: 120px; }
 select.input { appearance: none; }
 .contact-form .btn { margin-top: 8px; }

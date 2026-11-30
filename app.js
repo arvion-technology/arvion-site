@@ -358,6 +358,9 @@
       toggle.setAttribute("aria-expanded", String(open));
     });
     mobileMenu.querySelectorAll("a").forEach((a) => a.addEventListener("click", close));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !mobileMenu.hidden) { close(); toggle.focus(); }
+    });
     if (new URLSearchParams(location.search).has("menu")) { mobileMenu.hidden = false; toggle.setAttribute("aria-expanded", "true"); }
     window.addEventListener("resize", () => { if (window.innerWidth > 880) close(); }, { passive: true });
   }

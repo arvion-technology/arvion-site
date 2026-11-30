@@ -1,17 +1,73 @@
-# Arvion Technologies
+# Arvion Technologies: company site
 
-The company site for [Arvion Technologies](https://arviontech.net), a product
-engineering studio in Kathmandu, Nepal. Static, self-hosted fonts, no external
-requests. The background video is generated from our own brand assets.
+The company site for [Arvion Technologies](https://arviontech.net), a product engineering
+studio in Kathmandu, Nepal, with a registered entity in Australia.
 
-## Run locally
+Static HTML, CSS and JavaScript. Self-hosted fonts, no external requests, no analytics,
+no cookies. Fourteen pages, two themes (dark and day), one generator that builds them all.
+
+Live: https://arvion-technology.github.io/arvion-site/
+
+## Pages
+
+| Page | What it is |
+| --- | --- |
+| `index.html` | Home: video hero, build log, proof numbers, products, the moving demo, samples, FAQ |
+| `services.html` | Eight service areas with photographs, engagement models, what every project includes |
+| `work.html` | Two products of ours, the field gallery, the 3D ring of real screens, samples |
+| `case-ghar-ko-sathi.html` | Case study: home services in Kathmandu |
+| `case-hamro-sajha-bazaar.html` | Case study: national marketplace |
+| `why-us.html` | The twelve-point comparison, measured performance, PDF and the six-second loop |
+| `about.html` | Story, Kathmandu panel, studio photographs, habits, legal details |
+| `people.html` | Advisor, past interns, internships |
+| `process.html` | Six stages, what you keep, FAQ |
+| `contact.html` | Brief form (composes an email), one inbox, three steps, FAQ |
+| `careers.html` | How hiring works, what you get, internships |
+| `404.html` | Not found, with a "pick a door" grid |
+| `assets/arvion-website-advantage.pdf` | Nine-page comparison document |
+| `assets/video/ring.mp4` | Six-second seamless loop of the work ring |
+
+## Build
 
 ```bash
-python3 -m http.server 8000
-# or
-npx serve .
+node _factory/scripts/build-company-site.mjs        # regenerates all 14 HTML pages
+bash _factory/scripts/build-advantage-pdf.sh        # re-captures screenshots and the PDF
 ```
 
-## Deploy
+Never hand-edit the generated HTML: change `_factory/scripts/build-company-site.mjs`
+(shared shell, page bodies, `TEAM`, `CASES`, `SERVICES`, `IMG`) and rebuild.
 
-The `main` branch is published by GitHub Pages.
+## Themes and modes
+
+- The theme toggle writes `localStorage["arvion-theme"]`; dark is the default.
+- `?theme=light` or `?theme=dark` forces a theme for testing or screenshots.
+- `?shot=1` renders the final animation state (no reveal transitions, counters completed).
+- `?flat=1` lets the hero size to content, for tall full-page screenshots.
+- `?menu=1` opens the mobile menu, `?ringstatic=1` freezes the 3D ring.
+
+## Verified each release
+
+- Responsive audit at 390 / 768 / 1024 / 1440 px across all pages: no horizontal overflow.
+- Accessibility tree audit: zero unnamed links, buttons or inputs, exactly one `h1` per page,
+  no heading-level skips, visible focus on every control.
+- Contrast: every text pair passes WCAG AA in both themes.
+- No broken internal links, no `hello@` address, no em dashes.
+- Field performance on the live site (Chrome, cold cache): largest paint 0.70 to 1.12 s,
+  layout shift at most 0.0038, zero third-party requests.
+
+## Changelog
+
+- **Round 7** Accessibility: footer labels are no longer headings (removes the only heading
+  skips), theme icons hidden from screen readers, Escape closes the mobile menu and returns
+  focus, form fields get a visible focus ring. README rewritten as a changelog.
+- **Round 6** Copy audit: "two products in production" corrected to "products of ours"
+  (both are pre-launch), repository and language counts verified against the GitHub API
+  and corrected to 42 catalogue projects and 11 languages. 404 page rebuilt with a link
+  grid, Careers gained a four-step hiring process, About gained the measured-performance note.
+- **Round 5** Field performance measured on the live site and published on Why us and in the
+  PDF. Secondary text raised to WCAG AA in both themes.
+- **Round 4** Responsive audit at four widths; six-second seamless ring loop and share card.
+- **Round 3** 3D ring gallery with drag and keyboard rotation; per-page Open Graph images;
+  section videos load only when visible.
+- **Round 2** Why-us page, service photographs, parallax bands, skip link.
+- **Round 1** Gold logo, day/dark themes, People page, engagement models, new positioning copy.
