@@ -57,12 +57,20 @@
 </header>
 <main>
 
-<section class="page-hero">
-  <div class="page-hero-inner">
+<section class="hero hero-page">
+  <div class="hero-video" aria-hidden="true">
+    <video autoplay muted loop playsinline preload="auto" poster="assets/img/hero-poster.jpg">
+      <source src="assets/video/hero.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-shade"></div>
+  </div>
+  <canvas class="hero-particles" aria-hidden="true"></canvas>
+  <div class="hero-page-inner">
     <p class="eyebrow reveal">Process</p>
     <h1 class="reveal">Six stages.<br />A deliverable at every one.</h1>
     <p class="lede reveal">You always know what was done, what was decided and what happens next. Each stage ends with something you can keep.</p>
     
+    <div class="hero-meta reveal"><div><b>6</b><span>stages</span></div><div><b>1</b><span>deliverable each</span></div><div><b>Weekly</b><span>demos</span></div><div><b>1 day</b><span>reply time</span></div></div>
   </div>
 </section>
   <section class="section">
@@ -116,6 +124,15 @@
           <div class="stage-meta"><span class="stage-out">You get: Runbook + handover</span><span class="stage-dur">Ongoing</span></div>
         </div>
       </article>
+    </div>
+  </section>
+  <section class="section tight">
+    <div class="section-head reveal">
+      <p class="eyebrow">What you keep</p>
+      <h2>Documents, not slide decks.</h2>
+    </div>
+    <div class="keep-strip reveal">
+      <span>Discovery summary</span><span>Fixed-scope proposal</span><span>Approved prototype</span><span>Weekly build log</span><span>Release report</span><span>Runbook</span><span>Architecture note</span><span>Handover session</span>
     </div>
   </section>
   

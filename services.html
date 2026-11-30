@@ -57,12 +57,20 @@
 </header>
 <main>
 
-<section class="page-hero">
-  <div class="page-hero-inner">
+<section class="hero hero-page">
+  <div class="hero-video" aria-hidden="true">
+    <video autoplay muted loop playsinline preload="auto" poster="assets/img/hero-poster.jpg">
+      <source src="assets/video/hero.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-shade"></div>
+  </div>
+  <canvas class="hero-particles" aria-hidden="true"></canvas>
+  <div class="hero-page-inner">
     <p class="eyebrow reveal">Services</p>
     <h1 class="reveal">Everything a product needs,<br />from first sketch to 2am pager.</h1>
     <p class="lede reveal">One senior team covers design, engineering, cloud and quality, so nothing is lost between hand-offs and one group is accountable for the result.</p>
     <div class="hero-cta reveal"><a class="btn gold" href="contact.html">Start a project</a><a class="btn ghost" href="process.html">See the process</a></div>
+    <div class="hero-meta reveal"><div><b>8</b><span>service areas</span></div><div><b>10</b><span>languages</span></div><div><b>Fixed</b><span>price per milestone</span></div><div><b>1 day</b><span>reply time</span></div></div>
   </div>
 </section>
   <section class="section">
@@ -134,6 +142,20 @@
       </article>
     </div>
   </section>
+  <section class="section tight">
+    <div class="section-head reveal">
+      <p class="eyebrow">Included</p>
+      <h2>What every engagement includes.</h2>
+      <p class="sub">The same four things whether the project is a two-week audit or a year-long platform.</p>
+    </div>
+    <div class="deliver-grid">
+      <div class="deliver reveal"><span class="diff-num">01</span><h3>Tests in CI</h3><p>Unit, integration and contract tests that run on every change, with a report you can read.</p></div>
+      <div class="deliver reveal"><span class="diff-num">02</span><h3>A weekly demo</h3><p>Working software behind a link, so you can use it and change your mind before scope hardens.</p></div>
+      <div class="deliver reveal"><span class="diff-num">03</span><h3>A dated build log</h3><p>Decisions, gotchas and what we chose not to do, written beside the code.</p></div>
+      <div class="deliver reveal"><span class="diff-num">04</span><h3>A runbook and handover</h3><p>Deployment, monitoring, backups and a walkthrough you can replay.</p></div>
+    </div>
+  </section>
+
   <section class="section tight">
     <div class="section-head reveal">
       <p class="eyebrow">How we work</p>

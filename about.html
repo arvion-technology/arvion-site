@@ -57,12 +57,20 @@
 </header>
 <main>
 
-<section class="page-hero">
-  <div class="page-hero-inner">
+<section class="hero hero-page">
+  <div class="hero-video" aria-hidden="true">
+    <video autoplay muted loop playsinline preload="auto" poster="assets/img/hero-poster.jpg">
+      <source src="assets/video/hero.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-shade"></div>
+  </div>
+  <canvas class="hero-particles" aria-hidden="true"></canvas>
+  <div class="hero-page-inner">
     <p class="eyebrow reveal">About</p>
     <h1 class="reveal">Proof you can check<br />before you sign.</h1>
     <p class="lede reveal">Arvion Technologies is a product engineering studio. Engineering in Kathmandu, a registered entity in Australia, and clients across Nepal, Australia, the UK, Europe and the USA.</p>
     <div class="hero-cta reveal"><a class="btn gold" href="contact.html">Start a project</a><a class="btn ghost" href="work.html">See our work</a></div>
+    <div class="hero-meta reveal"><div><b>2</b><span>countries</span></div><div><b>5</b><span>locations</span></div><div><b>42</b><span>public projects</span></div><div><b>1</b><span>team, no hand-offs</span></div></div>
   </div>
 </section>
   <section class="section">
@@ -101,6 +109,14 @@
       <video autoplay muted loop playsinline preload="lazy" poster="assets/img/kathmandu-poster.jpg"><source src="assets/video/kathmandu.mp4" type="video/mp4" /></video>
       <div class="k-overlay"></div>
       <div class="k-caption"><span>Kathmandu, Nepal</span><b>Engineering here since day one.</b></div>
+    </div>
+  </section>
+  <section class="section tight">
+    <div class="stats-band reveal">
+      <div class="stat"><span class="num" data-count="42">42</span><span class="lbl">open-source projects on GitHub</span></div>
+      <div class="stat"><span class="num" data-count="2">2</span><span class="lbl">products owned and operated</span></div>
+      <div class="stat"><span class="num" data-count="2">2</span><span class="lbl">countries: Nepal and Australia</span></div>
+      <div class="stat"><span class="num" data-count="1">1</span><span class="lbl">team from design to deployment</span></div>
     </div>
   </section>
   <section class="section tight">

@@ -57,12 +57,20 @@
 </header>
 <main>
 
-<section class="page-hero">
-  <div class="page-hero-inner">
+<section class="hero hero-page">
+  <div class="hero-video" aria-hidden="true">
+    <video autoplay muted loop playsinline preload="auto" poster="assets/img/hero-poster.jpg">
+      <source src="assets/video/hero.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-shade"></div>
+  </div>
+  <canvas class="hero-particles" aria-hidden="true"></canvas>
+  <div class="hero-page-inner">
     <p class="eyebrow reveal">404</p>
     <h1 class="reveal">This page moved, or never existed.</h1>
     <p class="lede reveal">The rest of the site is intact. Try the work, the services or the contact page.</p>
     <div class="hero-cta reveal"><a class="btn gold" href="index.html">Back home</a><a class="btn ghost" href="work.html">See our work</a></div>
+    
   </div>
 </section>
   <section class="section tight"></section>

@@ -203,6 +203,10 @@
     });
   }
 
+  /* ---------- marquee: duplicate for a seamless loop ---------- */
+  const track = document.querySelector(".marquee-track");
+  if (track) track.innerHTML += track.innerHTML;
+
   /* ---------- moving project carousel ---------- */
   const moverImg = document.getElementById("mover-img");
   if (moverImg) {
