@@ -43,7 +43,25 @@ node _factory/scripts/submit-indexnow.mjs
 3. **Brave Search** has no submission form. It crawls on its own; getting links from GitHub,
    the Labs site and any client or partner page is what actually helps.
 
+## Inbound links (the part that actually moves rankings)
+
+Added on 30 November 2026, all verified live:
+
+- **GitHub organisation profile** (`github.com/arvion-technology`) now links the company site in
+  a badge and in a plain-text link block, and the contact address was corrected from the dead
+  `hello@` to `info@arviontech.net`.
+- **Labs site** (`arvion-technology.github.io/labs/`, already indexed by search engines) now links
+  the company site from the navigation on **all fifteen pages**, plus a contact-page link.
+- The company site links back to Labs, to the GitHub organisation and to both PDFs, so the two
+  properties reference each other.
+
+Search engines follow links far more reliably than they read submissions. An indexed page
+pointing at a new page is the strongest signal available without a Search Console login.
+
 ## Brand disambiguation
+
+The ProfessionalService schema now carries `alternateName` ("Arvion", "Arvion Technologies Pvt.
+Ltd.", "Arvion Tech") so a search engine can associate the short forms with the entity.
 
 Searching for the company name currently surfaces an unrelated "Arivon Technologies" in Bengaluru
 and an "ARVION" renovation firm in Poland. Always write the full name, **Arvion Technologies Pvt.
