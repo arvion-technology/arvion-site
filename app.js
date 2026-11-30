@@ -6,6 +6,18 @@
   const SHOT = new URLSearchParams(location.search).has("shot");
   if (SHOT) {
     document.documentElement.classList.add("shot-mode");
+    const qs = new URLSearchParams(location.search);
+    if (qs.has("flat")) {
+      document.documentElement.classList.add("flat");
+      const st = document.createElement("style");
+      st.textContent = ".flat .hero{min-height:auto!important;padding-top:calc(var(--nav-h) + 70px)} .flat .video-band{min-height:520px!important}";
+      document.head.appendChild(st);
+    }
+    const sy = Number(qs.get("scroll") || 0);
+    if (sy) {
+      const go = () => window.scrollTo(0, sy);
+      go(); document.addEventListener("DOMContentLoaded", go); window.addEventListener("load", go); setTimeout(go, 50);
+    }
     window.addEventListener("DOMContentLoaded", () => {
       document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
       document.querySelectorAll(".num[data-count]").forEach((el) => { el.textContent = el.dataset.count; });
@@ -84,17 +96,18 @@
     });
   }
 
-  /* ---------- sample card GIF hover ---------- */
+  /* ---------- sample card GIF hover (load the GIF on first hover only) ---------- */
   document.querySelectorAll(".sample-card[data-gif]").forEach((card) => {
     const img = card.querySelector(".sample-media img");
     const still = img.src;
     const gif = card.dataset.gif;
-    let loaded = false;
-    const preload = new Image();
-    preload.src = gif;
-    preload.onload = () => { loaded = true; };
-    card.addEventListener("mouseenter", () => { if (loaded) img.src = gif; });
+    let requested = false;
+    card.addEventListener("mouseenter", () => {
+      if (!requested) { requested = true; img.src = gif; }
+      else img.src = gif;
+    });
     card.addEventListener("mouseleave", () => { img.src = still; });
+    card.addEventListener("touchstart", () => { if (!requested) { requested = true; img.src = gif; } }, { passive: true });
   });
 
   /* ---------- FAQ: close siblings on open ---------- */
@@ -188,6 +201,42 @@
       ].filter(Boolean).join("\n");
       window.location.href = "mailto:info@arviontech.net?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
     });
+  }
+
+  /* ---------- moving project carousel ---------- */
+  const moverImg = document.getElementById("mover-img");
+  if (moverImg) {
+    const SLIDES = [
+      { img: "assets/img/pulse.png", url: "app.arvion.dev / dashboard", cap: "<b>Pulse, analytics.</b> Funnels, retention cohorts and live events, built from one ordered event log." },
+      { img: "assets/img/notewise.png", url: "notewise.app / editor", cap: "<b>Notewise, documents.</b> A block tree you can nest and undo, with a clean Markdown round-trip." },
+      { img: "assets/img/storefront.png", url: "store.arvion.dev / checkout", cap: "<b>Bazaar Store, commerce.</b> Cart pricing, stock reservation and an order state machine." },
+      { img: "assets/img/bazaar.png", url: "hamrosajhabazaar.com", cap: "<b>Hamro Sajha Bazaar, marketplace.</b> Verified sellers, escrow and buyer protection across Nepal." },
+    ];
+    const steps = Array.from(document.querySelectorAll(".mstep"));
+    const url = document.getElementById("mover-url");
+    const cap = document.getElementById("mover-caption");
+    const bar = document.getElementById("mover-progress");
+    let idx = 0, timer = 0;
+    const restartBar = () => {
+      bar.style.transition = "none"; bar.style.width = "0%";
+      void bar.offsetWidth;
+      bar.style.transition = "width 5s linear"; bar.style.width = "100%";
+    };
+    const show = (i) => {
+      idx = (i + SLIDES.length) % SLIDES.length;
+      const s = SLIDES[idx];
+      moverImg.style.opacity = "0";
+      setTimeout(() => { moverImg.src = s.img; moverImg.alt = s.cap.replace(/<[^>]+>/g, ""); moverImg.style.opacity = "1"; }, 160);
+      url.textContent = s.url;
+      cap.innerHTML = s.cap;
+      steps.forEach((el, n) => el.classList.toggle("active", n === idx));
+      restartBar();
+    };
+    const start = () => { clearInterval(timer); timer = setInterval(() => show(idx + 1), 5000); };
+    steps.forEach((el, n) => el.addEventListener("click", () => { show(n); start(); }));
+    show(0); start();
+    document.querySelector(".mover")?.addEventListener("mouseenter", () => clearInterval(timer));
+    document.querySelector(".mover")?.addEventListener("mouseleave", start);
   }
 
   /* ---------- mobile menu ---------- */
