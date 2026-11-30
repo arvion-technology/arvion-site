@@ -264,6 +264,48 @@
     updateParallax();
   }
 
+  /* ---------- section videos: load and play only when visible ---------- */
+  const lazyVideos = Array.from(document.querySelectorAll("video[data-autoplay]"));
+  if (lazyVideos.length && "IntersectionObserver" in window) {
+    const vio = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const v = entry.target;
+        if (entry.isIntersecting) { const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+        else v.pause();
+      });
+    }, { threshold: 0.15 });
+    lazyVideos.forEach((v) => vio.observe(v));
+  } else {
+    lazyVideos.forEach((v) => { const p = v.play(); if (p && p.catch) p.catch(() => {}); });
+  }
+
+  /* ---------- 3D ring gallery (drag / auto-rotate) ---------- */
+  const ring = document.getElementById("ring");
+  if (ring && !reduceMotion && window.matchMedia("(min-width: 821px)").matches) {
+    let rot = 0, dragging = false, lastX = 0, rafId = 0, visible = true;
+    const applyRing = () => { ring.style.transform = `rotateY(${rot.toFixed(2)}deg)`; };
+    const spin = () => {
+      if (!dragging && visible) { rot += 0.06; applyRing(); }
+      rafId = requestAnimationFrame(spin);
+    };
+    ring.addEventListener("pointerdown", (e) => { dragging = true; lastX = e.clientX; ring.setPointerCapture(e.pointerId); });
+    ring.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      rot += (e.clientX - lastX) * 0.32;
+      lastX = e.clientX;
+      applyRing();
+    });
+    ["pointerup", "pointercancel", "pointerleave"].forEach((t) => ring.addEventListener(t, () => { dragging = false; }));
+    ring.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { rot += 30; applyRing(); e.preventDefault(); }
+      if (e.key === "ArrowLeft") { rot -= 30; applyRing(); e.preventDefault(); }
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; }, { threshold: 0 }).observe(ring);
+    }
+    spin();
+  }
+
   /* ---------- marquee: duplicate for a seamless loop ---------- */
   const track = document.querySelector(".marquee-track");
   if (track) track.innerHTML += track.innerHTML;
