@@ -2,6 +2,16 @@
 (() => {
   "use strict";
 
+  /* Screenshot mode: ?shot=1 renders the final state without waiting for animation. */
+  const SHOT = new URLSearchParams(location.search).has("shot");
+  if (SHOT) {
+    document.documentElement.classList.add("shot-mode");
+    window.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
+      document.querySelectorAll(".num[data-count]").forEach((el) => { el.textContent = el.dataset.count; });
+    });
+  }
+
   /* ---------- scroll progress ---------- */
   const progress = document.querySelector(".scroll-progress");
   const setProgress = () => {
@@ -14,15 +24,17 @@
   const nav = document.querySelector(".nav");
   const navLinks = Array.from(document.querySelectorAll(".nav-links a"));
   const sections = Array.from(document.querySelectorAll("section[id]"));
+  const hashLinks = navLinks.filter((a) => (a.getAttribute("href") || "").startsWith("#"));
   const setNav = () => {
     nav.classList.toggle("solid", window.scrollY > 20);
+    if (!hashLinks.length) return;
     let current = "";
     const mid = window.innerHeight * 0.4;
     for (const s of sections) {
       const r = s.getBoundingClientRect();
       if (r.top <= mid && r.bottom > mid) { current = s.id; break; }
     }
-    navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + current));
+    hashLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + current));
   };
 
   /* ---------- reveal on scroll ---------- */
@@ -48,7 +60,9 @@
     };
     requestAnimationFrame(tick);
   };
-  if ("IntersectionObserver" in window) {
+  if (SHOT) {
+    countEls.forEach((el) => { el.textContent = el.dataset.count; });
+  } else if ("IntersectionObserver" in window) {
     const cio = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) { runCount(e.target); cio.unobserve(e.target); } });
     }, { threshold: 0.6 });
@@ -151,6 +165,44 @@
       const r = hero.getBoundingClientRect();
       canvas.style.opacity = Math.max(0, 1 - Math.abs(r.top) / (r.height * 0.7));
     }, { passive: true });
+  }
+
+  /* ---------- contact form: compose an email, no backend ---------- */
+  const form = document.querySelector("#contact-form");
+  if (form) {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = (id) => (document.getElementById(id)?.value || "").trim();
+      const name = val("cf-name"), email = val("cf-email"), company = val("cf-company");
+      const budget = val("cf-budget"), message = val("cf-message");
+      const subject = "Project enquiry" + (company ? ": " + company : "") + (name ? " (" + name + ")" : "");
+      const body = [
+        "Name: " + name,
+        "Email: " + email,
+        company ? "Company: " + company : "",
+        "Budget: " + budget,
+        "",
+        message,
+        "",
+        "Sent from arvion-site",
+      ].filter(Boolean).join("\n");
+      window.location.href = "mailto:info@arviontech.net?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    });
+  }
+
+  /* ---------- mobile menu ---------- */
+  const toggle = document.querySelector(".nav-toggle");
+  const mobileMenu = document.getElementById("mobile-menu");
+  if (toggle && mobileMenu) {
+    const close = () => { mobileMenu.hidden = true; toggle.setAttribute("aria-expanded", "false"); };
+    toggle.addEventListener("click", () => {
+      const open = mobileMenu.hidden;
+      mobileMenu.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+    });
+    mobileMenu.querySelectorAll("a").forEach((a) => a.addEventListener("click", close));
+    if (new URLSearchParams(location.search).has("menu")) { mobileMenu.hidden = false; toggle.setAttribute("aria-expanded", "true"); }
+    window.addEventListener("resize", () => { if (window.innerWidth > 880) close(); }, { passive: true });
   }
 
   window.addEventListener("scroll", () => { setProgress(); setNav(); }, { passive: true });

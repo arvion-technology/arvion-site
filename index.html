@@ -3,19 +3,18 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Arvion Technologies | Product Engineering Studio, Kathmandu &amp; Australia</title>
-<meta name="description" content="Arvion Technologies builds and operates web platforms, mobile apps, cloud systems and AI features. Engineering in Kathmandu, clients in Australia, the UK, Europe and the USA. 42 open-source projects." />
+<title>Arvion Technologies | Product Engineering Studio, Kathmandu & Australia</title>
+<meta name="description" content="Arvion Technologies builds and operates web platforms, mobile apps, cloud systems and AI features. Engineering in Kathmandu, clients in Australia, the UK, Europe and the USA." />
 <meta name="color-scheme" content="dark" />
 <meta property="og:title" content="Arvion Technologies" />
-<meta property="og:description" content="Software built to be run, not just launched. A product engineering studio in Kathmandu and Australia." />
+<meta property="og:description" content="Arvion Technologies builds and operates web platforms, mobile apps, cloud systems and AI features. Engineering in Kathmandu, clients in Australia, the UK, Europe and the USA." />
 <meta property="og:image" content="assets/img/poster.jpg" />
 <meta property="og:type" content="website" />
 <link rel="icon" href="favicon.ico" sizes="any" />
 <link rel="icon" href="assets/img/arvion-mark.png" type="image/png" />
-<link rel="preload" href="assets/video/bg.webm" as="video" type="video/webm" />
-<link rel="preload" href="assets/video/bg.mp4" as="video" type="video/mp4" />
-<link rel="preload" href="assets/img/arvion-logo-white.png" as="image" />
+<link rel="preload" href="assets/img/lockup-white.png" as="image" />
 <link rel="stylesheet" href="styles.css" />
+
 </head>
 <body>
 <div class="scroll-progress" aria-hidden="true"></div>
@@ -23,20 +22,31 @@
 <div class="cursor-ring" aria-hidden="true"></div>
 
 <header class="nav" id="top">
-  <a class="brand" href="#top" aria-label="Arvion Technologies home">
-    <img class="brand-logo" src="assets/img/arvion-logo.png" alt="Arvion Technologies" width="139" height="92" />
+  <a class="brand" href="index.html" aria-label="Arvion Technologies home">
+    <img class="brand-lockup" src="assets/img/lockup-white.png" alt="Arvion Technologies" width="233" height="44" />
   </a>
   <nav class="nav-links" aria-label="Primary">
-    <a href="#services">Services</a>
-    <a href="#work">Work</a>
-    <a href="#process">How we work</a>
-    <a href="#about">About</a>
-    <a href="#faq">FAQ</a>
+    <a href="services.html">Services</a>
+    <a href="work.html">Work</a>
+    <a href="about.html">About</a>
+    <a href="process.html">Process</a>
+    <a href="contact.html">Contact</a>
   </nav>
-  <a class="btn gold small" href="mailto:info@arviontech.net?subject=Project%20enquiry">Start a project</a>
+  <a class="btn gold small nav-cta" href="contact.html">Start a project</a>
+  <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <a href="services.html">Services</a>
+    <a href="work.html">Work</a>
+    <a href="about.html">About</a>
+    <a href="process.html">Process</a>
+    <a href="contact.html">Contact</a>
+    <a class="mobile-cta" href="contact.html">Start a project</a>
+  </div>
 </header>
-
 <main>
+
   <section class="hero" id="hero">
     <div class="hero-video" aria-hidden="true">
       <video autoplay muted loop playsinline preload="auto" poster="assets/img/poster.jpg">
@@ -50,11 +60,11 @@
     <div class="hero-inner">
       <div class="hero-copy">
         <p class="eyebrow reveal">Product engineering studio · Kathmandu &amp; Australia</p>
-        <h1 class="reveal">Software built to be run,<br /><span class="gold">not just launched.</span></h1>
+        <h1 class="reveal">Software built<br />to be run,<br /><span class="gold">not just launched.</span></h1>
         <p class="lede reveal">Arvion designs, builds and operates web platforms, mobile apps, cloud systems and the AI features inside them. Every project ships with tests in CI, honest documentation and a dated build log you can read any day of the week.</p>
         <div class="hero-cta reveal">
-          <a class="btn gold" href="mailto:info@arviontech.net?subject=Project%20enquiry">Start a project</a>
-          <a class="btn ghost" href="#work">See our work</a>
+          <a class="btn gold" href="contact.html">Start a project</a>
+          <a class="btn ghost" href="work.html">See our work</a>
         </div>
         <p class="hero-note reveal">Free 30-minute discovery call · Written reply within one business day</p>
       </div>
@@ -76,34 +86,29 @@
       </div>
     </div>
 
-    <div class="hero-stats-wrap reveal">
-      <div class="hero-stats" role="list">
-        <div class="stat"><span class="num" data-count="42">0</span><span class="lbl">open-source projects on GitHub, MIT licensed</span></div>
-        <div class="stat"><span class="num" data-count="2">0</span><span class="lbl">products we own, build and operate</span></div>
-        <div class="stat"><span class="num" data-count="2">0</span><span class="lbl">countries: Nepal and Australia</span></div>
-        <div class="stat"><span class="num" data-count="1">0</span><span class="lbl">team from design to deployment, no hand-offs</span></div>
+      <div class="hero-stats-wrap reveal">
+        <div class="hero-stats" role="list">
+          <div class="stat"><span class="num" data-count="42">0</span><span class="lbl">open-source projects on GitHub, MIT licensed</span></div>
+          <div class="stat"><span class="num" data-count="2">0</span><span class="lbl">products we own, build and operate</span></div>
+          <div class="stat"><span class="num" data-count="2">0</span><span class="lbl">countries: Nepal and Australia</span></div>
+          <div class="stat"><span class="num" data-count="1">0</span><span class="lbl">team from design to deployment, no hand-offs</span></div>
+        </div>
       </div>
-    </div>
-
-    <a class="scroll-cue" href="#services" aria-label="Scroll to services"><span></span></a>
   </section>
 
-  <section class="section services" id="services">
+  <section class="section" id="services">
     <div class="section-head reveal">
       <p class="eyebrow">What we build</p>
       <h2>Everything a product needs,<br />from first sketch to 2am pager.</h2>
       <p class="sub">One senior team covers design, engineering, cloud and quality, so nothing is lost between hand-offs and one group is accountable for the result.</p>
     </div>
     <div class="service-grid">
-      <div class="service reveal"><div class="svc-top"><span class="svc-k">WEB</span><h3>Web platforms</h3></div><p>Marketplaces, SaaS products, portals and dashboards that stay fast as they grow.</p><div class="svc-stack"><span>React</span><span>Next.js</span><span>Vue 3</span><span>TypeScript</span></div></div>
-      <div class="service reveal"><div class="svc-top"><span class="svc-k">APP</span><h3>Mobile apps</h3></div><p>iOS and Android apps, from the first screen to store approval.</p><div class="svc-stack"><span>Flutter</span><span>Dart</span><span>React Native</span></div></div>
-      <div class="service reveal"><div class="svc-top"><span class="svc-k">API</span><h3>APIs and backend</h3></div><p>The systems behind the screen: data, rules, queues and integrations.</p><div class="svc-stack"><span>NestJS</span><span>Node.js</span><span>Python</span><span>PostgreSQL</span><span>Redis</span></div></div>
-      <div class="service reveal"><div class="svc-top"><span class="svc-k">OPS</span><h3>Cloud and DevOps</h3></div><p>Infrastructure that is cheap to run and dull to operate.</p><div class="svc-stack"><span>AWS</span><span>GCP</span><span>Docker</span><span>Kubernetes</span><span>Terraform</span></div></div>
-      <div class="service reveal"><div class="svc-top"><span class="svc-k">PAY</span><h3>Payments and integrations</h3></div><p>Local and international payment rails, identity checks and the tools you already use.</p><div class="svc-stack"><span>eSewa</span><span>Khalti</span><span>Stripe</span><span>Razorpay</span></div></div>
-      <div class="service reveal"><div class="svc-top"><span class="svc-k">AI</span><h3>AI features</h3></div><p>Useful AI inside your product, measured before it ships.</p><div class="svc-stack"><span>Retrieval</span><span>Extraction</span><span>Evaluation</span></div></div>
-      <div class="service reveal"><div class="svc-top"><span class="svc-k">UX</span><h3>Product and UX design</h3></div><p>Clear flows and interfaces your users understand the first time.</p><div class="svc-stack"><span>Research</span><span>Prototyping</span><span>Design systems</span></div></div>
-      <div class="service reveal"><div class="svc-top"><span class="svc-k">QA</span><h3>Quality engineering</h3></div><p>Release with evidence, not hope.</p><div class="svc-stack"><span>CI</span><span>API testing</span><span>End-to-end</span></div></div>
+      <div class="service reveal"><div class="svc-top"><span class="svc-k">WEB</span><h3>Web platforms</h3></div><p>Marketplaces, SaaS products, portals and dashboards that stay fast as they grow.</p></div>
+      <div class="service reveal"><div class="svc-top"><span class="svc-k">APP</span><h3>Mobile apps</h3></div><p>iOS and Android apps, from the first screen to store approval.</p></div>
+      <div class="service reveal"><div class="svc-top"><span class="svc-k">API</span><h3>APIs and backend</h3></div><p>The systems behind the screen: data, rules, queues and integrations.</p></div>
+      <div class="service reveal"><div class="svc-top"><span class="svc-k">OPS</span><h3>Cloud and DevOps</h3></div><p>Infrastructure that is cheap to run and dull to operate.</p></div>
     </div>
+    <div class="section-foot reveal"><a class="btn ghost" href="services.html">All eight services →</a></div>
   </section>
 
   <section class="section work" id="work">
@@ -113,71 +118,89 @@
       <p class="sub">Ghar Ko Sathi and Hamro Sajha Bazaar are owned and operated by Arvion. The same people, practices and pipelines go into client work.</p>
     </div>
 
-    <div class="product reveal">
-      <div class="product-copy">
-        <span class="tag live">Launching in Kathmandu</span>
-        <h3>Ghar Ko Sathi</h3>
-        <p class="product-nep">घर को साथी</p>
-        <p class="product-desc">On-demand home services, owned by Arvion. Book verified plumbers, electricians, cleaners and other professionals in Nepal.</p>
-        <ul class="check">
-          <li>Identity-verified professionals with face and liveness checks</li>
-          <li>Separate customer and partner apps</li>
-          <li>Location-based matching and OTP sign-in</li>
-          <li>Invoices issued automatically after payment is confirmed</li>
-        </ul>
-        <div class="svc-stack"><span>Flutter</span><span>React</span><span>NestJS</span><span>PostgreSQL/PostGIS</span></div>
-        <a class="link-arrow" href="https://gharkosewa.com" target="_blank" rel="noopener">Read the case study →</a>
-      </div>
-      <div class="product-phone">
-        <div class="phone">
-          <div class="phone-notch"></div>
-          <img src="assets/img/gharkosathi.png" alt="Ghar Ko Sathi app" loading="lazy" />
+      <div class="product reveal">
+        <div class="product-copy">
+          <span class="tag live">Launching in Kathmandu</span>
+          <h2>Ghar Ko Sathi</h2>
+          <p class="product-nep">घर को साथी</p>
+          <p class="product-desc">On-demand home services, owned by Arvion. Book verified plumbers, electricians, cleaners and other professionals in Nepal.</p>
+          <ul class="check">
+            <li>Identity-verified professionals with face and liveness checks</li>
+            <li>Separate customer and partner apps</li>
+            <li>Location-based matching and OTP sign-in</li>
+            <li>Invoices issued automatically after payment is confirmed</li>
+          </ul>
+          <div class="svc-stack"><span>Flutter</span><span>React</span><span>NestJS</span><span>PostgreSQL/PostGIS</span></div>
+          <a class="link-arrow" href="work.html">Read the case study →</a>
         </div>
-        <div class="phone-chips">
-          <span class="chip"><b>PL</b> Plumbing <em>Verified · 1.2 km</em></span>
-          <span class="chip"><b>EL</b> Electrical <em>Verified · 2.0 km</em></span>
-          <span class="chip"><b>DE</b> Deep cleaning <em>Verified · 0.8 km</em></span>
-          <span class="chip"><b>AC</b> AC servicing <em>Verified · 3.1 km</em></span>
+        <div class="product-phone">
+          <div class="phone"><div class="phone-notch"></div><img src="assets/img/gharkosathi.png" alt="Ghar Ko Sathi app" loading="lazy" /></div>
+          <div class="phone-chips">
+            <span class="chip"><b>PL</b> Plumbing <em>Verified · 1.2 km</em></span>
+            <span class="chip"><b>EL</b> Electrical <em>Verified · 2.0 km</em></span>
+            <span class="chip"><b>DE</b> Deep cleaning <em>Verified · 0.8 km</em></span>
+            <span class="chip"><b>AC</b> AC servicing <em>Verified · 3.1 km</em></span>
+          </div>
         </div>
       </div>
-    </div>
-
-    <div class="product flip reveal">
-      <div class="product-copy">
-        <span class="tag live">Pre-launch</span>
-        <h3>Hamro Sajha Bazaar</h3>
-        <p class="product-nep">हाम्रो साझा बजार</p>
-        <p class="product-desc">National multi-category marketplace, owned by Arvion. Buy, sell and hire across Nepal: secondhand goods, vehicles, jobs, rentals, trades and more.</p>
-        <ul class="check">
-          <li>Verified sellers through a KYC-gated onboarding flow</li>
-          <li>Category-specific listings, starting with vehicles, secondhand and jobs</li>
-          <li>Nepali and English interface</li>
-          <li>Role-based moderation and reporting tools</li>
-        </ul>
-        <div class="svc-stack"><span>Next.js</span><span>NestJS</span><span>Prisma</span><span>PostgreSQL</span></div>
-        <a class="link-arrow" href="https://hamrosajhabazaar.com" target="_blank" rel="noopener">Read the case study →</a>
-      </div>
-      <div class="product-phone">
-        <div class="phone">
-          <div class="phone-notch"></div>
-          <img src="assets/img/bazaar.png" alt="Hamro Sajha Bazaar app" loading="lazy" />
+      <div class="product flip reveal">
+        <div class="product-copy">
+          <span class="tag live">Pre-launch</span>
+          <h2>Hamro Sajha Bazaar</h2>
+          <p class="product-nep">हाम्रो साझा बजार</p>
+          <p class="product-desc">National multi-category marketplace, owned by Arvion. Buy, sell and hire across Nepal: secondhand goods, vehicles, jobs, rentals, trades and more.</p>
+          <ul class="check">
+            <li>Verified sellers through a KYC-gated onboarding flow</li>
+            <li>Category-specific listings, starting with vehicles, secondhand and jobs</li>
+            <li>Nepali and English interface</li>
+            <li>Role-based moderation and reporting tools</li>
+          </ul>
+          <div class="svc-stack"><span>Next.js</span><span>NestJS</span><span>Prisma</span><span>PostgreSQL</span></div>
+          <a class="link-arrow" href="work.html">Read the case study →</a>
         </div>
-        <div class="phone-chips">
-          <span class="chip"><b>VE</b> Vehicles <em>Verified sellers</em></span>
-          <span class="chip"><b>SE</b> Secondhand <em>Near you</em></span>
-          <span class="chip"><b>JO</b> Jobs <em>New today</em></span>
-          <span class="chip"><b>RE</b> Rentals <em>Kathmandu</em></span>
+        <div class="product-phone">
+          <div class="phone"><div class="phone-notch"></div><img src="assets/img/bazaar.png" alt="Hamro Sajha Bazaar app" loading="lazy" /></div>
+          <div class="phone-chips">
+            <span class="chip"><b>VE</b> Vehicles <em>Verified sellers</em></span>
+            <span class="chip"><b>SE</b> Secondhand <em>Near you</em></span>
+            <span class="chip"><b>JO</b> Jobs <em>New today</em></span>
+            <span class="chip"><b>RE</b> Rentals <em>Kathmandu</em></span>
+          </div>
         </div>
       </div>
-    </div>
+    <div class="section-foot reveal"><a class="btn ghost" href="work.html">Both case studies →</a></div>
   </section>
 
-  <section class="section about" id="about">
+  <section class="section samples">
+    <div class="section-head reveal">
+      <p class="eyebrow">Engineering samples</p>
+      <h2>Read the code. Run the tests.</h2>
+      <div class="section-head-cta reveal"><a class="btn ghost" href="https://arvion-technology.github.io/labs/" target="_blank" rel="noopener">All 42 projects →</a></div>
+    </div>
+    <div class="sample-grid">
+      <a class="sample-card reveal" href="https://arvion-technology.github.io/labs/demos/pulse/demo/" target="_blank" rel="noopener" data-gif="assets/img/pulse.gif">
+        <div class="sample-media"><img src="assets/img/pulse.png" alt="Pulse" loading="lazy" /></div>
+        <div class="sample-body"><h3>Pulse</h3><span class="sample-tag">Analytics</span><p>Ordered funnels, weekly retention cohorts and live events over a seeded 120k-event dataset.</p><span class="sample-foot">MIT · read the code →</span></div>
+      </a>
+      <a class="sample-card reveal" href="https://arvion-technology.github.io/labs/demos/storefront/demo/" target="_blank" rel="noopener" data-gif="assets/img/storefront.gif">
+        <div class="sample-media"><img src="assets/img/storefront.png" alt="Bazaar Store" loading="lazy" /></div>
+        <div class="sample-body"><h3>Bazaar Store</h3><span class="sample-tag">Commerce</span><p>Cart pricing and promos, stock reservation, payment adapters and an order state machine.</p><span class="sample-foot">MIT · read the code →</span></div>
+      </a>
+      <a class="sample-card reveal" href="https://arvion-technology.github.io/labs/demos/relay/demo/" target="_blank" rel="noopener" data-gif="assets/img/relay.gif">
+        <div class="sample-media"><img src="assets/img/relay.png" alt="Relay" loading="lazy" /></div>
+        <div class="sample-body"><h3>Relay</h3><span class="sample-tag">AI support</span><p>Cited answers, tool calls, a confidence threshold, human hand-off and an evaluation harness.</p><span class="sample-foot">MIT · read the code →</span></div>
+      </a>
+      <a class="sample-card reveal" href="https://arvion-technology.github.io/labs/demos/notewise/demo/" target="_blank" rel="noopener" data-gif="assets/img/notewise.gif">
+        <div class="sample-media"><img src="assets/img/notewise.png" alt="Notewise" loading="lazy" /></div>
+        <div class="sample-body"><h3>Notewise</h3><span class="sample-tag">Documents</span><p>Block tree, slash commands, nesting, coalesced undo and Markdown round-trip.</p><span class="sample-foot">MIT · read the code →</span></div>
+      </a></div>
+  </section>
+
+  <section class="section about">
     <div class="section-head reveal">
       <p class="eyebrow">How we are different</p>
       <h2>Proof you can check before you sign.</h2>
       <p class="sub">Most agencies ask you to trust a logo wall. We would rather you read our code. Forty-two of our projects are public on GitHub under the MIT licence, each with its tests, its README and its build log.</p>
-      <div class="section-head-cta reveal"><a class="btn ghost" href="https://github.com/arvion-technology" target="_blank" rel="noopener">Browse our GitHub →</a></div>
     </div>
     <div class="diff-grid">
       <div class="diff reveal"><span class="diff-num">01</span><h3>Tests before screenshots</h3><p>Every repository runs its own test suite in CI. If it is not tested, it does not go on the internet.</p></div>
@@ -187,107 +210,68 @@
     </div>
   </section>
 
-  <section class="section process" id="process">
-    <div class="section-head reveal">
-      <p class="eyebrow">How a project runs</p>
-      <h2>Six stages. A deliverable at every one.</h2>
-      <p class="sub">You always know what was done, what was decided and what happens next.</p>
-    </div>
-    <div class="process-grid">
-      <div class="step reveal"><span class="step-num">01</span><h3>Discover</h3><p>Goals, users, constraints and what success looks like.</p><span class="step-out">You get: Discovery summary</span></div>
-      <div class="step reveal"><span class="step-num">02</span><h3>Shape</h3><p>Architecture options, scope, milestones and risks.</p><span class="step-out">You get: Fixed-scope proposal</span></div>
-      <div class="step reveal"><span class="step-num">03</span><h3>Design</h3><p>User flows, prototypes and the UI system.</p><span class="step-out">You get: Approved prototype</span></div>
-      <div class="step reveal"><span class="step-num">04</span><h3>Build</h3><p>Weekly increments, code review and documentation.</p><span class="step-out">You get: Weekly demo + build log</span></div>
-      <div class="step reveal"><span class="step-num">05</span><h3>Prove</h3><p>Functional, integration, security and performance checks.</p><span class="step-out">You get: Release report</span></div>
-      <div class="step reveal"><span class="step-num">06</span><h3>Launch &amp; operate</h3><p>Deployment, monitoring, handover and support.</p><span class="step-out">You get: Runbook + handover</span></div>
-    </div>
-  </section>
+  
+<section class="section faq" id="faq">
+  <div class="section-head reveal">
+    <p class="eyebrow">Questions</p>
+    <h2>What clients ask first.</h2>
+    <p class="sub">Something else? Email <a href="mailto:info@arviontech.net">info@arviontech.net</a> and a senior engineer will answer.</p>
+  </div>
+  <div class="faq-list">
+    
+    <details class="faq-item reveal" open>
+      <summary>Do you work with clients outside Nepal?</summary>
+      <p>Yes. Our engineering team is in Kathmandu and we have a registered Australian entity. Regional leads in Australia, London, Finland and the USA give you a local contact, and we schedule overlap hours that suit your time zone.</p>
+    </details>
+    <details class="faq-item reveal">
+      <summary>Who owns the code?</summary>
+      <p>You do. On payment for each milestone, the source code, documentation and accounts for your product are yours. We work in your repository from day one.</p>
+    </details>
+    <details class="faq-item reveal">
+      <summary>How do you price projects?</summary>
+      <p>After a short discovery we give a fixed price per milestone. For ongoing work we offer a monthly team rate. We do not bill for surprises we should have seen.</p>
+    </details>
+  </div>
+</section>
 
-  <section class="section samples" id="samples">
-    <div class="section-head reveal">
-      <p class="eyebrow">Engineering samples</p>
-      <h2>Read the code. Run the tests.</h2>
-      <div class="section-head-cta reveal"><a class="btn ghost" href="https://arvion-technology.github.io/labs/" target="_blank" rel="noopener">All 42 projects →</a></div>
-    </div>
-    <div class="sample-grid">
-      <a class="sample-card reveal" href="https://arvion-technology.github.io/labs/demos/pulse/demo/" target="_blank" rel="noopener" data-gif="assets/img/pulse.gif">
-        <div class="sample-media"><img src="assets/img/pulse.png" alt="Pulse analytics" loading="lazy" /></div>
-        <div class="sample-body"><h3>Pulse</h3><span class="sample-tag">Analytics</span><p>Ordered funnels, weekly retention cohorts and live events over a seeded 120k-event dataset.</p><span class="sample-foot">MIT · read the code →</span></div>
-      </a>
-      <a class="sample-card reveal" href="https://arvion-technology.github.io/labs/demos/storefront/demo/" target="_blank" rel="noopener" data-gif="assets/img/storefront.gif">
-        <div class="sample-media"><img src="assets/img/storefront.png" alt="Bazaar Store" loading="lazy" /></div>
-        <div class="sample-body"><h3>Bazaar Store</h3><span class="sample-tag">Commerce</span><p>Cart pricing and promos, stock reservation, payment adapters and an order state machine.</p><span class="sample-foot">MIT · read the code →</span></div>
-      </a>
-      <a class="sample-card reveal" href="https://arvion-technology.github.io/labs/demos/relay/demo/" target="_blank" rel="noopener" data-gif="assets/img/relay.gif">
-        <div class="sample-media"><img src="assets/img/relay.png" alt="Relay support agent" loading="lazy" /></div>
-        <div class="sample-body"><h3>Relay</h3><span class="sample-tag">AI support</span><p>Cited answers, tool calls, a confidence threshold, human hand-off and an evaluation harness.</p><span class="sample-foot">MIT · read the code →</span></div>
-      </a>
-      <a class="sample-card reveal" href="https://arvion-technology.github.io/labs/demos/notewise/demo/" target="_blank" rel="noopener" data-gif="assets/img/notewise.gif">
-        <div class="sample-media"><img src="assets/img/notewise.png" alt="Notewise editor" loading="lazy" /></div>
-        <div class="sample-body"><h3>Notewise</h3><span class="sample-tag">Documents</span><p>Block tree, slash commands, nesting, coalesced undo and Markdown round-trip.</p><span class="sample-foot">MIT · read the code →</span></div>
-      </a>
-    </div>
-  </section>
-
-  <section class="section faq" id="faq">
-    <div class="section-head reveal">
-      <p class="eyebrow">Questions</p>
-      <h2>What clients ask first.</h2>
-      <p class="sub">Something else? Email <a href="mailto:info@arviontech.net">info@arviontech.net</a> and a senior engineer will answer.</p>
-    </div>
-    <div class="faq-list">
-      <details class="faq-item reveal" open>
-        <summary>Do you work with clients outside Nepal?</summary>
-        <p>Yes. Our engineering team is in Kathmandu and we have a registered Australian entity. Regional leads in Australia, London, Finland and the USA give you a local contact, and we schedule overlap hours that suit your time zone.</p>
-      </details>
-      <details class="faq-item reveal">
-        <summary>Who owns the code?</summary>
-        <p>You do. On payment for each milestone, the source code, documentation and accounts for your product are yours. We work in your repository from day one.</p>
-      </details>
-      <details class="faq-item reveal">
-        <summary>How do you price projects?</summary>
-        <p>After a short discovery we give a fixed price per milestone. For ongoing work we offer a monthly team rate. We do not bill for surprises we should have seen.</p>
-      </details>
-      <details class="faq-item reveal">
-        <summary>How will I know how the project is going?</summary>
-        <p>Every week you get a working demo, and every project has a dated build log listing what was done, what was decided and what is next.</p>
-      </details>
-      <details class="faq-item reveal">
-        <summary>Can you take over an existing codebase?</summary>
-        <p>Yes. We start with an Audit &amp; Rescue engagement so we both know what we are inheriting before committing to a roadmap.</p>
-      </details>
-      <details class="faq-item reveal">
-        <summary>Do you sign NDAs?</summary>
-        <p>Yes, before you share anything confidential.</p>
-      </details>
-    </div>
-  </section>
-
-  <section class="section contact" id="contact">
-    <div class="contact-glow" aria-hidden="true"></div>
-    <div class="section-head reveal">
-      <p class="eyebrow">Start something</p>
-      <h2>Tell us what you are building.</h2>
-      <p class="sub">A 30-minute call with a senior engineer, not a salesperson. You will leave with a clearer scope, an honest view of risk and a realistic next step, whether or not you work with us.</p>
-    </div>
-    <div class="contact-actions reveal">
-      <a class="btn gold lg" href="mailto:info@arviontech.net?subject=Discovery%20call">Book a discovery call</a>
+  
+<section class="cta-band">
+  <div class="cta-glow" aria-hidden="true"></div>
+  <div class="cta-inner reveal">
+    <p class="eyebrow">Start something</p>
+    <h2>Tell us what you are building.</h2>
+    <p class="sub">A 30-minute call with a senior engineer, not a salesperson. You will leave with a clearer scope, an honest view of risk and a realistic next step, whether or not you work with us.</p>
+    <div class="cta-actions">
+      <a class="btn gold lg" href="contact.html">Book a discovery call</a>
       <a class="btn ghost lg" href="mailto:info@arviontech.net">info@arviontech.net</a>
     </div>
-    <p class="contact-note reveal">Written reply within one business day</p>
-  </section>
+  </div>
+</section>
+
 </main>
 
 <footer class="footer">
   <div class="footer-top">
     <div class="footer-brand">
-      <img src="assets/img/arvion-logo.png" alt="Arvion Technologies" width="139" height="92" />
+      <img src="assets/img/arvion-logo-white.png" alt="Arvion Technologies" width="139" height="92" />
       <p>A product engineering studio building and operating software for founders and growing businesses in Nepal, Australia and beyond.</p>
+      <div class="footer-contact">
+        <a href="mailto:info@arviontech.net">info@arviontech.net</a>
+        <a href="mailto:hello@arviontech.net">hello@arviontech.net</a>
+      </div>
     </div>
     <div class="footer-cols">
-      <div class="fcol"><h4>Services</h4><a href="#services">Web platforms</a><a href="#services">Mobile apps</a><a href="#services">APIs and backend</a><a href="#services">Cloud and DevOps</a><a href="#services">Payments and integrations</a><a href="#services">AI features</a></div>
-      <div class="fcol"><h4>Company</h4><a href="#work">Our work</a><a href="#process">How we work</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
-      <div class="fcol"><h4>Elsewhere</h4><a href="https://github.com/arvion-technology" target="_blank" rel="noopener">GitHub</a><a href="https://arvion-technology.github.io/labs/" target="_blank" rel="noopener">Labs</a><a href="mailto:info@arviontech.net">Email</a></div>
+      <div class="fcol"><h4>Services</h4>
+        <a href="services.html">Web platforms</a><a href="services.html">Mobile apps</a><a href="services.html">APIs and backend</a><a href="services.html">Cloud and DevOps</a><a href="services.html">Payments and integrations</a><a href="services.html">AI features</a>
+      </div>
+      <div class="fcol"><h4>Company</h4>
+        <a href="work.html">Our work</a><a href="process.html">How we work</a><a href="about.html">About</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a>
+      </div>
+      <div class="fcol"><h4>Elsewhere</h4>
+        <a href="https://github.com/arvion-technology" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://arvion-technology.github.io/labs/" target="_blank" rel="noopener">Labs and 42 projects</a>
+        <a href="https://arviontech.net" target="_blank" rel="noopener">arviontech.net</a>
+      </div>
     </div>
   </div>
   <div class="footer-bottom">
@@ -295,7 +279,6 @@
     <span class="footer-loc">Kathmandu · Australia · London · Finland · USA</span>
   </div>
 </footer>
-
 <script src="app.js"></script>
 </body>
 </html>
