@@ -811,3 +811,28 @@ table.compare tr:last-child td { border-bottom: 0; }
   .ring-hint { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .ring-dot { animation: none; } }
+
+/* hero log card on mid-size screens */
+@media (max-width: 1120px) and (min-width: 881px) {
+  .hero-log { padding: 16px 16px 14px; }
+  .log-title { font-size: 11px; }
+  .log-badge { font-size: 8.5px; letter-spacing: .06em; padding: 4px 7px; }
+  .log-row { grid-template-columns: 62px minmax(0, 1fr); gap: 8px; font-size: 12px; }
+  .log-tag { display: none; }
+}
+
+/* share card with the ring loop */
+.share-copy { max-width: 62ch; }
+.share-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+.share-video { width: 340px; flex: 0 0 auto; border-radius: 14px; overflow: hidden; border: 1px solid var(--line-strong); background: #0d1626; }
+.share-video video { display: block; width: 100%; height: auto; }
+@media (max-width: 860px) { .share-video { width: 100%; max-width: 420px; } }
+
+/* home hero on mid-size screens */
+@media (max-width: 1180px) {
+  .hero h1 { font-size: clamp(32px, 4.4vw, 52px); }
+}
+@media (max-width: 1120px) and (min-width: 881px) {
+  .log-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 46%; }
+  .log-badge { white-space: nowrap; }
+}

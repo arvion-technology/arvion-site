@@ -281,7 +281,8 @@
 
   /* ---------- 3D ring gallery (drag / auto-rotate) ---------- */
   const ring = document.getElementById("ring");
-  if (ring && !reduceMotion && window.matchMedia("(min-width: 821px)").matches) {
+  const ringStatic = new URLSearchParams(location.search).has("ringstatic");
+  if (ring && !reduceMotion && !ringStatic && window.matchMedia("(min-width: 821px)").matches) {
     let rot = 0, dragging = false, lastX = 0, rafId = 0, visible = true;
     const applyRing = () => { ring.style.transform = `rotateY(${rot.toFixed(2)}deg)`; };
     const spin = () => {
