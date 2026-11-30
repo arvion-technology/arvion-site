@@ -2,7 +2,8 @@
 
 What is already done on the live site, what was submitted, and what only the account owner can do.
 
-Live site: https://arvion-technology.github.io/arvion-site/
+Live site: **https://arviontech.net** (Cloudflare Pages project `arvion-portal`; GitHub Pages mirrors it).
+The previous site is preserved at https://old.arviontech.net.
 
 ## Done in the repository
 
@@ -68,8 +69,12 @@ and an "ARVION" renovation firm in Poland. Always write the full name, **Arvion 
 Ltd.**, and keep the GitHub organisation, the Labs site and the company site linking to each other
 so the entity is unambiguous.
 
-## When the domain moves
+## The domain move (done 30 November 2026)
 
-If `arviontech.net` is pointed at this build later, add a `CNAME` file with the domain, update
-`SITE` in the sitemap and canonical tags, then resubmit the sitemap in Search Console under the new
-property. Old URLs on the previous site should redirect to the matching page here.
+`arviontech.net` and `www.arviontech.net` now serve this build from Cloudflare Pages. The previous
+site moved to `old.arviontech.net`, so nothing was lost. Canonical tags, `og:url`, `sitemap.xml`
+and `robots.txt` all use the apex with clean URLs (`/services`, `/about`, not `.html`), because
+Pages 308-redirects the `.html` form.
+
+Next step for Google: open Search Console with the `https://arviontech.net/` property and submit
+`sitemap.xml`. IndexNow has already been resubmitted for the apex host.
