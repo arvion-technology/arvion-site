@@ -379,6 +379,40 @@
     document.querySelector(".mover")?.addEventListener("mouseleave", start);
   }
 
+  /* ---------- v3: rotating 3D type dial in the closing band ---------- */
+  document.querySelectorAll(".cta-band .cta-inner").forEach((inner) => {
+    if (inner.querySelector(".dial")) return;
+    const text = "ARVION · DESIGN · BUILD · OPERATE · KATHMANDU · AUSTRALIA · ";
+    const dial = document.createElement("div");
+    dial.className = "dial";
+    dial.setAttribute("aria-hidden", "true");
+    const ring = document.createElement("div");
+    ring.className = "dial-ring";
+    const step = 360 / text.length;
+    [...text].forEach((ch, i) => {
+      const sp = document.createElement("span");
+      sp.style.setProperty("--a", (i * step).toFixed(2));
+      sp.textContent = ch === " " ? "" : ch;
+      ring.appendChild(sp);
+    });
+    const dot = document.createElement("i");
+    ring.appendChild(dot);
+    dial.appendChild(ring);
+    inner.insertBefore(dial, inner.firstChild);
+  });
+
+  /* ---------- v3: footer wordmark rises into place ---------- */
+  const footerMark = document.querySelector(".footer-mark");
+  if (footerMark) {
+    if (SHOT || reduceMotion || !("IntersectionObserver" in window)) footerMark.classList.add("in");
+    else {
+      const fio = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { footerMark.classList.add("in"); fio.unobserve(footerMark); } });
+      }, { threshold: 0.25 });
+      fio.observe(footerMark);
+    }
+  }
+
   /* ---------- mobile menu ---------- */
   const toggle = document.querySelector(".nav-toggle");
   const mobileMenu = document.getElementById("mobile-menu");
@@ -395,6 +429,143 @@
     });
     if (new URLSearchParams(location.search).has("menu")) { mobileMenu.hidden = false; toggle.setAttribute("aria-expanded", "true"); }
     window.addEventListener("resize", () => { if (window.innerWidth > 880) close(); }, { passive: true });
+  }
+
+  /* ---------- v3: intro curtain (first visit, home only) ---------- */
+  const introEl = document.getElementById("intro");
+  if (introEl) {
+    let seen = false;
+    try { seen = sessionStorage.getItem("arvion-intro") === "1"; } catch (e) { /* private mode */ }
+    if (SHOT || reduceMotion || seen) {
+      rootEl.classList.remove("intro-on");
+      introEl.remove();
+    } else {
+      rootEl.classList.add("intro-on");
+      const countEl = document.getElementById("intro-count");
+      const t0 = performance.now(), DUR = 1500;
+      const tickIntro = (now) => {
+        const k = Math.min(1, (now - t0) / DUR);
+        if (countEl) countEl.textContent = String(Math.round(k * 100)).padStart(2, "0");
+        if (k < 1) requestAnimationFrame(tickIntro);
+      };
+      requestAnimationFrame(tickIntro);
+      const finish = () => {
+        if (introEl.classList.contains("is-done")) return;
+        introEl.classList.add("is-done");
+        rootEl.classList.remove("intro-on");
+        try { sessionStorage.setItem("arvion-intro", "1"); } catch (e) { /* private mode */ }
+        setTimeout(() => introEl.remove(), 900);
+      };
+      const introTimer = setTimeout(finish, 1800);
+      introEl.addEventListener("click", () => { clearTimeout(introTimer); finish(); });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" || e.key === "Enter" || e.key === " ") { clearTimeout(introTimer); finish(); }
+      }, { once: true });
+    }
+  }
+
+  /* ---------- v3: ticker needs two copies for a seamless loop ---------- */
+  const tickerTrack = document.getElementById("ticker-track");
+  if (tickerTrack) tickerTrack.innerHTML += tickerTrack.innerHTML;
+
+  /* ---------- v3: number every section eyebrow (01, 02, ...) ---------- */
+  document.querySelectorAll(".section-head .eyebrow").forEach((el, i) => {
+    if (el.querySelector(".eyebrow-n")) return;
+    const n = document.createElement("span");
+    n.className = "eyebrow-n";
+    n.setAttribute("aria-hidden", "true");
+    n.textContent = String(i + 1).padStart(2, "0");
+    el.insertBefore(n, el.firstChild);
+  });
+
+  /* ---------- v3: dropdown menus announce their state ---------- */
+  document.querySelectorAll(".nav-item").forEach((item) => {
+    const link = item.querySelector(".nav-link");
+    if (!link) return;
+    const set = (v) => link.setAttribute("aria-expanded", String(v));
+    item.addEventListener("mouseenter", () => set(true));
+    item.addEventListener("mouseleave", () => { set(false); item.classList.remove("open"); });
+    item.addEventListener("focusin", () => set(true));
+    item.addEventListener("focusout", (e) => { if (!item.contains(e.relatedTarget)) set(false); });
+  });
+
+  /* ---------- v3: magnetic buttons (fine pointers only) ---------- */
+  if (finePointer && !reduceMotion) {
+    document.querySelectorAll(".btn").forEach((btn) => {
+      btn.addEventListener("pointermove", (e) => {
+        const r = btn.getBoundingClientRect();
+        const x = ((e.clientX - r.left) / r.width - 0.5) * 6;
+        const y = ((e.clientY - r.top) / r.height - 0.5) * 4;
+        btn.style.transform = `translate(${x.toFixed(2)}px, ${(y - 1).toFixed(2)}px)`;
+      });
+      btn.addEventListener("pointerleave", () => { btn.style.transform = ""; });
+    });
+  }
+
+  /* ---------- v3: 3D type — extrude the hero headline, tilt it with the pointer ---------- */
+  const type3d = document.querySelector("[data-type3d]");
+  if (type3d) {
+    const front = type3d.querySelector(".t3d-front");
+    const stage = type3d.querySelector(".t3d-stage");
+    const tilt = type3d.querySelector(".t3d-tilt");
+    const heroBox = type3d.closest(".hero") || type3d;
+    if (front && stage && tilt) {
+      const w = window.innerWidth;
+      // Mobile gets a text-shadow extrusion (cheap); desktop gets real depth layers.
+      const depth = w < 700 ? 0 : w < 1100 ? 8 : 14;
+      if (depth) {
+        const frag = document.createDocumentFragment();
+        for (let i = 1; i <= depth; i++) {
+          const layer = document.createElement("div");
+          layer.className = "t3d-layer";
+          layer.setAttribute("aria-hidden", "true");
+          layer.style.setProperty("--i", String(i));
+          layer.style.color = `hsl(31 ${52 + i}% ${Math.max(6, 31 - i * 1.5).toFixed(1)}%)`;
+          layer.innerHTML = front.innerHTML;
+          frag.appendChild(layer);
+        }
+        stage.appendChild(frag);
+      }
+
+      if (finePointer && !reduceMotion && depth) {
+        let targetY = 0, targetX = 0, curY = 0, curX = 0, rafId = 0, active = false;
+        const render = () => {
+          rafId = 0;
+          curY += (targetY - curY) * 0.12;
+          curX += (targetX - curX) * 0.12;
+          tilt.style.transform = `rotateX(${curX.toFixed(2)}deg) rotateY(${curY.toFixed(2)}deg)`;
+          const settled = !active && Math.abs(targetY - curY) < 0.05 && Math.abs(targetX - curX) < 0.05;
+          if (!settled) rafId = requestAnimationFrame(render);
+        };
+        const loop = () => { if (!rafId) rafId = requestAnimationFrame(render); };
+        heroBox.addEventListener("pointermove", (e) => {
+          const r = heroBox.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width - 0.5;
+          const py = (e.clientY - r.top) / r.height - 0.5;
+          targetY = px * 18;
+          targetX = -py * 11;
+          active = true;
+          loop();
+        });
+        heroBox.addEventListener("pointerleave", () => { active = false; targetY = 0; targetX = 0; loop(); });
+      }
+    }
+  }
+
+  /* ---------- v3: hero drifts as you scroll away ---------- */
+  const heroEl = document.querySelector(".hero");
+  if (heroEl && !reduceMotion && !SHOT) {
+    const heroInner = heroEl.querySelector(".hero-inner");
+    let heroTick = false;
+    const drift = () => {
+      heroTick = false;
+      if (!heroInner) return;
+      const y = Math.min(window.scrollY, window.innerHeight);
+      const k = y / window.innerHeight;
+      heroInner.style.transform = `translate3d(0, ${(k * 46).toFixed(1)}px, 0)`;
+      heroInner.style.opacity = String(Math.max(0, 1 - k * 1.1));
+    };
+    window.addEventListener("scroll", () => { if (!heroTick) { heroTick = true; requestAnimationFrame(drift); } }, { passive: true });
   }
 
   window.addEventListener("scroll", () => { setProgress(); setNav(); }, { passive: true });

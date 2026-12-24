@@ -4,7 +4,8 @@ The company site for [Arvion Technologies](https://arviontech.net), a product en
 studio in Kathmandu, Nepal, with a registered entity in Australia.
 
 Static HTML, CSS and JavaScript. Self-hosted fonts, no external requests, no analytics,
-no cookies. Twelve pages, two themes (dark and day), one generator that builds them all.
+no cookies. 24 indexable pages (plus 404), two themes (dark and day), a v3 design layer
+(`styles-v3.css`) on top of the structural stylesheet.
 
 Live: https://arvion-technology.github.io/arvion-site/
 
@@ -48,6 +49,36 @@ bash _factory/scripts/deploy-cloudflare.sh
 Cloudflare Pages serves clean URLs, so `/people.html` redirects to `/people`. The `_headers`
 file is applied by Pages (security and cache headers) and ignored by GitHub Pages.
 
+## Design system (v3, December 2026)
+
+The site was rebuilt visually around an own "instrument" language: ink and warm gold,
+an editorial serif for accent words, mono labels, and motion that reads as measured
+rather than loud. Nothing is copied from another site; the reference names that inspired
+it are recorded only in the design notes.
+
+- **Type**: Poppins (display), Inter (body), **Instrument Serif** italic (accent words,
+  big numbers), **JetBrains Mono** (eyebrows, telemetry labels). All four font files are
+  self-hosted in `assets/fonts/`; Instrument Serif and JetBrains Mono are SIL OFL 1.1.
+- **Colour**: ink `#05070d`, gold `#f5c26b`, copper/ember gradient for accent text, a
+  restrained teal only inside the hero aurora. Light theme keeps the same structure in
+  cream/navy.
+- **Hero 3D type** (`#hero` -> `.type3d`): the headline is extruded with stacked DOM
+  layers in a `preserve-3d` stack (14 layers on desktop, 8 on tablet, none on phones),
+  tilted by the pointer with an eased rAF loop, and given a metallic sheen that only runs
+  on fine-pointer desktops. Phones get a nine-shadow extrusion and no parallax layers;
+  `prefers-reduced-motion` turns all of it off. The accessible `h1` text is the front
+  layer; every extrusion layer is `aria-hidden`.
+- **Intro curtain** (`#intro`, homepage only): 1.8 s first-visit wordmark reveal, skipped
+  on repeat visits (`sessionStorage["arvion-intro"]`), reduced motion, and `?shot=1`.
+  It is gated by a tiny inline script in `<head>` so it never flashes on reload.
+- **Signature parts**: the gold ticker band, the bento "Measured, not claimed" grid, the
+  split FAQ (sticky heading), the rotating 3D type dial above every CTA band, the
+  giant `ARVION.` footer wordmark that rises into place, and numbered section eyebrows
+  (`01 · …`) generated at runtime.
+- **Navigation**: two dropdown menus (Services, Resources) built from the same links as
+  before, a grouped mobile menu using `<details>`, and `data-section` helpers so
+  `sync-shared.mjs` can mark the right top-level item active on every page.
+
 ## Build
 
 The HTML files in this folder are the source. There is no page generator.
@@ -76,8 +107,8 @@ that owns it.
   no heading-level skips, visible focus on every control.
 - Contrast: every text pair passes WCAG AA in both themes.
 - No broken internal links, no `hello@` address, no em dashes.
-- Field performance on the live site (Chrome, cold cache): largest paint 0.70 to 1.12 s,
-  layout shift at most 0.0038, zero third-party requests.
+- Field performance on the live site (Chromium 159, fresh profile, 1440×900, 24 Dec 2026):
+  largest paint 0.25 to 0.58 s, layout shift at most 0.0067, zero third-party requests.
 
 ## Competitor measurements
 
@@ -102,6 +133,13 @@ unrelated casino site when this was measured.
   `site.webmanifest`, all generated from the gold mark on the night-sky background.
 
 ## Changelog
+
+- **v3 redesign** New design layer (`styles-v3.css`), rebuilt nav (Services / Resources
+  dropdowns), giant footer wordmark, intro curtain, ticker, bento metrics grid, split FAQ,
+  3D extruded hero headline with pointer tilt, 3D type dial in every CTA band, serif
+  accent words on every h1 and section h2. Fixed the homepage "Start here" card that had a
+  piled-up footer link list inside it, and corrected the People page advisor count to 7.
+  All 24 sitemap URLs, canonicals, JSON-LD, titles and descriptions unchanged.
 
 - **Round 9** Samjhana Gharti Magar is shown as an intern who joined the team. The platform
   list grew to twelve, including Firebase, Vercel, AWS, Docker and Kubernetes, Terraform,

@@ -30,9 +30,14 @@
 <link rel="icon" type="image/png" sizes="96x96" href="assets/img/icons/arvion-a-96.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="assets/img/icons/apple-touch-icon.png?v=2" />
 <link rel="manifest" href="site.webmanifest" />
-<link rel="preload" href="assets/img/lockup-white.png" as="image" />
-<link rel="stylesheet" href="styles.css" />
-</head>
+<link rel="preload" href="assets/fonts/Inter-400_700.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/Poppins-600.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/JetBrainsMono-500.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles-v3.css" />
+<script>try{if(!sessionStorage.getItem("arvion-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!/[?&]shot/.test(location.search))document.documentElement.classList.add("intro-on")}catch(e){}</script>
+  </head>
 <body>
 <div class="scroll-progress" aria-hidden="true"></div>
 <div class="cursor-dot" aria-hidden="true"></div>
@@ -42,15 +47,42 @@
 <header class="nav" id="top">
   <a class="brand" href="index.html" aria-label="Arvion Technologies home">
     <img class="brand-lockup lockup-dark" src="assets/img/lockup-gold.png" alt="Arvion Technologies" width="233" height="44" />
-    <img class="brand-lockup lockup-light" src="assets/img/lockup-navy.png" alt="Arvion Technologies" width="233" height="44" />
+    <img loading="lazy" class="brand-lockup lockup-light" src="assets/img/lockup-navy.png" alt="Arvion Technologies" width="233" height="44" />
   </a>
   <nav class="nav-links" aria-label="Primary">
-    <a href="services.html">Services</a>
-    <a href="work.html">Work</a>
-    <a href="about.html">About</a>
-    <a href="people.html">People</a>
-    <a href="process.html">Process</a>
-    <a href="contact.html">Contact</a>
+    <div class="nav-item" data-section="services">
+      <a class="nav-link" href="services.html" aria-haspopup="true" aria-expanded="false">Services <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="nav-menu" role="group" aria-label="Services">
+        <a href="services.html"><b>All services</b><span>Everything we design, build and run</span></a>
+        <a href="software-development-company-kathmandu.html"><b>Software development</b><span>Kathmandu · teams, delivery, cost</span></a>
+        <a href="web-development-kathmandu.html"><b>Web development</b><span>Fast, accessible product sites</span></a>
+        <a href="mobile-app-development-nepal.html"><b>Mobile apps</b><span>Flutter, native, eSewa and Khalti</span></a>
+        <a href="cloud-devops-nepal.html"><b>Cloud and DevOps</b><span>Deployments you can sleep on</span></a>
+        <a href="payment-integration-nepal.html"><b>Payments</b><span>eSewa, Khalti, banks, reconciliation</span></a>
+        <a href="ai-development-nepal.html"><b>AI features</b><span>In the product, not the pitch</span></a>
+        <a href="digital-marketing-kathmandu.html"><b>Digital marketing</b><span>Search, content, paid, measured</span></a>
+        <a href="software-outsourcing-nepal.html"><b>Outsourcing to Nepal</b><span>Dedicated teams, senior only</span></a>
+        <a class="nav-menu-all" href="services.html"><b>Compare all services</b><span>What you get →</span></a>
+      </div>
+    </div>
+    <a class="nav-link" href="work.html">Work</a>
+    <a class="nav-link" href="about.html">About</a>
+    <a class="nav-link" href="people.html">People</a>
+    <a class="nav-link" href="process.html">Process</a>
+    <div class="nav-item" data-section="resources">
+      <a class="nav-link" href="guides.html" aria-haspopup="true" aria-expanded="false">Resources <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="nav-menu" role="group" aria-label="Resources">
+        <a href="guides.html"><b>Guides for buyers</b><span>Honest answers before you sign</span></a>
+        <a href="how-to-choose-software-development-company-nepal.html"><b>How to choose a company</b><span>Questions to ask, red flags to spot</span></a>
+        <a href="software-development-cost-nepal.html"><b>What software costs</b><span>Ranges, drivers and what changes them</span></a>
+        <a href="esewa-vs-khalti-payment-gateway-nepal.html"><b>eSewa or Khalti</b><span>The fees, limits and trade-offs</span></a>
+        <a href="case-ghar-ko-sathi.html"><b>Case: Ghar Ko Sathi</b><span>Our own rental platform</span></a>
+        <a href="case-hamro-sajha-bazaar.html"><b>Case: Hamro Sajha Bazaar</b><span>Our own marketplace</span></a>
+        <a href="press-kit.html"><b>Press kit</b><span>Boilerplate, facts and marks</span></a>
+        <a href="why-us.html"><b>Why this site is different</b><span>The measurement, published</span></a>
+      </div>
+    </div>
+    <a class="nav-link" href="contact.html">Contact</a>
   </nav>
   <button class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false">
     <svg class="icon-sun" aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
@@ -61,7 +93,29 @@
     <span></span><span></span><span></span>
   </button>
   <div class="mobile-menu" id="mobile-menu" hidden>
-    <a href="services.html">Services</a>
+    <details>
+      <summary>Services</summary>
+      <a href="services.html">All services</a>
+      <a href="software-development-company-kathmandu.html">Software development</a>
+      <a href="web-development-kathmandu.html">Web development</a>
+      <a href="mobile-app-development-nepal.html">Mobile apps</a>
+      <a href="cloud-devops-nepal.html">Cloud and DevOps</a>
+      <a href="payment-integration-nepal.html">Payments</a>
+      <a href="ai-development-nepal.html">AI features</a>
+      <a href="digital-marketing-kathmandu.html">Digital marketing</a>
+      <a href="software-outsourcing-nepal.html">Outsourcing to Nepal</a>
+    </details>
+    <details>
+      <summary>Resources</summary>
+      <a href="guides.html">Guides for buyers</a>
+      <a href="how-to-choose-software-development-company-nepal.html">How to choose a company</a>
+      <a href="software-development-cost-nepal.html">What software costs</a>
+      <a href="esewa-vs-khalti-payment-gateway-nepal.html">eSewa or Khalti</a>
+      <a href="case-ghar-ko-sathi.html">Case: Ghar Ko Sathi</a>
+      <a href="case-hamro-sajha-bazaar.html">Case: Hamro Sajha Bazaar</a>
+      <a href="press-kit.html">Press kit</a>
+      <a href="why-us.html">Why this site is different</a>
+    </details>
     <a href="work.html">Work</a>
     <a href="about.html">About</a>
     <a href="people.html">People</a>
@@ -70,6 +124,14 @@
     <a class="mobile-cta" href="contact.html">Start a project</a>
   </div>
 </header>
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-inner">
+    <div class="intro-top"><b>Arvion Technologies</b><span>Product engineering studio</span></div>
+    <div class="intro-word"><span>Design. Build. Operate.</span></div>
+    <div class="intro-bar"><i></i></div>
+    <div class="intro-meta"><span>Kathmandu · Australia · London</span><span class="intro-count" id="intro-count">00</span></div>
+  </div>
+</div>
 <main id="main">
 
   <section class="hero" id="hero">
@@ -80,50 +142,110 @@
       <div class="hero-shade"></div>
     </div>
     <canvas class="hero-particles" aria-hidden="true"></canvas>
+    <div class="hero-orb" aria-hidden="true"></div>
+    <div class="hero-grain" aria-hidden="true"></div>
 
     <div class="hero-inner">
-      <div class="hero-copy">
+      <div class="hero-top">
         <p class="eyebrow reveal">Product engineering studio · Kathmandu · Australia</p>
-        <h1 class="reveal">Software your<br /><span class="gold">business runs on.</span></h1>
-        <p class="lede reveal">Arvion designs, builds and operates the platforms companies depend on: marketplaces, mobile apps, payments, cloud infrastructure and the AI inside them. Two of our own products run in Nepal, forty-two projects are open on GitHub, and the engineers who write your code are the ones who answer for it in production.</p>
-        <div class="hero-cta reveal">
-          <a class="btn gold" href="contact.html">Start a project</a>
-          <a class="btn ghost" href="work.html">See our work</a>
+        <div class="type3d reveal" data-type3d>
+          <div class="t3d-tilt">
+            <div class="t3d-stage">
+              <h1 class="t3d-front">Software your<br />business <em class="grad-serif">runs on.</em></h1>
+            </div>
+          </div>
         </div>
-        <p class="hero-note reveal">Free 30-minute discovery call · Written reply within one business day</p>
       </div>
-
-      <div class="hero-log reveal">
-        <div class="log-head">
-          <span class="log-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="log-title">client-marketplace / main</span>
-          <span class="log-badge">ALL CHECKS PASSING</span>
+      <div class="hero-row reveal">
+        <div class="hero-copy">
+          <p class="lede">Arvion designs, builds and operates the platforms companies depend on: marketplaces, mobile apps, payments, cloud infrastructure and the AI inside them. Two of our own products run in Nepal, forty-two projects are open on GitHub, and the engineers who write your code are the ones who answer for it in production.</p>
+          <div class="hero-cta">
+            <a class="btn gold lg" href="contact.html">Start a project <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn ghost lg" href="work.html">See our work</a>
+          </div>
+          <p class="hero-note">Free 30-minute discovery call · Written reply within one business day</p>
         </div>
-        <div class="log-body">
-          <div class="log-row"><span class="log-date">05 Nov</span><span class="log-msg">Payment reconciliation job retries with backoff</span><span class="log-tag">CI passed · 142 tests</span></div>
-          <div class="log-row"><span class="log-date">04 Nov</span><span class="log-msg">Partner app: offline job list, sync on reconnect</span><span class="log-tag">CI passed · 138 tests</span></div>
-          <div class="log-row"><span class="log-date">03 Nov</span><span class="log-msg">Decision: keep funds with the payment provider, never in the platform</span><span class="log-tag">Decision · ADR-014</span></div>
-          <div class="log-row"><span class="log-date">31 Oct</span><span class="log-msg">Staging deploy, Lighthouse mobile 94</span><span class="log-tag">CI passed · 131 tests</span></div>
-          <div class="log-row cursor"><span class="log-date">now</span><span class="log-msg">writing the next commit</span><span class="log-tag">in progress</span><span class="blink">▌</span></div>
+        <div class="hero-log" data-tilt>
+          <div class="log-head">
+            <span class="log-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="log-title">client-marketplace / main</span>
+            <span class="log-badge">ALL CHECKS PASSING</span>
+          </div>
+          <div class="log-body">
+            <div class="log-row"><span class="log-date">05 Nov</span><span class="log-msg">Payment reconciliation job retries with backoff</span><span class="log-tag">CI passed · 142 tests</span></div>
+            <div class="log-row"><span class="log-date">04 Nov</span><span class="log-msg">Partner app: offline job list, sync on reconnect</span><span class="log-tag">CI passed · 138 tests</span></div>
+            <div class="log-row"><span class="log-date">03 Nov</span><span class="log-msg">Decision: keep funds with the payment provider, never in the platform</span><span class="log-tag">Decision · ADR-014</span></div>
+            <div class="log-row"><span class="log-date">31 Oct</span><span class="log-msg">Staging deploy, Lighthouse mobile 94</span><span class="log-tag">CI passed · 131 tests</span></div>
+            <div class="log-row cursor"><span class="log-date">now</span><span class="log-msg">writing the next commit</span><span class="log-tag">in progress</span><span class="blink">▌</span></div>
+          </div>
+          <p class="log-caption">An illustrative example of the log every client can read.</p>
         </div>
-        <p class="log-caption">An illustrative example of the log every client can read.</p>
       </div>
     </div>
-
-      <div class="hero-stats-wrap reveal">
-        <div class="hero-stats" role="list">
-          <div role="listitem" class="stat"><span class="num" data-count="42">0</span><span class="lbl">open-source projects on GitHub, MIT licensed</span></div>
-          <div role="listitem" class="stat"><span class="num" data-count="2">0</span><span class="lbl">products we own and build</span></div>
-          <div role="listitem" class="stat"><span class="num" data-count="2">0</span><span class="lbl">countries: Nepal and Australia</span></div>
-          <div role="listitem" class="stat"><span class="num" data-count="1">0</span><span class="lbl">team from design to deployment, no hand-offs</span></div>
-        </div>
-      </div>
+    <a class="scroll-cue" href="#measured" aria-label="Scroll to the numbers"><span></span></a>
   </section>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="ticker-track">
+      <span><b>42</b> open-source projects, MIT licensed</span>
+      <span><b>2</b> products we own and operate</span>
+      <span><b>0</b> third-party requests on this site</span>
+      <span><b>9</b> named people, <b>7</b> advisors</span>
+      <span>Kathmandu · Australia · London · Finland · USA</span>
+      <span><b>3</b> buyer guides, written before you sign</span>
+    </div>
+  </div>
+
+  <section class="section" id="measured">
+    <div class="section-head reveal">
+      <p class="eyebrow">Measured, not claimed</p>
+      <h2>The numbers we can <em class="grad-serif">stand behind.</em></h2>
+      <p class="sub">No rounded-up client lists, no invented project counts. These are facts you can check before the first call: the public repository, the live products, the people who answer, and the network tab of this page.</p>
+    </div>
+    <div class="bento reveal grid-stagger">
+      <article class="bcard span-5 tall">
+        <div class="b-k"><span>Open source</span><i>MIT</i></div>
+        <div class="b-num">42<small>projects</small></div>
+        <div class="b-bars" aria-hidden="true"><i style="height:18%"></i><i style="height:26%"></i><i style="height:22%"></i><i style="height:38%"></i><i style="height:33%"></i><i style="height:48%"></i><i style="height:42%"></i><i style="height:56%"></i><i style="height:50%"></i><i style="height:66%"></i><i style="height:61%"></i><i style="height:74%"></i><i style="height:69%"></i><i style="height:84%"></i><i style="height:78%"></i><i style="height:92%"></i></div>
+        <p class="b-txt">Projects on GitHub, each with tests in CI and a README that states its limits. <b>Read them before you hire us.</b></p>
+      </article>
+      <article class="bcard span-4 tall">
+        <div class="b-k"><span>Third-party requests</span><i>Network tab</i></div>
+        <div class="b-num">0<small>trackers</small></div>
+        <div class="b-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="b-txt">No analytics, no tag manager, no cookie banner. Self-hosted fonts, one stylesheet, one script.</p>
+      </article>
+      <article class="bcard span-3 tall">
+        <div class="b-k"><span>Products of our own</span><i>Nepal</i></div>
+        <div class="b-num">2<small>live builds</small></div>
+        <div class="b-ring" aria-hidden="true"><span>SHIPPING</span></div>
+        <p class="b-txt">Ghar Ko Sathi and Hamro Sajha Bazaar. <b>One launching, one pre-launch.</b></p>
+      </article>
+      <article class="bcard span-4">
+        <div class="b-k"><span>People</span><i>Team + board</i></div>
+        <div class="b-num">9<small>named people</small></div>
+        <div class="b-avatars" aria-hidden="true"><span>RS</span><span>AS</span><span>MJ</span><span>NR</span><span>AH</span><span>PH</span><span>AL</span></div>
+        <p class="b-txt">Engineers and regional leads in five places, plus a seven-person advisory board.</p>
+      </article>
+      <article class="bcard span-4">
+        <div class="b-k"><span>Hand-offs</span><i>One team</i></div>
+        <div class="b-num">1<small>team</small></div>
+        <div class="b-stack" aria-hidden="true"><span>Design</span><span>Build</span><span>Deploy</span><span>Support</span></div>
+        <p class="b-txt">The people who write your code are the ones who answer for it in production.</p>
+      </article>
+      <article class="bcard span-4">
+        <div class="b-k"><span>Where we work</span><i>Five places</i></div>
+        <div class="b-num">5<small>locations</small></div>
+        <div class="b-stack" aria-hidden="true"><span>Kathmandu</span><span>Australia</span><span>London</span><span>Finland</span><span>USA</span></div>
+        <p class="b-txt">Regional leads, one delivery team, overlapping hours with the UK, Europe and the US.</p>
+      </article>
+    </div>
+  </section>
+
 
   <section class="section" id="services">
     <div class="section-head reveal">
       <p class="eyebrow">What we build</p>
-      <h2>Everything a product needs,<br />from first sketch to 2am pager.</h2>
+      <h2>Everything a product needs,<br />from first sketch to <em class="grad-serif">2am pager.</em></h2>
       <p class="sub">A software company in Kathmandu, Nepal and Australia. One senior team covers design, engineering, cloud and quality, so nothing is lost between hand-offs and one group is accountable for the result.</p>
     </div>
     <div class="service-grid">
@@ -146,7 +268,7 @@
   <section class="section tight">
     <div class="section-head reveal">
       <p class="eyebrow">Growth after launch</p>
-      <h2>A launch is the start of the marketing, not the end.</h2>
+      <h2>A launch is the start of the marketing, not <em class="grad-serif">the end.</em></h2>
       <p class="sub">We build the product, then run the digital marketing that puts it in front of the people who need it: search, content and paid, measured in enquiries.</p>
     </div>
     <div class="highlight-row">
@@ -171,31 +293,43 @@
   <section class="section tight">
     <div class="section-head reveal">
       <p class="eyebrow">Start here</p>
-      <h2>Three pages that answer the big questions.</h2>
+      <h2>Three pages that answer the <em class="grad-serif">big questions.</em></h2>
     </div>
     <div class="plat-grid reveal">
       <span><b><a href="software-development-company-kathmandu.html">Software development in Kathmandu</a></b>What we build, how a project runs, what it costs and who is accountable.</span>
       <span><b><a href="mobile-app-development-nepal.html">Mobile app development in Nepal</a></b>Flutter and native apps, eSewa and Khalti payments, store submission, handover.</span>
-      <span><b><a href="digital-marketing-kathmandu.html">Digital marketing in Kathmandu</a><a href="cloud-devops-nepal.html">Cloud and DevOps in Nepal</a><a href="payment-integration-nepal.html">Payment integration in Nepal</a><a href="ai-development-nepal.html">AI development in Nepal</a><a href="software-outsourcing-nepal.html">Software outsourcing to Nepal</a><a href="web-development-kathmandu.html">Web development in Kathmandu</a><a href="press-kit.html">Press kit</a><a href="how-to-choose-software-development-company-nepal.html">How to choose a software company</a><a href="software-development-cost-nepal.html">What software development costs</a><a href="esewa-vs-khalti-payment-gateway-nepal.html">eSewa or Khalti: payments compared</a><a href="guides.html">Guides for buyers</a></b>Technical SEO, content, Google Ads and Meta, measured in enquiries.</span>
+      <span><b><a href="digital-marketing-kathmandu.html">Digital marketing in Kathmandu</a></b>Technical SEO, content, Google Ads and Meta, measured in enquiries.</span>
+    </div>
+    <div class="chips-links reveal">
+      <a href="cloud-devops-nepal.html">Cloud and DevOps</a>
+      <a href="payment-integration-nepal.html">Payment integration</a>
+      <a href="ai-development-nepal.html">AI development</a>
+      <a href="software-outsourcing-nepal.html">Software outsourcing</a>
+      <a href="web-development-kathmandu.html">Web development</a>
+      <a href="press-kit.html">Press kit</a>
+      <a href="how-to-choose-software-development-company-nepal.html">Choosing a software company</a>
+      <a href="software-development-cost-nepal.html">What software costs</a>
+      <a href="esewa-vs-khalti-payment-gateway-nepal.html">eSewa or Khalti</a>
+      <a href="guides.html">All guides</a>
     </div>
   </section>
 
   <section class="section tight">
     <div class="highlight-row">
-      <a class="highlight-card reveal" data-tilt href="people.html">
+      <a class="highlight-card reveal" data-tilt data-n="01" href="people.html">
         <span class="hl-k">People</span>
         <b>Nine named people</b>
         <span>Engineering in Kathmandu, regional leads in Australia, the UK, the Nordics and North America, and an advisor on the page.</span>
       </a>
-      <a class="highlight-card reveal" data-tilt href="work.html">
+      <a class="highlight-card reveal" data-tilt data-n="02" href="work.html">
         <span class="hl-k">Proof</span>
         <b>42 projects in the open catalogue</b>
         <span>Each with tests in CI and a README that states its limits, plus two products of our own with working screens.</span>
       </a>
-      <a class="highlight-card reveal" data-tilt href="why-us.html">
+      <a class="highlight-card reveal" data-tilt data-n="03" href="why-us.html">
         <span class="hl-k">Measured</span>
         <b>Zero third-party requests</b>
-        <span>One script, no analytics, no cookie banner, 1.0 s largest paint. The measurement method is published on the page.</span>
+        <span>One script, no analytics, no cookie banner, 0.6 s largest paint. The measurement method is published on the page.</span>
       </a>
     </div>
   </section>
@@ -203,7 +337,7 @@
   <section class="section work" id="work">
     <div class="section-head reveal">
       <p class="eyebrow">Products we run</p>
-      <h2>We build our own products,<br />so we know what it takes to run yours.</h2>
+      <h2>We build our own products,<br />so we know what it takes to <em class="grad-serif">run yours.</em></h2>
       <p class="sub">Ghar Ko Sathi and Hamro Sajha Bazaar are built and owned by Arvion. The same people, practices and pipelines go into client work.</p>
     </div>
 
@@ -263,7 +397,7 @@
   <section class="section mover" id="demo">
     <div class="section-head reveal">
       <p class="eyebrow">See it move</p>
-      <h2>Watch a project take shape.</h2>
+      <h2>Watch a project <em class="grad-serif">take shape.</em></h2>
       <p class="sub">Four screens from real builds. Click a step, or let it play. This is what you see in the weekly demo.</p>
     </div>
     <div class="mover-grid">
@@ -289,7 +423,7 @@
     <div class="vb-overlay"></div>
     <div class="vb-inner reveal">
       <p class="eyebrow">Every week</p>
-      <h2>Working software, not status updates.</h2>
+      <h2>Working software, not <em class="grad-serif">status updates.</em></h2>
       <p>A demo you can click, a build log you can read, and tests that run before anything ships.</p>
       <a class="btn gold" href="process.html">See how a project runs</a>
     </div>
@@ -299,7 +433,7 @@
 <section class="section tight">
   <div class="section-head reveal">
     <p class="eyebrow">The studio</p>
-    <h2>Where the work happens.</h2>
+    <h2>Where the <em class="grad-serif">work happens.</em></h2>
     <p class="sub">Engineering in Kathmandu, a registered entity in Australia, and a Friday demo that has to work on a real phone.</p>
   </div>
   <div class="photo-grid ">
@@ -310,7 +444,7 @@
   <section class="section samples">
     <div class="section-head reveal">
       <p class="eyebrow">Engineering samples</p>
-      <h2>Read the code. Run the tests.</h2>
+      <h2>Read the code. Run <em class="grad-serif">the tests.</em></h2>
       <div class="section-head-cta reveal"><a class="btn ghost" href="https://arvion-technology.github.io/labs/" target="_blank" rel="noopener">All 42 projects →</a></div>
     </div>
     <div class="sample-grid">
@@ -335,7 +469,7 @@
   <section class="section about">
     <div class="section-head reveal">
       <p class="eyebrow">How we are different</p>
-      <h2>Proof you can check before you sign.</h2>
+      <h2>Proof you can check before <em class="grad-serif">you sign.</em></h2>
       <p class="sub">Most agencies ask you to trust a logo wall. We would rather you read our code. Forty-two of our projects are public on GitHub under the MIT licence, each with its tests, its README and its build log.</p>
     </div>
     <div class="diff-grid">
@@ -350,7 +484,7 @@
   <section class="section tight">
     <div class="section-head reveal">
       <p class="eyebrow">What you get</p>
-      <h2>Four things in every engagement.</h2>
+      <h2>Four things in <em class="grad-serif">every engagement.</em></h2>
       <p class="sub">Not promises. Deliverables you can open, read and keep.</p>
     </div>
     <div class="deliver-grid">
@@ -365,7 +499,7 @@
 <section class="section faq" id="faq">
   <div class="section-head reveal">
     <p class="eyebrow">Questions</p>
-    <h2>What clients ask first.</h2>
+    <h2>What clients <em class="grad-serif">ask first.</em></h2>
     <p class="sub">Something else? Email <a href="mailto:info@arviontech.net">info@arviontech.net</a> and a senior engineer will answer.</p>
   </div>
   <div class="faq-list">
@@ -402,7 +536,7 @@
   <div class="cta-glow" aria-hidden="true"></div>
   <div class="cta-inner reveal">
     <p class="eyebrow">Start something</p>
-    <h2>Tell us what you are building.</h2>
+    <h2>Tell us what you <em class="grad-serif">are building.</em></h2>
     <p class="sub">A 30-minute call with a senior engineer, not a salesperson. You will leave with a clearer scope, an honest view of risk and a realistic next step, whether or not you work with us.</p>
     <div class="cta-actions">
       <a class="btn gold lg" href="contact.html">Book a discovery call</a>
@@ -417,30 +551,26 @@
   <div class="footer-top">
     <div class="footer-brand">
       <img class="logo-dark" src="assets/img/arvion-logo-gold.png" alt="Arvion Technologies" width="139" height="92" />
-      <img class="logo-light" src="assets/img/arvion-logo.png" alt="Arvion Technologies" width="139" height="92" />
+      <img loading="lazy" class="logo-light" src="assets/img/arvion-logo.png" alt="Arvion Technologies" width="139" height="92" />
       <p>A product engineering studio building and operating software for founders and growing businesses in Nepal, Australia and beyond.</p>
       <div class="footer-contact">
         <a href="mailto:info@arviontech.net">info@arviontech.net</a>
-        <span class="footer-reg">Reg. No. 390704/82/83</span>
+        <span class="footer-reg">Reg. No. 390704/82/83 · PAN 623600191</span>
       </div>
     </div>
     <div class="footer-cols">
       <div class="fcol"><p class="fcol-title">Services</p>
-        <a href="services.html">Web platforms</a><a href="services.html">Mobile apps</a><a href="services.html">APIs and backend</a><a href="services.html">Cloud and DevOps</a><a href="services.html">Payments and integrations</a><a href="services.html">AI features</a><a href="software-development-company-kathmandu.html">Software development in Kathmandu</a><a href="mobile-app-development-nepal.html">Mobile app development in Nepal</a><a href="digital-marketing-kathmandu.html">Digital marketing in Kathmandu</a><a href="cloud-devops-nepal.html">Cloud and DevOps in Nepal</a><a href="payment-integration-nepal.html">Payment integration in Nepal</a><a href="ai-development-nepal.html">AI development in Nepal</a><a href="software-outsourcing-nepal.html">Software outsourcing to Nepal</a><a href="web-development-kathmandu.html">Web development in Kathmandu</a><a href="press-kit.html">Press kit</a><a href="how-to-choose-software-development-company-nepal.html">How to choose a software company</a><a href="software-development-cost-nepal.html">What software development costs</a><a href="esewa-vs-khalti-payment-gateway-nepal.html">eSewa or Khalti: payments compared</a><a href="guides.html">Guides for buyers</a>
+        <a href="services.html">All services</a><a href="software-development-company-kathmandu.html">Software development in Kathmandu</a><a href="web-development-kathmandu.html">Web development in Kathmandu</a><a href="mobile-app-development-nepal.html">Mobile app development in Nepal</a><a href="cloud-devops-nepal.html">Cloud and DevOps in Nepal</a><a href="payment-integration-nepal.html">Payment integration in Nepal</a><a href="ai-development-nepal.html">AI development in Nepal</a><a href="digital-marketing-kathmandu.html">Digital marketing in Kathmandu</a><a href="software-outsourcing-nepal.html">Software outsourcing to Nepal</a>
       </div>
       <div class="fcol"><p class="fcol-title">Company</p>
         <a href="work.html">Our work</a><a href="about.html">About</a><a href="people.html">People</a><a href="process.html">How we work</a><a href="careers.html">Careers</a><a href="case-ghar-ko-sathi.html">Case: Ghar Ko Sathi</a><a href="case-hamro-sajha-bazaar.html">Case: Hamro Sajha Bazaar</a><a href="contact.html">Contact</a>
       </div>
-      <div class="fcol"><p class="fcol-title">Elsewhere</p>
-        <a href="https://github.com/arvion-technology" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://arvion-technology.github.io/labs/" target="_blank" rel="noopener">Labs and 42 projects</a>
-        <a href="https://arviontech.net" target="_blank" rel="noopener">arviontech.net</a>
-        <a href="why-us.html">Why this site is different</a>
-        <a href="assets/arvion-website-advantage.pdf">Comparison PDF</a>
-        <a href="assets/arvion-competitor-comparison.pdf">Measured against the field (PDF)</a>
+      <div class="fcol"><p class="fcol-title">Resources</p>
+        <a href="guides.html">Guides for buyers</a><a href="how-to-choose-software-development-company-nepal.html">How to choose a software company</a><a href="software-development-cost-nepal.html">What software development costs</a><a href="esewa-vs-khalti-payment-gateway-nepal.html">eSewa or Khalti: payments compared</a><a href="press-kit.html">Press kit</a><a href="why-us.html">Why this site is different</a><a href="https://github.com/arvion-technology" target="_blank" rel="noopener">GitHub</a><a href="https://arvion-technology.github.io/labs/" target="_blank" rel="noopener">Labs and 42 projects</a><a href="assets/arvion-website-advantage.pdf">Comparison PDF</a><a href="assets/arvion-competitor-comparison.pdf">Measured against the field (PDF)</a>
       </div>
     </div>
   </div>
+  <div class="footer-mark" aria-hidden="true"><span>ARVION<i>.</i></span></div>
   <div class="footer-bottom">
     <span>© 2026 Arvion Technologies Pvt. Ltd. · Reg. No. 390704/82/83 · PAN 623600191 · Registered Australian entity</span>
     <span class="footer-loc">Kathmandu · Australia · London · Finland · USA · Footage from Pexels</span>
