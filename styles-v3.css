@@ -201,7 +201,7 @@ h3 { font-weight: 600; letter-spacing: -0.015em; }
 .nav-menu .nav-menu-all { grid-column: 1 / -1; margin-top: 4px; background: rgba(245, 194, 107, 0.07); display: flex; align-items: center; justify-content: space-between; }
 .nav-menu .nav-menu-all span { color: var(--gold); letter-spacing: 0.06em; text-transform: uppercase; font-size: 10.5px; }
 @media (max-width: 1080px) { .nav-links { gap: 0; } .nav-links > a, .nav-item > a { padding: 8px 9px; font-size: 13px; } }
-@media (max-width: 1179px) { .nav-links { display: none; } .nav .theme-toggle { margin-left: auto; } .nav { gap: 10px; } }
+@media (max-width: 1239px) { .nav-links { display: none; } .nav .theme-toggle { margin-left: auto; } .nav { gap: 10px; } }
 @media (max-width: 560px) { .nav .nav-cta { display: none; } }
 @media (max-width: 400px) { .brand-lockup { height: 32px; } }
 
@@ -1332,7 +1332,7 @@ main section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
 }
 [data-theme="light"] .nav-search { background: rgba(20, 17, 12, 0.05); }
 [data-theme="light"] .nav-search-kbd { color: var(--muted); border-left-color: var(--line); }
-@media (max-width: 1279px) { .nav-search-kbd { display: none; } }
+@media (max-width: 1359px) { .nav-search-kbd { display: none; } }
 @media (max-width: 900px) {
   .nav-search { width: 38px; padding: 0; justify-content: center; margin-left: 0; }
 }
@@ -1457,3 +1457,49 @@ html.search-open { overflow: hidden; }
 
 /* stable deep-link targets for search results */
 details.faq-item[id], article.person[id] { scroll-margin-top: calc(var(--nav-h) + 24px); }
+
+/* --------------------------------------------------------------------------
+   v8: optional ambient sound — header speaker, footer toggle, equalizer bars
+   -------------------------------------------------------------------------- */
+.nav-sound {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px; flex: none; margin-left: -8px;
+  border-radius: 50%; border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.04); color: var(--text); cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+.nav-sound[hidden] { display: none; }
+.nav-sound:hover { border-color: var(--gold); color: var(--gold); }
+.nav-sound .snd-wave { opacity: 0.32; transition: opacity 0.25s ease; }
+.nav-sound.is-on { color: var(--gold); border-color: rgba(245, 194, 107, 0.55); background: rgba(245, 194, 107, 0.08); }
+.nav-sound.is-on .snd-wave { opacity: 1; }
+[data-theme="light"] .nav-sound { background: rgba(20, 17, 12, 0.05); }
+@media (max-width: 900px) { .nav-sound { margin-left: 0; } }
+@media (max-width: 639px) { .nav-sound { display: none; } }
+
+.sound-toggle {
+  display: inline-flex; align-items: center; gap: 9px; padding: 5px 11px 5px 9px;
+  border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted-2);
+  font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase;
+  cursor: pointer; transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+.sound-toggle[hidden] { display: none; }
+.sound-toggle:hover { border-color: rgba(245, 194, 107, 0.5); color: var(--gold-3); }
+.sound-toggle .sound-label { color: var(--muted); transition: color 0.2s ease; }
+.sound-toggle .sound-state { color: var(--muted-2); }
+.sound-toggle.is-on { border-color: rgba(245, 194, 107, 0.45); background: rgba(245, 194, 107, 0.06); }
+.sound-toggle.is-on .sound-label { color: var(--gold-3); }
+.sound-toggle.is-on .sound-state { color: var(--gold); }
+.sound-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+.sound-bars i { display: block; width: 2px; height: 4px; border-radius: 2px; background: currentColor; opacity: 0.7; }
+.sound-toggle.is-on .sound-bars i { opacity: 1; animation: soundBar 1.15s ease-in-out infinite; }
+.sound-toggle.is-on .sound-bars i:nth-child(1) { animation-delay: -0.95s; }
+.sound-toggle.is-on .sound-bars i:nth-child(2) { animation-delay: -0.55s; }
+.sound-toggle.is-on .sound-bars i:nth-child(3) { animation-delay: -0.25s; }
+.sound-toggle.is-on .sound-bars i:nth-child(4) { animation-delay: -0.75s; }
+@keyframes soundBar { 0%, 100% { height: 4px; } 50% { height: 12px; } }
+[data-theme="light"] .sound-toggle { border-color: var(--line-strong); }
+@media (prefers-reduced-motion: reduce) {
+  .sound-toggle.is-on .sound-bars i { animation: none; height: 8px; }
+}
+@media print { .sound-toggle, .nav-sound { display: none !important; } }

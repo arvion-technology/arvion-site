@@ -119,6 +119,8 @@ that owns it.
 - `?shot=1` renders the final animation state (no reveal transitions, counters completed).
 - `?flat=1` lets the hero size to content, for tall full-page screenshots.
 - `?menu=1` opens the mobile menu, `?ringstatic=1` freezes the 3D ring.
+- Ambient sound is off by default; toggle it in the header (≥640 px) or footer. `?sounddebug=1`
+  exposes the WebAudio graph builder for offline rendering tests.
 
 ## Verified each release
 
@@ -155,6 +157,12 @@ unrelated casino site when this was measured.
   `site.webmanifest`, all generated from the gold mark on the night-sky background.
 
 ## Changelog
+
+- **Ambient sound** an optional, off-by-default WebAudio bed (Dsus2 pad, generated reverb
+  and air — no audio files) with a header speaker and a footer equalizer toggle; remembered in
+  `localStorage["arvion-sound"]` and started on the first gesture of the next page. Moving
+  `app.js` after the footer on 14 pages fixed the footer wordmark animation there too. Nav
+  breakpoints widened (full links ≥1240 px, Ctrl K hint ≥1360 px, header sound ≥640 px).
 
 - **Search** a dependency-free ⌘K / Ctrl K palette on every page, built from
   `search-index.json` (25 pages, 9 services, 84 answers, 42 projects, 18 people) with

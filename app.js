@@ -486,7 +486,7 @@
       if (e.key === "Escape" && !mobileMenu.hidden) { close(); toggle.focus(); }
     });
     if (new URLSearchParams(location.search).has("menu")) { mobileMenu.hidden = false; toggle.setAttribute("aria-expanded", "true"); }
-    window.addEventListener("resize", () => { if (window.innerWidth > 1179) close(); }, { passive: true });
+    window.addEventListener("resize", () => { if (window.innerWidth > 1239) close(); }, { passive: true });
   }
 
   /* ---------- v3: intro curtain (first visit, home only) ---------- */
@@ -1148,6 +1148,206 @@
       }
       if (e.key === "Escape" && isOpen) { e.preventDefault(); closeSearch(); }
     });
+  }
+
+  /* ---------- v8: optional ambient sound (WebAudio, no audio files) ---------- */
+  const soundButtons = Array.from(document.querySelectorAll("[data-sound-toggle]"));
+  if (soundButtons.length && (window.AudioContext || window.webkitAudioContext)) {
+    const SOUND_TARGET = 0.2;
+    const SOUND_KEY = "arvion-sound";
+    let audio = null;
+    let playing = false;
+    let pending = false;
+
+    // Build the ambient graph on any BaseAudioContext (live, or offline for tests).
+    const buildAmbient = (ctx) => {
+      const master = ctx.createGain();
+      master.gain.value = 0;
+      const breathe = ctx.createGain();
+      breathe.gain.value = 0.86;
+      master.connect(breathe);
+      breathe.connect(ctx.destination);
+
+      // Generated impulse response: a soft, dark room.
+      const conv = ctx.createConvolver();
+      const len = Math.max(1, Math.floor(ctx.sampleRate * 3.4));
+      const imp = ctx.createBuffer(2, len, ctx.sampleRate);
+      for (let c = 0; c < 2; c++) {
+        const d = imp.getChannelData(c);
+        for (let i = 0; i < len; i++) {
+          d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6) * (1 - Math.exp(-i / 260));
+        }
+      }
+      conv.buffer = imp;
+      const wet = ctx.createGain();
+      wet.gain.value = 0.55;
+      conv.connect(wet);
+      wet.connect(master);
+      const dry = ctx.createGain();
+      dry.gain.value = 0.65;
+      dry.connect(master);
+
+      const lfo = (rate, depth, param, base) => {
+        const osc = ctx.createOscillator();
+        osc.frequency.value = rate;
+        const g = ctx.createGain();
+        g.gain.value = depth;
+        osc.connect(g);
+        g.connect(param);
+        param.value = base;
+        osc.start();
+      };
+
+      // Dsus2 bed: D2, A2, D3, E3, A3, D4 — open, warm, unresolved.
+      const voices = [
+        [73.42, 0.17, -0.28, "sine"],
+        [110.0, 0.12, 0.3, "triangle"],
+        [146.83, 0.085, -0.12, "triangle"],
+        [164.81, 0.055, 0.2, "sine"],
+        [220.0, 0.045, -0.34, "sine"],
+        [293.66, 0.02, 0.36, "sine"],
+      ];
+      voices.forEach(([f, g, pan, type], idx) => {
+        const filt = ctx.createBiquadFilter();
+        filt.type = "lowpass";
+        filt.frequency.value = 380 + idx * 95;
+        filt.Q.value = 0.55;
+        const gain = ctx.createGain();
+        gain.gain.value = g;
+        filt.connect(gain);
+        if (ctx.createStereoPanner) {
+          const panner = ctx.createStereoPanner();
+          panner.pan.value = pan;
+          gain.connect(panner);
+          panner.connect(dry);
+          panner.connect(conv);
+        } else {
+          gain.connect(dry);
+          gain.connect(conv);
+        }
+        const a = ctx.createOscillator();
+        a.type = type;
+        a.frequency.value = f;
+        a.detune.value = -(4 + idx);
+        const b = ctx.createOscillator();
+        b.type = "sine";
+        b.frequency.value = f;
+        b.detune.value = 5 + idx * 2;
+        a.connect(filt);
+        b.connect(filt);
+        a.start();
+        b.start();
+        lfo(0.028 + idx * 0.009, 0.32, gain.gain, g);
+        lfo(0.041 + idx * 0.006, 55 + idx * 16, filt.frequency, filt.frequency.value);
+      });
+
+      // Air: quiet brown noise through a low pass, so the pad has texture.
+      const nlen = Math.max(1, Math.floor(ctx.sampleRate * 3));
+      const nbuf = ctx.createBuffer(1, nlen, ctx.sampleRate);
+      const nd = nbuf.getChannelData(0);
+      let brown = 0;
+      for (let i = 0; i < nlen; i++) {
+        const w = Math.random() * 2 - 1;
+        brown = (brown + 0.02 * w) / 1.02;
+        nd[i] = Math.max(-1, Math.min(1, brown * 3.4));
+      }
+      const noise = ctx.createBufferSource();
+      noise.buffer = nbuf;
+      noise.loop = true;
+      const nf = ctx.createBiquadFilter();
+      nf.type = "lowpass";
+      nf.frequency.value = 620;
+      nf.Q.value = 0.5;
+      const ng = ctx.createGain();
+      ng.gain.value = 0.05;
+      noise.connect(nf);
+      nf.connect(ng);
+      ng.connect(dry);
+      ng.connect(conv);
+      noise.start();
+
+      // Slow breathing on the whole bed.
+      lfo(0.05, 0.11, breathe.gain, 0.86);
+
+      return { ctx, master, breathe };
+    };
+
+    const setUi = (on) => {
+      soundButtons.forEach((btn) => {
+        btn.classList.toggle("is-on", on);
+        btn.setAttribute("aria-pressed", String(on));
+        btn.setAttribute("aria-label", "Ambient sound: " + (on ? "on" : "off"));
+        btn.setAttribute("title", on ? "Turn ambient sound off" : "Turn ambient sound on");
+        const state = btn.querySelector(".sound-state");
+        if (state) state.textContent = on ? "on" : "off";
+      });
+    };
+
+    const startAmbient = () => {
+      pending = false;
+      if (!audio) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        audio = buildAmbient(new AC());
+      }
+      const ctx = audio.ctx;
+      if (ctx.state === "suspended") ctx.resume().catch(() => {});
+      const now = ctx.currentTime;
+      const g = audio.master.gain;
+      if (g.cancelAndHoldAtTime) g.cancelAndHoldAtTime(now);
+      else { g.cancelScheduledValues(now); g.setValueAtTime(Math.max(0.0001, g.value), now); }
+      g.linearRampToValueAtTime(SOUND_TARGET, now + 1.4);
+      playing = true;
+      setUi(true);
+      try { localStorage.setItem(SOUND_KEY, "on"); } catch (e) { /* private mode */ }
+    };
+
+    const stopAmbient = () => {
+      pending = false;
+      playing = false;
+      setUi(false);
+      try { localStorage.setItem(SOUND_KEY, "off"); } catch (e) { /* private mode */ }
+      if (!audio) return;
+      const ctx = audio.ctx;
+      const now = ctx.currentTime;
+      const g = audio.master.gain;
+      if (g.cancelAndHoldAtTime) g.cancelAndHoldAtTime(now);
+      else { g.cancelScheduledValues(now); g.setValueAtTime(Math.max(0.0001, g.value), now); }
+      g.linearRampToValueAtTime(0, now + 0.7);
+      window.setTimeout(() => {
+        if (!playing && audio && audio.ctx.state === "running") audio.ctx.suspend().catch(() => {});
+      }, 900);
+    };
+
+    soundButtons.forEach((btn) => {
+      btn.hidden = false;
+      btn.addEventListener("click", () => { if (playing || pending) stopAmbient(); else startAmbient(); });
+    });
+    setUi(false);
+
+    let savedSound = null;
+    try { savedSound = localStorage.getItem(SOUND_KEY); } catch (e) { /* private mode */ }
+    if (savedSound === "on") {
+      // Browsers only allow audio after a gesture: show the preference and fade in on the first one.
+      setUi(true);
+      pending = true;
+      const wake = () => { if (pending) startAmbient(); };
+      window.addEventListener("pointerdown", wake, { once: true, passive: true });
+      window.addEventListener("keydown", wake, { once: true });
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (!audio) return;
+      if (document.hidden) audio.ctx.suspend().catch(() => {});
+      else if (playing) audio.ctx.resume().catch(() => {});
+    });
+
+    // Test hook: ?sounddebug=1 exposes the graph builder so it can be rendered offline.
+    if (/[?&]sounddebug/.test(location.search)) {
+      window.__ambient = {
+        build: (ctx) => buildAmbient(ctx),
+        state: () => ({ playing, pending, ctx: audio && audio.ctx, master: audio && audio.master }),
+      };
+    }
   }
 
   window.addEventListener("scroll", () => { setProgress(); setNav(); }, { passive: true });
