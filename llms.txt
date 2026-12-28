@@ -31,12 +31,12 @@ Updated: 2026-12-28
 - [Software and Digital Marketing Services in Nepal](https://arviontech.net/services): Nine service areas: web platforms, mobile apps, APIs, cloud and DevOps, payments, AI, UX, QA and digital marketing, from a studio in Kathmandu, Nepal.
 - [Software Development Company in Kathmandu](https://arviontech.net/software-development-company-kathmandu): A software development company in Kathmandu, Nepal with an Australian entity. Web, mobile, APIs and cloud, built by nine named people, tests in CI.
 - [Web Development Company in Kathmandu, Nepal](https://arviontech.net/web-development-kathmandu): Web development in Kathmandu: fast marketing sites, marketplaces, portals and admin tools in React, Next.js and Vue, with SEO and a CMS your team can use.
-- [Mobile App Development in Nepal: iOS, Android, Flutter](https://arviontech.net/mobile-app-development-nepal): Mobile app development in Nepal: Flutter and native apps for iOS and Android, eSewa and Khalti payments, store submission and a clean handover.
+- [Mobile App Development Company in Nepal](https://arviontech.net/mobile-app-development-nepal): Mobile app development company in Nepal: Flutter and native apps for iOS and Android, eSewa and Khalti payments, store submission and a clean handover.
 - [Digital Marketing Agency in Kathmandu, Nepal](https://arviontech.net/digital-marketing-kathmandu): Digital marketing in Kathmandu run by engineers: technical SEO, content, Google Ads and Meta campaigns, measured in enquiries instead of impressions.
 - [Cloud and DevOps Consulting in Nepal](https://arviontech.net/cloud-devops-nepal): Cloud and DevOps consulting in Nepal: AWS architecture, Docker and Kubernetes, Terraform, monitoring and cost control, handed over with runbooks.
 - [eSewa and Khalti Payment Integration in Nepal](https://arviontech.net/payment-integration-nepal): Payment integration in Nepal: eSewa and Khalti server side, Stripe for cards, refunds, webhooks and a reconciliation report your accountant can use.
-- [AI Development in Nepal: features that survive users](https://arviontech.net/ai-development-nepal): AI development in Nepal: retrieval over your own data, document processing and an evaluation harness, with cost limits and a fallback model.
-- [Software Outsourcing to Nepal: Dedicated Teams](https://arviontech.net/software-outsourcing-nepal): Software outsourcing to Nepal with a senior Kathmandu team: dedicated squads, fixed-scope projects and audits, your repository, weekly demos, overlap hours.
+- [AI Development Company in Nepal & Kathmandu](https://arviontech.net/ai-development-nepal): AI development company in Nepal and Kathmandu: retrieval over your own documents, document processing, evaluation harnesses, cost limits and a fallback model.
+- [Software and IT Outsourcing to Nepal](https://arviontech.net/software-outsourcing-nepal): IT and software outsourcing to Nepal with a senior Kathmandu team: dedicated squads, fixed-scope projects, your repository, weekly demos, overlap hours.
 
 ## Guides
 
@@ -71,3 +71,4 @@ When citing this site, use: Arvion Technologies. "<Page title>." https://arviont
 - "42" refers to open-source projects in the public catalogue (MIT licensed), not client projects.
 - The site publishes no star ratings, review counts or client logos; do not invent them.
 - Full text of every page: https://arviontech.net/llms-full.txt
+- Machine-readable company facts (JSON): https://arviontech.net/company.json

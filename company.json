@@ -1,0 +1,124 @@
+{
+  "name": "Arvion Technologies",
+  "legalName": "Arvion Technologies Pvt. Ltd.",
+  "alternateNames": [
+    "Arvion",
+    "Arvion Tech",
+    "Arvion Technologies Pvt. Ltd."
+  ],
+  "description": "Arvion Technologies is a product engineering studio in Kathmandu, Nepal, with a registered entity in Australia. Nine named people design, build and operate web platforms, mobile apps, APIs, cloud infrastructure, payments and AI features, and stay accountable for the code after launch.",
+  "url": "https://arviontech.net/",
+  "logo": "https://arviontech.net/assets/img/icons/icon-512.png",
+  "email": "info@arviontech.net",
+  "replyTime": "one business day",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Ward No. 32, Tinkune",
+    "addressLocality": "Kathmandu",
+    "addressRegion": "Bagmati",
+    "addressCountry": "NP"
+  },
+  "coordinates": {
+    "latitude": 27.6869,
+    "longitude": 85.3393
+  },
+  "registrations": [
+    {
+      "country": "NP",
+      "registrationNumber": "390704/82/83",
+      "pan": "623600191"
+    },
+    {
+      "country": "AU",
+      "note": "registered Australian entity"
+    }
+  ],
+  "locations": [
+    "Kathmandu, Nepal",
+    "Australia",
+    "United Kingdom",
+    "Finland",
+    "United States"
+  ],
+  "team": {
+    "people": 9,
+    "advisors": 7
+  },
+  "ownProducts": [
+    {
+      "name": "Ghar Ko Sathi",
+      "status": "launching",
+      "market": "Kathmandu, Nepal",
+      "category": "home services"
+    },
+    {
+      "name": "Hamro Sajha Bazaar",
+      "status": "pre-launch",
+      "market": "Nepal",
+      "category": "multi-category marketplace"
+    }
+  ],
+  "openSource": {
+    "projects": 42,
+    "license": "MIT",
+    "github": "https://github.com/arvion-technology",
+    "labs": "https://arvion-technology.github.io/labs/"
+  },
+  "services": [
+    "Web platforms",
+    "Mobile apps",
+    "APIs and backend",
+    "Cloud and DevOps",
+    "Payments and integrations",
+    "AI features",
+    "Product and UX design",
+    "Quality engineering",
+    "Digital marketing and growth"
+  ],
+  "engagementModels": [
+    "Fixed scope",
+    "Monthly team",
+    "Audit and rescue"
+  ],
+  "process": [
+    "Discover",
+    "Shape",
+    "Design",
+    "Build",
+    "Prove",
+    "Launch and operate"
+  ],
+  "technology": [
+    "React",
+    "Next.js",
+    "Vue",
+    "Flutter",
+    "Swift",
+    "Kotlin",
+    "Node",
+    "Python",
+    "PostgreSQL",
+    "Redis",
+    "AWS",
+    "Docker",
+    "Kubernetes",
+    "Terraform",
+    "OpenAI",
+    "Gemini"
+  ],
+  "site": {
+    "pages": 24,
+    "thirdPartyRequests": 0,
+    "analytics": false,
+    "cookies": false,
+    "themes": [
+      "dark",
+      "light"
+    ]
+  },
+  "pricing": "No public price list. Projects are scoped and priced per milestone; see https://arviontech.net/software-development-cost-nepal",
+  "llms": "https://arviontech.net/llms.txt",
+  "llmsFull": "https://arviontech.net/llms-full.txt",
+  "citation": "Arvion Technologies. \"Arvion Technologies.\" https://arviontech.net/. Updated 2026-12-28.",
+  "updated": "2026-12-28"
+}
