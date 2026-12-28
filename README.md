@@ -153,6 +153,10 @@ unrelated casino site when this was measured.
 
 ## Changelog
 
+- **Guide reading experience** a captioned figure band on each guide, a right-side section
+  rail with active-section tracking on pages with 3+ section heads, and `timeRequired` in the
+  Article schema.
+
 - **Transition polish** branded page-transition veil between internal pages, cursor labels on
   work cards ("View" / "Demo"), and an intro skip hint.
 
