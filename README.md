@@ -147,8 +147,11 @@ The site is written to be read, quoted and cited by AI answer engines as well as
   in `company.json` resolve without JavaScript; `audit-claims.py` fails if a detail is
   missing an id, an id disagrees with its summary, or a machine-file anchor is absent.
 - `/feed.xml` is an RSS 2.0 feed of the six guides, built from each page's own title,
-  description and Article dates by `_factory/scripts/build-feed.py`; the home page, guides
-  hub and every guide carry a discovery link, and the feed revalidates like the HTML.
+  description and Article dates by `_factory/scripts/build-feed.py`; every page carries a
+  discovery link (all 30 since round 33), and the feed revalidates like the HTML.
+- Every page carries a `<noscript>` reveal rule, so all animated content reads with
+  JavaScript disabled; the other five guides, the FAQ page and the contact form link
+  contextually to the project-brief guide and builder.
 - Full notes: `_factory/docs/geo.md`.
 
 ## Build
@@ -159,6 +162,7 @@ The HTML files in this folder are the source. There is no page generator.
 node _factory/scripts/sync-shared.mjs          # copy the nav + footer from index.html into every page
 python3 _factory/scripts/add-faq-ids.py         # write static id="faq-..." anchors into every FAQ detail (run after page builders)
 python3 _factory/scripts/build-feed.py           # rebuild /feed.xml + the RSS discovery links
+python3 _factory/scripts/add-head-links.py       # add the no-JS reveal rule + RSS link to every page head
 python3 _factory/scripts/build-search-index.py # rebuild search-index.json for the ⌘K palette
 node _factory/scripts/build-og-cards.mjs        # render missing share cards + sync og/twitter image meta
 python3 _factory/scripts/build-ai-guide.py       # rebuild the AI buyer's guide page
@@ -274,7 +278,7 @@ and `audit-claims.py` fails if they disagree).
   one warm-up run discarded, slowest of three measured runs):
   home 1.00 s largest paint / 0.0000 layout shift / 22 requests / 1.2 MB; work 0.93 s /
   0.0000 / 23 / 1.1 MB; why us 0.91 s / 0.0000 / 19 / 1.0 MB; contact 0.95 s / 0.0000 /
-  19 / 1.0 MB; zero third-party requests. Code is 78 KB gzipped (363 KB raw); the hero
+  19 / 1.0 MB; zero third-party requests. Code is 78 KB gzipped (364 KB raw); the hero
   video is 718 KB and the home page without it is 526 KB. Raw runs are published at
   `/site-measurements.json` and linked from why-us; `audit-claims.py` now checks count
   claims (guides 29 FAQs, why-us 28 pages, README 28 indexable, press-kit 28 pages),
@@ -323,7 +327,7 @@ and `audit-claims.py` fails if they disagree).
   `_factory/scripts/measure-site.mjs`): largest paint 0.91–1.00 s (home 1.00 s), **layout
   shift 0.0000 on all four pages** (the sample is home, work, why-us and contact),
   19–23 requests and 1.0–1.2 MB per page, zero
-  third-party requests. Code is 78 KB gzipped (363 KB raw); the hero video is 718 KB and
+  third-party requests. Code is 78 KB gzipped (364 KB raw); the hero video is 718 KB and
   the home page without it is 526 KB. Raw runs: `_factory/docs/site-measurements.json`,
   also published at `/site-measurements.json`.
 
@@ -335,7 +339,7 @@ and `audit-claims.py` fails if they disagree).
   (6); new page axe-clean at 1440 and 390 with no horizontal overflow; 53/53 brief guide
   and builder checks (build, example, live update, copy, template copy, mailto hand-off,
   clear, XSS-as-text, no network/storage, light/mobile/no-JS); search finds the guide and
-  the brief-vs-scope Direct answer; code 78 KB gzipped (363 KB raw); advantage PDF 9 pages
+  the brief-vs-scope Direct answer; code 78 KB gzipped (364 KB raw); advantage PDF 9 pages
   (competitor 6); re-measured live after the build: home 1.00 s, work 0.93 s, why us
   0.91 s, contact 0.95 s, CLS 0.0000, home without video 526 KB; full sweep 30/30,
   motion 77/77, video matrix, search suites, audits OK, html-validate 0.
@@ -360,6 +364,15 @@ and `audit-claims.py` fails if they disagree).
   code 78 KB gzipped (363 KB raw); advantage PDF 9 pages (909,965 bytes); tests:
   motion32 25/25, brief 53/53, claims/axe 36/36, nav/preload 10/10, anchors/feed 9/9,
   search a11y 13/13, search suites, sweep 30/30, motion 77/77, audits OK, html-validate 0.
+
+- No-JS readability, feed autodiscovery and contextual brief links (round 33): all 30 pages
+  carry the no-JS reveal rule (JS-off pages verified readable on index, why-us, choosing
+  guide, FAQ, contact and 404; JS reveal animation still active) and the RSS discovery
+  link; the other five guides, FAQ and contact form link contextually to the brief guide
+  and builder (7/7 main-body links); code 78 KB gzipped (364 KB raw); advantage PDF 9
+  pages (894,628 bytes); llms-full 253,442; search-index 212,370; tests: nojs33 21/21,
+  brief 53/53, claims/axe 36/36, nav 10/10, anchors 9/9, motion32 25/25, motion 77/77,
+  search, sweep 30/30, audits OK, html-validate 0.
 
 ## Competitor measurements
 
@@ -393,6 +406,23 @@ are measured separately by `measure-site.mjs` against the live apex.
   `site.webmanifest`, all generated from the gold mark on the night-sky background.
 
 ## Changelog
+
+- **No-JS readability on every page, feed autodiscovery everywhere and contextual brief links (round 33)**
+  all 30 HTML pages now carry a `<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>`
+  rule, so every animated-in section is readable with JavaScript off — making the
+  robots.txt statement (“no JavaScript is needed to read any page”) true site-wide; with
+  JS on the rule is ignored and reveal animations still run. All 30 pages also advertise
+  `/feed.xml` via `application/rss+xml` (previously 8). `add-head-links.py` adds both
+  idempotently and is in the build list. Contextual links to the project-brief guide and
+  builder were added inside `<main>` on the other five guides (Keep reading cards; new
+  Keep reading bands on the cost and payments guides), the FAQ page and the contact form
+  note, so the brief guide is no longer discoverable only through nav, footer and hub.
+  `audit-claims.py` now requires the no-JS rule and feed link on every page and a
+  main-body brief link on those seven pages. Code weight 78 KB gzipped (364 KB raw);
+  advantage PDF rebuilt at 9 pages (894,628 bytes); llms-full.txt 253,442 bytes;
+  search-index.json 212,370 bytes (237 items / 138 answers). Tests: nojs33 21/21, brief
+  53/53, claims/axe 36/36, nav 10/10, anchors 9/9, motion32 25/25, motion 77/77, search,
+  sweep 30/30, audits OK, html-validate 0.
 
 - **Ticker and technology-strip pause controls, sample disclosure and schema/aria polish (round 32)**
   the homepage ticker and technology strip now have local Pause/Play controls

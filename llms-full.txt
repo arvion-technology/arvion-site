@@ -5088,6 +5088,12 @@ The four pricing models, the six things that move the number, and how to read a 
 
 
 
+### [How to write a software project brief](https://arviontech.net/how-to-write-a-software-project-brief)
+
+Nine parts, a worked example and a builder — the one-page brief that makes the replies comparable.
+
+
+
 
 
 
@@ -5432,6 +5438,31 @@ No. The scope is the same and the price is the same. What changes is the currenc
 
 
 
+Keep reading
+
+
+
+## Before the quote, *the brief.*
+
+
+
+
+
+### [How to write a software project brief](https://arviontech.net/how-to-write-a-software-project-brief)
+
+Nine parts, a worked example and a copyable template — the one page that makes two quotes comparable.
+
+
+
+### [How to choose a software company in Nepal](https://arviontech.net/how-to-choose-software-development-company-nepal)
+
+Twelve questions, six red flags and what a fair proposal contains.
+
+
+
+
+
+
 **How this guide was written** By the Arvion Technologies team in Kathmandu, from the questions clients ask us before they sign. Last reviewed 28 December 2026. If something here is wrong or out of date, email info@arviontech.net and we will correct it.
 
 
@@ -5746,6 +5777,31 @@ Not the gateway — the integration. Callbacks that are not idempotent, missing 
 
 A straightforward checkout is days of work. Marketplaces with payouts, fees and refunds take longer, and the plan should say which is which before anyone writes code.
 
+
+
+
+
+
+
+Keep reading
+
+
+
+## Scope the checkout *before you build it.*
+
+
+
+
+
+### [How to write a software project brief](https://arviontech.net/how-to-write-a-software-project-brief)
+
+Nine parts, a worked example and a template — put payments scope on one page before quotes.
+
+
+
+### [What software development costs in Nepal](https://arviontech.net/software-development-cost-nepal)
+
+The four pricing models, six cost drivers and how to read a quote.
 
 
 
@@ -6242,6 +6298,12 @@ How the work is priced: per milestone, with the model cost shown separately.
 ### [How to choose a software company in Nepal](https://arviontech.net/how-to-choose-software-development-company-nepal)
 
 Twelve questions for any vendor, AI or not.
+
+
+
+### [How to write a software project brief](https://arviontech.net/how-to-write-a-software-project-brief)
+
+Nine parts and a builder — describe the workflow and the data before anyone promises a model.
 
 
 
@@ -6761,6 +6823,12 @@ The four pricing models, six cost drivers and how to read a quote.
 ### [How to choose a software company in Nepal](https://arviontech.net/how-to-choose-software-development-company-nepal)
 
 Twelve questions, the red flags and what a fair proposal contains.
+
+
+
+### [How to write a software project brief](https://arviontech.net/how-to-write-a-software-project-brief)
+
+Nine parts, a worked example and a template — the one-page brief to send before an outsourcing call.
 
 
 
@@ -10356,6 +10424,12 @@ The four pricing models, six cost drivers and how to budget a first release.
 ### [eSewa or Khalti? A practical comparison](https://arviontech.net/esewa-vs-khalti-payment-gateway-nepal)
 
 Eight things to compare and the integration rules that matter.
+
+
+
+### [How to write a software project brief](https://arviontech.net/how-to-write-a-software-project-brief)
+
+Nine parts, a worked example and a builder for the one-page brief that starts a project.
 
 
 
