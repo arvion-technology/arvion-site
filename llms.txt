@@ -20,6 +20,7 @@ Updated: 2026-12-28
 - Delivery process: six stages — Discover, Shape, Design, Build, Prove, Launch and operate — each ending in a written deliverable, with a weekly demo and a dated build log.
 - Technology: React, Next.js, Vue, Flutter, Swift, Kotlin, Node, Python, PostgreSQL, Redis, AWS, Docker, Kubernetes, Terraform, OpenAI and Gemini.
 - This site: static HTML, CSS and JavaScript; zero third-party requests; no analytics; no cookies.
+- Time in Kathmandu: UTC+5:45 all year (Nepal Standard Time, no daylight saving); live clock, offset table and UTC conversions at https://arviontech.net/time-in-kathmandu.
 - Pricing: no public price list. Projects are scoped and priced per milestone; the cost guide explains the models and cost drivers.
 
 ## Answers to common questions
@@ -84,6 +85,10 @@ Ghar Ko Sathi (home services in Kathmandu, launching) and Hamro Sajha Bazaar (a 
 - [Careers at Arvion Technologies, Kathmandu](https://arviontech.net/careers): Engineering jobs at Arvion Technologies in Kathmandu: senior and mid-level developers, interns who learn by shipping. See what we look for.
 - [Software Development in Nepal: FAQ](https://arviontech.net/faq): Answers to the questions buyers ask a software company in Nepal: cost, timelines, code ownership, NDAs, eSewa and Khalti, AI features, outsourcing, time zones and hiring.
 - [Contact Arvion Technologies in Kathmandu, Nepal](https://arviontech.net/contact): Contact Arvion Technologies in Kathmandu, Nepal. Email info@arviontech.net or book a 30-minute call with a senior engineer. One business day reply.
+
+## Reference
+
+- [Time in Kathmandu: Live Clock and Time Zone](https://arviontech.net/time-in-kathmandu): What time is it in Kathmandu? A live clock for Kathmandu and four lead cities, UTC+5:45 facts, offsets to London, New York and Sydney, and when to call.
 
 ## Case studies
 

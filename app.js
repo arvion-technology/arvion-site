@@ -914,7 +914,7 @@
       return Array.from(new Set(picked)).sort((a, b) => b.length - a.length).slice(0, 8);
     };
 
-    const score = (item, terms) => {
+    const score = (item, terms, qnorm) => {
       const t = norm(item.t);
       const s = norm(item.s);
       const k = norm(item.k);
@@ -941,6 +941,8 @@
       }
       if (matched === terms.length && t === terms.join(" ")) total += 90;
       total -= Math.min(t.length, 90) * 0.12;
+      // A three-word-plus query that appears whole in the question beats a looser token match.
+      if (qnorm && qnorm.split(" ").length >= 3 && qnorm.length >= 8 && t.includes(qnorm)) total += 80;
       total += (10 - (PRIORITY[item.c] ?? 5)) * 0.5;
       return { matched, score: total };
     };
@@ -1107,11 +1109,12 @@
         return;
       }
       const terms = termsOf(query);
+      const qnorm = norm(query);
       const question = /^(how|what|who|why|when|where|which|can|could|do|does|did|is|are|should|will|would)\b/i.test(query);
       const exact = [];
       const partial = [];
       indexDoc.items.forEach((item) => {
-        const sc = score(item, terms);
+        const sc = score(item, terms, qnorm);
         if (!sc.matched) return;
         if (sc.matched === terms.length) exact.push({ item, score: sc.score + (question && item.c === "Answer" ? 60 : 0) });
         partial.push({ item, matched: sc.matched, score: sc.score });
@@ -1458,6 +1461,13 @@
     }).filter(Boolean);
 
     if (clocks.length && clocks.some((c) => !c.isLocal && c.tz === KTM_ZONE)) {
+      // Optional hero clock on /time-in-kathmandu (outside the clock band).
+      const heroClockEl = document.querySelector("[data-time-hero]");
+      const heroTimeEl = document.querySelector("[data-hero-time]");
+      const heroDateEl = document.querySelector("[data-hero-date]");
+      const heroStateEl = document.querySelector("[data-hero-state]");
+      const heroYouEl = document.querySelector("[data-hero-you]");
+      const heroRelationEl = document.querySelector("[data-hero-relation]");
       const partsOf = (now, tz) => {
         const opts = { hourCycle: "h23", hour: "2-digit", minute: "2-digit", weekday: "short", day: "numeric", month: "short" };
         if (tz) opts.timeZone = tz;
@@ -1772,6 +1782,8 @@
         let ktmKnown = false;
         let visitorOffset = null;
         let visitorOverlap = 0;
+        let visitorTime = "";
+        let visitorRelation = "";
         clocks.forEach((c) => {
           const p = partsOf(now, c.tz);
           const time = p.hour + ":" + p.minute;
@@ -1783,12 +1795,12 @@
           c.el.style.setProperty("--now", ((mins / 1440) * 100).toFixed(2) + "%");
           if (c.isLocal) {
             visitorOffset = offset;
+            visitorTime = time;
             const diff = KTM_OFFSET - offset;
-            if (c.relationEl) {
-              setClockText(c.relationEl, diff === 0
-                ? "Same clock as Kathmandu"
-                : "Kathmandu is " + fmtDuration(Math.abs(diff)) + (diff > 0 ? " ahead of you" : " behind you"));
-            }
+            visitorRelation = diff === 0
+              ? "Same clock as Kathmandu"
+              : "Kathmandu is " + fmtDuration(Math.abs(diff)) + (diff > 0 ? " ahead of you" : " behind you");
+            if (c.relationEl) setClockText(c.relationEl, visitorRelation);
             const info = overlapInfo(diff);
             visitorOverlap = info.total;
             if (overlapEl) setClockText(overlapEl, info.text);
@@ -1801,13 +1813,34 @@
           }
         });
         if (visitorOffset !== null) renderSlots(now, visitorOverlap, visitorOffset);
-        if (ktmKnown && statusTitle) {
+        if (ktmKnown) {
           const inside = ktmMins >= KTM_START && ktmMins < KTM_END;
-          clockBand.dataset.state = inside ? "open" : "closed";
-          setClockText(statusTitle, inside ? "Inside the 09:30–18:30 Kathmandu window" : "Outside the 09:30–18:30 Kathmandu window");
-          setClockText(statusSub, inside
-            ? "It is " + ktmWeekday + " " + ktmTime + " in Kathmandu. Written replies go out within one business day."
-            : "It is " + ktmWeekday + " " + ktmTime + " in Kathmandu. Send the brief anyway — written replies go out within one business day.");
+          if (heroClockEl) {
+            if (heroTimeEl) {
+              heroTimeEl.textContent = ktmTime;
+              try { heroTimeEl.dateTime = now.toISOString(); } catch (e) { /* noop */ }
+            }
+            if (heroDateEl) {
+              setClockText(heroDateEl, new Intl.DateTimeFormat("en-GB", {
+                timeZone: KTM_ZONE, weekday: "long", day: "numeric", month: "long", year: "numeric",
+              }).format(now));
+            }
+            if (heroStateEl) setClockText(heroStateEl, inside ? "Inside the 09:30–18:30 standard day" : "Outside the 09:30–18:30 standard day");
+            heroClockEl.dataset.state = inside ? "open" : "closed";
+            heroClockEl.style.setProperty("--now", ((ktmMins + now.getSeconds() / 60) / 1440 * 100).toFixed(2) + "%");
+          }
+          if (heroYouEl && visitorTime) {
+            heroYouEl.textContent = visitorTime;
+            try { heroYouEl.dateTime = now.toISOString(); } catch (e) { /* noop */ }
+          }
+          if (heroRelationEl && visitorRelation) setClockText(heroRelationEl, visitorRelation);
+          if (statusTitle) {
+            clockBand.dataset.state = inside ? "open" : "closed";
+            setClockText(statusTitle, inside ? "Inside the 09:30–18:30 Kathmandu window" : "Outside the 09:30–18:30 Kathmandu window");
+            setClockText(statusSub, inside
+              ? "It is " + ktmWeekday + " " + ktmTime + " in Kathmandu. Written replies go out within one business day."
+              : "It is " + ktmWeekday + " " + ktmTime + " in Kathmandu. Send the brief anyway — written replies go out within one business day.");
+          }
         }
       };
 

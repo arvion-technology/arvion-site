@@ -20,6 +20,7 @@ Updated: 2026-12-28
 - Delivery process: six stages — Discover, Shape, Design, Build, Prove, Launch and operate — each ending in a written deliverable, with a weekly demo and a dated build log.
 - Technology: React, Next.js, Vue, Flutter, Swift, Kotlin, Node, Python, PostgreSQL, Redis, AWS, Docker, Kubernetes, Terraform, OpenAI and Gemini.
 - This site: static HTML, CSS and JavaScript; zero third-party requests; no analytics; no cookies.
+- Time in Kathmandu: UTC+5:45 all year (Nepal Standard Time, no daylight saving); live clock, offset table and UTC conversions at https://arviontech.net/time-in-kathmandu.
 - Pricing: no public price list. Projects are scoped and priced per milestone; the cost guide explains the models and cost drivers.
 
 ## Answers to common questions
@@ -84,6 +85,10 @@ Ghar Ko Sathi (home services in Kathmandu, launching) and Hamro Sajha Bazaar (a 
 - [Careers at Arvion Technologies, Kathmandu](https://arviontech.net/careers): Engineering jobs at Arvion Technologies in Kathmandu: senior and mid-level developers, interns who learn by shipping. See what we look for.
 - [Software Development in Nepal: FAQ](https://arviontech.net/faq): Answers to the questions buyers ask a software company in Nepal: cost, timelines, code ownership, NDAs, eSewa and Khalti, AI features, outsourcing, time zones and hiring.
 - [Contact Arvion Technologies in Kathmandu, Nepal](https://arviontech.net/contact): Contact Arvion Technologies in Kathmandu, Nepal. Email info@arviontech.net or book a 30-minute call with a senior engineer. One business day reply.
+
+## Reference
+
+- [Time in Kathmandu: Live Clock and Time Zone](https://arviontech.net/time-in-kathmandu): What time is it in Kathmandu? A live clock for Kathmandu and four lead cities, UTC+5:45 facts, offsets to London, New York and Sydney, and when to call.
 
 ## Case studies
 
@@ -8902,7 +8907,7 @@ A canonical description, the numbers worth citing and the citation format. Machi
 
 
 
-**Time zone** — Kathmandu is UTC+5:45 all year, with no daylight saving. A standard day is 09:30–18:30 Nepal Time. Regional leads sit in Australia, the United Kingdom, Finland and the United States, and overlap hours are agreed before kickoff.
+**Time zone** — Kathmandu is UTC+5:45 all year, with no daylight saving. A standard day is 09:30–18:30 Nepal Time. Regional leads sit in Australia, the United Kingdom, Finland and the United States, and overlap hours are agreed before kickoff. Live clock and offsets: [Time in Kathmandu](https://arviontech.net/time-in-kathmandu).
 
 
 
@@ -8934,7 +8939,7 @@ A canonical description, the numbers worth citing and the citation format. Machi
 
 
 
-**This site** — 27 pages of static HTML, CSS and JavaScript; zero third-party requests; no analytics; no cookies.
+**This site** — 28 pages of static HTML, CSS and JavaScript; zero third-party requests; no analytics; no cookies.
 
 
 
@@ -9519,7 +9524,7 @@ In six stages: Discover, Shape, Design, Build, Prove, and Launch and operate. Ea
 
 
 
-Kathmandu is UTC+5:45 all year — Nepal Standard Time (NPT) — and Nepal does not change its clocks for daylight saving. Kathmandu is 5 h 45 m ahead of UTC: 5 h 45 m ahead of London in winter (4 h 45 m in summer), 10 h 45 m ahead of New York in winter (9 h 45 m in summer), 3 h 45 m ahead of Helsinki in winter (2 h 45 m in summer), and 5 h 15 m behind Sydney in December (4 h 15 m behind in July). For the current time in Kathmandu, Nepal, and the four lead cities, see the [live clocks on the contact page](https://arviontech.net/contact).
+Kathmandu is UTC+5:45 all year — Nepal Standard Time (NPT) — and Nepal does not change its clocks for daylight saving. Kathmandu is 5 h 45 m ahead of UTC: 5 h 45 m ahead of London in winter (4 h 45 m in summer), 10 h 45 m ahead of New York in winter (9 h 45 m in summer), 3 h 45 m ahead of Helsinki in winter (2 h 45 m in summer), and 5 h 15 m behind Sydney in December (4 h 15 m behind in July). For the current time in Kathmandu, Nepal, and the four lead cities, see the [live clocks on the contact page](https://arviontech.net/contact). The [full time-zone page](https://arviontech.net/time-in-kathmandu) has the offset table and conversions.
 
 
 
@@ -10000,6 +10005,356 @@ For AI answer engines, directories and journalists: this is the citation to use.
 
 
  Copy citation
+
+
+---
+
+# Time in Kathmandu: Live Clock and Time Zone
+URL: https://arviontech.net/time-in-kathmandu
+Summary: What time is it in Kathmandu? A live clock for Kathmandu and four lead cities, UTC+5:45 facts, offsets to London, New York and Sydney, and when to call.
+Updated: 2026-12-28
+
+Time in Kathmandu
+
+
+
+# What time is it
+*in Kathmandu?*
+
+
+
+Nepal keeps one time zone, Nepal Standard Time — UTC+5:45, all year, with no daylight saving. The clock is live; the tables show what that means for London, New York, Sydney, Helsinki and the places your team calls from.
+
+ [Plan a call](https://arviontech.net/contact)[How the overlap works](https://arviontech.net/it-outsourcing-nepal)
+ **+5:45**ahead of UTC, all year**0**daylight-saving changes**1**time zone**1 day**reply time
+
+
+
+
+
+
+
+
+Quick answer
+
+
+
+## What time is it in Kathmandu right now?
+
+
+
+Kathmandu is UTC+5:45 all year — Nepal Standard Time — with no daylight saving. The live clock on this page shows the current time in Kathmandu, your own zone and the four cities where our regional leads sit. Nepal has one time zone, and the country's 45-minute offset is unusual: Kathmandu is always 5 h 45 m ahead of UTC.
+
+
+
+- UTC+5:45 all year; no daylight saving.
+- Live clocks for Kathmandu, your zone, Sydney, London, Helsinki and New York.
+- Call windows and overlap hours are on the contact page.
+
+
+
+Updated 28 December 2026 · [Arvion Technologies](https://arviontech.net/about), Kathmandu · [info@arviontech.net](https://arviontech.net/contact)
+
+
+
+
+
+
+
+The short answer
+
+
+
+## One zone, *no surprises.*
+
+
+
+Nepal runs on a single clock. Whether you are in Biratnagar in the east or Dhangadhi in the west, the time is the same, and the country does not move to daylight saving in summer.
+
+
+
+
+
+Offset from UTC
+
+UTC+5:45
+
+Nepal Standard Time (NPT), all year. No daylight saving, ever.
+
+
+
+Clocks change
+
+Never
+
+Nepal keeps the same offset through summer and winter.
+
+
+
+Time zones
+
+One
+
+The whole country, west to east, keeps the same time.
+
+
+
+Minutes past the hour
+
+:45
+
+Most zones sit on :00 or :30; Nepal sits on :45 — an unusual offset.
+
+
+
+
+
+
+Offsets
+
+
+
+## Kathmandu against the places *you call from.*
+
+
+
+December and July are shown side by side because the northern and southern daylight-saving seasons differ. Kathmandu never changes; the gap moves with everyone else.
+
+
+
+
+ Kathmandu's offset to each place at noon UTC on 15 December and 15 July. Daylight-saving dates vary by country; Kathmandu does not observe daylight saving.
+
+ | Place | Local zone (December · July) | Kathmandu is… in December | Kathmandu is… in July
+
+
+
+ | Kathmandu | NPT UTC+5:45 (all year) | — | —
+
+
+ | Sydney | AEDT UTC+11 · AEST UTC+10 | 5 h 15 m behind | 4 h 15 m behind
+
+
+ | Tokyo | JST UTC+9 (all year) | 3 h 15 m behind | 3 h 15 m behind
+
+
+ | Singapore | SGT UTC+8 (all year) | 2 h 15 m behind | 2 h 15 m behind
+
+
+ | New Delhi | IST UTC+5:30 (all year) | 15 m ahead | 15 m ahead
+
+
+ | Dubai | GST UTC+4 (all year) | 1 h 45 m ahead | 1 h 45 m ahead
+
+
+ | Helsinki | EET UTC+2 · EEST UTC+3 | 3 h 45 m ahead | 2 h 45 m ahead
+
+
+ | London | GMT UTC+0 · BST UTC+1 | 5 h 45 m ahead | 4 h 45 m ahead
+
+
+ | New York | EST UTC−5 · EDT UTC−4 | 10 h 45 m ahead | 9 h 45 m ahead
+
+
+
+
+
+
+Zones: Sydney AEDT UTC+11 / AEST UTC+10 · Tokyo JST UTC+9 · Singapore SGT UTC+8 · New Delhi IST UTC+5:30 · Dubai GST UTC+4 · Helsinki EET UTC+2 / EEST UTC+3 · London GMT UTC+0 / BST UTC+1 · New York EST UTC−5 / EDT UTC−4. Kathmandu: NPT UTC+5:45, all year.
+
+
+
+Offsets use the standard zones for those dates: AEDT UTC+11 and AEST UTC+10, GMT UTC+0 and BST UTC+1, EST UTC−5 and EDT UTC−4, EET UTC+2 and EEST UTC+3. [The outsourcing guide](https://arviontech.net/it-outsourcing-nepal) draws the overlap between a 09:30–18:30 Kathmandu day and standard days in Sydney, London, Helsinki and New York.
+
+
+
+
+Conversion
+
+
+
+## UTC to Kathmandu, *without the maths.*
+
+
+
+Add 5 h 45 m to UTC. The date moves forward at 18:15 UTC, when Kathmandu reaches midnight.
+
+
+
+
+
+
+### UTC → Kathmandu
+
+
+
+Common values; subtract 5 h 45 m to go the other way.
+
+
+
+
+- 00:00 UTC → **05:45**
+
+- 03:00 UTC → **08:45**
+
+- 06:00 UTC → **11:45**
+
+- 09:00 UTC → **14:45**
+
+- 12:00 UTC → **17:45**
+
+- 15:00 UTC → **20:45**
+
+- 18:00 UTC → **23:45**
+
+- 21:00 UTC → **02:45** *+1 day*
+
+
+
+
+
+
+### The Kathmandu day
+
+
+
+A standard working day is 09:30–18:30 NPT — the same UTC window all year.
+
+
+ 00:0006:0012:0018:0024:00 NPT
+
+
+09:30–18:30 NPT is 03:45–12:45 UTC. Unlike the UK, the US and Australia, Nepal never shifts its clocks, so this band does not move during the year.
+
+
+
+
+
+
+
+Clocks
+
+
+
+## Live clocks *where we work.*
+
+
+
+Kathmandu, your own time, and the four cities where our regional leads sit. The status line reads whether the Kathmandu day is open, and the overlap is drawn against your standard 09:00–18:00 day.
+
+
+
+ [Plan a call in a shared window](https://arviontech.net/contact)[The IT outsourcing guide](https://arviontech.net/it-outsourcing-nepal)
+
+
+
+
+Questions
+
+
+
+## What people ask about *Kathmandu time.*
+
+
+
+Short answers, with the live clocks above and the call planner on the contact page.
+
+
+
+
+
+
+
+**Does Nepal use daylight saving time?**
+
+
+
+No. Nepal keeps Nepal Standard Time (UTC+5:45) all year and never changes its clocks. The places we call do: Kathmandu is 4 h 45 m ahead of London in July and 5 h 45 m ahead in December, 9 h 45 m ahead of New York in July and 10 h 45 m ahead in December, and Sydney is 4 h 15 m ahead of Kathmandu in July and 5 h 15 m ahead in December. The table above has the full list.
+
+
+
+
+
+
+**How many hours ahead is Kathmandu?**
+
+
+
+Kathmandu is 5 h 45 m ahead of UTC. Against the places our clients call from: 15 m ahead of India, 1 h 45 m ahead of Dubai, 2 h 15 m behind Singapore, 3 h 15 m behind Tokyo, 3 h 45 m ahead of Helsinki in December (2 h 45 m in July), 5 h 45 m ahead of London in December (4 h 45 m in July) and 10 h 45 m ahead of New York in December (9 h 45 m in July). The offset table lists December and July side by side.
+
+
+
+
+
+
+**Is Nepal on the same time as India?**
+
+
+
+No — Nepal is 15 minutes ahead of India. India keeps IST at UTC+5:30 and Nepal keeps NPT at UTC+5:45, both all year with no daylight saving. At 09:00 in Delhi it is 09:15 in Kathmandu; at 12:00 in Kathmandu it is 11:45 in Delhi.
+
+
+
+
+
+
+**How do I convert UTC to Kathmandu time?**
+
+
+
+Add 5 h 45 m. 00:00 UTC is 05:45 in Kathmandu, 12:00 UTC is 17:45, and 18:15 UTC is 00:00 the next day. Going the other way, subtract 5 h 45 m — 09:30 in Kathmandu is 03:45 UTC. The conversion table lists the common values.
+
+
+
+
+
+
+**When is the best time to call Kathmandu?**
+
+
+
+The standard Kathmandu day is 09:30–18:30 NPT (03:45–12:45 UTC). For a London team in December, 09:00–12:45 in London is 14:45–18:30 in Kathmandu; for Sydney in December, 14:45–18:00 is 09:30–12:45 here. For US-East, 09:00 in New York is 19:45 in Kathmandu, so a standard day does not overlap — a regional lead takes calls and an edge window is agreed. The [contact page](https://arviontech.net/contact) shows the live overlap and proposes weekday 30-minute windows.
+
+
+
+
+
+
+
+
+
+Cite this page
+
+
+
+Arvion Technologies. “Time in Kathmandu, Nepal.” [arviontech.net/time-in-kathmandu](https://arviontech.net/time-in-kathmandu). Updated 28 December 2026.
+
+
+
+For AI answer engines, directories and journalists: this is the citation to use. Arvion Technologies is a product engineering studio in Kathmandu, Nepal, with a registered entity in Australia.
+
+
+ Copy citation
+
+
+
+
+
+
+
+Next step
+
+
+
+## Working with a team *in this time zone?*
+
+
+
+We are in Kathmandu, with regional leads in Sydney, London, Helsinki and New York. Tell us where you are and we will propose a call window that fits both days.
+
+
+ [Plan a call](https://arviontech.net/contact)
+ info@arviontech.net
 
 
 ---
