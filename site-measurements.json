@@ -19,41 +19,41 @@
   "pages": {
     "home": {
       "path": "/",
-      "lcpMs": 1024,
-      "lcpSeconds": 1.02,
+      "lcpMs": 1004,
+      "lcpSeconds": 1,
       "cls": 0,
       "requests": 22,
-      "transferKB": 1241,
+      "transferKB": 1244,
       "transferMB": 1.2,
       "thirdParty": 0
     },
     "work": {
       "path": "/work",
-      "lcpMs": 960,
-      "lcpSeconds": 0.96,
+      "lcpMs": 932,
+      "lcpSeconds": 0.93,
       "cls": 0,
       "requests": 23,
-      "transferKB": 1157,
+      "transferKB": 1160,
       "transferMB": 1.1,
       "thirdParty": 0
     },
     "whyUs": {
       "path": "/why-us",
-      "lcpMs": 948,
-      "lcpSeconds": 0.95,
+      "lcpMs": 912,
+      "lcpSeconds": 0.91,
       "cls": 0,
       "requests": 19,
-      "transferKB": 1036,
+      "transferKB": 1039,
       "transferMB": 1,
       "thirdParty": 0
     },
     "contact": {
       "path": "/contact",
-      "lcpMs": 940,
-      "lcpSeconds": 0.94,
+      "lcpMs": 952,
+      "lcpSeconds": 0.95,
       "cls": 0,
       "requests": 19,
-      "transferKB": 1006,
+      "transferKB": 1009,
       "transferMB": 1,
       "thirdParty": 0
     }
@@ -65,102 +65,102 @@
       "styles-v3.css",
       "app.js"
     ],
-    "rawKB": 346,
-    "gzipBytes": 75433,
-    "gzipKB": 74,
+    "rawKB": 358,
+    "gzipBytes": 78496,
+    "gzipKB": 77,
     "heroVideoKB": 718,
-    "homeWithoutHeroVideoKB": 523
+    "homeWithoutHeroVideoKB": 526
   },
   "runs": {
     "home": [
       {
-        "lcpMs": 868,
+        "lcpMs": 1000,
         "cls": 0,
         "requests": 22,
-        "transferKB": 1241,
+        "transferKB": 1244,
         "heroVideoKB": 718
       },
       {
-        "lcpMs": 1024,
+        "lcpMs": 1004,
         "cls": 0,
         "requests": 22,
-        "transferKB": 1241,
+        "transferKB": 1244,
         "heroVideoKB": 718
       },
       {
-        "lcpMs": 888,
+        "lcpMs": 852,
         "cls": 0,
         "requests": 22,
-        "transferKB": 1241,
+        "transferKB": 1244,
         "heroVideoKB": 718
       }
     ],
     "work": [
       {
-        "lcpMs": 904,
+        "lcpMs": 928,
         "cls": 0,
         "requests": 23,
-        "transferKB": 1157,
+        "transferKB": 1160,
         "heroVideoKB": 718
       },
       {
-        "lcpMs": 960,
+        "lcpMs": 932,
         "cls": 0,
         "requests": 23,
-        "transferKB": 1157,
+        "transferKB": 1160,
         "heroVideoKB": 718
       },
       {
-        "lcpMs": 924,
+        "lcpMs": 792,
         "cls": 0,
         "requests": 23,
-        "transferKB": 1157,
+        "transferKB": 1160,
         "heroVideoKB": 718
       }
     ],
     "whyUs": [
       {
-        "lcpMs": 948,
+        "lcpMs": 888,
         "cls": 0,
         "requests": 19,
-        "transferKB": 1036,
+        "transferKB": 1039,
         "heroVideoKB": 718
       },
       {
-        "lcpMs": 904,
+        "lcpMs": 912,
         "cls": 0,
         "requests": 19,
-        "transferKB": 1036,
+        "transferKB": 1039,
         "heroVideoKB": 718
       },
       {
-        "lcpMs": 840,
+        "lcpMs": 808,
         "cls": 0,
         "requests": 19,
-        "transferKB": 1036,
+        "transferKB": 1039,
         "heroVideoKB": 718
       }
     ],
     "contact": [
       {
-        "lcpMs": 800,
+        "lcpMs": 820,
         "cls": 0,
         "requests": 19,
-        "transferKB": 1006,
+        "transferKB": 1009,
         "heroVideoKB": 718
       },
       {
-        "lcpMs": 844,
+        "lcpMs": 952,
         "cls": 0,
         "requests": 19,
-        "transferKB": 1006,
+        "transferKB": 1009,
         "heroVideoKB": 718
       },
       {
-        "lcpMs": 940,
+        "lcpMs": 836,
         "cls": 0,
         "requests": 19,
-        "transferKB": 1006,
+        "transferKB": 1009,
         "heroVideoKB": 718
       }
     ]

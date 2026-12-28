@@ -2002,3 +2002,157 @@
   setProgress();
   setNav();
 })();
+
+/* ---------- Project brief builder (guide: how-to-write-a-software-project-brief) ----------
+   Runs entirely in the browser: no storage, no network. The example data ships on the
+   builder's data-example attribute so the static example and the form cannot drift. */
+(() => {
+  "use strict";
+  const builder = document.getElementById("brief-builder");
+  if (!builder) return;
+  builder.hidden = false;
+
+  const $ = (id) => document.getElementById(id);
+  const fields = {
+    project: $("brief-project"), problem: $("brief-problem"), users: $("brief-users"),
+    outcome: $("brief-outcome"), must: $("brief-must"), notnow: $("brief-notnow"),
+    systems: $("brief-systems"), budget: $("brief-budget"), dates: $("brief-dates"),
+    success: $("brief-success"),
+  };
+  const output = $("brief-output"), status = $("brief-status"), copyBtn = $("brief-copy");
+  const email = $("brief-email"), template = $("brief-template"), templateCopy = $("brief-template-copy");
+  const templateStatus = $("brief-template-status");
+  if (!output || !status || !copyBtn || !email || !Object.values(fields).every(Boolean)) return;
+
+  const PLACEHOLDER = output.textContent;
+  const MAILTO = "mailto:info@arviontech.net?subject=Software%20project%20brief";
+  const PARTS = [
+    ["problem", "The problem"], ["users", "Who uses it"], ["outcome", "The outcome"],
+    ["must", "Must-haves for phase one"], ["notnow", "Not in phase one"],
+    ["systems", "Systems and data"], ["budget", "Budget model"],
+    ["dates", "Deadline and decision"], ["success", "How you will judge it"],
+  ];
+  let example = {};
+  try { example = JSON.parse(builder.dataset.example || "{}"); } catch (e) { example = {}; }
+  let started = false;
+
+  const setStatus = (msg, ok) => {
+    status.textContent = msg;
+    status.classList.toggle("is-ok", Boolean(ok));
+  };
+  const partCount = () => PARTS.reduce((n, [key]) => n + (fields[key].value.trim() ? 1 : 0), 0);
+  const autoGrow = (el) => {
+    if (!el || el.tagName !== "TEXTAREA") return;
+    if (!el.value.trim()) { el.style.height = ""; return; }
+    el.style.height = "auto";
+    el.style.height = Math.min(el.scrollHeight, 240) + "px";
+  };
+
+  const build = (quiet) => {
+    if (!partCount() && !fields.project.value.trim()) {
+      output.textContent = PLACEHOLDER;
+      delete output.dataset.built;
+      copyBtn.disabled = true;
+      email.href = MAILTO;
+      if (!quiet) {
+        setStatus("Add a few details, or load the example, and press Build my brief.", false);
+        fields.project.focus();
+      }
+      return false;
+    }
+    const dateStr = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+    const lines = ["SOFTWARE PROJECT BRIEF", "Project: " + (fields.project.value.trim() || "Untitled project"), "Date: " + dateStr, ""];
+    PARTS.forEach(([key, label], i) => {
+      lines.push((i + 1) + ". " + label.toUpperCase());
+      lines.push(fields[key].value.trim() || "Not answered yet.");
+      lines.push("");
+    });
+    lines.push("Prepared with the brief builder at https://arviontech.net/how-to-write-a-software-project-brief");
+    const text = lines.join("\n");
+    output.textContent = text;
+    output.dataset.built = "1";
+    copyBtn.disabled = false;
+    const subject = "Project brief: " + (fields.project.value.trim() || "software project").slice(0, 90);
+    email.href = MAILTO.replace("Software%20project%20brief", encodeURIComponent(subject)) + "&body=" + encodeURIComponent(text);
+    if (!quiet) setStatus("Brief built from your answers. Review it, copy it, or open it in your email app.", true);
+    return true;
+  };
+
+  const copyText = async (text) => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (e) { /* older browsers */ }
+    if (!ok) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select(); ok = document.execCommand("copy"); ta.remove();
+      } catch (e) { /* give up silently */ }
+    }
+    return ok;
+  };
+
+  const flash = (btn, label) => {
+    if (!btn.dataset.label) btn.dataset.label = btn.textContent;
+    btn.textContent = label;
+    clearTimeout(btn._flash);
+    btn._flash = setTimeout(() => {
+      btn.textContent = btn.dataset.label;
+      if (btn === copyBtn) btn.disabled = output.dataset.built !== "1";
+      btn.classList.remove("copied");
+    }, 2200);
+  };
+
+  const buildBtn = $("brief-build"), exampleBtn = $("brief-example"), clearBtn = $("brief-clear");
+  if (buildBtn) buildBtn.addEventListener("click", () => { started = true; build(false); });
+  if (exampleBtn) exampleBtn.addEventListener("click", () => {
+    Object.keys(fields).forEach((key) => { fields[key].value = example[key] || ""; });
+    Object.values(fields).forEach(autoGrow);
+    started = true;
+    build(true);
+    setStatus("Example loaded — edit any field and the brief updates as you type.", true);
+  });
+  if (clearBtn) clearBtn.addEventListener("click", () => {
+    Object.keys(fields).forEach((key) => { fields[key].value = ""; });
+    Object.values(fields).forEach(autoGrow);
+    started = false;
+    build(true);
+    setStatus("Cleared. Nothing is stored or sent.", false);
+    fields.project.focus();
+  });
+  Object.values(fields).forEach((el) => {
+    el.addEventListener("input", () => {
+      autoGrow(el);
+      if (!started) {
+        const n = partCount();
+        setStatus(n ? n + " of 9 parts answered. Press Build my brief when ready." : "", false);
+        return;
+      }
+      build(true);
+      setStatus("Updated as you type. Copy or email when ready.", true);
+    });
+  });
+  copyBtn.addEventListener("click", async () => {
+    if (copyBtn.disabled) return;
+    const ok = await copyText(output.textContent || "");
+    copyBtn.classList.toggle("copied", ok);
+    flash(copyBtn, ok ? "Copied" : "Select and copy");
+    setStatus(ok ? "Brief copied to the clipboard." : "Could not reach the clipboard — select the brief and copy it.", ok);
+  });
+  email.addEventListener("click", (ev) => {
+    if (output.dataset.built !== "1") {
+      started = true;
+      if (!build(false)) {
+        ev.preventDefault();
+        setStatus("Add a few details or load the example first — then email the brief.", false);
+      }
+    }
+  });
+  if (templateCopy && template) {
+    templateCopy.addEventListener("click", async () => {
+      const ok = await copyText(template.textContent || "");
+      templateCopy.classList.toggle("copied", ok);
+      flash(templateCopy, ok ? "Copied" : "Select and copy");
+      if (templateStatus) templateStatus.textContent = ok ? "Template copied to the clipboard." : "Could not reach the clipboard — select the template and copy it.";
+    });
+  }
+})();

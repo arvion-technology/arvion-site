@@ -140,7 +140,7 @@
     "Gemini"
   ],
   "site": {
-    "pages": 28,
+    "pages": 29,
     "thirdPartyRequests": 0,
     "analytics": false,
     "cookies": false,
@@ -151,7 +151,7 @@
   },
   "answers": {
     "faqs": 29,
-    "quickAnswers": 28
+    "quickAnswers": 29
   },
   "pageIndex": [
     {
@@ -217,7 +217,7 @@
     {
       "url": "https://arviontech.net/guides",
       "title": "Guides for Software Buyers in Nepal",
-      "description": "Five practical guides: choosing a software company in Nepal, what development costs, eSewa versus Khalti, scoping AI and IT outsourcing to Nepal.",
+      "description": "Six practical guides for software buyers: choosing a company in Nepal, costs, eSewa versus Khalti, scoping AI, IT outsourcing and writing a project brief.",
       "section": "Guides"
     },
     {
@@ -248,6 +248,12 @@
       "url": "https://arviontech.net/it-outsourcing-nepal",
       "title": "IT Outsourcing to Nepal: A Buyer's Guide",
       "description": "How IT outsourcing to Nepal works: the three engagement models, overlap hours by region, contracts, IP, handover and what to ask an outsourcing company.",
+      "section": "Guides"
+    },
+    {
+      "url": "https://arviontech.net/how-to-write-a-software-project-brief",
+      "title": "How to Write a Software Project Brief",
+      "description": "How to write a software project brief: the nine parts that get a useful reply, a copyable template, an interactive builder and six common mistakes.",
       "section": "Guides"
     },
     {
@@ -523,7 +529,7 @@
     },
     {
       "question": "Which guides should a first-time software buyer read?",
-      "answer": "Five guides cover the decisions buyers face before signing: how to choose a software company in Nepal, what development actually costs, whether to build payments on eSewa or Khalti, how to scope an AI feature that pays for itself, and how IT outsourcing to Nepal actually works.",
+      "answer": "Six guides cover the decisions buyers face before signing: how to choose a software company in Nepal, what development actually costs, whether to build payments on eSewa or Khalti, how to scope an AI feature that pays for itself, how IT outsourcing to Nepal actually works, and how to write a project brief that gets a useful reply.",
       "url": "https://arviontech.net/guides#quick-answer-guides"
     },
     {
@@ -550,6 +556,11 @@
       "question": "How does IT outsourcing to Nepal work?",
       "answer": "IT outsourcing to Nepal means a senior team in Kathmandu working inside your product: your repository, your standups, agreed overlap hours and a written handover. You can buy a fixed-scope project, a dedicated monthly team or a short audit; the code, accounts and documentation are yours on payment.",
       "url": "https://arviontech.net/it-outsourcing-nepal#quick-answer-it-outsourcing-nepal"
+    },
+    {
+      "question": "How do I write a software project brief?",
+      "answer": "Write a software project brief on one page: state the problem and who it affects, the outcome you want, three to seven must-haves for phase one, what is out of scope, the systems and data involved, the budget model, the deadline and decision-maker, and how you will judge success. Send the same brief to every studio you compare.",
+      "url": "https://arviontech.net/how-to-write-a-software-project-brief#quick-answer-how-to-write-a-software-project-brief"
     },
     {
       "question": "Who is Arvion Technologies?",
