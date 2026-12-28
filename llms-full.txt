@@ -183,6 +183,80 @@ An illustrative example of the log every client can read.
 
 
 
+
+
+What we do
+
+
+
+## We design, build and operate the software companies depend on — *and answer for it in production.*
+
+ Kathmandu · Australia · London · Finland · USAOne team, no hand-offs
+
+
+
+
+
+
+
+Selected work
+
+
+
+## Built by the people who *answer for it.*
+
+
+
+Two products we own, and four open-source builds behind them. Every card opens a case study or a live demo.
+
+
+
+
+
+###
+
+[↗
+
+ Own product · Kathmandu · Launching
+ Ghar Ko Sathi
+ Verified plumbers, electricians and cleaners, at a price agreed before the job starts.](https://arviontech.net/case-ghar-ko-sathi)
+
+
+###
+
+[↗
+
+ Own product · Nepal · Pre-launch
+ Hamro Sajha Bazaar
+ Buy, sell and hire across Nepal: goods, vehicles, jobs, rentals and trades.](https://arviontech.net/case-hamro-sajha-bazaar)
+
+
+###
+[↗
+ Open source · AnalyticsPulse](https://arvion-technology.github.io/labs/demos/pulse/demo/)
+
+
+###
+[↗
+ Open source · CommerceBazaar Store](https://arvion-technology.github.io/labs/demos/storefront/demo/)
+
+
+###
+[↗
+ Open source · AI supportRelay](https://arvion-technology.github.io/labs/demos/relay/demo/)
+
+
+###
+[↗
+ Open source · DocumentsNotewise](https://arvion-technology.github.io/labs/demos/notewise/demo/)
+
+ [All work →](https://arviontech.net/work)
+
+
+
+
+
+
 Quick answer
 
 
@@ -452,7 +526,7 @@ On-demand home services, owned by Arvion. Book verified plumbers, electricians, 
  [Read the case study →](https://arviontech.net/case-ghar-ko-sathi)
 
 
-
+ ******gharkosathi.com
 
  **PL** Plumbing *Verified · 1.2 km*
  **EL** Electrical *Verified · 2.0 km*
@@ -492,7 +566,7 @@ National multi-category marketplace, owned by Arvion. Buy, sell and hire across 
  [Read the case study →](https://arviontech.net/case-hamro-sajha-bazaar)
 
 
-
+ ******hamrosajhabazaar.com
 
  **VE** Vehicles *Verified sellers*
  **SE** Secondhand *Near you*

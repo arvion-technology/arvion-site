@@ -125,6 +125,33 @@
     card.addEventListener("blur", hide);
   });
 
+  /* ---------- v4: showcase cards preview the live app on hover ---------- */
+  document.querySelectorAll(".show-card[data-loop]").forEach((card) => {
+    const src = card.dataset.loop;
+    let video = null;
+    const show = () => {
+      if (!video) {
+        video = document.createElement("video");
+        video.className = "show-video";
+        video.src = src;
+        video.muted = true;
+        video.loop = true;
+        video.playsInline = true;
+        video.setAttribute("aria-hidden", "true");
+        video.preload = "none";
+        card.insertBefore(video, card.querySelector(".show-shade"));
+      }
+      const p = video.play();
+      if (p && p.catch) p.catch(() => {});
+      card.classList.add("is-playing");
+    };
+    const hide = () => { if (video) video.pause(); card.classList.remove("is-playing"); };
+    card.addEventListener("mouseenter", show);
+    card.addEventListener("mouseleave", hide);
+    card.addEventListener("focus", show);
+    card.addEventListener("blur", hide);
+  });
+
   /* ---------- FAQ: close siblings on open ---------- */
   const faqItems = document.querySelectorAll(".faq-item");
   faqItems.forEach((item) => {
@@ -520,6 +547,51 @@
         btn.style.transform = `translate(${x.toFixed(2)}px, ${(y - 1).toFixed(2)}px)`;
       });
       btn.addEventListener("pointerleave", () => { btn.style.transform = ""; });
+    });
+  }
+
+  /* ---------- v4: manifesto word reveal ---------- */
+  document.querySelectorAll("[data-words]").forEach((el) => {
+    if (!("IntersectionObserver" in window) || reduceMotion || SHOT) { el.classList.add("in"); return; }
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+    const nodes = [];
+    while (walker.nextNode()) {
+      const n = walker.currentNode;
+      if (!n.nodeValue || !n.nodeValue.trim()) continue;
+      const parent = n.parentElement;
+      if (parent && parent.closest("em")) continue; // the italic accent stays one unit
+      nodes.push(n);
+    }
+    let idx = 0;
+    const split = (node) => {
+      const frag = document.createDocumentFragment();
+      node.nodeValue.split(/(\s+)/).forEach((part) => {
+        if (!part) return;
+        if (!part.trim()) { frag.appendChild(document.createTextNode(part)); return; }
+        const s = document.createElement("span");
+        s.className = "w";
+        s.style.setProperty("--i", String(idx++));
+        s.textContent = part;
+        frag.appendChild(s);
+      });
+      node.parentNode.replaceChild(frag, node);
+    };
+    nodes.forEach((n) => { try { split(n); } catch (e) { /* keep plain text */ } });
+    el.querySelectorAll("em").forEach((em) => { em.classList.add("w"); em.style.setProperty("--i", String(idx++)); });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) { el.classList.add("in"); io.unobserve(el); } });
+    }, { threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
+    io.observe(el);
+  });
+
+  /* ---------- v4: spotlight on the work cards ---------- */
+  if (finePointer && !reduceMotion) {
+    document.querySelectorAll(".show-card").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
+        card.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
+      });
     });
   }
 

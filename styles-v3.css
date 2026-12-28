@@ -1005,3 +1005,102 @@ table.compare th { font-family: var(--font-mono); font-size: 9.5px; letter-spaci
 }
 .editorial-note a { color: var(--gold-2); border-bottom: 1px solid rgba(245, 194, 107, 0.3); }
 .editorial-note a:hover { color: var(--gold); }
+
+/* --------------------------------------------------------------------------
+   v4: manifesto (word reveal) + Selected work gallery (28 Dec 2026)
+   -------------------------------------------------------------------------- */
+.manifesto { position: relative; overflow: hidden; padding-top: clamp(72px, 8.5vw, 130px); padding-bottom: clamp(72px, 8.5vw, 130px); }
+.manifesto-glow {
+  position: absolute; left: 50%; top: 42%; width: min(92vw, 1150px); height: 620px; transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(245, 194, 107, 0.11), rgba(255, 106, 90, 0.04) 55%, transparent 74%);
+  pointer-events: none;
+}
+.manifesto-inner { position: relative; z-index: 1; max-width: 1220px; margin: 0 auto; }
+.manifesto-text {
+  font-family: var(--font-display); font-weight: 600;
+  font-size: clamp(34px, 5.5vw, 86px); line-height: 1.0; letter-spacing: -0.04em;
+  margin: 0 0 clamp(24px, 3vw, 40px); text-wrap: balance;
+}
+.manifesto-text .w { opacity: 0.16; transition: opacity 0.6s var(--ease); }
+.manifesto-text.in .w { opacity: 1; transition-delay: calc(var(--i, 0) * 26ms); }
+.manifesto-text em.grad-serif { display: inline; }
+.manifesto-foot {
+  display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+  border-top: 1px solid var(--line); padding-top: 18px;
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted-2);
+}
+@media (max-width: 640px) { .manifesto-foot { flex-direction: column; gap: 6px; } }
+
+.showcase { padding-top: clamp(56px, 6.5vw, 104px); }
+.show-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
+.show-card {
+  position: relative; display: block; overflow: hidden; isolation: isolate;
+  border-radius: 24px; border: 1px solid var(--line); background: #0a0f1a;
+  color: #f3f6fc; text-decoration: none;
+  transition: transform 0.55s var(--ease), border-color 0.4s ease, box-shadow 0.55s var(--ease);
+}
+.show-lg { grid-column: span 6; min-height: clamp(340px, 34vw, 480px); }
+.show-sm { grid-column: span 3; min-height: clamp(220px, 19vw, 270px); }
+.show-card img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top;
+  z-index: -2; filter: saturate(0.92) brightness(0.82); transition: transform 1.1s var(--ease), filter 0.6s ease;
+}
+.show-shade {
+  position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(5, 7, 13, 0.02) 0%, rgba(5, 7, 13, 0.34) 46%, rgba(5, 7, 13, 0.94) 100%);
+}
+.show-card::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(245, 194, 107, 0.22), transparent 62%);
+  transition: opacity 0.45s ease;
+}
+.show-card:hover::after { opacity: 1; }
+.show-card:hover { transform: translateY(-5px); border-color: rgba(245, 194, 107, 0.55); box-shadow: 0 44px 90px -50px rgba(245, 194, 107, 0.35); }
+.show-card:hover img { transform: scale(1.06); filter: saturate(1.04) brightness(0.92); }
+.show-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.show-arrow {
+  position: absolute; top: 16px; right: 16px; z-index: 2; width: 38px; height: 38px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 15px; line-height: 1;
+  color: #f3f6fc; border: 1px solid rgba(255, 255, 255, 0.28); background: rgba(5, 7, 13, 0.5);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.4s var(--ease);
+}
+.show-card:hover .show-arrow { background: var(--gold); color: #17120a; border-color: var(--gold); transform: translate(2px, -2px); }
+.show-body { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; flex-direction: column; gap: 5px; padding: clamp(20px, 2.2vw, 30px); }
+.show-k { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+.show-body h3 { font-family: var(--font-display); font-weight: 600; font-size: clamp(20px, 2.1vw, 32px); line-height: 1.05; letter-spacing: -0.025em; color: #f6f8fc; margin: 0; }
+.show-body p { margin: 0; font-size: 13.5px; line-height: 1.5; color: rgba(255, 255, 255, 0.7); max-width: 46ch; }
+.show-sm .show-body h3 { font-size: clamp(18px, 1.5vw, 22px); }
+@media (max-width: 1040px) {
+  .show-lg { grid-column: span 12; min-height: 380px; }
+  .show-sm { grid-column: span 6; min-height: 230px; }
+}
+@media (max-width: 620px) {
+  .show-lg { min-height: 320px; }
+  .show-sm { grid-column: span 12; min-height: 200px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .manifesto-text .w { opacity: 1 !important; transition: none; }
+  .show-card, .show-card img { transition: none; }
+}
+.shot-mode .manifesto-text .w, .flat .manifesto-text .w { opacity: 1 !important; transition: none !important; }
+
+/* product sections: a browser-framed screenshot reads better than a clipped phone */
+.product-shot {
+  width: 100%; max-width: 540px; border-radius: 20px; overflow: hidden;
+  border: 1px solid var(--line-strong); background: var(--surface);
+  box-shadow: 0 50px 110px -50px rgba(0, 0, 0, 0.92), 0 0 0 8px rgba(255, 255, 255, 0.02);
+}
+.shot-bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); }
+.shot-bar i { width: 8px; height: 8px; border-radius: 50%; background: #33405c; }
+.shot-bar i:first-child { background: #f87171aa; }
+.shot-bar i:nth-child(2) { background: #fbbf24aa; }
+.shot-bar i:nth-child(3) { background: #34d399aa; }
+.shot-bar span { margin-left: 8px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.02em; color: var(--muted-2); }
+.product-shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; transition: transform 0.9s var(--ease); }
+.product:hover .product-shot img { transform: scale(1.03); }
+.product-phone { min-width: 0; }
+@media (max-width: 880px) { .product-shot { max-width: 100%; } }
+
+.show-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; z-index: -2; }
+.show-card.is-playing > img { opacity: 0; }
