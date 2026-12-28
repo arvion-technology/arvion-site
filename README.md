@@ -26,8 +26,8 @@ Live: https://arvion-technology.github.io/arvion-site/
 | `time-in-kathmandu.html` | Live Kathmandu clock, UTC+5:45 facts, December/July offset table, UTC conversions, six-city clock band, FAQ |
 | `careers.html` | How hiring works, what you get, internships |
 | `404.html` | Not found, with a "pick a door" grid |
-| `assets/arvion-website-advantage.pdf` | Nine-page comparison document |
-| `assets/arvion-competitor-comparison.pdf` | Six-page measured comparison against nine studios in Nepal, Australia and worldwide |
+| `downloads/arvion-website-advantage.pdf` | Nine-page comparison document (revalidated, not immutable) |
+| `downloads/arvion-competitor-comparison.pdf` | Six-page measured comparison against nine studios in Nepal, Australia and worldwide (30 Nov 2026 snapshot) |
 | `assets/video/ring.mp4` | Six-second seamless loop of the work ring |
 
 ## Hosting
@@ -171,7 +171,9 @@ extractor renders `<dt>/<dd>` rows as `**Term** — definition`. `faq.html` is e
 directly — its original scaffold `build-faq-page.py` is not in the pipeline and predates
 the two time-zone questions; do not rerun it over the 29-answer page. Performance claims
 come from `_factory/docs/site-measurements.json`, which is also published as
-`site-measurements.json` for visitors; after changing any HTML, CSS or JS run
+`site-measurements.json` for visitors; replaceable documents live in `/downloads/`
+(revalidated) because `/assets/*` is served `immutable` for a year — give anything under
+`/assets` a new filename when it changes. After changing any HTML, CSS or JS run
 `measure-site.mjs --code-only`, and after changing media or wanting fresh timings run the
 full measurement and update the numbers it prints (the site, README and both PDFs quote it,
 and `audit-claims.py` fails if they disagree).
@@ -239,7 +241,7 @@ and `audit-claims.py` fails if they disagree).
 - Agent fact pack and claims audit (round 26; sizes current after round 28):
   `company.json` 37,359 bytes (9.1 KB gzip) — `sameAs`, 28-entry page index, 29 FAQs, 28
   Quick answers, `sitemap`, `citationFormat`; `llms.txt` 14,198 bytes with 14 answers;
-  `llms-full.txt` 234,854 bytes. `audit-claims.py` exits 0 with "28 indexable pages, 28
+  `llms-full.txt` 234,860 bytes. `audit-claims.py` exits 0 with "28 indexable pages, 28
   sitemap URLs, 29 FAQs, 28 Quick answers, 28 page index entries, 14 llms answers, one
   inbox, registration/PAN consistent, time zone consistent, no stale counts, counts, code
   weight, measurements and PDFs consistent"; press-kit AI fact sheet (with the new
@@ -339,7 +341,11 @@ are measured separately by `measure-site.mjs` against the live apex.
   media note). `audit-claims.py` extended to check count claims, product-status phrases,
   code-weight freshness, every measurement quoted on the site/README/PDFs, and both PDFs'
   text. Both PDFs rebuilt on 28 Dec (advantage 9 pages with current numbers; competitor
-  6-page snapshot corrected and pointed at current data).
+  6-page snapshot corrected and pointed at current data) and moved from `/assets/` to
+  `/downloads/` because `/assets/*` is immutable for a year — the edge had kept serving the
+  30 Nov PDFs at the old URLs. Footer and why-us links, the builder, the audit and
+  `_headers` (`/downloads/*` revalidates) were updated; `/assets` files that change need a
+  new filename.
 
 - **Motion controls and touch previews** every auto-moving element now has a visible brake,
   and hover-only demo previews have a tap/keyboard path. `/work`: Pause/Play for the

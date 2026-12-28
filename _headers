@@ -6,6 +6,12 @@
   X-Frame-Options: SAMEORIGIN
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'self'
 
+# Replaceable documents live in /downloads and revalidate, because /assets is
+# immutable for a year (a replaced file at the same /assets URL stays stale on
+# the CDN; give anything under /assets a new filename when it changes).
+/downloads/*
+  Cache-Control: public, max-age=0, must-revalidate
+
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
