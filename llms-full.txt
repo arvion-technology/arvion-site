@@ -154,6 +154,34 @@ An illustrative example of the log every client can read.
 
 
 
+
+Quick answer
+
+
+
+## What is Arvion Technologies?
+
+
+
+Arvion Technologies is a product engineering studio in Kathmandu, Nepal, with a registered entity in Australia. Nine named people design, build and operate web platforms, mobile apps, APIs, cloud infrastructure, payments and AI features, and stay accountable for the code after launch.
+
+
+
+- Registered in Nepal: Reg. No. 390704/82/83 · PAN 623600191.
+- Regional leads in Australia, the UK, the Nordics and North America.
+- 42 open-source projects, two own products, zero third-party requests on this site.
+
+
+
+Updated 28 December 2026 · [Arvion Technologies](https://arviontech.net/about), Kathmandu · [info@arviontech.net](https://arviontech.net/contact)
+
+
+
+
+
+
+
+
 Measured, not claimed
 
 
