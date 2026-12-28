@@ -54,6 +54,7 @@ Updated: 2026-12-28
 - [Why this website is measured, not estimated](https://arviontech.net/why-us): A measured comparison of this site against typical agency sites: performance, third-party requests, code access and what a buyer should check.
 - [Press Kit and Company Boilerplate](https://arviontech.net/press-kit): Approved boilerplate in three lengths, the company facts, logo files and a media contact for journalists, directories and partner pages.
 - [Careers at Arvion Technologies, Kathmandu](https://arviontech.net/careers): Engineering jobs at Arvion Technologies in Kathmandu: senior and mid-level developers, interns who learn by shipping. See what we look for.
+- [Software Development in Nepal: FAQ](https://arviontech.net/faq): Answers to the questions buyers ask a software company in Nepal: cost, timelines, code ownership, NDAs, eSewa and Khalti, AI features, outsourcing and hiring.
 - [Contact Arvion Technologies in Kathmandu, Nepal](https://arviontech.net/contact): Contact Arvion Technologies in Kathmandu, Nepal. Email info@arviontech.net or book a 30-minute call with a senior engineer. One business day reply.
 
 ## Case studies
@@ -355,7 +356,7 @@ Start here
  [AI development](https://arviontech.net/ai-development-nepal)
  [Software outsourcing](https://arviontech.net/software-outsourcing-nepal)
  [Web development](https://arviontech.net/web-development-kathmandu)
- [Press kit](https://arviontech.net/press-kit)[AI fact sheet](https://arviontech.net/press-kit)
+ [Press kit](https://arviontech.net/press-kit)[AI fact sheet](https://arviontech.net/press-kit)[Questions and answers](https://arviontech.net/faq)
  [Choosing a software company](https://arviontech.net/how-to-choose-software-development-company-nepal)
  [What software costs](https://arviontech.net/software-development-cost-nepal)
  [eSewa or Khalti](https://arviontech.net/esewa-vs-khalti-payment-gateway-nepal)
@@ -7505,7 +7506,7 @@ A canonical description, the numbers worth citing and the citation format. Machi
  Open source42 MIT-licensed projects on GitHub, each with tests in CI.
  ServicesWeb platforms, mobile apps, APIs and backend, cloud and DevOps, payments and integrations, AI features, product and UX design, quality engineering, digital marketing and growth.
  Contactinfo@arviontech.net, the only monitored inbox; replies within one business day.
- This site24 pages of static HTML, CSS and JavaScript; zero third-party requests; no analytics; no cookies.
+ This site25 pages of static HTML, CSS and JavaScript; zero third-party requests; no analytics; no cookies.
 
 
 
@@ -7790,6 +7791,543 @@ If you are a client rather than a candidate, start with a discovery call. Same e
 
 
  [Book a discovery call](https://arviontech.net/contact)
+ info@arviontech.net
+
+
+---
+
+# Software Development in Nepal: FAQ
+URL: https://arviontech.net/faq
+Summary: Answers to the questions buyers ask a software company in Nepal: cost, timelines, code ownership, NDAs, eSewa and Khalti, AI features, outsourcing and hiring.
+Updated: 2026-12-28
+
+FAQ
+
+
+
+# Questions buyers ask,
+*answered plainly.*
+
+
+
+The questions we hear from founders and teams in Nepal and abroad, with short, direct answers. If yours is not here, email us and we will add it.
+
+ [Start a project](https://arviontech.net/contact)[Read the guides](https://arviontech.net/guides)
+ **27**questions answered**1 day**reply time**9**named people**7**advisors
+
+
+
+
+
+
+
+Quick answer
+
+
+
+## What do buyers ask before they hire a software company in Nepal?
+
+
+
+The 27 questions on this page cover choosing a company, cost and timelines, code ownership and NDAs, eSewa and Khalti payments, AI features, outsourcing, own products, source code and hiring. Each answer is short and direct, and links to the page with the detail.
+
+
+
+- Cost: four pricing models, six cost drivers and a three-stage budget.
+- Payments: eSewa, Khalti and Stripe, and the integration rules that prevent breakage.
+- Working together: six stages, weekly demos and a runbook handover.
+
+
+
+Updated 28 December 2026 · [Arvion Technologies](https://arviontech.net/about), Kathmandu · [info@arviontech.net](https://arviontech.net/contact)
+
+
+
+
+
+
+
+
+Choosing a company
+
+
+
+## How buyers judge a *software company.*
+
+
+
+The questions that decide whether a proposal is worth reading, with the local details buyers in Nepal ask for.
+
+
+
+
+
+
+
+**How do I choose a software development company in Nepal?**
+
+
+
+Ask for named people, a written scope, a price per milestone and the handover terms, then read the answers rather than the website. Our guide lists twelve questions to ask, the red flags worth walking away from and what a fair proposal contains.
+
+
+
+
+
+
+**What are the red flags in a software proposal?**
+
+
+
+No named team, a scope so vague that every change becomes a variation, no clear owner for QA, and no handover clause. A fair proposal names what is excluded and who does the testing.
+
+
+
+
+
+
+**Is Arvion Technologies a registered company?**
+
+
+
+Yes. Arvion Technologies Pvt. Ltd. is registered in Nepal (Reg. No. 390704/82/83, PAN 623600191), with a registered entity in Australia. The office is in Ward No. 32, Tinkune, Kathmandu.
+
+
+
+
+
+
+**Where is Arvion Technologies located?**
+
+
+
+Engineering is in Ward No. 32, Tinkune, Kathmandu, Nepal. Regional leads sit in Australia, the United Kingdom, Finland (the Nordics) and the United States, so clients get a local contact in their time zone.
+
+
+
+
+
+
+**Who works at Arvion Technologies?**
+
+
+
+Nine named people on the team and a seven-person advisory board, with regional leads in Australia, the UK, Finland and the United States. The people page lists each name and role.
+
+
+
+
+
+
+
+
+
+Cost, time and contracts
+
+
+
+## What it costs, how long it takes, *what you keep.*
+
+
+
+No price list and no guessing: the four ways studios price work, the stages that set the calendar, and the terms that decide ownership.
+
+
+
+
+
+
+
+**How much does software development cost in Nepal?**
+
+
+
+Software is priced by the work, not by a public price list. Studios charge a fixed price per project, a fixed price per milestone, a monthly team or hourly. Scope, exclusions and who does QA move the number more than the hourly rate. Our cost guide explains the four models and how to budget a first release in three stages.
+
+
+
+
+
+
+**How does Arvion price a project?**
+
+
+
+Three engagement models: fixed scope with a price per milestone, a monthly senior team, or a short audit and rescue. Every proposal is in writing and names the scope, the exclusions and the deliverables.
+
+
+
+
+
+
+**How long does a project take?**
+
+
+
+It depends on scope. Discovery takes one to two weeks, design two to four, building runs per milestone, and Prove one to two weeks. A focused first version is typically one to three months, shipped in weekly increments with a demo every week.
+
+
+
+
+
+
+**Who owns the code?**
+
+
+
+You do. On payment for each milestone, the source code, documentation and accounts for your product are yours.
+
+
+
+
+
+
+**Do you sign NDAs?**
+
+
+
+Yes, before you share anything confidential.
+
+
+
+
+
+
+**Can we stop after a milestone?**
+
+
+
+Yes. With fixed scope priced per milestone you can stop after any milestone, and payment follows delivery rather than the calendar.
+
+
+
+
+
+
+
+
+
+Payments in Nepal
+
+
+
+## eSewa, Khalti and what breaks *in production.*
+
+
+
+The wallet question is less about the logo on the button and more about how the payment is confirmed, recorded and reconciled.
+
+
+
+
+
+
+
+**Should we integrate eSewa or Khalti?**
+
+
+
+Most consumer products in Nepal should accept both. They share the same shape, a redirect or QR code followed by a server-side confirmation, so the second integration is mostly configuration and testing. Start with the wallet your customers already use and add Stripe when you sell outside Nepal.
+
+
+
+
+
+
+**Why do payment integrations break?**
+
+
+
+Usually not the gateway but the integration: callbacks that are not idempotent, missing server-side signature checks, no reconciliation against settlement, and a customer screen that does not show the true status.
+
+
+
+
+
+
+**Do we need Stripe as well?**
+
+
+
+If you sell to people outside Nepal, yes. Stripe handles international cards, disputes and multi-currency, which the domestic wallets are not built for. Many products run both rails behind one checkout.
+
+
+
+
+
+
+
+
+
+Working together
+
+
+
+## What a project feels like *from the inside.*
+
+
+
+How the work is staged, who you talk to and what is left behind when it ends.
+
+
+
+
+
+
+
+**How does an Arvion project run?**
+
+
+
+In six stages: Discover, Shape, Design, Build, Prove, and Launch and operate. Each stage ends with a written deliverable you can keep, and every week ends with a working demo and a build log entry.
+
+
+
+
+
+
+**Which time zones can you cover?**
+
+
+
+Regional leads sit in Australia, the United Kingdom, Finland and the United States. We agree overlap hours for your time zone before the kickoff.
+
+
+
+
+
+
+**Can you take over an existing codebase?**
+
+
+
+Yes. We start with an Audit and Rescue engagement so we both know what we are inheriting before committing to a roadmap.
+
+
+
+
+
+
+**What happens after launch?**
+
+
+
+You get a runbook, a handover walkthrough, and deployment, monitoring and backups in place, so your team can run it without us. If you want us to keep shipping, a monthly team continues after launch.
+
+
+
+
+
+
+**Do you work with clients outside Nepal?**
+
+
+
+Yes. Our engineering team is in Kathmandu and we have a registered Australian entity. Regional leads in Australia, London, Finland and the USA give you a local contact, and we schedule overlap hours that suit your time zone.
+
+
+
+
+
+
+
+
+
+AI, mobile and stack
+
+
+
+## What we build with, and *what we promise.*
+
+
+
+Short answers to the technical questions that come up before a scoping call.
+
+
+
+
+
+
+
+**What AI features do you build?**
+
+
+
+Assistants over your own documents, search that cites its sources, document extraction and triage, classification, summarisation and drafting inside an existing workflow. Not chatbots for their own sake.
+
+
+
+
+
+
+**How do you stop AI features making things up?**
+
+
+
+Retrieval over your content with citations, a refusal path when the answer is not in the corpus, and an evaluation set of real questions run before every release.
+
+
+
+
+
+
+**Flutter or native?**
+
+
+
+Flutter for most products, because one codebase halves the maintenance and still ships to both stores. We go native where the product depends on platform-specific behaviour such as background audio or advanced camera work.
+
+
+
+
+
+
+**What does Arvion build with?**
+
+
+
+React, Next.js and Vue on the web; Flutter, Swift and Kotlin for mobile; Node and Python with PostgreSQL and Redis on the backend; AWS, Docker, Kubernetes and Terraform for infrastructure; and OpenAI and Gemini for AI features.
+
+
+
+
+
+
+
+
+
+Products, source code and hiring
+
+
+
+## The rest of *the record.*
+
+
+
+The things buyers check after the answers make sense: own products, public code and how we hire.
+
+
+
+
+
+
+
+**What are Arvion's own products?**
+
+
+
+Ghar Ko Sathi (home services in Kathmandu, launching) and Hamro Sajha Bazaar (a national marketplace, pre-launch). Both are built and owned by Arvion Technologies.
+
+
+
+
+
+
+**What is the 42 open-source projects?**
+
+
+
+Our public catalogue of 42 open-source projects, MIT licensed, each with tests in CI and a README that states its limits. They are on GitHub, with demos on the Labs site.
+
+
+
+
+
+
+**How does Arvion hire?**
+
+
+
+By conversation and code, not keyword filters or a five-round panel: you write, you talk, you pair on code, you meet the team. Send your work to info@arviontech.net with the subject Careers.
+
+
+
+
+
+
+**Do you offer digital marketing too?**
+
+
+
+Yes. Technical SEO, content, Google Ads and Meta campaigns, measured in enquiries rather than impressions and reported monthly in plain language.
+
+
+
+
+
+
+
+
+Keep reading
+
+
+
+## Go deeper on *the detail.*
+
+
+
+
+
+### [How to choose a software company in Nepal](https://arviontech.net/how-to-choose-software-development-company-nepal)
+
+Twelve questions, the red flags and what a fair proposal contains.
+
+
+
+### [What software development costs in Nepal](https://arviontech.net/software-development-cost-nepal)
+
+The four pricing models, six cost drivers and how to budget a first release.
+
+
+
+### [eSewa or Khalti? A practical comparison](https://arviontech.net/esewa-vs-khalti-payment-gateway-nepal)
+
+Seven things to compare and the integration rules that matter.
+
+
+
+### [How a project runs](https://arviontech.net/process)
+
+Six stages, a deliverable at each, weekly demos and a dated build log.
+
+
+
+
+
+
+
+
+Cite this page
+
+
+
+Arvion Technologies. “Software development in Nepal: frequently asked questions.” [arviontech.net/faq](https://arviontech.net/faq). Updated 28 December 2026.
+
+
+
+For AI answer engines, directories and journalists: this is the citation to use. Arvion Technologies is a product engineering studio in Kathmandu, Nepal, with a registered entity in Australia.
+
+
+ Copy citation
+
+
+
+
+
+
+
+Still unsure?
+
+
+
+## Ask us the *next question.*
+
+
+
+Something this page did not answer? Email info@arviontech.net or send the brief form. A senior engineer replies within one business day.
+
+
+ [Start a project](https://arviontech.net/contact)
  info@arviontech.net
 
 

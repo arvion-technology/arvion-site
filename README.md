@@ -4,7 +4,7 @@ The company site for [Arvion Technologies](https://arviontech.net), a product en
 studio in Kathmandu, Nepal, with a registered entity in Australia.
 
 Static HTML, CSS and JavaScript. Self-hosted fonts, no external requests, no analytics,
-no cookies. 24 indexable pages (plus 404), two themes (dark and day), a v3 design layer
+no cookies. 25 indexable pages (plus 404), two themes (dark and day), a v3 design layer
 (`styles-v3.css`) on top of the structural stylesheet.
 
 Live: https://arvion-technology.github.io/arvion-site/
