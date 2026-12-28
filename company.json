@@ -47,6 +47,10 @@
     "Finland",
     "United States"
   ],
+  "sameAs": [
+    "https://github.com/arvion-technology",
+    "https://arvion-technology.github.io/labs/"
+  ],
   "regionalLeads": [
     {
       "region": "Australia",
@@ -145,9 +149,474 @@
       "light"
     ]
   },
+  "answers": {
+    "faqs": 29,
+    "quickAnswers": 28
+  },
+  "pageIndex": [
+    {
+      "url": "https://arviontech.net/",
+      "title": "Software Development Company in Nepal",
+      "description": "Software development and digital marketing studio in Kathmandu, Nepal and Australia. Nine named people building web, mobile, cloud, payments and AI products.",
+      "section": "Home"
+    },
+    {
+      "url": "https://arviontech.net/services",
+      "title": "Software and Digital Marketing Services in Nepal",
+      "description": "Nine service areas: web platforms, mobile apps, APIs, cloud and DevOps, payments, AI, UX, QA and digital marketing, from a studio in Kathmandu, Nepal.",
+      "section": "Services"
+    },
+    {
+      "url": "https://arviontech.net/software-development-company-kathmandu",
+      "title": "Software Development Company in Kathmandu",
+      "description": "A software development company in Kathmandu, Nepal with an Australian entity. Web, mobile, APIs and cloud, built by nine named people, tests in CI.",
+      "section": "Services"
+    },
+    {
+      "url": "https://arviontech.net/web-development-kathmandu",
+      "title": "Web Development Company in Kathmandu, Nepal",
+      "description": "Web development in Kathmandu: fast marketing sites, marketplaces, portals and admin tools in React, Next.js and Vue, with SEO and a CMS your team can use.",
+      "section": "Services"
+    },
+    {
+      "url": "https://arviontech.net/mobile-app-development-nepal",
+      "title": "Mobile App Development Company in Nepal",
+      "description": "Mobile app development company in Nepal: Flutter and native apps for iOS and Android, eSewa and Khalti payments, store submission and a clean handover.",
+      "section": "Services"
+    },
+    {
+      "url": "https://arviontech.net/digital-marketing-kathmandu",
+      "title": "Digital Marketing Agency in Kathmandu, Nepal",
+      "description": "Digital marketing in Kathmandu run by engineers: technical SEO, content, Google Ads and Meta campaigns, measured in enquiries instead of impressions.",
+      "section": "Services"
+    },
+    {
+      "url": "https://arviontech.net/cloud-devops-nepal",
+      "title": "Cloud and DevOps Consulting in Nepal",
+      "description": "Cloud and DevOps consulting in Nepal: AWS architecture, Docker and Kubernetes, Terraform, monitoring and cost control, handed over with runbooks.",
+      "section": "Services"
+    },
+    {
+      "url": "https://arviontech.net/payment-integration-nepal",
+      "title": "eSewa and Khalti Payment Integration in Nepal",
+      "description": "Payment integration in Nepal: eSewa and Khalti server side, Stripe for cards, refunds, webhooks and a reconciliation report your accountant can use.",
+      "section": "Services"
+    },
+    {
+      "url": "https://arviontech.net/ai-development-nepal",
+      "title": "AI Development Company in Nepal & Kathmandu",
+      "description": "AI development company in Nepal and Kathmandu: retrieval over your own documents, document processing, evaluation harnesses, cost limits and a fallback model.",
+      "section": "Services"
+    },
+    {
+      "url": "https://arviontech.net/software-outsourcing-nepal",
+      "title": "Software and IT Outsourcing to Nepal",
+      "description": "IT and software outsourcing to Nepal with a senior Kathmandu team: dedicated squads, fixed-scope projects, your repository, weekly demos, overlap hours.",
+      "section": "Services"
+    },
+    {
+      "url": "https://arviontech.net/guides",
+      "title": "Guides for Software Buyers in Nepal",
+      "description": "Five practical guides: choosing a software company in Nepal, what development costs, eSewa versus Khalti, scoping AI and IT outsourcing to Nepal.",
+      "section": "Guides"
+    },
+    {
+      "url": "https://arviontech.net/how-to-choose-software-development-company-nepal",
+      "title": "How to Choose a Software Company in Nepal: Guide",
+      "description": "Twelve questions to ask a software company in Nepal, the red flags worth walking away from, and what a fair proposal contains. A practical guide.",
+      "section": "Guides"
+    },
+    {
+      "url": "https://arviontech.net/software-development-cost-nepal",
+      "title": "What Software Development Costs in Nepal",
+      "description": "How software development is priced in Nepal: four models, six cost drivers, how to read a quote and how to budget a first release in three stages.",
+      "section": "Guides"
+    },
+    {
+      "url": "https://arviontech.net/esewa-vs-khalti-payment-gateway-nepal",
+      "title": "eSewa or Khalti? Payment Gateways for Nepal",
+      "description": "eSewa and Khalti compared for Nepali products: what both do well, eight things that differ, the integration rules that matter, and when to add Stripe.",
+      "section": "Guides"
+    },
+    {
+      "url": "https://arviontech.net/ai-features-guide-nepal",
+      "title": "AI Features in Nepal: A Buyer's Guide",
+      "description": "How to scope an AI feature in Nepal: where AI pays, where it does not, five numbers to measure, a two-week proof and eight questions to ask a vendor.",
+      "section": "Guides"
+    },
+    {
+      "url": "https://arviontech.net/it-outsourcing-nepal",
+      "title": "IT Outsourcing to Nepal: A Buyer's Guide",
+      "description": "How IT outsourcing to Nepal works: the three engagement models, overlap hours by region, contracts, IP, handover and what to ask an outsourcing company.",
+      "section": "Guides"
+    },
+    {
+      "url": "https://arviontech.net/about",
+      "title": "About Arvion Technologies, a studio in Kathmandu",
+      "description": "Arvion Technologies is a product engineering studio in Kathmandu, Nepal with a registered Australian entity. Meet the team, the advisory board and the values.",
+      "section": "Company"
+    },
+    {
+      "url": "https://arviontech.net/people",
+      "title": "The Team of Arvion Technologies, Kathmandu",
+      "description": "The nine people who answer for the work at Arvion Technologies, with a seven-person advisory board and the past interns who learned here.",
+      "section": "Company"
+    },
+    {
+      "url": "https://arviontech.net/process",
+      "title": "Our software delivery process in six stages",
+      "description": "How a project runs at Arvion: six stages from discovery to launch, a written deliverable at each, weekly demos and a dated build log.",
+      "section": "Company"
+    },
+    {
+      "url": "https://arviontech.net/work",
+      "title": "Portfolio: software products and case studies",
+      "description": "Arvion portfolio: two products we own in Nepal plus forty-two tested engineering samples with source, tests and runnable demos. Decisions written down.",
+      "section": "Company"
+    },
+    {
+      "url": "https://arviontech.net/why-us",
+      "title": "Why this website is measured, not estimated",
+      "description": "A measured comparison of this site against typical agency sites: performance, third-party requests, code access and what a buyer should check.",
+      "section": "Company"
+    },
+    {
+      "url": "https://arviontech.net/press-kit",
+      "title": "Press Kit and Company Boilerplate",
+      "description": "Approved boilerplate in three lengths, the company facts, logo files and a media contact for journalists, directories and partner pages.",
+      "section": "Company"
+    },
+    {
+      "url": "https://arviontech.net/careers",
+      "title": "Careers at Arvion Technologies, Kathmandu",
+      "description": "Engineering jobs at Arvion Technologies in Kathmandu: senior and mid-level developers, interns who learn by shipping. See what we look for.",
+      "section": "Company"
+    },
+    {
+      "url": "https://arviontech.net/faq",
+      "title": "Software Development in Nepal: FAQ",
+      "description": "Answers to the questions buyers ask a software company in Nepal: cost, timelines, code ownership, NDAs, eSewa and Khalti, AI features, outsourcing, time zones and hiring.",
+      "section": "Company"
+    },
+    {
+      "url": "https://arviontech.net/contact",
+      "title": "Contact Arvion Technologies in Kathmandu, Nepal",
+      "description": "Contact Arvion Technologies in Kathmandu, Nepal. Email info@arviontech.net or book a 30-minute call with a senior engineer. One business day reply.",
+      "section": "Company"
+    },
+    {
+      "url": "https://arviontech.net/time-in-kathmandu",
+      "title": "Time in Kathmandu: Live Clock and Time Zone",
+      "description": "What time is it in Kathmandu? A live clock for Kathmandu and four lead cities, UTC+5:45 facts, offsets to London, New York and Sydney, and when to call.",
+      "section": "Reference"
+    },
+    {
+      "url": "https://arviontech.net/case-ghar-ko-sathi",
+      "title": "Ghar Ko Sathi: a home services marketplace in Nepal",
+      "description": "Ghar Ko Sathi is our home services marketplace for Nepal: verified professionals, priced before the job, with the partner app that carries the proof.",
+      "section": "Case studies"
+    },
+    {
+      "url": "https://arviontech.net/case-hamro-sajha-bazaar",
+      "title": "Hamro Sajha Bazaar: a marketplace for Nepal",
+      "description": "Hamro Sajha Bazaar is our marketplace for Nepal: categories with real fields, verified sellers, escrow checkout and a partner app for delivery.",
+      "section": "Case studies"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How do I choose a software development company in Nepal?",
+      "answer": "Ask for named people, a written scope, a price per milestone and the handover terms, then read the answers rather than the website. Our guide lists twelve questions to ask, the red flags worth walking away from and what a fair proposal contains.",
+      "url": "https://arviontech.net/faq#faq-how-do-i-choose-a-software-development-company-in-nepal"
+    },
+    {
+      "question": "What are the red flags in a software proposal?",
+      "answer": "No named team, a scope so vague that every change becomes a variation, no clear owner for QA, and no handover clause. A fair proposal names what is excluded and who does the testing.",
+      "url": "https://arviontech.net/faq#faq-what-are-the-red-flags-in-a-software-proposal"
+    },
+    {
+      "question": "Is Arvion Technologies a registered company?",
+      "answer": "Yes. Arvion Technologies Pvt. Ltd. is registered in Nepal (Reg. No. 390704/82/83, PAN 623600191), with a registered entity in Australia. The office is in Ward No. 32, Tinkune, Kathmandu.",
+      "url": "https://arviontech.net/faq#faq-is-arvion-technologies-a-registered-company"
+    },
+    {
+      "question": "Where is Arvion Technologies located?",
+      "answer": "Engineering is in Ward No. 32, Tinkune, Kathmandu, Nepal. Regional leads sit in Australia, the United Kingdom, Finland (the Nordics) and the United States, so clients get a local contact in their time zone.",
+      "url": "https://arviontech.net/faq#faq-where-is-arvion-technologies-located"
+    },
+    {
+      "question": "Who works at Arvion Technologies?",
+      "answer": "Nine named people on the team and a seven-person advisory board, with regional leads in Australia, the UK, Finland and the United States. The people page lists each name and role.",
+      "url": "https://arviontech.net/faq#faq-who-works-at-arvion-technologies"
+    },
+    {
+      "question": "How much does software development cost in Nepal?",
+      "answer": "Software is priced by the work, not by a public price list. Studios charge a fixed price per project, a fixed price per milestone, a monthly team or hourly. Scope, exclusions and who does QA move the number more than the hourly rate. Our cost guide explains the four models and how to budget a first release in three stages.",
+      "url": "https://arviontech.net/faq#faq-how-much-does-software-development-cost-in-nepal"
+    },
+    {
+      "question": "How does Arvion price a project?",
+      "answer": "Three engagement models: fixed scope with a price per milestone, a monthly senior team, or a short audit and rescue. Every proposal is in writing and names the scope, the exclusions and the deliverables.",
+      "url": "https://arviontech.net/faq#faq-how-does-arvion-price-a-project"
+    },
+    {
+      "question": "How long does a project take?",
+      "answer": "It depends on scope. Discovery takes one to two weeks, design two to four, building runs per milestone, and Prove one to two weeks. A focused first version is typically one to three months, shipped in weekly increments with a demo every week.",
+      "url": "https://arviontech.net/faq#faq-how-long-does-a-project-take"
+    },
+    {
+      "question": "Who owns the code?",
+      "answer": "You do. On payment for each milestone, the source code, documentation and accounts for your product are yours.",
+      "url": "https://arviontech.net/faq#faq-who-owns-the-code"
+    },
+    {
+      "question": "Do you sign NDAs?",
+      "answer": "Yes, before you share anything confidential.",
+      "url": "https://arviontech.net/faq#faq-do-you-sign-ndas"
+    },
+    {
+      "question": "Can we stop after a milestone?",
+      "answer": "Yes. With fixed scope priced per milestone you can stop after any milestone, and payment follows delivery rather than the calendar.",
+      "url": "https://arviontech.net/faq#faq-can-we-stop-after-a-milestone"
+    },
+    {
+      "question": "Should we integrate eSewa or Khalti?",
+      "answer": "Most consumer products in Nepal should accept both. They share the same shape, a redirect or QR code followed by a server-side confirmation, so the second integration is mostly configuration and testing. Start with the wallet your customers already use and add Stripe when you sell outside Nepal.",
+      "url": "https://arviontech.net/faq#faq-should-we-integrate-esewa-or-khalti"
+    },
+    {
+      "question": "Why do payment integrations break?",
+      "answer": "Usually not the gateway but the integration: callbacks that are not idempotent, missing server-side signature checks, no reconciliation against settlement, and a customer screen that does not show the true status.",
+      "url": "https://arviontech.net/faq#faq-why-do-payment-integrations-break"
+    },
+    {
+      "question": "Do we need Stripe as well?",
+      "answer": "If you sell to people outside Nepal, yes. Stripe handles international cards, disputes and multi-currency, which the domestic wallets are not built for. Many products run both rails behind one checkout.",
+      "url": "https://arviontech.net/faq#faq-do-we-need-stripe-as-well"
+    },
+    {
+      "question": "How does an Arvion project run?",
+      "answer": "In six stages: Discover, Shape, Design, Build, Prove, and Launch and operate. Each stage ends with a written deliverable you can keep, and every week ends with a working demo and a build log entry.",
+      "url": "https://arviontech.net/faq#faq-how-does-an-arvion-project-run"
+    },
+    {
+      "question": "What time is it in Kathmandu, Nepal?",
+      "answer": "Kathmandu is UTC+5:45 all year — Nepal Standard Time (NPT) — and Nepal does not change its clocks for daylight saving. Kathmandu is 5 h 45 m ahead of UTC: 5 h 45 m ahead of London in winter (4 h 45 m in summer), 10 h 45 m ahead of New York in winter (9 h 45 m in summer), 3 h 45 m ahead of Helsinki in winter (2 h 45 m in summer), and 5 h 15 m behind Sydney in December (4 h 15 m behind in July). For the current time in Kathmandu, Nepal, and the four lead cities, see the live clocks on the contact page. The full time-zone page has the offset table and conversions.",
+      "url": "https://arviontech.net/faq#faq-what-time-is-it-in-kathmandu-nepal"
+    },
+    {
+      "question": "What time zone is Nepal in?",
+      "answer": "Nepal has one time zone, Nepal Standard Time (NPT), UTC+5:45 all year, with no daylight saving — so Kathmandu is always 5 h 45 m ahead of UTC. The contact page shows the live time in Kathmandu, your own zone and the four lead cities.",
+      "url": "https://arviontech.net/faq#faq-what-time-zone-is-nepal-in"
+    },
+    {
+      "question": "Which time zones can you cover?",
+      "answer": "Regional leads sit in Australia, the United Kingdom, Finland and the United States. We agree overlap hours for your time zone before the kickoff.",
+      "url": "https://arviontech.net/faq#faq-which-time-zones-can-you-cover"
+    },
+    {
+      "question": "Can you take over an existing codebase?",
+      "answer": "Yes. We start with an Audit and Rescue engagement so we both know what we are inheriting before committing to a roadmap.",
+      "url": "https://arviontech.net/faq#faq-can-you-take-over-an-existing-codebase"
+    },
+    {
+      "question": "What happens after launch?",
+      "answer": "You get a runbook, a handover walkthrough, and deployment, monitoring and backups in place, so your team can run it without us. If you want us to keep shipping, a monthly team continues after launch.",
+      "url": "https://arviontech.net/faq#faq-what-happens-after-launch"
+    },
+    {
+      "question": "Do you work with clients outside Nepal?",
+      "answer": "Yes. Our engineering team is in Kathmandu and we have a registered Australian entity. Regional leads in Australia, London, Finland and the USA give you a local contact, and we schedule overlap hours that suit your time zone.",
+      "url": "https://arviontech.net/faq#faq-do-you-work-with-clients-outside-nepal"
+    },
+    {
+      "question": "What AI features do you build?",
+      "answer": "Assistants over your own documents, search that cites its sources, document extraction and triage, classification, summarisation and drafting inside an existing workflow. Not chatbots for their own sake.",
+      "url": "https://arviontech.net/faq#faq-what-ai-features-do-you-build"
+    },
+    {
+      "question": "How do you stop AI features making things up?",
+      "answer": "Retrieval over your content with citations, a refusal path when the answer is not in the corpus, and an evaluation set of real questions run before every release.",
+      "url": "https://arviontech.net/faq#faq-how-do-you-stop-ai-features-making-things-up"
+    },
+    {
+      "question": "Flutter or native?",
+      "answer": "Flutter for most products, because one codebase halves the maintenance and still ships to both stores. We go native where the product depends on platform-specific behaviour such as background audio or advanced camera work.",
+      "url": "https://arviontech.net/faq#faq-flutter-or-native"
+    },
+    {
+      "question": "What does Arvion build with?",
+      "answer": "React, Next.js and Vue on the web; Flutter, Swift and Kotlin for mobile; Node and Python with PostgreSQL and Redis on the backend; AWS, Docker, Kubernetes and Terraform for infrastructure; and OpenAI and Gemini for AI features.",
+      "url": "https://arviontech.net/faq#faq-what-does-arvion-build-with"
+    },
+    {
+      "question": "What are Arvion's own products?",
+      "answer": "Ghar Ko Sathi (home services in Kathmandu, launching) and Hamro Sajha Bazaar (a national marketplace, pre-launch). Both are built and owned by Arvion Technologies.",
+      "url": "https://arviontech.net/faq#faq-what-are-arvion-s-own-products"
+    },
+    {
+      "question": "What is the 42 open-source projects?",
+      "answer": "Our public catalogue of 42 open-source projects, MIT licensed, each with tests in CI and a README that states its limits. They are on GitHub, with demos on the Labs site.",
+      "url": "https://arviontech.net/faq#faq-what-is-the-42-open-source-projects"
+    },
+    {
+      "question": "How does Arvion hire?",
+      "answer": "By conversation and code, not keyword filters or a five-round panel: you write, you talk, you pair on code, you meet the team. Send your work to info@arviontech.net with the subject Careers.",
+      "url": "https://arviontech.net/faq#faq-how-does-arvion-hire"
+    },
+    {
+      "question": "Do you offer digital marketing too?",
+      "answer": "Yes. Technical SEO, content, Google Ads and Meta campaigns, measured in enquiries rather than impressions and reported monthly in plain language.",
+      "url": "https://arviontech.net/faq#faq-do-you-offer-digital-marketing-too"
+    }
+  ],
+  "quickAnswers": [
+    {
+      "question": "What is Arvion Technologies?",
+      "answer": "Arvion Technologies is a product engineering studio in Kathmandu, Nepal, with a registered entity in Australia. Nine named people design, build and operate web platforms, mobile apps, APIs, cloud infrastructure, payments and AI features, and stay accountable for the code after launch.",
+      "url": "https://arviontech.net/#quick-answer-home"
+    },
+    {
+      "question": "What services does Arvion Technologies provide?",
+      "answer": "Arvion Technologies is a product engineering studio in Kathmandu covering nine service areas: web platforms, mobile apps, APIs and backend, cloud and DevOps, payments and integrations, AI features, product and UX design, quality engineering, and digital marketing and growth.",
+      "url": "https://arviontech.net/services#quick-answer-services"
+    },
+    {
+      "question": "What kind of software company is Arvion Technologies in Kathmandu?",
+      "answer": "Arvion Technologies is a product engineering studio in Kathmandu, Nepal, with a registered entity in Australia. Nine named people design, build and operate web platforms, mobile apps, APIs, cloud infrastructure, payments and AI features, and stay accountable for the code after launch.",
+      "url": "https://arviontech.net/software-development-company-kathmandu#quick-answer-software-development-company-kathmandu"
+    },
+    {
+      "question": "Who builds fast, editable websites in Kathmandu?",
+      "answer": "Arvion Technologies builds marketing sites, marketplaces, customer portals and admin tools in Kathmandu with Next.js or Vue, a headless CMS and performance budgets set before the first line of code. This studio's own home page loads in about a second with zero third-party requests.",
+      "url": "https://arviontech.net/web-development-kathmandu#quick-answer-web-development-kathmandu"
+    },
+    {
+      "question": "Who develops mobile apps in Nepal?",
+      "answer": "Arvion Technologies builds iOS and Android apps from Kathmandu, usually in Flutter from one codebase and native where the platform requires it. The same team builds the API, the eSewa and Khalti payments and the analytics behind the app, then handles store submission and handover.",
+      "url": "https://arviontech.net/mobile-app-development-nepal#quick-answer-mobile-app-development-nepal"
+    },
+    {
+      "question": "Who runs technical SEO and digital marketing in Kathmandu?",
+      "answer": "Arvion Technologies runs search, content, Google Ads and Meta campaigns from Kathmandu, with the engineers who built the site. The work is measured in real enquiries rather than impressions and reported monthly in plain language.",
+      "url": "https://arviontech.net/digital-marketing-kathmandu#quick-answer-digital-marketing-kathmandu"
+    },
+    {
+      "question": "Who does cloud and DevOps engineering in Nepal?",
+      "answer": "Arvion Technologies designs AWS infrastructure, containers and Terraform-based deployments from Kathmandu, with monitoring and alerting that page you before a customer does. The goal is infrastructure that is cheap to run and dull to operate.",
+      "url": "https://arviontech.net/cloud-devops-nepal#quick-answer-cloud-devops-nepal"
+    },
+    {
+      "question": "How are eSewa and Khalti integrated into a product?",
+      "answer": "eSewa and Khalti are integrated with signatures verified on the server, idempotent callbacks and a reconciliation report that matches the wallet at month end. Arvion Technologies in Kathmandu also adds Stripe for international cards and runs both rails behind one checkout.",
+      "url": "https://arviontech.net/payment-integration-nepal#quick-answer-payment-integration-nepal"
+    },
+    {
+      "question": "Who builds production AI features in Nepal?",
+      "answer": "Arvion Technologies builds AI features inside products from Kathmandu: retrieval over your own documents, an evaluation harness, cost limits, a fallback model and an honest description of where the feature is weak. The boring parts ship with the demo.",
+      "url": "https://arviontech.net/ai-development-nepal#quick-answer-ai-development-nepal"
+    },
+    {
+      "question": "How does software outsourcing to Nepal work with Arvion Technologies?",
+      "answer": "Arvion Technologies provides a senior engineering team in Kathmandu that works in your repository, joins your standups and hands over cleanly. There is no account layer and no subcontracting; the same engineers stay from the first call to the final release.",
+      "url": "https://arviontech.net/software-outsourcing-nepal#quick-answer-software-outsourcing-nepal"
+    },
+    {
+      "question": "Which guides should a first-time software buyer read?",
+      "answer": "Five guides cover the decisions buyers face before signing: how to choose a software company in Nepal, what development actually costs, whether to build payments on eSewa or Khalti, how to scope an AI feature that pays for itself, and how IT outsourcing to Nepal actually works.",
+      "url": "https://arviontech.net/guides#quick-answer-guides"
+    },
+    {
+      "question": "How do you choose a software development company in Nepal?",
+      "answer": "Ask for named people, a written scope, a price per milestone and the handover terms, then read the answers rather than the website. Written answers about tests, exclusions and code ownership predict delivery better than a portfolio page does.",
+      "url": "https://arviontech.net/how-to-choose-software-development-company-nepal#quick-answer-how-to-choose-software-development-company-nepal"
+    },
+    {
+      "question": "What does software development cost in Nepal?",
+      "answer": "Software in Nepal is priced by the work, not by a list price. Studios charge a fixed price per project, a fixed price per milestone, a monthly team, or hourly, and the scope, exclusions and QA responsibility move the number more than the hourly rate.",
+      "url": "https://arviontech.net/software-development-cost-nepal#quick-answer-software-development-cost-nepal"
+    },
+    {
+      "question": "Should a Nepali product integrate eSewa or Khalti?",
+      "answer": "Most consumer products in Nepal should accept both: they share the same shape, a redirect or QR code followed by a server-side confirmation, so the second integration is mostly configuration and testing. Start with the wallet your customers already use and add Stripe when you sell outside Nepal.",
+      "url": "https://arviontech.net/esewa-vs-khalti-payment-gateway-nepal#quick-answer-esewa-vs-khalti-payment-gateway-nepal"
+    },
+    {
+      "question": "How do you scope an AI feature in Nepal?",
+      "answer": "Scope AI like any other software: pick one workflow, define what a correct answer looks like, label 50 to 100 real cases, and measure accuracy, cost and latency on that set before building the UI. Add a refusal path and a human hand-off for when the model is unsure, and cap spend per user or month.",
+      "url": "https://arviontech.net/ai-features-guide-nepal#quick-answer-ai-features-guide-nepal"
+    },
+    {
+      "question": "How does IT outsourcing to Nepal work?",
+      "answer": "IT outsourcing to Nepal means a senior team in Kathmandu working inside your product: your repository, your standups, agreed overlap hours and a written handover. You can buy a fixed-scope project, a dedicated monthly team or a short audit; the code, accounts and documentation are yours on payment.",
+      "url": "https://arviontech.net/it-outsourcing-nepal#quick-answer-it-outsourcing-nepal"
+    },
+    {
+      "question": "Who is Arvion Technologies?",
+      "answer": "Arvion Technologies is a product engineering studio with engineering in Kathmandu, Nepal, and a registered entity in Australia. Nine named people and a seven-person advisory board serve clients across Nepal, Australia, the UK, Europe and the USA.",
+      "url": "https://arviontech.net/about#quick-answer-about"
+    },
+    {
+      "question": "Who works at Arvion Technologies?",
+      "answer": "Arvion Technologies is a team of nine named people with a seven-person advisory board. Engineering sits in Kathmandu, with regional leads in Australia, the United Kingdom, Finland (the Nordics) and North America, so clients get a local contact in their own time zone.",
+      "url": "https://arviontech.net/people#quick-answer-people"
+    },
+    {
+      "question": "How does an Arvion project run from kickoff to launch?",
+      "answer": "Every Arvion project runs in six stages — Discover, Shape, Design, Build, Prove, Launch and operate — and each stage ends with a written deliverable you can keep. Weekly demos and a dated build log show progress between stages.",
+      "url": "https://arviontech.net/process#quick-answer-process"
+    },
+    {
+      "question": "What has Arvion Technologies built?",
+      "answer": "Arvion Technologies has built two products of its own: Ghar Ko Sathi, a home-services product launching in Kathmandu, and Hamro Sajha Bazaar, a national marketplace in pre-launch. Its public catalogue holds 42 open-source engineering samples in 11 languages, each with tests in CI and a README that states its limits.",
+      "url": "https://arviontech.net/work#quick-answer-work"
+    },
+    {
+      "question": "What makes Arvion Technologies different from a typical agency?",
+      "answer": "Arvion Technologies publishes the evidence: this site makes zero third-party requests, sets no cookies, runs one script, and its code and measured performance are on the page. The studio's own products and 42 open-source projects are public, so buyers can check the work before they call.",
+      "url": "https://arviontech.net/why-us#quick-answer-why-us"
+    },
+    {
+      "question": "What is Arvion Technologies, in one sentence?",
+      "answer": "Arvion Technologies Pvt. Ltd. is a product engineering studio in Kathmandu, Nepal, with a registered entity in Australia. Nine named people design, build and operate web platforms, mobile apps, APIs, cloud infrastructure, payments and AI features, and stay accountable for the code after launch.",
+      "url": "https://arviontech.net/press-kit#quick-answer-press-kit"
+    },
+    {
+      "question": "Is Arvion Technologies hiring?",
+      "answer": "Arvion Technologies hires by conversation and code, not keyword filters or five-round panels. The team looks for five or more years of shipping production software, one language you are genuinely fluent in, comfort with tests and CI, and clear English writing. Send your work to info@arviontech.net with the subject Careers.",
+      "url": "https://arviontech.net/careers#quick-answer-careers"
+    },
+    {
+      "question": "What do buyers ask before they hire a software company in Nepal?",
+      "answer": "The 29 questions on this page cover choosing a company, cost and timelines, code ownership and NDAs, eSewa and Khalti payments, AI features, outsourcing, own products, source code and hiring. Each answer is short and direct, and links to the page with the detail.",
+      "url": "https://arviontech.net/faq#quick-answer-faq"
+    },
+    {
+      "question": "How do I contact Arvion Technologies?",
+      "answer": "Email info@arviontech.net, the only monitored inbox, or use the brief form on this page. A senior engineer replies within one business day and offers a free 30-minute discovery call. The office is at Ward No. 32, Tinkune, Kathmandu, Nepal, with a registered entity in Australia.",
+      "url": "https://arviontech.net/contact#quick-answer-contact"
+    },
+    {
+      "question": "What time is it in Kathmandu right now?",
+      "answer": "Kathmandu is UTC+5:45 all year — Nepal Standard Time — with no daylight saving. The live clock on this page shows the current time in Kathmandu, your own zone and the four cities where our regional leads sit. Nepal has one time zone, and the country's 45-minute offset is unusual: Kathmandu is always 5 h 45 m ahead of UTC.",
+      "url": "https://arviontech.net/time-in-kathmandu#quick-answer-time-in-kathmandu"
+    },
+    {
+      "question": "What is Ghar Ko Sathi?",
+      "answer": "Ghar Ko Sathi is a home-services product built and owned by Arvion Technologies. Customers book verified plumbers, electricians and cleaners in Kathmandu at a price agreed before the job starts. Two Flutter apps and one NestJS backend, with eSewa and Khalti payments. Status: launching in Kathmandu.",
+      "url": "https://arviontech.net/case-ghar-ko-sathi#quick-answer-case-ghar-ko-sathi"
+    },
+    {
+      "question": "What is Hamro Sajha Bazaar?",
+      "answer": "Hamro Sajha Bazaar is a national multi-category marketplace built and owned by Arvion Technologies. People buy, sell and hire across Nepal: secondhand goods, vehicles, jobs, rentals and trades, in two languages and nine listing categories. Status: pre-launch.",
+      "url": "https://arviontech.net/case-hamro-sajha-bazaar#quick-answer-case-hamro-sajha-bazaar"
+    }
+  ],
   "pricing": "No public price list. Projects are scoped and priced per milestone; see https://arviontech.net/software-development-cost-nepal",
   "llms": "https://arviontech.net/llms.txt",
   "llmsFull": "https://arviontech.net/llms-full.txt",
+  "sitemap": "https://arviontech.net/sitemap.xml",
+  "citationFormat": "Arvion Technologies. \"<Page title>.\" https://arviontech.net/<page>. Updated 2026-12-28.",
   "citation": "Arvion Technologies. \"Arvion Technologies.\" https://arviontech.net/. Updated 2026-12-28.",
   "updated": "2026-12-28"
 }
