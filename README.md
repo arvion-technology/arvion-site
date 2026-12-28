@@ -153,6 +153,8 @@ unrelated casino site when this was measured.
 
 ## Changelog
 
+- **Landing-page figures** the same captioned photo band on all eight service landing pages.
+
 - **Guide reading experience** a captioned figure band on each guide, a right-side section
   rail with active-section tracking on pages with 3+ section heads, and `timeRequired` in the
   Article schema.
