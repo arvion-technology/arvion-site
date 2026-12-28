@@ -1625,11 +1625,7 @@ details.faq-item[id], article.person[id] { scroll-margin-top: calc(var(--nav-h) 
 /* jump links from search land the Quick answer band under the header */
 main h2[id] { scroll-margin-top: calc(var(--nav-h) + 28px); }
 
-/* --------------------------------------------------------------------------
-   v14: live clocks band (contact page)
-   Six clocks — Kathmandu, the visitor and four regional leads — with each
-   local 09:00–18:00 day shaded on a 24-hour track and a live marker.
-   -------------------------------------------------------------------------- */
+/* v14: live clocks band (contact page) — six zones + offsets. */
 .clock-band {
   padding: clamp(12px, 1.8vw, 26px);
   border: 1px solid var(--line); border-radius: 24px;
@@ -1771,11 +1767,7 @@ main h2[id] { scroll-margin-top: calc(var(--nav-h) + 28px); }
   .clock-zone { font-size: 7.5px; }
 }
 
-/* --------------------------------------------------------------------------
-   v15: call-window planner inside the clock band (contact page)
-   JS renders the next weekday 30-minute windows; buttons write the chosen
-   window into the brief's message field. Static copy and noscript fallback.
-   -------------------------------------------------------------------------- */
+/* v15: call-window planner inside the clock band (contact page). */
 .slot-planner {
   display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.7fr);
   gap: 14px 30px; align-items: center;
@@ -2271,3 +2263,10 @@ main:focus, main:focus-visible { outline: none; }
 @media (prefers-reduced-motion: reduce) {
   .blink, .scroll-cue span { animation: none !important; }
 }
+
+/* Round 39: white text on gold badges/CTA/skip in light theme; 26px footer link
+   targets (WCAG 2.5.8); compact nav under 380px so controls no longer shrink. */
+[data-theme="light"] .wf-num,[data-theme="light"] .mobile-menu .mobile-cta,[data-theme="light"] .skip{color:#fff}
+.fcol{gap:2px}
+.fcol a{display:flex;align-items:center;min-height:26px;padding:2px 0}
+@media (max-width:380px){.nav{padding:0 12px;gap:6px}.brand-lockup{height:28px}.nav-toggle{flex:none;width:40px;height:40px;margin-left:0}.nav-search,.theme-toggle{width:40px;height:40px}}

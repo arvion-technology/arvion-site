@@ -389,10 +389,15 @@ and `audit-claims.py` fails if they disagree).
   link lands focus on main and next Tab stays inside main (index, why-us, contact, brief
   guide); Resources dropdown opens/follows/closes from the keyboard; mobile menu Escape
   restores focus; theme toggle works by keyboard; axe clean on all 30 pages at 1440/390
-  in dark and light (120 checks) and no-JS clean on all 30; why-us publishes the evidence;
+  in dark and light (120 checks; **round-39 correction:** those runs were taken mid-reveal
+  without shot mode, so axe left color-contrast in its incomplete bucket — the true
+  light+dark matrix is the round-39 180-check run) and no-JS clean on all 30; why-us
+  publishes the evidence;
   code 78 KB/364 KB and PDF 894,628 bytes unchanged; llms-full 259,237; tests: a11y35
   22/22, matrix35 clean, brief 53/53, claims/axe 36/36, nav 10/10, anchors 9/9, nojs33
   32/32, cluster34 28/28, sweep 30/30, audits OK, html-validate 0.
+
+- True WCAG 2.2 matrix (incl. light theme), 320 px reflow, footer/nav fixes and a 30-page spellcheck (round 39): a corrected shot-mode axe matrix (30 pages × 1440/390/320 × dark/light = 180 page checks, plus 30 text-spacing and 30 no-JS) found and fixed three real issues — light-theme contrast on `.wf-num` workflow badges (`#17120a` on `#855514` = 2.93:1 → white = 6.35:1; also applied to the mobile-menu CTA and skip link), footer links below the 24 px WCAG 2.5.8 target minimum (18.8 px tall → 26 px targets), and the nav menu button shrinking to 20 px and sitting 4 px past a 320 px viewport (now 40×40 px in a compact ≤380 px nav). The round-35 light theme had never been truly audited: those runs waited 260 ms after DOMContentLoaded without shot mode, so axe left color-contrast in the incomplete bucket; matrix39 waits for load + 550 ms in shot mode and includes WCAG 2.2 rules. Result: 0 axe violations, 0 overflow across 180 checks; text-spacing 1.4.12 clean on 30 pages; no-JS clean on 30 pages. cspell (en-GB + 85-word allowlist): 30 pages, 292,909 characters, 0 unknown words. Code stays 78 KB/364 KB (79,977 gzip bytes); PDF 894,628 unchanged; tests: matrix39 clean, claims 36/36, a11y 22/22, nojs 33/33, reduced 30/30, sweep 30/30, nav 10/10, CLS 0.0000, audits OK, html-validate 0.
 
 - Independent Lighthouse audit, image dimensions, social-card gates and a no-JS contact/header fix (round 38): Lighthouse 13.9.1 baseline on 8 mobile pages + 3 desktop pages — Accessibility 100 and SEO 100 on all 11; Best Practices 100 on 10/11 (contact was 77, fixed to 100); Performance 98–100 (desktop 100/100/100, home mobile 99, CLS 0 everywhere). Post-fix live re-runs: contact 99/100/100/100, home mobile 99/100/100/100, work mobile 98/100/100/100, home and brief desktop 100 on all four; `unsized-images` cleared on all five. 34 content images (17 files) across 7 pages gained explicit width/height; the contact page no longer uses `action="mailto:"` (which conflict with `form-action 'self'` and produced the Lighthouse "insecure request"/mixed-content flags) — JS form unchanged, JS-off visitors get a styled pre-filled email fallback; JS-off header now stays solid when scrolling. `audit-site.py` now requires OG/Twitter completeness (30/30, local 1200×630 cards, `og:url`=canonical), width+height+alt on all 252 content images, and unique titles/descriptions. URL matrix: all 29 pages' `.html`/trailing-slash forms 308 to the canonical clean URL; unknown paths 404 with the noindex custom page. Crawl graph: all 28 non-home pages one click from home, 29 distinct inlinks each, no orphans except 404. Code 78 KB/364 KB (79,919 gzip bytes); PDF 894,628 unchanged; tests: Lighthouse 11-run baseline + 5 post-fix runs (contact local 100/100/100), nojs33 33/33, claims 36/36, anchors 9/9, nav 10/10, sweep 30/30, reduced 30/30, CLS 0.0000, audits OK, html-validate 0.
 
@@ -448,6 +453,43 @@ are measured separately by `measure-site.mjs` against the live apex.
   `site.webmanifest`, all generated from the gold mark on the night-sky background.
 
 ## Changelog
+
+- **A true WCAG 2.2 matrix, light-theme/footer/nav fixes and a 30-page spellcheck (round 39)**
+  Round 39 re-tested accessibility with a corrected method. The round-35 matrix waited only
+  260 ms after `DOMContentLoaded` and did not use the site's `?shot=1` mode, so reveal
+  animations were still running when axe evaluated color contrast — axe deferred those
+  checks to its `incomplete` bucket (65–76 nodes per page), which is why the light theme
+  had looked clean. The new `matrix39.mjs` waits for `load` + 550 ms in shot mode, adds
+  WCAG 2.2 AA rules and covers 1440, 390 and 320 px in both themes (180 page checks), a
+  text-spacing pass at 1280 px (WCAG 1.4.12, 30 pages) and no-JS (30 pages). It found:
+  1. **Light-theme contrast** — `.wf-num` workflow badges were dark `#17120a` on the light
+     theme's gold `#855514` = **2.93:1** (6 badges on `/process` at every width). They now
+     use white text like `.btn.gold` = **6.35:1**; the same override was applied to the
+     mobile-menu CTA and the skip link, which shared the pattern. Verified by direct
+     contrast computation and axe.
+  2. **WCAG 2.5.8 target size** — every page's footer "Comparison PDF" link was 213×18.8 px
+     with 7 px gaps (axe `target-size`). Footer links are now flex targets of at least
+     26 px height with 2 px gaps and 26–42 px height (wrapping links taller), passing both
+     target size and spacing.
+  3. **320 px nav** — the menu button shrank from 42 px to 20 px and its bars extended to
+     x=324 on a 320 px viewport (fixed header, so clipped, not scrollable). Below 380 px
+     the nav now uses 12 px padding, 6 px gaps, a 28 px logo, 40×40 px theme/search/menu
+     controls and `flex: none` on the menu button; at 320 px the button is 40×40 ending at
+     x=308, and 360–400 px all fit without shrink.
+  The new CSS was compacted and two verbose old section comments trimmed so the measured
+  code weight stayed **78 KB gzipped / 364 KB raw** (79,977 gzip bytes); the PDF
+  (894,628 bytes) and counts are unchanged. **Spellcheck:** new
+  `_factory/scripts/spellcheck-site.py` + `cspell-site.json` extract visible text from all
+  30 pages and run cspell 8.19.4 in en-GB with an 85-word allowlist of brands, people,
+  place names and product names: 30 pages, 292,909 characters, **0 unknown words**; the
+  only cspell flags were proper nouns/Nepali terms, and visible copy is consistently
+  British English (`organisation`, `prioritise`, `colour`, `programme`; `Organization` and
+  `knowsAbout` "optimisation" are schema values only). **Correction:** the round-35
+  light-theme matrix claim was inconclusive for color contrast; the true rerun is
+  matrix39, and the why-us "150 page checks" evidence (120 cross-mode + 30 reduced) is now
+  genuinely backed by the 180-check matrix + 30 reduced + 30 text-spacing passes. Tests:
+  matrix39 clean (0 axe, 0 overflow, 0 spacing, 0 no-JS), claims 36/36, a11y 22/22, nojs
+  33/33, reduced 30/30, sweep 30/30, nav 10/10, CLS 0.0000, audits OK, html-validate 0.
 
 - **Lighthouse audit, image dimensions, OG-card gates and a no-JS contact/header fix (round 38)**
   An independent Lighthouse 13.9.1 audit ran over eight mobile pages (home, why-us,
@@ -541,7 +583,12 @@ are measured separately by `measure-site.mjs` against the live apex.
   and 390 px in both dark and light themes (120 page checks) plus a no-JS pass over all
   30 pages: zero violations, zero overflow, zero hidden reveal blocks. why-us now
   publishes that evidence: “Axe-core is clean on all 30 pages at 1440 and 390 px in both
-  themes (120 page checks), and every page is readable with JavaScript off.” Code weight
+  themes (120 page checks), and every page is readable with JavaScript off.”
+  **Round-39 correction:** the light-theme runs (and color-contrast generally) were
+  inconclusive because the pages were still animating in; axe deferred contrast to
+  `incomplete`. Round 39 reran the matrix in shot mode (180 checks, WCAG 2.2 AA), fixed
+  the light-theme contrast, footer target-size and 320 px nav issues it exposed, and the
+  published why-us claim is now genuinely backed (see round 39). Code weight
   is unchanged at 78 KB gzipped (364 KB raw; 79,678 gzip bytes); the 9-page PDF
   (894,628 bytes) is unchanged; llms-full.txt 259,237 bytes; search-index.json 213,113
   bytes; company.json 38,362 bytes. Tests: a11y35 22/22, matrix35 clean, brief 53/53,
