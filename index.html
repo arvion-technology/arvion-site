@@ -36,6 +36,9 @@
   <link rel="preload" href="assets/fonts/Poppins-600.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="assets/fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/JetBrainsMono-500.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/fonts/Poppins-500.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/fonts/Poppins-700.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="styles-v3.css" />
 <script>try{if(!sessionStorage.getItem("arvion-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!/[?&]shot/.test(location.search))document.documentElement.classList.add("intro-on")}catch(e){}</script>
@@ -109,10 +112,10 @@
     <svg class="icon-sun" aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
     <svg class="icon-moon" aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20.5 14.2A8.6 8.6 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z"/></svg>
   </button>
-  <button class="nav-sound" type="button" data-sound-toggle aria-pressed="false" aria-label="Ambient sound (off)" title="Turn ambient sound on" hidden>
+  <button class="nav-sound" type="button" data-sound-toggle aria-pressed="false" aria-label="Ambient sound (off)" title="Turn ambient sound on" data-pending aria-hidden="true" tabindex="-1">
     <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.4h3.1L11.4 6v12l-4.3-3.4H4z"/><path class="snd-wave" d="M14.9 9.3a4.1 4.1 0 0 1 0 5.4"/><path class="snd-wave" d="M17.6 6.9a7.5 7.5 0 0 1 0 10.2"/></svg>
   </button>
-  <button class="nav-search" type="button" data-search-open aria-label="Search this site: Ctrl K" hidden>
+  <button class="nav-search" type="button" data-search-open aria-label="Search this site: Ctrl K" data-pending aria-hidden="true" tabindex="-1">
     <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.4"/><path d="m15.8 15.8 4.7 4.7"/></svg>
     <span class="nav-search-kbd" data-search-kbd aria-hidden="true">Ctrl K</span>
   </button>
@@ -579,7 +582,7 @@
       <a class="highlight-card reveal" data-tilt data-n="03" href="why-us.html">
         <span class="hl-k">Measured</span>
         <b>Zero third-party requests</b>
-        <span>One script file, no analytics, no cookie banner, 0.98 s largest paint. The measurement method is published on the page.</span>
+        <span>One script file, no analytics, no cookie banner, 1.02 s largest paint. The measurement method is published on the page.</span>
       </a>
     </div>
   </section>

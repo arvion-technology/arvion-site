@@ -306,13 +306,13 @@ h3 { font-weight: 600; letter-spacing: -0.015em; }
 }
 .hero-top h1 {
   font-size: clamp(44px, 6.4vw, 98px); line-height: 0.94; letter-spacing: -0.04em;
-  font-weight: 600; margin-bottom: 0; max-width: 15ch; text-wrap: balance;
+  font-weight: 600; margin-bottom: 0; max-width: 9.69em; text-wrap: balance;
 }
 .hero-top h1 .grad-serif { display: inline-block; }
 .hero-top h1 .gold { display: inline; }
 .hero-row { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); gap: clamp(26px, 4vw, 64px); align-items: end; }
 .hero-copy { max-width: 600px; }
-.hero .lede { font-size: clamp(15.5px, 1.25vw, 17.5px); color: #c2cbdd; max-width: 54ch; margin-bottom: 28px; }
+.hero .lede { font-size: clamp(15.5px, 1.25vw, 17.5px); color: #c2cbdd; max-width: 34em; margin-bottom: 28px; }
 .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
 .hero-note { color: var(--muted-2); font-size: 12.5px; letter-spacing: 0.01em; }
 
@@ -386,7 +386,7 @@ h3 { font-weight: 600; letter-spacing: -0.015em; }
   to { transform: rotateX(9deg) rotateY(-17deg); }
 }
 .type3d h1.t3d-front {
-  position: relative; margin: 0; font: inherit; letter-spacing: inherit; max-width: 17ch;
+  position: relative; margin: 0; font: inherit; letter-spacing: inherit; max-width: 11em;
   background-image:
     linear-gradient(105deg, rgba(255, 255, 255, 0) 39%, rgba(255, 255, 255, 0.95) 50%, rgba(255, 255, 255, 0) 61%),
     linear-gradient(180deg, #fffaf0 0%, #ffe2a8 13%, #f2b860 32%, #b97b2f 50%, #e8ab54 66%, #ffedc9 86%, #f0b45a 100%);
@@ -706,9 +706,9 @@ h3 { font-weight: 600; letter-spacing: -0.015em; }
 .hero-page-inner { max-width: 1180px; }
 .hero-page h1 {
   font-size: clamp(38px, 5.8vw, 82px); line-height: 0.98; letter-spacing: -0.035em;
-  margin-bottom: 22px; max-width: 24ch; text-wrap: balance;
+  margin-bottom: 22px; max-width: 15.5em; text-wrap: balance;
 }
-.hero-page .lede { font-size: clamp(15.5px, 1.3vw, 18px); color: #c2cbdd; max-width: 58ch; margin-bottom: 30px; }
+.hero-page .lede { font-size: clamp(15.5px, 1.3vw, 18px); color: #c2cbdd; max-width: 36.6em; margin-bottom: 30px; }
 .hero-meta { gap: clamp(22px, 3.4vw, 54px); border-top: 1px solid var(--line); padding-top: 22px; margin-top: 38px; }
 .hero-meta b { font-family: var(--font-serif); font-weight: 400; font-size: clamp(28px, 3.2vw, 42px); letter-spacing: -0.01em; }
 .hero-meta span { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.16em; }
@@ -752,6 +752,10 @@ h3 { font-weight: 600; letter-spacing: -0.015em; }
 /* --------------------------------------------------------------------------
    Intro curtain
    -------------------------------------------------------------------------- */
+/* Reserve the scrollbar gutter so the first-visit intro curtain (which locks
+   scrolling) cannot shift the page when it lifts. */
+html { scrollbar-gutter: stable; }
+
 .intro {
   position: fixed; inset: 0; z-index: 400; display: none;
   align-items: center; justify-content: center;
@@ -1326,6 +1330,9 @@ main section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
 }
 .nav-search[hidden] { display: none; }
 .nav-search:hover { border-color: var(--gold); color: var(--gold); }
+/* Search and sound buttons are revealed by app.js; while pending they reserve their
+   exact width invisibly (visibility, not display) so the header never shifts. */
+.nav-search[data-pending], .nav-sound[data-pending] { visibility: hidden; pointer-events: none; }
 .nav-search svg { flex: none; opacity: 0.82; }
 .nav-search-kbd {
   font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.06em; color: var(--muted-2);

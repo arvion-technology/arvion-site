@@ -171,7 +171,9 @@ extractor renders `<dt>/<dd>` rows as `**Term** — definition`. `faq.html` is e
 directly — its original scaffold `build-faq-page.py` is not in the pipeline and predates
 the two time-zone questions; do not rerun it over the 29-answer page. Performance claims
 come from `_factory/docs/site-measurements.json`, which is also published as
-`site-measurements.json` for visitors; replaceable documents live in `/downloads/`
+`site-measurements.json` for visitors; `measure-site.mjs` discards one warm-up run per page
+then records three measured runs (slowest reported) and must run on an otherwise idle
+machine; replaceable documents live in `/downloads/`
 (revalidated) because `/assets/*` is served `immutable` for a year — give anything under
 `/assets` a new filename when it changes. After changing any HTML, CSS or JS run
 `measure-site.mjs --code-only`, and after changing media or wanting fresh timings run the
@@ -249,11 +251,12 @@ and `audit-claims.py` fails if they disagree).
   `/time-in-kathmandu` corrected to its own share card.
 - Claims truth pass and live measurements (round 28):
   `_factory/scripts/measure-site.mjs` measured the live site on 28 December 2026
-  (Chromium 159, 1440×900, fresh profile, empty cache, slowest of three runs per page):
-  home 0.98 s largest paint / 0.0085 layout shift / 22 requests / 1.2 MB; work 0.86 s /
-  0.0047 / 23 / 1.1 MB; why us 0.88 s / 0.0095 / 19 / 1.0 MB; contact 0.88 s / 0.0045 / 19 /
-  1.0 MB; zero third-party requests. Code is 73 KB gzipped (345 KB raw); the hero video is
-  718 KB and the home page without it is 522 KB. Raw runs are published at
+  (Chromium 159, 1440×900, fresh profile, empty cache; after round 29's layout fixes:
+  one warm-up run discarded, slowest of three measured runs): home 1.02 s largest paint /
+  0.0000 layout shift / 22 requests / 1.2 MB; work 0.96 s / 0.0000 / 23 / 1.1 MB; why us
+  0.95 s / 0.0000 / 19 / 1.0 MB; contact 0.94 s / 0.0000 / 19 / 1.0 MB; zero third-party
+  requests. Code is 74 KB gzipped (346 KB raw); the hero video is 718 KB and the home page
+  without it is 523 KB. Raw runs are published at
   `/site-measurements.json` and linked from why-us; `audit-claims.py` now checks count
   claims (guides 29 FAQs, why-us 28 pages, README 28 indexable, press-kit 28 pages),
   product-status phrases, code weight freshness, every quoted measurement against the JSON,
@@ -283,12 +286,26 @@ and `audit-claims.py` fails if they disagree).
   builder constant. `search-index.json` 198,388 bytes / 226 items / 128 answers (37.3 KB
   gzip).
 - No broken internal links, no `hello@` address, no em dashes.
+- Zero layout shift (round 29): throttled local probes reproduced three shift sources —
+  the header's search/sound buttons being unhidden after first paint (0.0027 on every
+  page), hero `ch`-based caps swapping with the web font (up to 0.0057), and the
+  first-visit intro curtain removing the scrollbar (0.0059). Fixes: the nav controls are
+  rendered `data-pending` (reserved width, `visibility:hidden`, `aria-hidden`, not
+  focusable) and revealed by `revealButton()`; Poppins-500, Poppins-700 and Instrument
+  Serif Regular are preloaded on all 29 pages (all seven fonts); above-fold `ch` caps
+  became their em equivalents (Poppins `24ch` = 15.5em, etc.); `html { scrollbar-gutter:
+  stable; }` reserves the gutter through the intro. Result: **0.0000 CLS** on home, work,
+  why-us and contact in the live measurement, including the first-visit intro. The
+  measurer now discards one warm-up run per page (cold-start outliers) and runs on an idle
+  machine; the method note says so. 10 nav/preload checks, 36 claims/axe checks, 77 motion
+  checks, 4-page video matrix and sweep 29/29 pass.
 - Field performance on the live site (Chromium 159, fresh profile, 1440×900, 28 Dec 2026;
-  slowest of three runs per page, `_factory/scripts/measure-site.mjs`): largest paint
-  0.86–0.98 s (home 0.98 s), layout shift at most 0.0095,
-  19–23 requests and 1.0–1.2 MB per page, zero third-party requests. Code is
-  73 KB gzipped (345 KB raw); the hero video is 718 KB and the home page without it is
-  522 KB. Raw runs: `_factory/docs/site-measurements.json`.
+  one warm-up discarded then three measured runs, slowest reported,
+  `_factory/scripts/measure-site.mjs`): largest paint 0.94–1.02 s (home 1.02 s), **layout
+  shift 0.0000 on all four pages**, 19–23 requests and 1.0–1.2 MB per page, zero
+  third-party requests. Code is 74 KB gzipped (346 KB raw); the hero video is 718 KB and
+  the home page without it is 523 KB. Raw runs: `_factory/docs/site-measurements.json`,
+  also published at `/site-measurements.json`.
 
 ## Competitor measurements
 
@@ -322,6 +339,22 @@ are measured separately by `measure-site.mjs` against the live apex.
   `site.webmanifest`, all generated from the gold mark on the night-sky background.
 
 ## Changelog
+
+- **Zero layout shift and font/header stability** `html { scrollbar-gutter: stable; }` keeps
+  the first-visit intro from shifting the page when the scrollbar returns (0.0059 → 0);
+  the header's search and sound buttons are rendered `data-pending` (reserved, invisible,
+  `aria-hidden`, `tabindex="-1"`) and revealed by JS so the nav no longer jumps 158 px;
+  Poppins-500, Poppins-700 and Instrument Serif Regular were added to the preloads on all
+  29 pages; the above-fold `ch` caps on the hero H1/lede and 3D title became their em
+  equivalents (15.5em / 9.69em / 11em / 34em / 36.6em), so the first paint uses the same
+  measure as the loaded Poppins/Inter. `measure-site.mjs` now discards a warm-up run per
+  page and documents the idle-machine requirement (cold first runs had produced a 1.87 s
+  outlier). Re-measured live 28 Dec 2026: home 1.02 s / 0.0000 / 22 requests / 1.2 MB; work
+  0.96 s / 0.0000 / 23 / 1.1 MB; why us 0.95 s / 0.0000 / 19 / 1.0 MB; contact 0.94 s /
+  0.0000 / 19 / 1.0 MB; zero third-party; code 74 KB gzipped (346 KB raw); hero 718 KB;
+  home without it 523 KB. Advantage PDF rebuilt (9 pages, new numbers, craft page trimmed
+  to fit); `audit-claims.py` now also checks PDF page counts (9 + 6) and README's code
+  weight and home-without-video figures.
 
 - **Claims truth pass, live measurements and video loading** every number the site publishes
   now matches a recorded measurement or a checked fact. Stale claims fixed: guides FAQ count

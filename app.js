@@ -28,6 +28,16 @@
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* Reveal a header control that was held data-pending (reserved, invisible, inert)
+     so enabling it never shifts the navigation. */
+  const revealButton = (btn) => {
+    if (!btn) return;
+    btn.hidden = false;
+    btn.removeAttribute("data-pending");
+    btn.removeAttribute("aria-hidden");
+    btn.removeAttribute("tabindex");
+  };
+
   /* ---------- scroll progress ---------- */
   const progress = document.querySelector(".scroll-progress");
   const setProgress = () => {
@@ -1286,7 +1296,7 @@
     }
 
     searchOpeners.forEach((btn) => {
-      btn.hidden = false;
+      revealButton(btn);
       btn.setAttribute("aria-keyshortcuts", "Control+K Meta+K");
       const hint = btn.querySelector("[data-search-kbd]");
       const shortcut = isMac ? "⌘K" : "Ctrl K";
@@ -1497,7 +1507,7 @@
     };
 
     soundButtons.forEach((btn) => {
-      btn.hidden = false;
+      revealButton(btn);
       btn.addEventListener("click", () => { if (playing || pending) stopAmbient(); else startAmbient(); });
     });
     setUi(false);

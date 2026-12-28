@@ -36,6 +36,9 @@
   <link rel="preload" href="assets/fonts/Poppins-600.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="assets/fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/JetBrainsMono-500.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/fonts/Poppins-500.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/fonts/Poppins-700.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="styles-v3.css" />
 
@@ -108,10 +111,10 @@
     <svg class="icon-sun" aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
     <svg class="icon-moon" aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20.5 14.2A8.6 8.6 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z"/></svg>
   </button>
-  <button class="nav-sound" type="button" data-sound-toggle aria-pressed="false" aria-label="Ambient sound (off)" title="Turn ambient sound on" hidden>
+  <button class="nav-sound" type="button" data-sound-toggle aria-pressed="false" aria-label="Ambient sound (off)" title="Turn ambient sound on" data-pending aria-hidden="true" tabindex="-1">
     <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.4h3.1L11.4 6v12l-4.3-3.4H4z"/><path class="snd-wave" d="M14.9 9.3a4.1 4.1 0 0 1 0 5.4"/><path class="snd-wave" d="M17.6 6.9a7.5 7.5 0 0 1 0 10.2"/></svg>
   </button>
-  <button class="nav-search" type="button" data-search-open aria-label="Search this site: Ctrl K" hidden>
+  <button class="nav-search" type="button" data-search-open aria-label="Search this site: Ctrl K" data-pending aria-hidden="true" tabindex="-1">
     <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.4"/><path d="m15.8 15.8 4.7 4.7"/></svg>
     <span class="nav-search-kbd" data-search-kbd aria-hidden="true">Ctrl K</span>
   </button>
@@ -169,7 +172,7 @@
       <h1 class="reveal">The site is the<br /><span class="gold">first sample</span> of the work.</h1>
       <p class="lede reveal">A studio that ships a fast, honest, tested page will ship a fast, honest, tested product. Here is the evidence, and the things this site does that a typical agency site does not.</p>
       <div class="hero-cta reveal"><a class="btn gold" href="work.html">See the work</a><a class="btn ghost" href="contact.html">Start a project</a></div>
-      <div class="hero-meta reveal"><div><b>28</b><span>pages, every one with a video hero</span></div><div><b>2</b><span>themes, dark and day</span></div><div><b>73 KB</b><span>HTML, CSS and JS, gzipped</span></div><div><b>0</b><span>trackers or cookies</span></div></div>
+      <div class="hero-meta reveal"><div><b>28</b><span>pages, every one with a video hero</span></div><div><b>2</b><span>themes, dark and day</span></div><div><b>74 KB</b><span>HTML, CSS and JS, gzipped</span></div><div><b>0</b><span>trackers or cookies</span></div></div>
     </div>
     
   </div>
@@ -222,7 +225,7 @@
           <li>Two case studies with the four decisions behind each, and the next release</li>
           <li>A named team of nine, an advisor, past interns and the actual room</li>
           <li>One inbox read by engineers, and a stated one-business-day reply</li>
-          <li>73 KB of gzipped code, no framework, zero third-party requests, no cookie banner because no cookies</li>
+          <li>74 KB of gzipped code, no framework, zero third-party requests, no cookie banner because no cookies</li>
           <li>Three engagement models with what each includes</li>
         </ul>
       </div>
@@ -240,7 +243,7 @@
       <table class="compare">
         <thead><tr><th>Area</th><th>Typical agency site</th><th>This site</th></tr></thead>
         <tbody>
-          <tr><td class="area">First screen</td><td class="them">Stock photo, slogan, we are passionate.</td><td class="us">A claim about running software, with four checkable facts.</td></tr><tr><td class="area">Proof</td><td class="them">Logo wall, counts of years of experience.</td><td class="us">42 public repositories, each with tests and a README.</td></tr><tr><td class="area">Case studies</td><td class="them">One paragraph and a logo.</td><td class="us">Six sections per product, including decisions and what is next.</td></tr><tr><td class="area">Own products</td><td class="them">None, or buried in a footer.</td><td class="us">Two products of our own, with working screens and a status label.</td></tr><tr><td class="area">Team</td><td class="them">Stock portraits, no names.</td><td class="us">Named advisor, named past interns, real room photographs.</td></tr><tr><td class="area">Buying</td><td class="them">Contact us for a quote.</td><td class="us">Three engagement models with what each includes.</td></tr><tr><td class="area">Contact</td><td class="them">A form into a shared inbox.</td><td class="us">One live inbox, a reply in one business day, a composed brief.</td></tr><tr><td class="area">Performance</td><td class="them">Page builders, 3 to 8 MB, dozens of scripts.</td><td class="us">73 KB of gzipped code, two stylesheets and one script file, no framework.</td></tr><tr><td class="area">Privacy</td><td class="them">Analytics, chat widgets, pixels.</td><td class="us">No analytics, no cookies, no third-party requests.</td></tr><tr><td class="area">Accessibility</td><td class="them">An afterthought, colour-only states.</td><td class="us">One h1 per page, visible focus, reduced motion, pause controls, alt text.</td></tr><tr><td class="area">Search</td><td class="them">A title and a description, if that.</td><td class="us">Unique titles, JSON-LD, breadcrumbs, sitemap, canonical URLs.</td></tr><tr><td class="area">Themes</td><td class="them">One theme, often unreadable on a projector.</td><td class="us">Dark and day, remembered per browser, same content.</td></tr>
+          <tr><td class="area">First screen</td><td class="them">Stock photo, slogan, we are passionate.</td><td class="us">A claim about running software, with four checkable facts.</td></tr><tr><td class="area">Proof</td><td class="them">Logo wall, counts of years of experience.</td><td class="us">42 public repositories, each with tests and a README.</td></tr><tr><td class="area">Case studies</td><td class="them">One paragraph and a logo.</td><td class="us">Six sections per product, including decisions and what is next.</td></tr><tr><td class="area">Own products</td><td class="them">None, or buried in a footer.</td><td class="us">Two products of our own, with working screens and a status label.</td></tr><tr><td class="area">Team</td><td class="them">Stock portraits, no names.</td><td class="us">Named advisor, named past interns, real room photographs.</td></tr><tr><td class="area">Buying</td><td class="them">Contact us for a quote.</td><td class="us">Three engagement models with what each includes.</td></tr><tr><td class="area">Contact</td><td class="them">A form into a shared inbox.</td><td class="us">One live inbox, a reply in one business day, a composed brief.</td></tr><tr><td class="area">Performance</td><td class="them">Page builders, 3 to 8 MB, dozens of scripts.</td><td class="us">74 KB of gzipped code, two stylesheets and one script file, no framework.</td></tr><tr><td class="area">Privacy</td><td class="them">Analytics, chat widgets, pixels.</td><td class="us">No analytics, no cookies, no third-party requests.</td></tr><tr><td class="area">Accessibility</td><td class="them">An afterthought, colour-only states.</td><td class="us">One h1 per page, visible focus, reduced motion, pause controls, alt text.</td></tr><tr><td class="area">Search</td><td class="them">A title and a description, if that.</td><td class="us">Unique titles, JSON-LD, breadcrumbs, sitemap, canonical URLs.</td></tr><tr><td class="area">Themes</td><td class="them">One theme, often unreadable on a projector.</td><td class="us">Dark and day, remembered per browser, same content.</td></tr>
         </tbody>
       </table>
     </div>
@@ -275,8 +278,8 @@
       <h2>Measured, <em class="grad-serif">not estimated.</em></h2>
     </div>
     <div class="stats-band reveal">
-      <div class="stat"><span class="num">0.98 s</span><span class="lbl">largest contentful paint, home page</span></div>
-      <div class="stat"><span class="num">0.0085</span><span class="lbl">layout shift on the home page</span></div>
+      <div class="stat"><span class="num">1.02 s</span><span class="lbl">largest contentful paint, home page</span></div>
+      <div class="stat"><span class="num">0.0000</span><span class="lbl">layout shift on the home page</span></div>
       <div class="stat"><span class="num">22</span><span class="lbl">requests on the home page load</span></div>
       <div class="stat"><span class="num">0</span><span class="lbl">third-party requests, measured</span></div>
     </div>
@@ -284,14 +287,14 @@
       <table class="compare measure">
         <thead><tr><th>Page</th><th>Largest paint</th><th>Layout shift</th><th>Requests</th><th>Transfer</th></tr></thead>
         <tbody>
-          <tr><td class="area">Home</td><td>0.98 s</td><td>0.0085</td><td>22</td><td>1.2 MB</td></tr>
-          <tr><td class="area">Work</td><td>0.86 s</td><td>0.0047</td><td>23</td><td>1.1 MB</td></tr>
-          <tr><td class="area">Why us</td><td>0.88 s</td><td>0.0095</td><td>19</td><td>1.0 MB</td></tr>
-          <tr><td class="area">Contact</td><td>0.88 s</td><td>0.0045</td><td>19</td><td>1.0 MB</td></tr>
+          <tr><td class="area">Home</td><td>1.02 s</td><td>0.0000</td><td>22</td><td>1.2 MB</td></tr>
+          <tr><td class="area">Work</td><td>0.96 s</td><td>0.0000</td><td>23</td><td>1.1 MB</td></tr>
+          <tr><td class="area">Why us</td><td>0.95 s</td><td>0.0000</td><td>19</td><td>1.0 MB</td></tr>
+          <tr><td class="area">Contact</td><td>0.94 s</td><td>0.0000</td><td>19</td><td>1.0 MB</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="people-note reveal" style="margin-top:12px">Measured in a fresh browser profile (empty cache) on Chromium 159 at 1440×900 over the public internet, 28 December 2026; the slowest of three runs is shown. Requests count the document and every HTTP resource fetched in the first four seconds. The hero video is 718 KB of the home page transfer and loads only on desktop, once the browser is idle; without it the home page is 522 KB. Below-the-fold recordings and listening videos load only when you scroll to them. Method, all three runs per page and the code weight are in <a href="site-measurements.json">site-measurements.json</a>; the measuring script is <code>_factory/scripts/measure-site.mjs</code> in the repository.</p>
+    <p class="people-note reveal" style="margin-top:12px">Measured in a fresh browser profile (empty cache) on Chromium 159 at 1440×900 over the public internet, 28 December 2026; one warm-up run per page is discarded and the slowest of three measured runs is shown (the machine otherwise idle), and the first-visit intro on the home page is included. Requests count the document and every HTTP resource fetched in the first four seconds. The hero video is 718 KB of the home page transfer and loads only on desktop, once the browser is idle; without it the home page is 523 KB. Below-the-fold recordings and listening videos load only when you scroll to them. Method, all three runs per page and the code weight are in <a href="site-measurements.json">site-measurements.json</a>; the measuring script is <code>_factory/scripts/measure-site.mjs</code> in the repository.</p>
     <div class="deliver-grid" style="margin-top:18px">
       <div class="deliver reveal" data-tilt><h3>Accessibility</h3><p>One h1 per page, landmark regions, keyboard-visible focus, descriptive alt text, and a reduced-motion path with pause controls for the tilt, parallax, marquees, ring, demo and wall.</p></div>
       <div class="deliver reveal" data-tilt><h3>Search structure</h3><p>Unique title and description per page, canonical URLs, Open Graph and Twitter cards, and JSON-LD for the company, the website, the services, the FAQ and breadcrumbs.</p></div>
