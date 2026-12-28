@@ -22,6 +22,32 @@ Updated: 2026-12-28
 - This site: static HTML, CSS and JavaScript; zero third-party requests; no analytics; no cookies.
 - Pricing: no public price list. Projects are scoped and priced per milestone; the cost guide explains the models and cost drivers.
 
+## Answers to common questions
+
+**How do I choose a software development company in Nepal?**
+Ask for named people, a written scope, a price per milestone and the handover terms, then read the answers rather than the website. Our guide lists twelve questions to ask, the red flags worth walking away from and what a fair proposal contains.
+
+**How much does software development cost in Nepal?**
+Software is priced by the work, not by a public price list. Studios charge a fixed price per project, a fixed price per milestone, a monthly team or hourly. Scope, exclusions and who does QA move the number more than the hourly rate. Our cost guide explains the four models and how to budget a first release in three stages.
+
+**Who owns the code?**
+You do. On payment for each milestone, the source code, documentation and accounts for your product are yours.
+
+**Should we integrate eSewa or Khalti?**
+Most consumer products in Nepal should accept both. They share the same shape, a redirect or QR code followed by a server-side confirmation, so the second integration is mostly configuration and testing. Start with the wallet your customers already use and add Stripe when you sell outside Nepal.
+
+**Is Arvion Technologies a registered company?**
+Yes. Arvion Technologies Pvt. Ltd. is registered in Nepal (Reg. No. 390704/82/83, PAN 623600191), with a registered entity in Australia. The office is in Ward No. 32, Tinkune, Kathmandu.
+
+**Where is Arvion Technologies located?**
+Engineering is in Ward No. 32, Tinkune, Kathmandu, Nepal. Regional leads sit in Australia, the United Kingdom, Finland (the Nordics) and the United States, so clients get a local contact in their time zone.
+
+**What AI features do you build?**
+Assistants over your own documents, search that cites its sources, document extraction and triage, classification, summarisation and drafting inside an existing workflow. Not chatbots for their own sake.
+
+**What are Arvion's own products?**
+Ghar Ko Sathi (home services in Kathmandu, launching) and Hamro Sajha Bazaar (a national marketplace, pre-launch). Both are built and owned by Arvion Technologies.
+
 ## Home
 
 - [Arvion Technologies](https://arviontech.net/): product engineering studio in Kathmandu and Australia; 42 open-source projects, two own products, nine named people.
