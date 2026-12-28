@@ -150,8 +150,9 @@ The site is written to be read, quoted and cited by AI answer engines as well as
   description and Article dates by `_factory/scripts/build-feed.py`; every page carries a
   discovery link (all 30 since round 33), and the feed revalidates like the HTML.
 - Every page carries a `<noscript>` reveal rule, so all animated content reads with
-  JavaScript disabled; the other five guides, the FAQ page and the contact form link
-  contextually to the project-brief guide and builder.
+  JavaScript disabled; the other five guides, the FAQ page, the contact form and all nine
+  service pages link contextually to the project-brief guide and builder (16 pages).
+  `company.json` also carries the guides feed URL.
 - Full notes: `_factory/docs/geo.md`.
 
 ## Build
@@ -374,6 +375,14 @@ and `audit-claims.py` fails if they disagree).
   brief 53/53, claims/axe 36/36, nav 10/10, anchors 9/9, motion32 25/25, motion 77/77,
   search, sweep 30/30, audits OK, html-validate 0.
 
+- Topic-cluster guide bands and company feed (round 34): /services and all eight service
+  landing pages carry a Keep reading band (brief guide + topical guides); brief-guide link
+  in `<main>` on 16/16 contextual pages; no-JS readability extended to /services and
+  /web-development-kathmandu; company.json has the feed URL; code 78 KB/364 KB and PDF
+  894,628 bytes unchanged; llms-full 259,056; search-index 208.1 KB; tests: cluster34
+  28/28, nojs33 32/32, brief 53/53, claims/axe 36/36, nav 10/10, anchors 9/9, sweep 30/30,
+  search brief suite, audits OK, html-validate 0.
+
 ## Competitor measurements
 
 `_factory/scripts/measure-competitors.mjs` loads a list of studio home pages in headless Chrome
@@ -406,6 +415,21 @@ are measured separately by `measure-site.mjs` against the live apex.
   `site.webmanifest`, all generated from the gold mark on the night-sky background.
 
 ## Changelog
+
+- **Topic-cluster guide bands on every service page and a company.json feed (round 34)**
+  all nine service pages (`/services` and the eight landing pages) now end with a “Keep
+  reading” band of three guide cards: the project-brief guide plus the relevant topic guide
+  (choosing and cost; payments; AI; outsourcing; cloud/outsourcing). The guides are now
+  linked inside `<main>` on the commercial pages rather than only via nav and footer;
+  `audit-claims.py` and `nojs33.mjs` require the brief-guide link on all 16 contextual
+  pages (five guides, FAQ, contact, services, eight landing pages), and nojs33 also loads
+  `/services` and `/web-development-kathmandu` with JavaScript disabled. `company.json`
+  gained `"feed": "https://arviontech.net/feed.xml"` (audit-checked). Counts are unchanged
+  (30 HTML / 29 indexable; 237 search items / 138 answers); code weight is unchanged at
+  78 KB gzipped (364 KB raw) and the 9-page PDF (894,628 bytes) is unchanged;
+  llms-full.txt 259,056 bytes; search-index.json 208.1 KB (213,113 bytes); company.json
+  38,362 bytes. Tests: cluster34 28/28, nojs33 32/32, brief 53/53, claims/axe 36/36, nav
+  10/10, anchors 9/9, sweep 30/30, search brief suite, audits OK, html-validate 0.
 
 - **No-JS readability on every page, feed autodiscovery everywhere and contextual brief links (round 33)**
   all 30 HTML pages now carry a `<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>`

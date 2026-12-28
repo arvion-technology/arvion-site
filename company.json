@@ -627,6 +627,7 @@
   "llms": "https://arviontech.net/llms.txt",
   "llmsFull": "https://arviontech.net/llms-full.txt",
   "sitemap": "https://arviontech.net/sitemap.xml",
+  "feed": "https://arviontech.net/feed.xml",
   "citationFormat": "Arvion Technologies. \"<Page title>.\" https://arviontech.net/<page>. Updated 2026-12-28.",
   "citation": "Arvion Technologies. \"Arvion Technologies.\" https://arviontech.net/. Updated 2026-12-28.",
   "updated": "2026-12-28"
