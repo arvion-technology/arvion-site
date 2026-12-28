@@ -82,7 +82,7 @@ Ghar Ko Sathi (home services in Kathmandu, launching) and Hamro Sajha Bazaar (a 
 - [Why this website is measured, not estimated](https://arviontech.net/why-us): A measured comparison of this site against typical agency sites: performance, third-party requests, code access and what a buyer should check.
 - [Press Kit and Company Boilerplate](https://arviontech.net/press-kit): Approved boilerplate in three lengths, the company facts, logo files and a media contact for journalists, directories and partner pages.
 - [Careers at Arvion Technologies, Kathmandu](https://arviontech.net/careers): Engineering jobs at Arvion Technologies in Kathmandu: senior and mid-level developers, interns who learn by shipping. See what we look for.
-- [Software Development in Nepal: FAQ](https://arviontech.net/faq): Answers to the questions buyers ask a software company in Nepal: cost, timelines, code ownership, NDAs, eSewa and Khalti, AI features, outsourcing and hiring.
+- [Software Development in Nepal: FAQ](https://arviontech.net/faq): Answers to the questions buyers ask a software company in Nepal: cost, timelines, code ownership, NDAs, eSewa and Khalti, AI features, outsourcing, time zones and hiring.
 - [Contact Arvion Technologies in Kathmandu, Nepal](https://arviontech.net/contact): Contact Arvion Technologies in Kathmandu, Nepal. Email info@arviontech.net or book a 30-minute call with a senior engineer. One business day reply.
 
 ## Case studies

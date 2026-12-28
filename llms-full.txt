@@ -82,7 +82,7 @@ Ghar Ko Sathi (home services in Kathmandu, launching) and Hamro Sajha Bazaar (a 
 - [Why this website is measured, not estimated](https://arviontech.net/why-us): A measured comparison of this site against typical agency sites: performance, third-party requests, code access and what a buyer should check.
 - [Press Kit and Company Boilerplate](https://arviontech.net/press-kit): Approved boilerplate in three lengths, the company facts, logo files and a media contact for journalists, directories and partner pages.
 - [Careers at Arvion Technologies, Kathmandu](https://arviontech.net/careers): Engineering jobs at Arvion Technologies in Kathmandu: senior and mid-level developers, interns who learn by shipping. See what we look for.
-- [Software Development in Nepal: FAQ](https://arviontech.net/faq): Answers to the questions buyers ask a software company in Nepal: cost, timelines, code ownership, NDAs, eSewa and Khalti, AI features, outsourcing and hiring.
+- [Software Development in Nepal: FAQ](https://arviontech.net/faq): Answers to the questions buyers ask a software company in Nepal: cost, timelines, code ownership, NDAs, eSewa and Khalti, AI features, outsourcing, time zones and hiring.
 - [Contact Arvion Technologies in Kathmandu, Nepal](https://arviontech.net/contact): Contact Arvion Technologies in Kathmandu, Nepal. Email info@arviontech.net or book a 30-minute call with a senior engineer. One business day reply.
 
 ## Case studies
@@ -9227,7 +9227,7 @@ If you are a client rather than a candidate, start with a discovery call. Same e
 
 # Software Development in Nepal: FAQ
 URL: https://arviontech.net/faq
-Summary: Answers to the questions buyers ask a software company in Nepal: cost, timelines, code ownership, NDAs, eSewa and Khalti, AI features, outsourcing and hiring.
+Summary: Answers to the questions buyers ask a software company in Nepal: cost, timelines, code ownership, NDAs, eSewa and Khalti, AI features, outsourcing, time zones and hiring.
 Updated: 2026-12-28
 
 FAQ
@@ -9242,7 +9242,7 @@ FAQ
 The questions we hear from founders and teams in Nepal and abroad, with short, direct answers. If yours is not here, email us and we will add it.
 
  [Start a project](https://arviontech.net/contact)[Read the guides](https://arviontech.net/guides)
- **27**questions answered**1 day**reply time**9**named people**7**advisors
+ **29**questions answered**1 day**reply time**9**named people**7**advisors
 
 
 
@@ -9258,7 +9258,7 @@ Quick answer
 
 
 
-The 27 questions on this page cover choosing a company, cost and timelines, code ownership and NDAs, eSewa and Khalti payments, AI features, outsourcing, own products, source code and hiring. Each answer is short and direct, and links to the page with the detail.
+The 29 questions on this page cover choosing a company, cost and timelines, code ownership and NDAs, eSewa and Khalti payments, AI features, outsourcing, own products, source code and hiring. Each answer is short and direct, and links to the page with the detail.
 
 
 
@@ -9509,6 +9509,28 @@ How the work is staged, who you talk to and what is left behind when it ends.
 
 
 In six stages: Discover, Shape, Design, Build, Prove, and Launch and operate. Each stage ends with a written deliverable you can keep, and every week ends with a working demo and a build log entry.
+
+
+
+
+
+
+**What time is it in Kathmandu, Nepal?**
+
+
+
+Kathmandu is UTC+5:45 all year — Nepal Standard Time (NPT) — and Nepal does not change its clocks for daylight saving. Kathmandu is 5 h 45 m ahead of UTC: 5 h 45 m ahead of London in winter (4 h 45 m in summer), 10 h 45 m ahead of New York in winter (9 h 45 m in summer), 3 h 45 m ahead of Helsinki in winter (2 h 45 m in summer), and 5 h 15 m behind Sydney in December (4 h 15 m behind in July). For the current time in Kathmandu, Nepal, and the four lead cities, see the [live clocks on the contact page](https://arviontech.net/contact).
+
+
+
+
+
+
+**What time zone is Nepal in?**
+
+
+
+Nepal has one time zone, Nepal Standard Time (NPT), UTC+5:45 all year, with no daylight saving — so Kathmandu is always 5 h 45 m ahead of UTC. The [contact page](https://arviontech.net/contact) shows the live time in Kathmandu, your own zone and the four lead cities.
 
 
 
