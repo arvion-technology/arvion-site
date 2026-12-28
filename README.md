@@ -107,6 +107,7 @@ node _factory/scripts/sync-shared.mjs          # copy the nav + footer from inde
 python3 _factory/scripts/build-search-index.py # rebuild search-index.json for the ⌘K palette
 node _factory/scripts/build-og-cards.mjs        # render missing share cards + sync og/twitter image meta
 python3 _factory/scripts/build-ai-guide.py       # rebuild the AI buyer's guide page
+python3 _factory/scripts/build-outsourcing-guide.py  # rebuild the IT outsourcing guide page
 bash _factory/scripts/build-advantage-pdf.sh    # re-capture screenshots and rebuild the PDF
 ```
 
@@ -163,6 +164,13 @@ unrelated casino site when this was measured.
   `site.webmanifest`, all generated from the gold mark on the night-sky background.
 
 ## Changelog
+
+- **IT outsourcing guide** a fifth guide (`/it-outsourcing-nepal`): three engagement models,
+  a drawn time-zone overlap figure (Sydney, London, Helsinki, New York against a Kathmandu
+  day), the contract clauses, the first 30 days and eight vendor questions — with
+  Article/FAQPage schema, its own share card and hub/nav/sitemap/LLM/search entries. The
+  time-zone FAQ copy on the choosing guide and outsourcing page was corrected (direction
+  was wrong: Europe is our afternoon, Australia our morning, New York 10 h 45 m behind).
 
 - **AI buyer's guide** a fourth guide (`/ai-features-guide-nepal`): where AI pays, where
   it does not, five numbers to measure, a two-week proof, what to settle before signing and

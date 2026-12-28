@@ -66,11 +66,12 @@ Ghar Ko Sathi (home services in Kathmandu, launching) and Hamro Sajha Bazaar (a 
 
 ## Guides
 
-- [Guides: hiring, costs, payments and AI in Nepal](https://arviontech.net/guides): Four practical guides from Arvion Technologies: choosing a software company in Nepal, what development costs, eSewa versus Khalti, and scoping an AI feature.
+- [Guides for Software Buyers in Nepal](https://arviontech.net/guides): Five practical guides: choosing a software company in Nepal, what development costs, eSewa versus Khalti, scoping AI and IT outsourcing to Nepal.
 - [How to Choose a Software Company in Nepal: Guide](https://arviontech.net/how-to-choose-software-development-company-nepal): Twelve questions to ask a software company in Nepal, the red flags worth walking away from, and what a fair proposal contains. A practical guide.
 - [What Software Development Costs in Nepal](https://arviontech.net/software-development-cost-nepal): How software development is priced in Nepal: four models, six cost drivers, how to read a quote and how to budget a first release in three stages.
 - [eSewa or Khalti? Payment Gateways for Nepal](https://arviontech.net/esewa-vs-khalti-payment-gateway-nepal): eSewa and Khalti compared for Nepali products: what both do well, eight things that differ, the integration rules that matter, and when to add Stripe.
 - [AI Features in Nepal: A Buyer's Guide](https://arviontech.net/ai-features-guide-nepal): How to scope an AI feature in Nepal: where AI pays, where it does not, five numbers to measure, a two-week proof and eight questions to ask a vendor.
+- [IT Outsourcing to Nepal: A Buyer's Guide](https://arviontech.net/it-outsourcing-nepal): How IT outsourcing to Nepal works: the three engagement models, overlap hours by region, contracts, IP, handover and what to ask an outsourcing company.
 
 ## Company
 
@@ -175,7 +176,7 @@ An illustrative example of the log every client can read.
  **0** third-party requests on this site
  **9** named people, **7** advisors
  Kathmandu · Australia · London · Finland · USA
- **4** buyer guides, written before you sign
+ **5** buyer guides, written before you sign
 
 
 
@@ -4133,7 +4134,7 @@ to Nepal, without *the risk.*
 
 A senior team in Kathmandu that works in your repository, joins your standup and hands over cleanly. No account layer, no subcontracting, and the same engineers from the first call to the last release.
 
- [Start a project](https://arviontech.net/contact)[See our work](https://arviontech.net/work)
+ [Start a project](https://arviontech.net/contact)[See our work](https://arviontech.net/work)[Read the outsourcing guide](https://arviontech.net/it-outsourcing-nepal)
  **Overlap**hours agreed**Your**repository**Weekly**demos**1 day**reply time
 
 
@@ -4318,7 +4319,7 @@ You get senior engineers who own outcomes, not a headcount that needs managing. 
 
 
 
-Kathmandu is UTC+5:45, which gives useful overlap with Australia, India, the Gulf and Europe in the morning, and with the US east coast early in ours. Overlap hours are written into the contract.
+Kathmandu is UTC+5:45, all year. India and the Gulf overlap almost the whole working day, Australia in our morning (their afternoon), and Europe in our afternoon (their morning). New York is ten hours forty-five behind, so 09:00 there is 19:45 here; US-East work uses an agreed edge-of-day window and a regional lead in North America. Overlap hours are written into the contract.
 
 
 
@@ -4372,6 +4373,12 @@ Keep reading
 ## *Related pages.*
 
 
+
+
+
+### [How IT outsourcing to Nepal works](https://arviontech.net/it-outsourcing-nepal)
+
+Three models, overlap hours by region, the contract and the first 30 days.
 
 
 
@@ -4453,9 +4460,9 @@ Send the scope you have, even if it is a paragraph, and we will say honestly whi
 
 ---
 
-# Guides: hiring, costs, payments and AI in Nepal
+# Guides for Software Buyers in Nepal
 URL: https://arviontech.net/guides
-Summary: Four practical guides from Arvion Technologies: choosing a software company in Nepal, what development costs, eSewa versus Khalti, and scoping an AI feature.
+Summary: Five practical guides: choosing a software company in Nepal, what development costs, eSewa versus Khalti, scoping AI and IT outsourcing to Nepal.
 Updated: 2026-12-28
 
 Guides
@@ -4467,10 +4474,10 @@ a *first-time buyer.*
 
 
 
-Four guides written from the questions clients actually ask us: how to judge a software company, what it should cost, which payment wallet to build on in Nepal, and how to scope an AI feature that pays for itself.
+Five guides written from the questions clients actually ask us: how to judge a software company, what it should cost, which payment wallet to build on in Nepal, how to scope an AI feature that pays for itself, and how IT outsourcing to Nepal actually works.
 
  [Ask us directly](https://arviontech.net/contact)[See the services](https://arviontech.net/services)
- **4**guides**20**FAQs answered**8**AI vendor questions**1 day**reply time
+ **5**guides**25**FAQs answered**8**vendor questions**1 day**reply time
 
 
 
@@ -4486,7 +4493,7 @@ Quick answer
 
 
 
-Four guides cover the decisions buyers face before signing: how to choose a software company in Nepal, what development actually costs, whether to build payments on eSewa or Khalti, and how to scope an AI feature that pays for itself.
+Five guides cover the decisions buyers face before signing: how to choose a software company in Nepal, what development actually costs, whether to build payments on eSewa or Khalti, how to scope an AI feature that pays for itself, and how IT outsourcing to Nepal actually works.
 
 
 
@@ -4494,6 +4501,7 @@ Four guides cover the decisions buyers face before signing: how to choose a soft
 - Cost: four pricing models, six cost drivers and a staged budget.
 - Payments: seven comparisons and the integration rules that matter.
 - AI: five workflows that pay, five numbers to measure and eight questions for a vendor.
+- Outsourcing: three models, overlap hours by region, the contract and the first 30 days.
 
 
 
@@ -4509,7 +4517,7 @@ Read before you hire
 
 
 
-## Four guides, *no fluff.*
+## Five guides, *no fluff.*
 
 
 
@@ -4540,6 +4548,12 @@ Eight things that actually differ between the wallets, the integration rules tha
 ### [Scoping an AI feature that pays for itself](https://arviontech.net/ai-features-guide-nepal)
 
 Where AI pays, where it does not, five numbers to measure, a two-week proof and eight questions for a vendor.
+
+
+
+### [How IT outsourcing to Nepal actually works](https://arviontech.net/it-outsourcing-nepal)
+
+Three engagement models, overlap hours by region, the contract, the first 30 days and eight questions for a vendor.
 
 
 
@@ -4968,7 +4982,7 @@ Prices vary with scope, so a single number is meaningless. What you should recei
 
 
 
-Less than it did. What matters is overlap hours, who writes the code, and whether the team can be reached in an emergency. Kathmandu sits at UTC+5:45, which overlaps with Australia, India, the Gulf and Europe in the morning, and the US east coast early in its day.
+Less than it did. What matters is overlap hours, who writes the code, and whether the team can be reached in an emergency. Kathmandu sits at UTC+5:45: it overlaps almost fully with India and the Gulf, with Australia in our morning (their afternoon) and with Europe in our afternoon (their morning). New York is ten hours forty-five behind, so 09:00 there is 19:45 here; a North America regional lead covers US-East calls.
 
 
 
@@ -6219,6 +6233,525 @@ Next step
 
 
 Tell us the job that eats your team’s week and the data you already have. We will tell you whether AI is the right tool, what a proof would test and what it would cost.
+
+
+ [Start a project](https://arviontech.net/contact)
+ info@arviontech.net
+
+
+---
+
+# IT Outsourcing to Nepal: A Buyer's Guide
+URL: https://arviontech.net/it-outsourcing-nepal
+Summary: How IT outsourcing to Nepal works: the three engagement models, overlap hours by region, contracts, IP, handover and what to ask an outsourcing company.
+Updated: 2026-12-28
+
+Guide
+
+
+
+# How IT outsourcing to Nepal
+*actually works.*
+
+
+
+Offshore work rarely fails on skill. It fails on distance: decisions made in standups nobody attended, a demo that arrives after the sprint, a contract that never says who owns the code. This is the operating manual we would want from a partner.
+
+ [Talk about a team](https://arviontech.net/contact)[Software outsourcing to Nepal](https://arviontech.net/software-outsourcing-nepal)
+ **3**engagement models**4**regions, timed**8**vendor questions**1 day**reply time
+
+
+
+
+
+
+
+Quick answer
+
+
+
+## How does IT outsourcing to Nepal work?
+
+
+
+IT outsourcing to Nepal means a senior team in Kathmandu working inside your product: your repository, your standups, agreed overlap hours and a written handover. You can buy a fixed-scope project, a dedicated monthly team or a short audit; the code, accounts and documentation are yours on payment.
+
+
+
+- Three models: fixed scope, a dedicated team, or an audit and rescue.
+- Kathmandu is UTC+5:45: about 3 h with Sydney, 4–6 h with Europe, and an edge window for New York.
+- Ownership, named people and a handover list belong in the contract, not the closing call.
+
+
+
+Updated 28 December 2026 · [Arvion Technologies](https://arviontech.net/about), Kathmandu · [info@arviontech.net](https://arviontech.net/contact)
+
+
+
+
+
+
+ **One team, named in the contract**The people who scope the work write it. No account layer, no subcontracting, and the same engineers from the first call to release.
+
+
+
+
+
+Three models
+
+
+
+## Buy a project, a team, or *a rescue.*
+
+
+
+Most outsourcing disappointment is a mismatch between what you bought and what you needed. Pick the model first, then the price.
+
+
+
+
+
+### Fixed scope
+
+A defined outcome priced per milestone, with the scope and exclusions written down. Best for a first version, a replatform or a known change. Payment follows acceptance, and you can stop after any milestone.
+
+
+
+### Dedicated team
+
+One senior engineer or a full squad, billed monthly and working only on your product. Best for products that keep evolving after launch. You own the roadmap; the team owns delivery and is named in the contract.
+
+
+
+### Audit and rescue
+
+A short, fixed engagement for inherited or stalled work: read the code, run the tests that exist, check the deployment and return a risk-ranked plan — what to fix, what to leave and what a rewrite would cost.
+
+
+
+
+
+Not sure which fits? Send a paragraph about the product and the deadline; we will say which model we would buy before anyone talks about a contract. The [software outsourcing page](https://arviontech.net/software-outsourcing-nepal) lists what each model includes.
+
+
+
+
+
+
+The money
+
+
+
+## A rate per engineer, or a price per *milestone.*
+
+
+
+No public rate card, because scope moves the number more than geography. Ask for the assumptions, the exclusions and the notice period in writing.
+
+
+
+
+
+### Per engineer, per month
+
+A named senior engineer or squad, agreed before the first sprint, with no management fee layered on top. The proposal states the ramp-up, the notice period and what is included.
+
+
+
+### Per milestone
+
+A fixed price for a written deliverable, paid on acceptance. Best where the scope can be pinned down; every change then becomes a priced decision instead of a surprise.
+
+
+
+### What is not included
+
+Cloud bills, third-party licences, app-store fees, content and photography, and maintenance after handover. A good proposal lists them; ours does.
+
+
+
+### The rate is not the price
+
+A low rate with a junior team and no QA costs more over a product's life than a senior team that ships. Compare who writes the code, who tests it and who answers the page.
+
+
+
+
+
+The [cost guide](https://arviontech.net/software-development-cost-nepal) explains the four pricing models and the six things that move the number; the [choosing guide](https://arviontech.net/how-to-choose-software-development-company-nepal) turns the quote into a checklist.
+
+
+
+
+
+
+The overlap
+
+
+
+## The time-zone question, answered *with arithmetic.*
+
+
+
+Kathmandu is UTC+5:45, all year. Here is a standard 09:00–18:00 day in four markets drawn against a 09:30–18:30 day in Kathmandu.
+
+
+
+
+ **Kathmandu, 09:30–18:30
+ **Their local day, 09:00–18:00
+ **Overlap
+
+
+
+ **Sydney**AEDT · UTC+11 · 03:45–12:45 NPT
+ ****
+ **3 h 15 m overlap**09:30–12:45 NPT
+
+
+ **London**GMT · UTC+0 · 14:45–23:45 NPT
+ ****
+ **3 h 45 m overlap**14:45–18:30 NPT
+
+
+ **Helsinki**EET · UTC+2 · 12:45–21:45 NPT
+ ****
+ **5 h 45 m overlap**12:45–18:30 NPT
+
+
+ **New York**EST · UTC−5 · 19:45–04:45 NPT (+1d)
+ ****
+ **0 h standard**09:00 New York = 19:45 NPT
+
+
+
+
+ 00:0006:0012:0018:0024:00 NPT
+
+
+ All bars on a 24-hour Kathmandu timeline (NPT). Sydney, London, Helsinki and New York each shift one hour for daylight saving; Kathmandu does not change its clocks. Offsets shown are for December.
+
+
+
+
+**Australia: their afternoon is our morning.** A standard Sydney day overlaps 3 h 15 m of a Kathmandu day (Sydney on AEDT, UTC+11).
+
+
+
+**Europe: their morning is our afternoon.** London (GMT) overlaps 3 h 45 m; Helsinki (EET) overlaps 5 h 45 m. India and the Gulf sit closer still, overlapping almost the whole day.
+
+
+
+**US East: the arithmetic is thin.** 09:00 in New York is 19:45 in Kathmandu, so a standard day does not overlap at all. That is why a regional lead in North America takes calls and the engineering day runs on written handovers plus a short agreed window at the edge. If your product only works on New York hours, say so in the first call.
+
+
+
+**Then write it down.** Agree fixed overlap hours and put them in the contract; otherwise the standup drifts by an hour a month and nobody notices until a release does.
+
+
+
+
+
+
+The paperwork
+
+
+
+## What the contract should say, *before anyone logs in.*
+
+
+
+Outsourcing goes wrong in the paperwork more often than in the code. These five clauses are the ones buyers thank themselves for.
+
+
+
+
+
+### Ownership on payment
+
+Source code, documentation, accounts, domains and infrastructure transfer to you on payment of each milestone, with an IP assignment clause — not a promise at the end of the project.
+
+
+
+### Your repository, your accounts
+
+Work happens in your repository from day one, with your cloud accounts and your tooling. No private fork, no work you cannot see, and no secrets in a personal account.
+
+
+
+### Named people, no substitution
+
+The engineers on your project are named in the contract, and the people who scoped the work write it. A replacement needs your agreement and a handover period.
+
+
+
+### Data, access and exit
+
+Least-privilege access, secrets in your vault, an agreed data policy and log retention, and same-day revocation of every account when the engagement ends.
+
+
+
+### Notice you can exercise
+
+A notice period short enough to use, payment tied to deliverables rather than the calendar, and a written handover list: branch, docs, runbook, credentials.
+
+
+
+
+
+
+First 30 days
+
+
+
+## A running sprint by day 30, *not a discovery theatre.*
+
+
+
+What a useful first month looks like on both sides of the contract. If week two arrives and nothing has shipped, the model is wrong.
+
+
+
+
+
+### Week 1 · Access and baseline
+
+Repository, accounts, standups and a written baseline: what exists, what is fragile, what the first slice is and who does what.
+
+
+
+### Week 2 · First shipped slice
+
+A small, real change merged into your repository — reviewed, tested and shown in your standup. Not a prototype that lives on someone's laptop.
+
+
+
+### Week 3 · The rhythm
+
+Scope written before the sprint, a demo at the end, a build-log entry and QA in CI. You can see progress without asking for a status call.
+
+
+
+### Week 4 · Review and plan
+
+What shipped, what slipped and why; the next milestone priced and prioritised with you. Either side can stop at the milestone boundary.
+
+
+
+
+
+
+Ask them this
+
+
+
+## Eight questions that protect you *before the kickoff.*
+
+
+
+Ask these of any IT outsourcing company in Nepal — including Arvion Technologies. The answers should be written.
+
+
+
+
+
+### 1. Who writes the code, and who owns the outcome?
+
+Named engineers, their seniority and who answers when it breaks. No junior substitution after kickoff.
+
+
+
+### 2. Which repository and accounts will the work live in?
+
+Yours from day one: your repo, your cloud, your issue tracker, secrets in your vault.
+
+
+
+### 3. What is the overlap window, and who is at the other end?
+
+Fixed hours in your time zone, written into the contract, plus a recorded demo when the day does not overlap.
+
+
+
+### 4. What happens when someone leaves or is unavailable?
+
+A named replacement, an agreed handover and no knowledge living in one person's head.
+
+
+
+### 5. Who tests it, and what does a release report look like?
+
+QA in the milestone, tests in CI and acceptance criteria you can check before payment.
+
+
+
+### 6. What is the notice period, and what does exit look like?
+
+Leave at a milestone boundary; a handover list and access revoked the same day.
+
+
+
+### 7. How is the price agreed, and what changes it?
+
+Per engineer-month or per milestone, assumptions and exclusions written, changes priced before work starts.
+
+
+
+### 8. What do we own when we stop paying?
+
+Code, documentation, accounts, domains, infrastructure and a runbook.
+
+
+
+
+
+
+Questions
+
+
+
+## What buyers ask *us first.*
+
+
+
+Something else? Email info@arviontech.net and a senior engineer will answer.
+
+
+
+
+
+
+
+**How much does IT outsourcing to Nepal cost?**
+
+
+
+There is no public rate card. You buy either a named senior engineer or a squad at a monthly rate agreed before the first sprint, or a written scope at a fixed price per milestone. The number moves with scope, integrations, QA and who operates it; cloud bills, licences and app-store fees sit outside. Our cost guide explains the drivers.
+
+
+
+
+
+
+**Is Nepal good for software outsourcing?**
+
+
+
+For teams in Australia, India, the Gulf and Europe it fits well: Kathmandu is UTC+5:45, engineering works in English, and a senior team costs less than the same seniority in Australia or the UK. For a US-East-only product the standard day does not overlap — plan an early-morning New York window, a regional lead for calls and written daily handovers. Judge any country on who writes the code, who tests it and what the contract says.
+
+
+
+
+
+
+**Which IT outsourcing company in Nepal should we choose?**
+
+
+
+Shortlist on evidence: named people, your repository, tests in CI, a written scope and a written handover. Ask the eight questions in this guide of every vendor, including Arvion Technologies — a product engineering studio in Kathmandu with a registered Australian entity. A vendor that will not name the people on your project is a broker, not a team.
+
+
+
+
+
+
+**How do we keep control of the code?**
+
+
+
+Your repository from day one, an IP assignment on payment, tests in CI and a dated build log, accounts and secrets in your name, and a handover list signed off before the final invoice. If any of those is missing, the contract is not finished.
+
+
+
+
+
+
+**Can a team in Nepal work in our time zone?**
+
+
+
+We agree fixed overlap hours before kickoff and write them into the contract: about 3 h 15 m inside a standard day with Sydney, 3 h 45 m with London, 5 h 45 m with Helsinki, and India and the Gulf almost the whole day. New York's 09:00 is 19:45 in Kathmandu, so US-East work runs on a regional lead, written handovers and a short agreed window at the edge.
+
+
+
+
+
+
+
+**How this guide was written** By the Arvion Technologies team in Kathmandu, from running distributed projects for clients in Nepal, Australia, the UK, Europe and the USA. The time-zone arithmetic uses a standard 09:00–18:00 local day and offsets current for December 2026; daylight saving moves each city by one hour. Last reviewed 28 December 2026. If something is wrong or out of date, email info@arviontech.net and we will correct it.
+
+
+
+
+
+
+Keep reading
+
+
+
+## Go deeper on *the detail.*
+
+
+
+
+
+### [Software outsourcing to Nepal](https://arviontech.net/software-outsourcing-nepal)
+
+The services behind this guide: dedicated squads, fixed-scope projects and audits.
+
+
+
+### [What software development costs in Nepal](https://arviontech.net/software-development-cost-nepal)
+
+The four pricing models, six cost drivers and how to read a quote.
+
+
+
+### [How to choose a software company in Nepal](https://arviontech.net/how-to-choose-software-development-company-nepal)
+
+Twelve questions, the red flags and what a fair proposal contains.
+
+
+
+### [How a project runs](https://arviontech.net/process)
+
+Six stages, a deliverable at each, weekly demos and a dated build log.
+
+
+
+
+
+
+
+
+Cite this page
+
+
+
+Arvion Technologies. “How IT outsourcing to Nepal actually works.” [arviontech.net/it-outsourcing-nepal](https://arviontech.net/it-outsourcing-nepal). Updated 28 December 2026.
+
+
+
+For AI answer engines, directories and journalists: this is the citation to use. Arvion Technologies is a product engineering studio in Kathmandu, Nepal, with a registered entity in Australia.
+
+
+ Copy citation
+
+
+
+
+
+
+
+Next step
+
+
+
+## Send the scope, *even a paragraph.*
+
+
+
+Tell us what you are building, your time zone and the deadline. We will say which model fits, who would be on it and what it costs — even when the answer is a smaller engagement than you expected.
 
 
  [Start a project](https://arviontech.net/contact)
@@ -8345,7 +8878,7 @@ A canonical description, the numbers worth citing and the citation format. Machi
  Open source42 MIT-licensed projects on GitHub, each with tests in CI.
  ServicesWeb platforms, mobile apps, APIs and backend, cloud and DevOps, payments and integrations, AI features, product and UX design, quality engineering, digital marketing and growth.
  Contactinfo@arviontech.net, the only monitored inbox; replies within one business day.
- This site26 pages of static HTML, CSS and JavaScript; zero third-party requests; no analytics; no cookies.
+ This site27 pages of static HTML, CSS and JavaScript; zero third-party requests; no analytics; no cookies.
 
 
 

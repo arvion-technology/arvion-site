@@ -66,11 +66,12 @@ Ghar Ko Sathi (home services in Kathmandu, launching) and Hamro Sajha Bazaar (a 
 
 ## Guides
 
-- [Guides: hiring, costs, payments and AI in Nepal](https://arviontech.net/guides): Four practical guides from Arvion Technologies: choosing a software company in Nepal, what development costs, eSewa versus Khalti, and scoping an AI feature.
+- [Guides for Software Buyers in Nepal](https://arviontech.net/guides): Five practical guides: choosing a software company in Nepal, what development costs, eSewa versus Khalti, scoping AI and IT outsourcing to Nepal.
 - [How to Choose a Software Company in Nepal: Guide](https://arviontech.net/how-to-choose-software-development-company-nepal): Twelve questions to ask a software company in Nepal, the red flags worth walking away from, and what a fair proposal contains. A practical guide.
 - [What Software Development Costs in Nepal](https://arviontech.net/software-development-cost-nepal): How software development is priced in Nepal: four models, six cost drivers, how to read a quote and how to budget a first release in three stages.
 - [eSewa or Khalti? Payment Gateways for Nepal](https://arviontech.net/esewa-vs-khalti-payment-gateway-nepal): eSewa and Khalti compared for Nepali products: what both do well, eight things that differ, the integration rules that matter, and when to add Stripe.
 - [AI Features in Nepal: A Buyer's Guide](https://arviontech.net/ai-features-guide-nepal): How to scope an AI feature in Nepal: where AI pays, where it does not, five numbers to measure, a two-week proof and eight questions to ask a vendor.
+- [IT Outsourcing to Nepal: A Buyer's Guide](https://arviontech.net/it-outsourcing-nepal): How IT outsourcing to Nepal works: the three engagement models, overlap hours by region, contracts, IP, handover and what to ask an outsourcing company.
 
 ## Company
 
