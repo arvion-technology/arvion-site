@@ -1411,6 +1411,7 @@
     const slotListEl = clockBand.querySelector("[data-slots]");
     const slotCopyEl = clockBand.querySelector("[data-slot-copy]");
     const slotConfirmEl = clockBand.querySelector("[data-slot-confirm]");
+    const slotExtraEl = clockBand.querySelector("[data-slot-extra]");
     const DEFAULT_SLOT_COPY = slotCopyEl ? slotCopyEl.textContent : "";
     const briefMessage = document.getElementById("cf-message");
     let slotSignature = "";
@@ -1594,6 +1595,7 @@
             slots.forEach((s) => {
               const btn = makeSlotButton(s.iso, s.dayLabel, s.localSpan, s.meta, s.line);
               btn.dataset.slotStart = String(s.start || 0);
+              btn.dataset.slotKtm = s.ktmSpan || "";
               slotListEl.appendChild(btn);
             });
           } else {
@@ -1628,6 +1630,7 @@
           start: Number(btn.dataset.slotStart || 0),
           dayLabel: dayEl ? dayEl.textContent : "",
           localSpan: timeEl ? timeEl.textContent : "",
+          ktmSpan: btn.dataset.slotKtm || "",
           meta: metaEl ? metaEl.textContent : "",
           line,
         };
@@ -1638,12 +1641,121 @@
             : (dayEl ? dayEl.textContent : "") + ", " + (timeEl ? timeEl.textContent : "") + " your time";
           slotConfirmEl.textContent = removing ? "Removed from your brief." : "Added to your brief: " + label + ".";
         }
+        renderSlotExtra();
         if (!removing && briefMessage) {
           try { briefMessage.focus({ preventScroll: true }); } catch (e) { briefMessage.focus(); }
           try { briefMessage.setSelectionRange(briefMessage.value.length, briefMessage.value.length); } catch (e) { /* noop */ }
           if (briefMessage.scrollIntoView) briefMessage.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
         }
       };
+
+      // ---- calendar hold: RFC 5545 text built in the browser (no server, no network) ----
+      const icsEncoder = typeof TextEncoder !== "undefined" ? new TextEncoder() : null;
+      const icsOctets = (ch) => (icsEncoder ? icsEncoder.encode(ch).length : ch.length);
+      const icsPad = (n) => String(n).padStart(2, "0");
+      const icsDate = (ms) => {
+        const d = new Date(ms);
+        return d.getUTCFullYear() + icsPad(d.getUTCMonth() + 1) + icsPad(d.getUTCDate()) + "T" +
+          icsPad(d.getUTCHours()) + icsPad(d.getUTCMinutes()) + icsPad(d.getUTCSeconds()) + "Z";
+      };
+      const icsEscape = (value) => String(value)
+        .replace(/\\/g, "\\\\")
+        .replace(/;/g, "\\;")
+        .replace(/,/g, "\\,")
+        .replace(/\r?\n/g, "\\n");
+      // Fold to at most 75 octets per physical line (continuation lines start with one space).
+      const icsFold = (line) => {
+        const out = [];
+        let current = "";
+        let bytes = 0;
+        for (const ch of line) {
+          const n = icsOctets(ch);
+          if (current && bytes + n > 75) {
+            out.push(current);
+            current = " " + ch;
+            bytes = 1 + n;
+          } else {
+            current += ch;
+            bytes += n;
+          }
+        }
+        out.push(current);
+        return out.join("\r\n");
+      };
+      const buildIcs = (slot, now) => {
+        const startMs = slot.start;
+        const localDate = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" }).format(new Date(startMs));
+        const descLines = [
+          "Requested 30-minute call window: " + localDate + ", " + slot.localSpan + " your time (" + slot.ktmSpan + " Kathmandu).",
+          localZone ? "Your time zone: " + localZone + "." : "",
+          "This is a request, not a confirmed booking. Arvion replies within one business day to confirm the exact time.",
+          "Reference: https://arviontech.net/contact#time-zones",
+        ].filter(Boolean);
+        const lines = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//Arvion Technologies//Call request//EN",
+          "CALSCALE:GREGORIAN",
+          "METHOD:PUBLISH",
+          "BEGIN:VEVENT",
+          "UID:arvion-call-request-" + icsDate(startMs) + "@arviontech.net",
+          "DTSTAMP:" + icsDate(now.getTime()),
+          "DTSTART:" + icsDate(startMs),
+          "DTEND:" + icsDate(startMs + 30 * 60000),
+          "SUMMARY:" + icsEscape("Call request — Arvion Technologies (to be confirmed)"),
+          "DESCRIPTION:" + icsEscape(descLines.join("\n")),
+          "LOCATION:" + icsEscape("Details confirmed by email"),
+          "STATUS:TENTATIVE",
+          "TRANSP:TRANSPARENT",
+          "SEQUENCE:0",
+          "URL:https://arviontech.net/contact#time-zones",
+          "END:VEVENT",
+          "END:VCALENDAR",
+        ];
+        return lines.map(icsFold).join("\r\n") + "\r\n";
+      };
+      const renderSlotExtra = () => {
+        if (!slotExtraEl) return;
+        if (!selectedSlot || selectedSlotKey === "request" || !selectedSlot.start) {
+          slotExtraEl.textContent = "";
+          return;
+        }
+        if (slotExtraEl.querySelector("[data-slot-ics]")) return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "slot-ics";
+        btn.dataset.slotIcs = "";
+        btn.textContent = "Add to calendar (.ics)";
+        const note = document.createElement("span");
+        note.className = "slot-ics-note";
+        note.textContent = "Request only — we confirm the exact time by email.";
+        slotExtraEl.append(btn, " ", note);
+      };
+      const downloadSlotIcs = () => {
+        if (!selectedSlot || selectedSlotKey === "request" || !selectedSlot.start) return;
+        const now = new Date();
+        const ics = buildIcs(selectedSlot, now);
+        const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const d = new Date(selectedSlot.start);
+        const name = "arvion-call-request-" + d.getFullYear() + "-" + icsPad(d.getMonth() + 1) + "-" + icsPad(d.getDate()) + "-" + icsPad(d.getHours()) + icsPad(d.getMinutes()) + ".ics";
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = name;
+        a.rel = "noopener";
+        a.style.display = "none";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+        if (slotConfirmEl) slotConfirmEl.textContent = "Calendar hold downloaded — tentative, not a booking. We confirm the exact time by email.";
+      };
+      if (slotExtraEl) {
+        slotExtraEl.addEventListener("click", (e) => {
+          const btn = e.target && e.target.closest ? e.target.closest("[data-slot-ics]") : null;
+          if (btn) downloadSlotIcs();
+        });
+      }
 
       if (slotListEl) {
         slotListEl.addEventListener("click", (e) => {

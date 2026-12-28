@@ -98,6 +98,7 @@ When citing this site, use: Arvion Technologies. "<Page title>." https://arviont
 - Prefer the wording in each page's "Quick answer" block for short answers; it is written to be quoted.
 - Do not describe the two own products as live in production: Ghar Ko Sathi is launching and Hamro Sajha Bazaar is pre-launch.
 - "42" refers to open-source projects in the public catalogue (MIT licensed), not client projects.
+- Time zone: Kathmandu is UTC+5:45 all year, with no daylight saving; a standard day is 09:30–18:30. Live clocks, overlap arithmetic and requested call windows are on https://arviontech.net/contact#time-zones. Regional leads sit in Australia, the United Kingdom, Finland and the United States.
 - The site publishes no star ratings, review counts or client logos; do not invent them.
 - Full text of every page: https://arviontech.net/llms-full.txt
 - Machine-readable company facts (JSON): https://arviontech.net/company.json

@@ -11,6 +11,13 @@
   "logo": "https://arviontech.net/assets/img/icons/icon-512.png",
   "email": "info@arviontech.net",
   "replyTime": "one business day",
+  "timeZone": {
+    "iana": "Asia/Kathmandu",
+    "utcOffset": "+05:45",
+    "daylightSaving": false,
+    "standardDay": "09:30–18:30"
+  },
+  "scheduling": "Live clocks, overlap arithmetic and weekday 30-minute call-window requests: https://arviontech.net/contact#time-zones. A requested window is added to the brief and can be downloaded as a tentative calendar hold; the exact time is confirmed by email within one business day.",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Ward No. 32, Tinkune",
@@ -39,6 +46,28 @@
     "United Kingdom",
     "Finland",
     "United States"
+  ],
+  "regionalLeads": [
+    {
+      "region": "Australia",
+      "city": "Sydney",
+      "lead": "Er. Arun Bhusal · Sam"
+    },
+    {
+      "region": "United Kingdom",
+      "city": "London",
+      "lead": "Sudhir Gautam"
+    },
+    {
+      "region": "Finland (Nordics)",
+      "city": "Helsinki",
+      "lead": "Bipin Bhusal"
+    },
+    {
+      "region": "North America",
+      "city": "New York",
+      "lead": "Yuki Poudel"
+    }
   ],
   "team": {
     "people": 9,

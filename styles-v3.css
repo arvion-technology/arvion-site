@@ -1838,3 +1838,28 @@ main h2[id] { scroll-margin-top: calc(var(--nav-h) + 28px); }
   .slot-time { font-size: 16px; }
   .slot-copy { font-size: 12px; }
 }
+
+/* v16: calendar hold action under the planner confirmation */
+.slot-extra { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 12px; margin-top: 9px; }
+.slot-extra:empty { display: none; }
+.slot-ics {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 13px; border-radius: 999px;
+  border: 1px solid rgba(245, 194, 107, 0.45);
+  background: rgba(245, 194, 107, 0.07);
+  color: var(--gold-3); font-family: var(--font-display); font-weight: 500; font-size: 12px;
+  line-height: 1; cursor: pointer;
+  transition: border-color 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+.slot-ics::before { content: "↓"; font-family: var(--font-mono); font-size: 11px; color: var(--gold); }
+.slot-ics:hover { border-color: rgba(245, 194, 107, 0.8); background: rgba(245, 194, 107, 0.12); color: var(--gold-3); }
+.slot-ics:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.slot-ics-note {
+  font-family: var(--font-mono); font-size: 8.5px; line-height: 1.5;
+  letter-spacing: 0.03em; color: var(--muted-2);
+}
+[data-theme="light"] .slot-ics {
+  border-color: rgba(133, 85, 20, 0.42); background: rgba(190, 130, 35, 0.08); color: #7a4c12;
+}
+[data-theme="light"] .slot-ics::before { color: var(--gold); }
+[data-theme="light"] .slot-ics:hover { border-color: rgba(133, 85, 20, 0.7); background: rgba(190, 130, 35, 0.13); }

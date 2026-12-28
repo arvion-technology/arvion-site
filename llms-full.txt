@@ -98,6 +98,7 @@ When citing this site, use: Arvion Technologies. "<Page title>." https://arviont
 - Prefer the wording in each page's "Quick answer" block for short answers; it is written to be quoted.
 - Do not describe the two own products as live in production: Ghar Ko Sathi is launching and Hamro Sajha Bazaar is pre-launch.
 - "42" refers to open-source projects in the public catalogue (MIT licensed), not client projects.
+- Time zone: Kathmandu is UTC+5:45 all year, with no daylight saving; a standard day is 09:30–18:30. Live clocks, overlap arithmetic and requested call windows are on https://arviontech.net/contact#time-zones. Regional leads sit in Australia, the United Kingdom, Finland and the United States.
 - The site publishes no star ratings, review counts or client logos; do not invent them.
 - Full text of every page: https://arviontech.net/llms-full.txt
 - Machine-readable company facts (JSON): https://arviontech.net/company.json
@@ -7070,12 +7071,30 @@ Advised by Prof. Dr. Ravi Sharma and Dr. Anish Shrestha. Subi Prajapati and Sand
 ## Company details
 
 
- CompanyArvion Technologies Pvt. Ltd.
- AddressWard No. 32, Tinkune, Kathmandu, Nepal
- RegistrationReg. No. 390704/82/83
- PAN623600191
- EntityRegistered Australian entity
- Emailinfo@arviontech.net
+
+
+**Company** — Arvion Technologies Pvt. Ltd.
+
+
+
+**Address** — Ward No. 32, Tinkune, Kathmandu, Nepal
+
+
+
+**Registration** — Reg. No. 390704/82/83
+
+
+
+**PAN** — 623600191
+
+
+
+**Entity** — Registered Australian entity
+
+
+
+**Email** — info@arviontech.net
+
 
 
 
@@ -8869,16 +8888,54 @@ A canonical description, the numbers worth citing and the citation format. Machi
 
 
 
- Legal nameArvion Technologies Pvt. Ltd. (trading as Arvion Technologies, also written Arvion Tech)
- What it isA product engineering studio that designs, builds and operates software: web platforms, mobile apps, APIs, cloud infrastructure, payments, AI features and the marketing around them.
- WhereWard No. 32, Tinkune, Kathmandu, Bagmati, Nepal, with a registered entity in Australia and regional leads in Australia, the United Kingdom, Finland and the United States.
- RegisteredReg. No. 390704/82/83 · PAN 623600191 (Nepal)
- People9 named people on the team and a 7-person advisory board.
- Own productsGhar Ko Sathi (launching) and Hamro Sajha Bazaar (pre-launch).
- Open source42 MIT-licensed projects on GitHub, each with tests in CI.
- ServicesWeb platforms, mobile apps, APIs and backend, cloud and DevOps, payments and integrations, AI features, product and UX design, quality engineering, digital marketing and growth.
- Contactinfo@arviontech.net, the only monitored inbox; replies within one business day.
- This site27 pages of static HTML, CSS and JavaScript; zero third-party requests; no analytics; no cookies.
+
+
+**Legal name** — Arvion Technologies Pvt. Ltd. (trading as Arvion Technologies, also written Arvion Tech)
+
+
+
+**What it is** — A product engineering studio that designs, builds and operates software: web platforms, mobile apps, APIs, cloud infrastructure, payments, AI features and the marketing around them.
+
+
+
+**Where** — Ward No. 32, Tinkune, Kathmandu, Bagmati, Nepal, with a registered entity in Australia and regional leads in Australia, the United Kingdom, Finland and the United States.
+
+
+
+**Time zone** — Kathmandu is UTC+5:45 all year, with no daylight saving. A standard day is 09:30–18:30 Nepal Time. Regional leads sit in Australia, the United Kingdom, Finland and the United States, and overlap hours are agreed before kickoff.
+
+
+
+**Call windows** — The contact page shows live clocks for Kathmandu, the visitor's zone and the four lead cities, and proposes the next weekday 30-minute windows inside both days. A chosen window is added to the brief and can be downloaded as a calendar hold that is tentative, not a booking; the exact time is confirmed by email within one business day. For US-East, a regional lead covers calls and a window is agreed at the edge.
+
+
+
+**Registered** — Reg. No. 390704/82/83 · PAN 623600191 (Nepal)
+
+
+
+**People** — 9 named people on the team and a 7-person advisory board.
+
+
+
+**Own products** — Ghar Ko Sathi (launching) and Hamro Sajha Bazaar (pre-launch).
+
+
+
+**Open source** — 42 MIT-licensed projects on GitHub, each with tests in CI.
+
+
+
+**Services** — Web platforms, mobile apps, APIs and backend, cloud and DevOps, payments and integrations, AI features, product and UX design, quality engineering, digital marketing and growth.
+
+
+
+**Contact** — info@arviontech.net, the only monitored inbox; replies within one business day.
+
+
+
+**This site** — 27 pages of static HTML, CSS and JavaScript; zero third-party requests; no analytics; no cookies.
+
 
 
 
@@ -10004,7 +10061,16 @@ We set out to make it ordinary to book a verified professional with a price you 
 
 ### Project facts
 
- RoleProduct, engineering and operationsAppsCustomer app, partner appStackFlutter, NestJS, PostgreSQL/PostGIS, eSewa, KhaltiStatusLaunching in Kathmandu
+
+
+**Role** — Product, engineering and operations
+
+**Apps** — Customer app, partner app
+
+**Stack** — Flutter, NestJS, PostgreSQL/PostGIS, eSewa, Khalti
+
+**Status** — Launching in Kathmandu
+
 
 
 
@@ -10247,7 +10313,16 @@ We are building the opposite: a marketplace where a seller can list in two minut
 
 ### Project facts
 
- RoleProduct and engineeringTypeNational marketplaceStackNext.js, NestJS, Prisma, PostgreSQL, RedisStatusPre-launch
+
+
+**Role** — Product and engineering
+
+**Type** — National marketplace
+
+**Stack** — Next.js, NestJS, Prisma, PostgreSQL, Redis
+
+**Status** — Pre-launch
+
 
 
 
