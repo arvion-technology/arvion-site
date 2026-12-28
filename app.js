@@ -374,17 +374,20 @@
   }
 
   const lazyVideos = Array.from(document.querySelectorAll("video[data-autoplay]"));
-  if (lazyVideos.length && "IntersectionObserver" in window) {
-    const vio = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        const v = entry.target;
-        if (entry.isIntersecting) { const p = v.play(); if (p && p.catch) p.catch(() => {}); }
-        else v.pause();
-      });
-    }, { threshold: 0.15 });
-    lazyVideos.forEach((v) => vio.observe(v));
-  } else {
-    lazyVideos.forEach((v) => { const p = v.play(); if (p && p.catch) p.catch(() => {}); });
+  const saveData = !!(navigator.connection && navigator.connection.saveData);
+  if (lazyVideos.length && !reduceMotion && !saveData) {
+    if ("IntersectionObserver" in window) {
+      const vio = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const v = entry.target;
+          if (entry.isIntersecting) { const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+          else v.pause();
+        });
+      }, { threshold: 0.15 });
+      lazyVideos.forEach((v) => vio.observe(v));
+    } else {
+      lazyVideos.forEach((v) => { const p = v.play(); if (p && p.catch) p.catch(() => {}); });
+    }
   }
 
   /* ---------- 3D ring gallery (drag / arrow keys / auto-rotate with pause) ---------- */

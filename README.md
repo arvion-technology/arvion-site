@@ -4,7 +4,7 @@ The company site for [Arvion Technologies](https://arviontech.net), a product en
 studio in Kathmandu, Nepal, with a registered entity in Australia.
 
 Static HTML, CSS and JavaScript. Self-hosted fonts, no external requests, no analytics,
-no cookies. 25 indexable pages (plus 404), two themes (dark and day), a v3 design layer
+no cookies. 28 indexable pages (plus 404), two themes (dark and day), a v3 design layer
 (`styles-v3.css`) on top of the structural stylesheet.
 
 Live: https://arvion-technology.github.io/arvion-site/
@@ -14,7 +14,7 @@ Live: https://arvion-technology.github.io/arvion-site/
 | Page | What it is |
 | --- | --- |
 | `index.html` | Home: video hero, build log, proof numbers, products, the moving demo, samples, FAQ |
-| `services.html` | Eight service areas with photographs, engagement models, what every project includes |
+| `services.html` | Nine service areas with photographs, engagement models, what every project includes |
 | `work.html` | Two products of ours, the field gallery, the 3D ring of real screens, samples |
 | `case-ghar-ko-sathi.html` | Case study: home services in Kathmandu |
 | `case-hamro-sajha-bazaar.html` | Case study: national marketplace |
@@ -149,6 +149,8 @@ python3 _factory/scripts/build-ai-guide.py       # rebuild the AI buyer's guide 
 python3 _factory/scripts/build-outsourcing-guide.py  # rebuild the IT outsourcing guide page
 python3 _factory/scripts/build-time-page.py        # rebuild the /time-in-kathmandu reference page
 bash _factory/scripts/build-advantage-pdf.sh    # re-capture screenshots and rebuild the PDF
+node _factory/scripts/measure-site.mjs          # measure the live site (3 fresh runs/page) -> site-measurements.json
+node _factory/scripts/measure-site.mjs --code-only  # after editing HTML/CSS/JS: refresh code weight without re-measuring
 ```
 
 Validate before deploying:
@@ -167,7 +169,12 @@ but not their JS-only placeholders; `geo-schema.py` places the JSON-LD block bef
 `</head>` idempotently, so repeated runs leave the head byte-identical. The Markdown
 extractor renders `<dt>/<dd>` rows as `**Term** — definition`. `faq.html` is edited
 directly — its original scaffold `build-faq-page.py` is not in the pipeline and predates
-the two time-zone questions; do not rerun it over the 29-answer page.
+the two time-zone questions; do not rerun it over the 29-answer page. Performance claims
+come from `_factory/docs/site-measurements.json`, which is also published as
+`site-measurements.json` for visitors; after changing any HTML, CSS or JS run
+`measure-site.mjs --code-only`, and after changing media or wanting fresh timings run the
+full measurement and update the numbers it prints (the site, README and both PDFs quote it,
+and `audit-claims.py` fails if they disagree).
 
 ## Themes and modes
 
@@ -229,14 +236,37 @@ the two time-zone questions; do not rerun it over the 29-answer page.
   of 204; axe clean at 390 on all four. Scrollable `.table-wrap` regions on the offset
   table and `/why-us` are keyboard-focusable (`tabindex="0"`, `role="region"`, aria-label,
   visible focus ring).
-- Agent fact pack and claims audit (round 26; sizes current after round 27):
-  `company.json` 37,354 bytes (9.1 KB gzip) — `sameAs`, 28-entry page index, 29 FAQs, 28
+- Agent fact pack and claims audit (round 26; sizes current after round 28):
+  `company.json` 37,359 bytes (9.1 KB gzip) — `sameAs`, 28-entry page index, 29 FAQs, 28
   Quick answers, `sitemap`, `citationFormat`; `llms.txt` 14,198 bytes with 14 answers;
-  `llms-full.txt` 234,336 bytes. `audit-claims.py` exits 0 with "28 indexable pages, 28
+  `llms-full.txt` 234,854 bytes. `audit-claims.py` exits 0 with "28 indexable pages, 28
   sitemap URLs, 29 FAQs, 28 Quick answers, 28 page index entries, 14 llms answers, one
-  inbox, registration/PAN consistent, time zone consistent, no stale counts"; press-kit AI
-  fact sheet (with the new Machine-readable row) axe-clean at 1440 and 390; full sweep
-  29/29; `og:image:alt` on `/time-in-kathmandu` corrected to its own share card.
+  inbox, registration/PAN consistent, time zone consistent, no stale counts, counts, code
+  weight, measurements and PDFs consistent"; press-kit AI fact sheet (with the new
+  Machine-readable row) axe-clean at 1440 and 390; full sweep 29/29; `og:image:alt` on
+  `/time-in-kathmandu` corrected to its own share card.
+- Claims truth pass and live measurements (round 28):
+  `_factory/scripts/measure-site.mjs` measured the live site on 28 December 2026
+  (Chromium 159, 1440×900, fresh profile, empty cache, slowest of three runs per page):
+  home 0.98 s largest paint / 0.0085 layout shift / 22 requests / 1.2 MB; work 0.86 s /
+  0.0047 / 23 / 1.1 MB; why us 0.88 s / 0.0095 / 19 / 1.0 MB; contact 0.88 s / 0.0045 / 19 /
+  1.0 MB; zero third-party requests. Code is 73 KB gzipped (345 KB raw); the hero video is
+  718 KB and the home page without it is 522 KB. Raw runs are published at
+  `/site-measurements.json` and linked from why-us; `audit-claims.py` now checks count
+  claims (guides 29 FAQs, why-us 28 pages, README 28 indexable, press-kit 28 pages),
+  product-status phrases, code weight freshness, every quoted measurement against the JSON,
+  and the text of both PDFs. Fixed stale claims: guides FAQ count 25→29; why-us page count
+  24→28; code weight 41→73 KB; stylesheet count 1→2 and one script file; the old count
+  wording → 28 pages sharing the synced shell; homepage product status → in the works /
+  BUILDING / the products we are building / products we own and build (both products are
+  launching / pre-launch); about's November note and the why-us measurement table → the
+  28 Dec figures; README page count 25→28. Background videos: the four `data-autoplay`
+  loops (`code.mp4`, `kathmandu.mp4`, `ring.mp4`) are `preload="none"` and play only when
+  scrolled into view; reduced motion and Save-Data download and play none of them (0 mp4
+  requests, poster only); no-JS shows posters; `/why-us` no longer pulls `ring.mp4`'s
+  152 KB on load. Verified: 77 motion checks re-run, 4-page video matrix
+  (normal/reduced/mobile/no-JS), full sweep 29/29, axe clean, `audit-site.py` OK,
+  `audit-claims.py` OK, `html-validate` 0, search suites pass.
 - Motion controls and touch previews (round 27): 77 checks — mover Pause/Play, reduced
   motion starting paused, hover/focus/offscreen pausing, `aria-current`; ring live-only
   hint/attributes/copy, Pause rotation, arrow keys, hover pause and a working drag
@@ -251,8 +281,12 @@ the two time-zone questions; do not rerun it over the 29-answer page.
   builder constant. `search-index.json` 198,388 bytes / 226 items / 128 answers (37.3 KB
   gzip).
 - No broken internal links, no `hello@` address, no em dashes.
-- Field performance on the live site (Chromium 159, fresh profile, 1440×900, 24 Dec 2026):
-  largest paint 0.25 to 0.58 s, layout shift at most 0.0067, zero third-party requests.
+- Field performance on the live site (Chromium 159, fresh profile, 1440×900, 28 Dec 2026;
+  slowest of three runs per page, `_factory/scripts/measure-site.mjs`): largest paint
+  0.86–0.98 s (home 0.98 s), layout shift at most 0.0095,
+  19–23 requests and 1.0–1.2 MB per page, zero third-party requests. Code is
+  73 KB gzipped (345 KB raw); the hero video is 718 KB and the home page without it is
+  522 KB. Raw runs: `_factory/docs/site-measurements.json`.
 
 ## Competitor measurements
 
@@ -262,7 +296,10 @@ script count and third-party request count. The raw runs are kept in
 `_factory/docs/competitor-measurements*.json` and the document that reads them is
 `_factory/docs/competitor-comparison.html`. Re-run it before quoting any competitor number,
 because sites change: one candidate domain (luminary.com.au) had already turned into an
-unrelated casino site when this was measured.
+unrelated casino site when this was measured. The competitor PDF is a dated snapshot
+(a 30 Nov 2026 snapshot measured in headless Chrome of that date, nine studios and this site as it was then); it
+points readers to `/why-us` for this site's current measurements. This site's own numbers
+are measured separately by `measure-site.mjs` against the live apex.
 
 ## Performance notes
 
@@ -272,11 +309,37 @@ unrelated casino site when this was measured.
   (0.9 to 3.6 MB each); the video element is created on hover only.
 - The hero film is 718 KB, `preload="none"`, with a 28 KB WebP poster; the poster paints first and
   the video is fetched when the machine is idle. Mobile and reduced-motion users get the poster only.
+- The four `data-autoplay` background loops (`code.mp4`, `kathmandu.mp4`, `ring.mp4`) are also
+  `preload="none"` and play only when scrolled into view; reduced motion and Save-Data never fetch
+  or play them (measured: `/why-us` no longer pulls `ring.mp4`'s 152 KB on load).
+- Live measurements are produced by `_factory/scripts/measure-site.mjs` (raw CDP, three fresh
+  Chromium profiles per page, slowest run recorded) into `_factory/docs/site-measurements.json`;
+  the site, README and PDFs quote those values and `audit-claims.py` checks they agree.
 - Unused heavy files were deleted (a spare 1.9 MB video, 2560px PNGs, full-page screenshots).
 - Icons: `favicon.ico`, 32/96 PNG, `apple-touch-icon`, 192/512 PNG, a maskable 512 and
   `site.webmanifest`, all generated from the gold mark on the night-sky background.
 
 ## Changelog
+
+- **Claims truth pass, live measurements and video loading** every number the site publishes
+  now matches a recorded measurement or a checked fact. Stale claims fixed: guides FAQ count
+  25→29; why-us page count 24→28; code weight 41→73 KB; stylesheet count 1→2 and one script
+  file; the old "fourteen" wording → 28 pages sharing the synced shell; homepage product
+  status → in the works / BUILDING / the products we are building / products we own and
+  build (both products are launching / pre-launch); about's November note and the why-us
+  measurement table → the 28 Dec figures; README page count 25→28. New
+  `_factory/scripts/measure-site.mjs` records three fresh-profile runs per page over the
+  live site and writes `_factory/docs/site-measurements.json` + public
+  `site/site-measurements.json` (linked from why-us): 28 Dec 2026 — home 0.98 s / 0.0085 /
+  22 requests / 1.2 MB, work 0.86 s / 0.0047 / 23 / 1.1 MB, why us 0.88 s / 0.0095 / 19 /
+  1.0 MB, contact 0.88 s / 0.0045 / 19 / 1.0 MB; zero third-party; code 73 KB gzipped
+  (345 KB raw); hero video 718 KB; home without it 522 KB. Background loops now
+  `preload="none"` and lazy; reduced motion and Save-Data fetch none of them; `/why-us` no
+  longer loads 152 KB of `ring.mp4` at page load (`ring.mp4` is referenced only in the
+  media note). `audit-claims.py` extended to check count claims, product-status phrases,
+  code-weight freshness, every measurement quoted on the site/README/PDFs, and both PDFs'
+  text. Both PDFs rebuilt on 28 Dec (advantage 9 pages with current numbers; competitor
+  6-page snapshot corrected and pointed at current data).
 
 - **Motion controls and touch previews** every auto-moving element now has a visible brake,
   and hover-only demo previews have a tap/keyboard path. `/work`: Pause/Play for the

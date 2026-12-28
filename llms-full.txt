@@ -198,7 +198,7 @@ An illustrative example of the log every client can read.
 
 
  **42** open-source projects, MIT licensed
- **2** products we own and operate
+ **2** products we own and build
  **0** third-party requests on this site
  **9** named people, **7** advisors
  Kathmandu · Australia · London · Finland · USA
@@ -320,7 +320,7 @@ Measured, not claimed
 
 
 
-No rounded-up client lists, no invented project counts. These are facts you can check before the first call: the public repository, the live products, the people who answer, and the network tab of this page.
+No rounded-up client lists, no invented project counts. These are facts you can check before the first call: the public repository, the products we are building, the people who answer, and the network tab of this page.
 
 
 
@@ -339,13 +339,13 @@ Projects on GitHub, each with tests in CI and a README that states its limits. *
  ************************************************
 
 
-No analytics, no tag manager, no cookie banner. Self-hosted fonts, one stylesheet, one script.
+No analytics, no tag manager, no cookie banner. Self-hosted fonts, two stylesheets, one script file.
 
 
 
  Products of our own*Nepal*
- 2live builds
- SHIPPING
+ 2in the works
+ BUILDING
 
 
 Ghar Ko Sathi and Hamro Sajha Bazaar. **One launching, one pre-launch.**
@@ -676,7 +676,7 @@ Start here
  Each with tests in CI and a README that states its limits, plus two products of our own with working screens.](https://arviontech.net/work)
  ****[Measured
  Zero third-party requests
- One script, no analytics, no cookie banner, 0.6 s largest paint. The measurement method is published on the page.](https://arviontech.net/why-us)
+ One script file, no analytics, no cookie banner, 0.98 s largest paint. The measurement method is published on the page.](https://arviontech.net/why-us)
 
 
 
@@ -2233,7 +2233,7 @@ Web development · Kathmandu
 Sites and web products that load in under a second and can be edited without a developer: marketing pages, marketplaces, customer portals and the admin tools behind them.
 
  [Start a project](https://arviontech.net/contact)[See our work](https://arviontech.net/work)
- **1 s**largest paint**React**Next.js, Vue**SEO**built in**1 day**reply time
+ **0.98 s**largest paint**React**Next.js, Vue**SEO**built in**1 day**reply time
 
 
 
@@ -4515,7 +4515,7 @@ a *first-time buyer.*
 Five guides written from the questions clients actually ask us: how to judge a software company, what it should cost, which payment wallet to build on in Nepal, how to scope an AI feature that pays for itself, and how IT outsourcing to Nepal actually works.
 
  [Ask us directly](https://arviontech.net/contact)[See the services](https://arviontech.net/services)
- **5**guides**25**FAQs answered**8**vendor questions**1 day**reply time
+ **5**guides**29**FAQs answered**8**vendor questions**1 day**reply time
 
 
 
@@ -6917,7 +6917,7 @@ An illustrative example of the log every client can read.
 
 
 
-Measured on the live site in November 2026: 1.02 s largest paint, 0.0002 layout shift and no third-party requests on the home page. The method is on [Why us](https://arviontech.net/why-us).
+Measured on the live site in December 2026: 0.98 s largest paint, 0.0085 layout shift and no third-party requests on the home page. The method is on [Why us](https://arviontech.net/why-us).
 
 
 
@@ -8328,7 +8328,7 @@ first sample of the work.
 A studio that ships a fast, honest, tested page will ship a fast, honest, tested product. Here is the evidence, and the things this site does that a typical agency site does not.
 
  [See the work](https://arviontech.net/work)[Start a project](https://arviontech.net/contact)
- **24**pages, every one with a video hero**2**themes, dark and day**41 KB**HTML, CSS and JS, gzipped**0**trackers or cookies
+ **28**pages, every one with a video hero**2**themes, dark and day**73 KB**HTML, CSS and JS, gzipped**0**trackers or cookies
 
 
 
@@ -8345,7 +8345,7 @@ Quick answer
 
 
 
-Arvion Technologies publishes the evidence: this site makes zero third-party requests, sets no cookies, runs one script, and its code and measured performance are on the page. The studio's own products and 42 open-source projects are public, so buyers can check the work before they call.
+Arvion Technologies publishes the evidence: this site makes zero third-party requests, sets no cookies, runs one script file, and its code and measured performance are on the page. The studio's own products and 42 open-source projects are public, so buyers can check the work before they call.
 
 
 
@@ -8451,7 +8451,7 @@ Not a named competitor, but the shape of one: what a buyer has already seen four
 
 - One inbox read by engineers, and a stated one-business-day reply
 
-- 41 KB of gzipped code, no framework, zero third-party requests, no cookie banner because no cookies
+- 73 KB of gzipped code, no framework, zero third-party requests, no cookie banner because no cookies
 
 - Three engagement models with what each includes
 
@@ -8500,11 +8500,11 @@ The same table as the PDF, kept on the page so it can be read on a phone without
 
  | Contact | A form into a shared inbox. | One live inbox, a reply in one business day, a composed brief.
 
- | Performance | Page builders, 3 to 8 MB, dozens of scripts. | 41 KB of gzipped code, two stylesheets and one script, no framework.
+ | Performance | Page builders, 3 to 8 MB, dozens of scripts. | 73 KB of gzipped code, two stylesheets and one script file, no framework.
 
  | Privacy | Analytics, chat widgets, pixels. | No analytics, no cookies, no third-party requests.
 
- | Accessibility | An afterthought, colour-only states. | One h1 per page, visible focus, reduced-motion support, alt text.
+ | Accessibility | An afterthought, colour-only states. | One h1 per page, visible focus, reduced motion, pause controls, alt text.
 
  | Search | A title and a description, if that. | Unique titles, JSON-LD, breadcrumbs, sitemap, canonical URLs.
 
@@ -8562,9 +8562,9 @@ The craft in numbers
 
 
 
- 0.6 slargest contentful paint, home page
- 0.000layout shift on the home page
- 19requests to paint the home page
+ 0.98 slargest contentful paint, home page
+ 0.0085layout shift on the home page
+ 22requests on the home page load
  0third-party requests, measured
 
 
@@ -8574,30 +8574,30 @@ The craft in numbers
 
 
 
- | Home | 0.58 s | 0.0000 | 19 | 1.0 MB
+ | Home | 0.98 s | 0.0085 | 22 | 1.2 MB
 
 
- | Work | 0.34 s | 0.0055 | 25 | 1.2 MB
+ | Work | 0.86 s | 0.0047 | 23 | 1.1 MB
 
 
- | Why us | 0.36 s | 0.0067 | 18 | 1.1 MB
+ | Why us | 0.88 s | 0.0095 | 19 | 1.0 MB
 
 
- | Contact | 0.25 s | 0.0018 | 20 | 1.0 MB
-
-
-
+ | Contact | 0.88 s | 0.0045 | 19 | 1.0 MB
 
 
 
-Measured in a fresh browser profile (empty cache) on Chromium 159 at 1440×900 over the public internet, 24 December 2026; the slower of two runs is shown. The hero video is 718 KB of the home page transfer and loads only on desktop, once the browser is idle; without it the home page is 318 KB.
+
+
+
+Measured in a fresh browser profile (empty cache) on Chromium 159 at 1440×900 over the public internet, 28 December 2026; the slowest of three runs is shown. Requests count the document and every HTTP resource fetched in the first four seconds. The hero video is 718 KB of the home page transfer and loads only on desktop, once the browser is idle; without it the home page is 522 KB. Below-the-fold recordings and listening videos load only when you scroll to them. Method, all three runs per page and the code weight are in [site-measurements.json](https://arviontech.net/site-measurements.json); the measuring script is _factory/scripts/measure-site.mjs in the repository.
 
 
 
 
 ### Accessibility
 
-One h1 per page, landmark regions, keyboard-visible focus, descriptive alt text, and a motion-off path that disables tilt, parallax and the marquee.
+One h1 per page, landmark regions, keyboard-visible focus, descriptive alt text, and a reduced-motion path with pause controls for the tilt, parallax, marquees, ring, demo and wall.
 
 
 
@@ -8609,7 +8609,7 @@ Unique title and description per page, canonical URLs, Open Graph and Twitter ca
 
 ### Maintainability
 
-Every page is generated from one shared shell and a single data file. A footer or phone change happens once, not fourteen times. No framework to upgrade.
+All 28 pages share one shell: the navigation and footer live in index.html and are synced outward, and the CSS and JS are shared files. A footer or phone change happens once, not 28 times. No framework to upgrade.
 
 
 

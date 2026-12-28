@@ -1,0 +1,167 @@
+{
+  "measured": "2026-12-28",
+  "url": "https://arviontech.net",
+  "method": {
+    "browser": "Chrome/159.0.8154.112",
+    "viewport": "1440x900",
+    "profile": "fresh headless profile per run, empty cache",
+    "settleSeconds": 4,
+    "runsPerPage": 3,
+    "reported": "the slowest run (larger largest paint)",
+    "largestPaint": "largest-contentful-paint PerformanceObserver, last entry, relative to navigation start",
+    "layoutShift": "layout-shift entries without recent input, summed",
+    "requests": "document + every resource request observed on the network",
+    "transfer": "transferSize for the document and every resource, KB",
+    "thirdParty": "distinct http(s) origins other than https://arviontech.net (data: images are not network requests)",
+    "note": "Lazy media below the fold (listening videos, sample recordings) is not fetched on load and is not part of this transfer."
+  },
+  "pages": {
+    "home": {
+      "path": "/",
+      "lcpMs": 984,
+      "lcpSeconds": 0.98,
+      "cls": 0.0085,
+      "requests": 22,
+      "transferKB": 1240,
+      "transferMB": 1.2,
+      "thirdParty": 0
+    },
+    "work": {
+      "path": "/work",
+      "lcpMs": 864,
+      "lcpSeconds": 0.86,
+      "cls": 0.0047,
+      "requests": 23,
+      "transferKB": 1157,
+      "transferMB": 1.1,
+      "thirdParty": 0
+    },
+    "whyUs": {
+      "path": "/why-us",
+      "lcpMs": 880,
+      "lcpSeconds": 0.88,
+      "cls": 0.0095,
+      "requests": 19,
+      "transferKB": 1036,
+      "transferMB": 1,
+      "thirdParty": 0
+    },
+    "contact": {
+      "path": "/contact",
+      "lcpMs": 876,
+      "lcpSeconds": 0.88,
+      "cls": 0.0045,
+      "requests": 19,
+      "transferKB": 1006,
+      "transferMB": 1,
+      "thirdParty": 0
+    }
+  },
+  "code": {
+    "files": [
+      "index.html",
+      "styles.css",
+      "styles-v3.css",
+      "app.js"
+    ],
+    "rawKB": 345,
+    "gzipBytes": 75039,
+    "gzipKB": 73,
+    "heroVideoKB": 718,
+    "homeWithoutHeroVideoKB": 522
+  },
+  "runs": {
+    "home": [
+      {
+        "lcpMs": 788,
+        "cls": 0.0085,
+        "requests": 22,
+        "transferKB": 1240,
+        "heroVideoKB": 718
+      },
+      {
+        "lcpMs": 984,
+        "cls": 0.0085,
+        "requests": 22,
+        "transferKB": 1240,
+        "heroVideoKB": 718
+      },
+      {
+        "lcpMs": 912,
+        "cls": 0.0085,
+        "requests": 22,
+        "transferKB": 1240,
+        "heroVideoKB": 718
+      }
+    ],
+    "work": [
+      {
+        "lcpMs": 820,
+        "cls": 0.0047,
+        "requests": 23,
+        "transferKB": 1157,
+        "heroVideoKB": 718
+      },
+      {
+        "lcpMs": 724,
+        "cls": 0.0014,
+        "requests": 23,
+        "transferKB": 1157,
+        "heroVideoKB": 718
+      },
+      {
+        "lcpMs": 864,
+        "cls": 0.0047,
+        "requests": 23,
+        "transferKB": 1157,
+        "heroVideoKB": 718
+      }
+    ],
+    "whyUs": [
+      {
+        "lcpMs": 880,
+        "cls": 0.0095,
+        "requests": 19,
+        "transferKB": 1036,
+        "heroVideoKB": 718
+      },
+      {
+        "lcpMs": 776,
+        "cls": 0.0095,
+        "requests": 19,
+        "transferKB": 1036,
+        "heroVideoKB": 718
+      },
+      {
+        "lcpMs": 744,
+        "cls": 0.0086,
+        "requests": 19,
+        "transferKB": 1036,
+        "heroVideoKB": 718
+      }
+    ],
+    "contact": [
+      {
+        "lcpMs": 812,
+        "cls": 0.0045,
+        "requests": 19,
+        "transferKB": 1006,
+        "heroVideoKB": 718
+      },
+      {
+        "lcpMs": 876,
+        "cls": 0.0045,
+        "requests": 19,
+        "transferKB": 1006,
+        "heroVideoKB": 718
+      },
+      {
+        "lcpMs": 804,
+        "cls": 0.0018,
+        "requests": 19,
+        "transferKB": 1006,
+        "heroVideoKB": 718
+      }
+    ]
+  }
+}
