@@ -6446,7 +6446,7 @@ Kathmandu is UTC+5:45, all year. Here is a standard 09:00–18:00 day in four ma
 
 
 
-**Then write it down.** Agree fixed overlap hours and put them in the contract; otherwise the standup drifts by an hour a month and nobody notices until a release does.
+**Then write it down.** Agree fixed overlap hours and put them in the contract; otherwise the standup drifts by an hour a month and nobody notices until a release does. [The live clocks on the contact page](https://arviontech.net/contact) show the current time in Kathmandu, your own zone and each regional lead city.
 
 
 
@@ -9795,6 +9795,25 @@ Kathmandu, Nepal
 
 
 Kathmandu · Australia · London · Finland · USA
+
+
+
+
+
+
+
+
+
+
+Clocks, not guesses
+
+
+
+## What time is it *for us?*
+
+
+
+Kathmandu is UTC+5:45 and never changes its clocks. The dials show the live time in the head office, where you are, and the four cities where our regional leads sit, so you can see whether we are inside the working day before you write.
 
 
 

@@ -1395,6 +1395,155 @@
     }
   }
 
+  /* ---------- v14: live clocks on the contact page ---------- */
+  const clockBand = document.querySelector("[data-clocks]");
+  if (clockBand && typeof Intl !== "undefined" && Intl.DateTimeFormat) {
+    const clockNodes = Array.from(clockBand.querySelectorAll("[data-clock]"));
+    const KTM_ZONE = "Asia/Kathmandu";
+    const KTM_OFFSET = 345;        // UTC+5:45, all year: Nepal has no daylight saving
+    const KTM_START = 9 * 60 + 30; // 09:30 Kathmandu
+    const KTM_END = 18 * 60 + 30;  // 18:30 Kathmandu
+    const DAY_START = 9 * 60;      // the standard local 09:00–18:00 day used for the overlap line
+    const DAY_END = 18 * 60;
+    const statusTitle = clockBand.querySelector("[data-clock-status]");
+    const statusSub = clockBand.querySelector("[data-clock-status-sub]");
+    const overlapEl = clockBand.querySelector("[data-clock-overlap]");
+    const setClockText = (el, text) => { if (el && el.textContent !== text) el.textContent = text; };
+    const fmtOffset = (mins) => {
+      const abs = Math.abs(mins);
+      const h = Math.floor(abs / 60);
+      const m = abs % 60;
+      if (!mins) return "UTC+0";
+      return "UTC" + (mins < 0 ? "−" : "+") + h + (m ? ":" + String(m).padStart(2, "0") : "");
+    };
+    const fmtDuration = (mins) => {
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      if (h && m) return h + " h " + String(m).padStart(2, "0") + " m";
+      if (h) return h + " h";
+      return m + " m";
+    };
+    const hhmm = (mins) => {
+      const v = ((mins % 1440) + 1440) % 1440;
+      return String(Math.floor(v / 60)).padStart(2, "0") + ":" + String(v % 60).padStart(2, "0");
+    };
+    const clockZoneOk = (tz) => {
+      try { new Intl.DateTimeFormat("en-GB", { timeZone: tz }).format(new Date()); return true; }
+      catch (e) { return false; }
+    };
+    const localZone = (() => {
+      try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { return ""; }
+    })();
+
+    const clocks = clockNodes.map((el) => {
+      const isLocal = el.dataset.clock === "local";
+      const tz = isLocal ? (localZone && clockZoneOk(localZone) ? localZone : null) : (clockZoneOk(el.dataset.clock) ? el.dataset.clock : null);
+      if (!isLocal && !tz) return null;
+      return {
+        el, isLocal, tz,
+        timeEl: el.querySelector("[data-clock-time]"),
+        zoneEl: el.querySelector("[data-clock-zone]"),
+        relationEl: el.querySelector("[data-clock-relation]"),
+      };
+    }).filter(Boolean);
+
+    if (clocks.length && clocks.some((c) => !c.isLocal && c.tz === KTM_ZONE)) {
+      const partsOf = (now, tz) => {
+        const opts = { hourCycle: "h23", hour: "2-digit", minute: "2-digit", weekday: "short", day: "numeric", month: "short" };
+        if (tz) opts.timeZone = tz;
+        const out = {};
+        new Intl.DateTimeFormat("en-GB", opts).formatToParts(now).forEach((p) => { out[p.type] = p.value; });
+        return out;
+      };
+      // Offset in minutes, derived from the zone's own wall clock so it follows DST
+      // and does not depend on the newer timeZoneName: "shortOffset" option.
+      const offsetOf = (now, tz) => {
+        if (!tz) return -now.getTimezoneOffset();
+        const p = {};
+        new Intl.DateTimeFormat("en-GB", {
+          timeZone: tz, hourCycle: "h23",
+          year: "numeric", month: "2-digit", day: "2-digit",
+          hour: "2-digit", minute: "2-digit", second: "2-digit",
+        }).formatToParts(now).forEach((part) => { p[part.type] = part.value; });
+        const wallAsUtc = Date.UTC(Number(p.year), Number(p.month) - 1, Number(p.day), Number(p.hour), Number(p.minute), Number(p.second));
+        const instant = Math.floor(now.getTime() / 1000) * 1000;
+        return Math.round((wallAsUtc - instant) / 60000);
+      };
+      // Kathmandu's 09:30–18:30 day only means something to the visitor once it is
+      // drawn against their own 09:00–18:00 local day and their current UTC offset.
+      const overlapFor = (diff) => {
+        if (diff === 0) return "You keep Kathmandu time — our 09:30–18:30 day is your day.";
+        const start = KTM_START - diff;
+        const end = KTM_END - diff;
+        const segs = start < end ? [[start, end]] : [[start, 1440], [0, end]];
+        const hits = [];
+        let total = 0;
+        segs.forEach(([a, b]) => {
+          const lo = Math.max(a, DAY_START);
+          const hi = Math.min(b, DAY_END);
+          if (hi > lo) { hits.push([lo, hi]); total += hi - lo; }
+        });
+        if (!total) {
+          return "A standard 09:00–18:00 day in your zone does not overlap our 09:30–18:30 — we agree a window at the edge, and a regional lead covers calls.";
+        }
+        const spans = hits.map(([a, b]) => hhmm(a) + "–" + hhmm(b)).join(" and ");
+        return "Your 09:00–18:00 day overlaps ours " + spans + " your time (" + fmtDuration(total) + ").";
+      };
+
+      const updateClocks = () => {
+        const now = new Date();
+        let ktmMins = null;
+        let ktmWeekday = "";
+        let ktmTime = "";
+        let ktmKnown = false;
+        clocks.forEach((c) => {
+          const p = partsOf(now, c.tz);
+          const time = p.hour + ":" + p.minute;
+          const offset = c.tz ? offsetOf(now, c.tz) : -now.getTimezoneOffset();
+          setClockText(c.timeEl, time);
+          if (c.timeEl) c.timeEl.dateTime = now.toISOString();
+          setClockText(c.zoneEl, fmtOffset(offset));
+          const mins = Number(p.hour) * 60 + Number(p.minute) + now.getSeconds() / 60;
+          c.el.style.setProperty("--now", ((mins / 1440) * 100).toFixed(2) + "%");
+          if (c.isLocal) {
+            const diff = KTM_OFFSET - offset;
+            if (c.relationEl) {
+              setClockText(c.relationEl, diff === 0
+                ? "Same clock as Kathmandu"
+                : "Kathmandu is " + fmtDuration(Math.abs(diff)) + (diff > 0 ? " ahead of you" : " behind you"));
+            }
+            if (overlapEl) setClockText(overlapEl, overlapFor(diff));
+          }
+          if (c.tz === KTM_ZONE) {
+            ktmKnown = true;
+            ktmMins = Number(p.hour) * 60 + Number(p.minute);
+            ktmWeekday = new Intl.DateTimeFormat("en-GB", { timeZone: c.tz, weekday: "long" }).format(now);
+            ktmTime = time;
+          }
+        });
+        if (ktmKnown && statusTitle) {
+          const inside = ktmMins >= KTM_START && ktmMins < KTM_END;
+          clockBand.dataset.state = inside ? "open" : "closed";
+          setClockText(statusTitle, inside ? "Inside the 09:30–18:30 Kathmandu window" : "Outside the 09:30–18:30 Kathmandu window");
+          setClockText(statusSub, inside
+            ? "It is " + ktmWeekday + " " + ktmTime + " in Kathmandu. Written replies go out within one business day."
+            : "It is " + ktmWeekday + " " + ktmTime + " in Kathmandu. Send the brief anyway — written replies go out within one business day.");
+        }
+      };
+
+      let clockTimer = null;
+      const startClocks = () => {
+        if (clockTimer) { clearTimeout(clockTimer); clearInterval(clockTimer); clockTimer = null; }
+        if (document.hidden) return;
+        updateClocks();
+        const wait = 60000 - (Date.now() % 60000) + 80;
+        clockTimer = setTimeout(() => { updateClocks(); clockTimer = setInterval(updateClocks, 60000); }, wait);
+      };
+      document.addEventListener("visibilitychange", startClocks);
+      startClocks();
+    }
+  }
+
   window.addEventListener("scroll", () => { setProgress(); setNav(); }, { passive: true });
   window.addEventListener("load", () => { setProgress(); setNav(); });
   setProgress();
