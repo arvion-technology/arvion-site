@@ -94,6 +94,16 @@
       el.addEventListener("mouseenter", () => ring.classList.add("grow"));
       el.addEventListener("mouseleave", () => ring.classList.remove("grow"));
     });
+    document.querySelectorAll("[data-cursor]").forEach((el) => {
+      el.addEventListener("mouseenter", () => {
+        ring.dataset.label = el.dataset.cursor || "";
+        ring.classList.add("labeled");
+      });
+      el.addEventListener("mouseleave", () => {
+        ring.classList.remove("labeled");
+        ring.removeAttribute("data-label");
+      });
+    });
   }
 
   /* ---------- sample card hover preview (a short muted video, built on first hover) ---------- */
@@ -548,6 +558,43 @@
       });
       btn.addEventListener("pointerleave", () => { btn.style.transform = ""; });
     });
+  }
+
+  /* ---------- v4: branded page-transition veil between internal pages ---------- */
+  if (!SHOT && !reduceMotion) {
+    const veil = document.createElement("div");
+    veil.className = "page-veil";
+    veil.setAttribute("aria-hidden", "true");
+    veil.innerHTML = "<span>Arvion Technologies</span>";
+    document.body.appendChild(veil);
+    let leaving = false;
+    try {
+      if (sessionStorage.getItem("arvion-arrive") === "1") {
+        sessionStorage.removeItem("arvion-arrive");
+        veil.classList.add("on");
+        requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => veil.classList.remove("on"), 90)));
+      }
+    } catch (e) { /* private mode */ }
+    document.addEventListener("click", (e) => {
+      if (leaving || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+      if (!a) return;
+      if (a.target === "_blank" || a.hasAttribute("download")) return;
+      const raw = a.getAttribute("href") || "";
+      if (!raw || raw.startsWith("#") || /^(mailto:|tel:|javascript:)/i.test(raw)) return;
+      let url;
+      try { url = new URL(a.href, location.href); } catch (e2) { return; }
+      if (url.origin !== location.origin) return;
+      if (url.pathname === location.pathname && url.hash) return; // in-page anchor
+      const last = url.pathname.split("/").pop() || "";
+      if (last && !/\.html?$/i.test(last)) return; // pdf, json, txt and other files
+      e.preventDefault();
+      leaving = true;
+      try { sessionStorage.setItem("arvion-arrive", "1"); } catch (e3) { /* private mode */ }
+      veil.classList.add("on");
+      setTimeout(() => { window.location.href = url.href; }, 230);
+    });
+    window.addEventListener("pageshow", () => { leaving = false; veil.classList.remove("on"); });
   }
 
   /* ---------- v4: manifesto word reveal ---------- */
