@@ -400,6 +400,8 @@ and `audit-claims.py` fails if they disagree).
   22/22, matrix35 clean, brief 53/53, claims/axe 36/36, nav 10/10, anchors 9/9, nojs33
   32/32, cluster34 28/28, sweep 30/30, audits OK, html-validate 0.
 
+- GEO/social metadata completeness: `og:locale`, article OG tags, `ContactPage`/`AboutPage` subtypes and image-sitemap titles (round 47): every page now carries `og:locale` `en_GB` (30/30); the **8 Article pages** (6 guides + 2 case studies) carry matching `article:published_time`, `article:modified_time`, `article:author` and `article:section` Open Graph tags derived from their JSON-LD Article dates, and both case studies now use `og:type=article` (was `website`); the 22 non-Article pages stay `og:type=website` with no `article:*` tags. Schema: contact `WebPage` `@type` is `["WebPage","ContactPage"]`, about is `["WebPage","AboutPage"]`; guides keeps `CollectionPage` + `hasPart` (6); node count unchanged at **164**; `audit-schema.py` now understands multi-type WebPage nodes and `geo-schema.py` is idempotent again (fixed a set-of-`@type` list bug caught on rerun). Sitemap: all **39 image entries** now carry `<image:title>` from the image’s alt (OG alt for share cards, per-page alt for content images, cross-page fallback for four decorative placements; max 97 chars, no URL titles); sitemap 10,346 → **12,745 B**, XML-valid, idempotent builder `add-sitemap-image-titles.py`. `audit-site.py` now guards `og:locale`, `article:*` vs JSON-LD dates, sitemap image titles and XML parse. Also re-verified in this round: external links **55/55** + self-canonical **32/32**, a keyboard-focus crawl of **1,569 tab stops** across 13 pages × desktop/mobile with **0 obscured and 0 missing focus rings**, and axe clean on light/dark menu, search-results and dropdown states. Local: meta47 11/11, matrix 180 checks, sweep 30/30, claims 36/36, csp40 8/8, noJS 34/34, reflow45 74/74, audits OK, validators 0. Weight still **79 KB gzipped / 362 KB raw** (80,486 gzip bytes; raw 370,942 B; index 76,714 → 76,759); PDF (912,835 B), llms (16,819 / 261,639) and search-index unchanged. Live checks in `deliverables/v43/verification.txt`.
+
 - Dead-asset cleanup and cross-origin isolation headers (round 46): the deployed tree carried **43 unreferenced files — 6,032,057 bytes (5.75 MB)** — that no page, stylesheet, script, manifest, machine file or sitemap referenced: 2 GIFs (2.17 MB), 10 old work JPGs (2.79 MB), 4 superseded work WebPs plus 15 old `rs/work-*` responsive variants (792 KB), `atlas-portal.png` (249 KB), 6 old logos/icons (33 KB), 4 prism brand leftovers (2.9 KB) and root `favicon.svg` (294 B). Removed them all: deployable tree **262 files / 19.21 MB → 219 files / 13.46 MB** (−43 files, −5.75 MB, −29.9 %); `assets/` 16.03 → 10.27 MB. Added a dead-asset guard to `audit-site.py` (every deployed binary must be referenced; README excluded from the corpus; root `favicon.ico` kept as the conventional fallback) and negative-tested it. Also added three headers to the `/*` block: `Cross-Origin-Embedder-Policy: require-corp`, `Origin-Agent-Cluster: ?1`, `X-DNS-Prefetch-Control: off` — pages are now **cross-origin isolated** (`crossOriginIsolated` + `originAgentCluster` true) with zero third-party resources. Document responses carry all 12 `_headers` fields; `/assets/*` copies cached by Cloudflare before this deploy keep the header set from when they were cached (the three new headers are document-scoped, so isolation is unaffected; aligning legacy CORP on pre-round-40 immutable copies needs a zone-scoped purge or versioned URLs — see verification). `audit-claims.py` requires the new headers; `isolation46` 10/10 tests fresh full-policy responses (7 pages: fonts loaded, broken images 0, CSP violations 0, failed requests 0, same-origin only; subresources carry COEP/CORP/OAC/X-DNS); llms trust facts extended and rebuilt (llms.txt **16,819** B, llms-full **261,639** B; company.json unchanged 38,362). Local: privacy sweep 30 pages, sweep 30/30, matrix 180 checks, claims 36/36, csp40 8/8, noJS 34/34, reflow45 74/74, validators 0, audits OK. Live: `live46` 13/13 (all 12 headers on HTML, all 171 binaries 200 + byte-identical, deleted orphans 404, 4 pages cross-origin isolated, 0 failed requests), live45 24/24, live40 17/17, live43 12/12, live37 13/13, live38 12/12, live39 8/8, live31 23/23, live30 29/29; IndexNow 31 → 200; Lighthouse 98/100/100/100. Code weight unchanged at **79 KB gzipped / 362 KB raw** (80,477 gzip bytes); HTML/sitemap/search-index/PDF unchanged (912,835 B). Live checks in `deliverables/v42/verification.txt`.
 
 - Landscape/zoom overlay fixes: aligned mobile menu, scrollable nav dropdown, viewport-bounded search (round 45): the nav is 82 px tall but the mobile menu started at a stale 66 px (its top 16 px sat behind the nav), the Services dropdown was 394 px tall and not scrollable (clipped by up to 163 px on short desktop viewports), the search panel overflowed a 320×225 viewport by 11 px, the mobile menu let focus tab out behind the overlay while staying open, and clicking outside did not close it. Fixed: `.mobile-menu` uses `top: var(--nav-h)`, `max-height: calc(100dvh - var(--nav-h))` (+ `100vh` fallback), safe-area padding and overscroll containment; `.nav-menu` is bounded by the viewport (`calc(100dvh - var(--nav-h) - 20px)`) and scrolls; `.search-panel` is clamped with `100%`/`dvh`; app.js closes the menu on focus-out and outside click. Verified: new `reflow45` **74/74** (30 pages × 844×390, 640×450, 568×320, 512×384, 320×225 = 150 page checks with no horizontal overflow; menu/dropdown/search fit and scroll; Tab-out/Escape/outside-click; intro; axe with menu and search open), before/after metrics (menu overlap **16→0 px**; dropdown bottom **463→387** at 1280×420; search bottom **236→209** at 320×225), matrix 180 checks, a11y35 22/22, sweep 30/30, claims 36/36, reduced 30/30, forced 35/35, print 30/30, search 29/29, csp40 8/8, no-JS 34/34, validators 0, audits OK. Weight unchanged at **79 KB gzipped / 362 KB raw** (80,477 gzip bytes, raw 370,897 B; 942 B of stale comments trimmed); HTML/llms/PDF unchanged (912,835 B). Live checks in `deliverables/v41/verification.txt`.
@@ -484,6 +486,49 @@ are measured separately by `measure-site.mjs` against the live apex.
   `site.webmanifest`, all generated from the gold mark on the night-sky background.
 
 ## Changelog
+
+- **GEO/social metadata completeness: og:locale, article OG tags, ContactPage/AboutPage subtypes and image-sitemap titles (round 47)**
+  **The gaps.** Head metadata was strong but stopped at the generic: no `og:locale` on any
+  page; the 8 Article pages (6 guides, 2 case studies) had no `article:*` Open Graph tags
+  and the two case studies were typed `og:type=website` despite their `Article` JSON-LD;
+  every page’s JSON-LD page node was plain `WebPage` (contact and about had no
+  `ContactPage`/`AboutPage` subtype; guides/press-kit keep separate legacy subtype nodes);
+  and all 39 sitemap image entries carried only `<image:loc>` — no title.
+  **Open Graph / article metadata.** Added `og:locale` `en_GB` to all 30 pages. For each
+  of the 8 Article pages, `article:published_time` and `article:modified_time` are taken
+  from the JSON-LD Article `datePublished`/`dateModified` (`2026-12-01` or `2026-12-28`),
+  `article:author` is `https://arviontech.net/about`, and `article:section` is “Guides”
+  or “Case studies”. Both case studies now use `og:type=article`; the 22 non-Article
+  pages stay `og:type=website` with no `article:*` tags. No duplicate meta keys anywhere.
+  **Schema subtypes.** `geo-schema.py` now accepts a page-subtype map and emits
+  `@type: ["WebPage", "ContactPage"]` on contact and `["WebPage", "AboutPage"]` on about
+  (single page node, same `@id`/`url`; node count stays 164; guides keeps its
+  `CollectionPage` with `hasPart` of all 6 guides). `audit-schema.py` was made list-aware
+  for `@type` and now asserts those exact subtypes and rejects unexpected ones. A rerun
+  caught a real bug: `geo-schema.py` built a `set` of `@type` values, which crashed on the
+  new list type; fixed with a flattening helper and confirmed idempotent (`schema upgraded
+  on 0 pages` on rerun).
+  **Image-sitemap titles.** New idempotent `_factory/scripts/add-sitemap-image-titles.py`
+  titles all 39 entries from the image’s own alt text: `og:image:alt` for the OG share
+  card, the alt on the page that lists a content image, and (for four decorative
+  placements) the most common non-empty alt for the same image elsewhere. Titles are
+  XML-escaped, max 97 chars, never URLs; sitemap 10,346 → 12,745 B and parses as XML.
+  `audit-site.py` now requires a non-empty `<image:title>` per entry, checks XML parsing,
+  `og:locale=en_GB`, and that every Article page’s `og:type`/`article:*` match its JSON-LD
+  dates (and that non-Article pages carry none). It prints `article metadata complete:
+  8/8` and `sitemap image titles: 39/39`.
+  **Additional verification.** All 55 external links and 32 self-canonical URLs resolve
+  (rechecked live); a keyboard-focus crawl of 13 pages × desktop/mobile = **1,569 tab
+  stops** found 0 elements obscured by the fixed nav and 0 without an outline/box-shadow
+  indicator; axe clean on light and dark mobile menu, search-results and desktop dropdown
+  states; target-size check (WCAG 2.5.8) passes via the spacing exception (only inline
+  sentence links are exempt).
+  **Weight.** Unchanged KB claims: **79 KB gzipped / 362 KB raw** (80,486 gzip bytes; raw
+  370,942 B, 258 B below 362.5 KB; index 76,714 → 76,759 B for `og:locale`). PDF (912,835
+  B), llms (16,819 / 261,639), company.json and search-index unchanged.
+  **Tests.** meta47 11/11, matrix39 180 checks, sweep 30/30, claims 36/36, csp40 8/8,
+  noJS 34/34, reflow45 74/74, html-validate 0, spellcheck 0, audits OK. Live checks in
+  `deliverables/v43/verification.txt`.
 
 - **Dead-asset cleanup and cross-origin isolation headers (round 46)**
   **The gap.** The deployed `site/` tree carried files no longer referenced anywhere.
