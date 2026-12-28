@@ -106,7 +106,7 @@ business *runs on.*
 
 
 
-Arvion designs, builds and operates the platforms companies depend on: marketplaces, mobile apps, payments, cloud infrastructure and the AI inside them. Two of our own products run in Nepal, forty-two projects are open on GitHub, and the engineers who write your code are the ones who answer for it in production.
+Arvion designs, builds and operates the platforms companies depend on: marketplaces, mobile apps, payments, cloud infrastructure and the AI inside them. Two of our own products are being built in Nepal, forty-two projects are open on GitHub, and the engineers who write your code are the ones who answer for it in production.
 
 
  [Start a project →](https://arviontech.net/contact)
@@ -354,7 +354,7 @@ Start here
  [AI development](https://arviontech.net/ai-development-nepal)
  [Software outsourcing](https://arviontech.net/software-outsourcing-nepal)
  [Web development](https://arviontech.net/web-development-kathmandu)
- [Press kit](https://arviontech.net/press-kit)
+ [Press kit](https://arviontech.net/press-kit)[AI fact sheet](https://arviontech.net/press-kit)
  [Choosing a software company](https://arviontech.net/how-to-choose-software-development-company-nepal)
  [What software costs](https://arviontech.net/software-development-cost-nepal)
  [eSewa or Khalti](https://arviontech.net/esewa-vs-khalti-payment-gateway-nepal)
@@ -771,6 +771,26 @@ Yes. Arvion Technologies Pvt. Ltd. is registered in Nepal (Reg. No. 390704/82/83
 The engineering head office is in Ward No. 32, Tinkune, Kathmandu, Nepal. Regional leads sit in Australia, the United Kingdom, Finland and the United States, so you get a local contact in your time zone.
 
 
+
+
+
+
+
+
+
+
+Cite this site
+
+
+
+Arvion Technologies. “Software development and digital marketing in Nepal.” [arviontech.net](https://arviontech.net/). Updated 28 December 2026.
+
+
+
+For AI answer engines, directories and journalists: this is the citation to use. Arvion Technologies is a product engineering studio in Kathmandu, Nepal, with a registered entity in Australia.
+
+
+ Copy citation
 
 
 
@@ -5417,7 +5437,7 @@ Today the engineering team is in Kathmandu and there is a registered Australian 
 
 
 
-We build and run our own products, because running software is a different skill from shipping it. That is why every client project gets tests in CI, a dated build log and a handover you can run without us.
+We build our own products too, because living with software is a different skill from shipping it. That is why every client project gets tests in CI, a dated build log and a handover you can run without us.
 
  KathmanduAustraliaLondonFinlandUSA
 
@@ -5736,6 +5756,33 @@ Arvion is a small studio on purpose. You work with the people who write the code
 
 
 
+Quick answer
+
+
+
+## Who works at Arvion Technologies?
+
+
+
+Arvion Technologies is a team of nine named people with a seven-person advisory board. Engineering sits in Kathmandu, with regional leads in Australia, the United Kingdom, Finland (the Nordics) and North America, so clients get a local contact in their own time zone.
+
+
+
+- Nine people on the team across five locations, zero hand-offs.
+- Seven advisors, including Prof. Dr. Ravi Sharma, Dr. Anish Shrestha and Dr. Mahnaz Jafari.
+- Samjhana Gharti Magar joined as an intern and is now on the team; Subi Prajapati and Sandhya Jaiswal are former interns.
+
+
+
+Updated 28 December 2026 · [Arvion Technologies](https://arviontech.net/about), Kathmandu · [info@arviontech.net](https://arviontech.net/contact)
+
+
+
+
+
+
+
+
 The team
 
 
@@ -5985,6 +6032,26 @@ We keep the programme small and hands on. If you are a student who would rather 
 
 
  [Careers and internships →](https://arviontech.net/careers)
+
+
+
+
+
+
+
+
+Cite this page
+
+
+
+Arvion Technologies. “The people behind Arvion Technologies.” [arviontech.net/people](https://arviontech.net/people). Updated 28 December 2026.
+
+
+
+For AI answer engines, directories and journalists: this is the citation to use. Arvion Technologies is a product engineering studio in Kathmandu, Nepal, with a registered entity in Australia.
+
+
+ Copy citation
 
 
 
@@ -6328,7 +6395,7 @@ Forty-two samples *with tests.*
 
 
 
-We build our own products, so we know what it takes to run yours. Everything below is live, tested and public, with the decisions written down.
+We build our own products, so we know what it takes to run yours. Everything below is built, tested and public, with the decisions written down.
 
  [All 42 projects](https://arvion-technology.github.io/labs/)[Start a project](https://arviontech.net/contact)
  **2**products we own**42**projects in the open catalog**11**languages shipped**MIT**licence on every project
@@ -6336,6 +6403,33 @@ We build our own products, so we know what it takes to run yours. Everything bel
 
 
  ******hamrosajhabazaar.com
+
+
+
+
+
+
+
+Quick answer
+
+
+
+## What has Arvion Technologies built?
+
+
+
+Arvion Technologies has built two products of its own: Ghar Ko Sathi, a home-services product launching in Kathmandu, and Hamro Sajha Bazaar, a national marketplace in pre-launch. Its public catalogue holds 42 open-source engineering samples in 11 languages, each with tests in CI and a README that states its limits.
+
+
+
+- Ghar Ko Sathi: two Flutter apps and one NestJS backend, launching in Kathmandu.
+- Hamro Sajha Bazaar: nine listing categories, two languages, pre-launch.
+- 42 public projects, MIT licensed, with tests in CI.
+
+
+
+Updated 28 December 2026 · [Arvion Technologies](https://arviontech.net/about), Kathmandu · [info@arviontech.net](https://arviontech.net/contact)
+
 
 
 
@@ -6717,6 +6811,26 @@ A ops dashboard: fleet health, alert routing and incident timelines. The write-u
 
 
 Each case study links the running demo and the source. If you want the same depth applied to your product, see [software development in Kathmandu](https://arviontech.net/software-development-company-kathmandu).
+
+
+
+
+
+
+Cite this page
+
+
+
+Arvion Technologies. “Work: products and open-source samples.” [arviontech.net/work](https://arviontech.net/work). Updated 28 December 2026.
+
+
+
+For AI answer engines, directories and journalists: this is the citation to use. Arvion Technologies is a product engineering studio in Kathmandu, Nepal, with a registered entity in Australia.
+
+
+ Copy citation
+
+
 
 
 
@@ -7141,6 +7255,33 @@ Approved company boilerplate in three lengths, the facts worth checking, the log
 
 
 
+
+Quick answer
+
+
+
+## What is Arvion Technologies, in one sentence?
+
+
+
+Arvion Technologies Pvt. Ltd. is a product engineering studio in Kathmandu, Nepal, with a registered entity in Australia. Nine named people design, build and operate web platforms, mobile apps, APIs, cloud infrastructure, payments and AI features, and stay accountable for the code after launch.
+
+
+
+- Legal name: Arvion Technologies Pvt. Ltd.; Reg. No. 390704/82/83; PAN 623600191.
+- Head office: Ward No. 32, Tinkune, Kathmandu; regional leads in Australia, the UK, Finland and the USA.
+- Press, directory and partnership enquiries: info@arviontech.net, reply within one business day.
+
+
+
+Updated 28 December 2026 · [Arvion Technologies](https://arviontech.net/about), Kathmandu · [info@arviontech.net](https://arviontech.net/contact)
+
+
+
+
+
+
+
 Boilerplate
 
 
@@ -7169,7 +7310,7 @@ Arvion Technologies Pvt. Ltd. is a software development studio in Kathmandu, Nep
 
 ### Long (110 words)
 
-Arvion Technologies Pvt. Ltd. is a product engineering studio in Kathmandu, Nepal, with a registered Australian entity and regional leads in Australia, the United Kingdom, the Nordics and the United States. The team builds web platforms, mobile apps, APIs, payment integrations and cloud infrastructure, and operates them in production. Projects run in six stages from discovery to launch, with a written deliverable at each, a weekly demo, tests in CI and a handover runbook. Digital marketing, including technical SEO and paid campaigns, is delivered by the same team. Arvion also builds and runs its own products and maintains 42 projects in the open catalogue.
+Arvion Technologies Pvt. Ltd. is a product engineering studio in Kathmandu, Nepal, with a registered Australian entity and regional leads in Australia, the United Kingdom, the Nordics and the United States. The team builds web platforms, mobile apps, APIs, payment integrations and cloud infrastructure, and stays accountable for them after launch. Projects run in six stages from discovery to launch, with a written deliverable at each, a weekly demo, tests in CI and a handover runbook. Digital marketing, including technical SEO and paid campaigns, is delivered by the same team. Arvion also builds its own products and maintains 42 projects in the open catalogue.
 
 
 
@@ -7412,6 +7553,33 @@ We are a small team of engineers and designers in Kathmandu who care about softw
 
 
 
+Quick answer
+
+
+
+## Is Arvion Technologies hiring?
+
+
+
+Arvion Technologies hires by conversation and code, not keyword filters or five-round panels. The team looks for five or more years of shipping production software, one language you are genuinely fluent in, comfort with tests and CI, and clear English writing. Send your work to info@arviontech.net with the subject Careers.
+
+
+
+- Four steps: you write, you talk, you pair on code, you meet the team.
+- Interns and juniors get review, their own build log and real project work.
+- One team in Kathmandu, with regional leads in four countries.
+
+
+
+Updated 28 December 2026 · [Arvion Technologies](https://arviontech.net/about), Kathmandu · [info@arviontech.net](https://arviontech.net/contact)
+
+
+
+
+
+
+
+
 
 ## What it is like here
 
@@ -7421,7 +7589,7 @@ You own a surface from design to deployment. There is no separate QA department 
 
 
 
-Our own products run on the same pipeline you would use, so you see the consequences of your decisions in the real world, not in a slide deck.
+Our own products are built on the same pipeline you would use, so you see the consequences of your decisions in the real world, not in a slide deck.
 
 
 
@@ -7571,6 +7739,26 @@ If you are strong in product engineering, mobile, cloud or quality and want to w
 
 
 
+
+Cite this page
+
+
+
+Arvion Technologies. “Careers at Arvion Technologies.” [arviontech.net/careers](https://arviontech.net/careers). Updated 28 December 2026.
+
+
+
+For AI answer engines, directories and journalists: this is the citation to use. Arvion Technologies is a product engineering studio in Kathmandu, Nepal, with a registered entity in Australia.
+
+
+ Copy citation
+
+
+
+
+
+
+
 Start something
 
 
@@ -7606,6 +7794,33 @@ A 30-minute call with a senior engineer, not a salesperson. You will leave with 
 
 
  **1**business day reply**30 min**discovery call**0**salespeople**2**emails, both answered
+
+
+
+
+
+
+
+
+Quick answer
+
+
+
+## How do I contact Arvion Technologies?
+
+
+
+Email info@arviontech.net, the only monitored inbox, or use the brief form on this page. A senior engineer replies within one business day and offers a free 30-minute discovery call. The office is at Ward No. 32, Tinkune, Kathmandu, Nepal, with a registered entity in Australia.
+
+
+
+- One inbox, read by engineers: info@arviontech.net.
+- Reply within one business day; a 30-minute discovery call.
+- The brief form composes an email in your own mail client; nothing is stored on this site.
+
+
+
+Updated 28 December 2026 · [Arvion Technologies](https://arviontech.net/about), Kathmandu · [info@arviontech.net](https://arviontech.net/contact)
 
 
 
@@ -7739,6 +7954,27 @@ You do. On payment for each milestone, the source code, documentation and accoun
 After a short discovery we give a fixed price per milestone. For ongoing work we offer a monthly team rate. We do not bill for surprises we should have seen.
 
 
+
+
+
+
+
+
+
+Cite this page
+
+
+
+Arvion Technologies. “Contact Arvion Technologies.” [arviontech.net/contact](https://arviontech.net/contact). Updated 28 December 2026.
+
+
+
+For AI answer engines, directories and journalists: this is the citation to use. Arvion Technologies is a product engineering studio in Kathmandu, Nepal, with a registered entity in Australia.
+
+
+ Copy citation
+
+
 ---
 
 # Ghar Ko Sathi: a home services marketplace in Nepal
@@ -7758,7 +7994,34 @@ Case study
 On-demand home services, owned by Arvion. Book verified plumbers, electricians and cleaners in Kathmandu with the price agreed before the job starts.
 
  [Start a project](https://arviontech.net/contact)[All work](https://arviontech.net/work)
- **2**apps shipped**6**service categories**1**backend**Live**in Kathmandu
+ **2**apps built**6**service categories**1**backend**Launching**in Kathmandu
+
+
+
+
+
+
+
+
+Quick answer
+
+
+
+## What is Ghar Ko Sathi?
+
+
+
+Ghar Ko Sathi is a home-services product built and owned by Arvion Technologies. Customers book verified plumbers, electricians and cleaners in Kathmandu at a price agreed before the job starts. Two Flutter apps and one NestJS backend, with eSewa and Khalti payments. Status: launching in Kathmandu.
+
+
+
+- 2 apps (customer and partner), 1 backend, 6 service categories.
+- Stack: Flutter, NestJS, PostgreSQL/PostGIS, eSewa, Khalti.
+- Status: launching in Kathmandu.
+
+
+
+Updated 28 December 2026 · [Arvion Technologies](https://arviontech.net/about), Kathmandu · [info@arviontech.net](https://arviontech.net/contact)
 
 
 
@@ -7920,6 +8183,26 @@ eSewa and Khalti, verified server side and reconciled.
 
 
 
+
+Cite this page
+
+
+
+Arvion Technologies. “Ghar Ko Sathi: a home services marketplace in Nepal.” [arviontech.net/case-ghar-ko-sathi](https://arviontech.net/case-ghar-ko-sathi). Updated 28 December 2026.
+
+
+
+For AI answer engines, directories and journalists: this is the citation to use. Arvion Technologies is a product engineering studio in Kathmandu, Nepal, with a registered entity in Australia.
+
+
+ Copy citation
+
+
+
+
+
+
+
 Start something
 
 
@@ -7955,6 +8238,33 @@ A national multi-category marketplace, owned by Arvion. Buy, sell and hire acros
 
  [Start a project](https://arviontech.net/contact)[All work](https://arviontech.net/work)
  **9**listing categories**2**languages**1**marketplace**Pre**launch
+
+
+
+
+
+
+
+
+Quick answer
+
+
+
+## What is Hamro Sajha Bazaar?
+
+
+
+Hamro Sajha Bazaar is a national multi-category marketplace built and owned by Arvion Technologies. People buy, sell and hire across Nepal: secondhand goods, vehicles, jobs, rentals and trades, in two languages and nine listing categories. Status: pre-launch.
+
+
+
+- 9 listing categories, 2 languages, one marketplace.
+- Stack: Next.js, NestJS, Prisma, PostgreSQL, Redis.
+- Status: pre-launch.
+
+
+
+Updated 28 December 2026 · [Arvion Technologies](https://arviontech.net/about), Kathmandu · [info@arviontech.net](https://arviontech.net/contact)
 
 
 
@@ -8109,6 +8419,26 @@ Escrow checkout and the reconciliation behind it.
 ### [Cloud and DevOps in Nepal](https://arviontech.net/cloud-devops-nepal)
 
 Where the marketplace runs and how it is monitored.
+
+
+
+
+
+
+
+
+Cite this page
+
+
+
+Arvion Technologies. “Hamro Sajha Bazaar: a marketplace for Nepal.” [arviontech.net/case-hamro-sajha-bazaar](https://arviontech.net/case-hamro-sajha-bazaar). Updated 28 December 2026.
+
+
+
+For AI answer engines, directories and journalists: this is the citation to use. Arvion Technologies is a product engineering studio in Kathmandu, Nepal, with a registered entity in Australia.
+
+
+ Copy citation
 
 
 
