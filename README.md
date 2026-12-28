@@ -383,6 +383,16 @@ and `audit-claims.py` fails if they disagree).
   28/28, nojs33 32/32, brief 53/53, claims/axe 36/36, nav 10/10, anchors 9/9, sweep 30/30,
   search brief suite, audits OK, html-validate 0.
 
+- Skip-link focus target, keyboard audit and cross-mode axe evidence (round 35): every
+  page's `<main>` is a focus target (`tabindex="-1"`) with no landmark focus ring; skip
+  link lands focus on main and next Tab stays inside main (index, why-us, contact, brief
+  guide); Resources dropdown opens/follows/closes from the keyboard; mobile menu Escape
+  restores focus; theme toggle works by keyboard; axe clean on all 30 pages at 1440/390
+  in dark and light (120 checks) and no-JS clean on all 30; why-us publishes the evidence;
+  code 78 KB/364 KB and PDF 894,628 bytes unchanged; llms-full 259,237; tests: a11y35
+  22/22, matrix35 clean, brief 53/53, claims/axe 36/36, nav 10/10, anchors 9/9, nojs33
+  32/32, cluster34 28/28, sweep 30/30, audits OK, html-validate 0.
+
 ## Competitor measurements
 
 `_factory/scripts/measure-competitors.mjs` loads a list of studio home pages in headless Chrome
@@ -415,6 +425,25 @@ are measured separately by `measure-site.mjs` against the live apex.
   `site.webmanifest`, all generated from the gold mark on the night-sky background.
 
 ## Changelog
+
+- **Focusable skip-link target, keyboard/nav audit, cross-mode axe matrix and published accessibility evidence (round 35)**
+  every page's `<main id="main">` now carries `tabindex="-1"`, so activating the skip
+  link moves focus onto the main landmark (previously `document.activeElement` stayed on
+  `<body>`); CSS removes a focus ring around the non-interactive landmark, and the audit
+  requires the target and skip link on all 30 pages. `a11y35.mjs` (22/22) verifies the
+  skip link on index, why-us, contact and the brief guide (first Tab visible, Enter lands
+  focus on `<main>`, next Tab stays in main), keyboard opening/tab-through/closing of the
+  Resources dropdown with `aria-expanded`, mobile menu Escape returning focus to the
+  toggle, and the keyboard theme toggle. `matrix35.mjs` ran axe on all 30 pages at 1440
+  and 390 px in both dark and light themes (120 page checks) plus a no-JS pass over all
+  30 pages: zero violations, zero overflow, zero hidden reveal blocks. why-us now
+  publishes that evidence: “Axe-core is clean on all 30 pages at 1440 and 390 px in both
+  themes (120 page checks), and every page is readable with JavaScript off.” Code weight
+  is unchanged at 78 KB gzipped (364 KB raw; 79,678 gzip bytes); the 9-page PDF
+  (894,628 bytes) is unchanged; llms-full.txt 259,237 bytes; search-index.json 213,113
+  bytes; company.json 38,362 bytes. Tests: a11y35 22/22, matrix35 clean, brief 53/53,
+  claims/axe 36/36, nav 10/10, anchors 9/9, nojs33 32/32, cluster34 28/28, sweep 30/30,
+  audits OK, html-validate 0.
 
 - **Topic-cluster guide bands on every service page and a company.json feed (round 34)**
   all nine service pages (`/services` and the eight landing pages) now end with a “Keep

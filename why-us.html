@@ -162,7 +162,7 @@
     <a class="mobile-cta" href="contact.html">Start a project</a>
   </div>
 </header>
-<main id="main">
+<main id="main" tabindex="-1">
 
 <section class="hero hero-page">
   <div class="hero-video" aria-hidden="true">
@@ -302,7 +302,7 @@
     </div>
     <p class="people-note reveal" style="margin-top:12px">Measured in a fresh browser profile (empty cache) on Chromium 159 at 1440×900 over the public internet, 28 December 2026; one warm-up run per page is discarded and the slowest of three measured runs is shown (the machine otherwise idle), and the first-visit intro on the home page is included. The sample is four representative pages: home, work, why us and contact. Requests count the document and every HTTP resource fetched in the first four seconds. The hero video is 718 KB of the home page transfer and loads only on desktop, once the browser is idle; without it the home page is 526 KB. Below-the-fold recordings and listening videos load only when you scroll to them. Method, all three runs per page and the code weight are in <a href="site-measurements.json">site-measurements.json</a>; the measuring script is <code>_factory/scripts/measure-site.mjs</code> in the repository.</p>
     <div class="deliver-grid" style="margin-top:18px">
-      <div class="deliver reveal" data-tilt><h3>Accessibility</h3><p>One h1 per page, landmark regions, keyboard-visible focus, descriptive alt text, and a reduced-motion path with pause controls for the tilt, parallax, marquees, ring, demo and wall.</p></div>
+      <div class="deliver reveal" data-tilt><h3>Accessibility</h3><p>One h1 per page, landmark regions, keyboard-visible focus, a skip link that lands focus on <code>main</code>, descriptive alt text, and a reduced-motion path with pause controls for the tilt, parallax, marquees, ticker, ring, demo and wall. Axe-core is clean on all 30 pages at 1440 and 390 px in both themes (120 page checks), and every page is readable with JavaScript off.</p></div>
       <div class="deliver reveal" data-tilt><h3>Search structure</h3><p>Unique title and description per page, canonical URLs, Open Graph and Twitter cards, and JSON-LD for the company, the website, the services, the FAQ and breadcrumbs.</p></div>
       <div class="deliver reveal" data-tilt><h3>Maintainability</h3><p>All 29 pages share one shell: the navigation and footer live in <code>index.html</code> and are synced outward, and the CSS and JS are shared files. A footer or phone change happens once, not 29 times. No framework to upgrade.</p></div>
       <div class="deliver reveal" data-tilt><h3>Contact without a database</h3><p>The brief form composes an email in the visitor's own client. Nothing is stored on the server, so there is nothing to leak and nothing to maintain.</p></div>

@@ -2261,3 +2261,7 @@ table.compare.tz-table tr.is-home td.area { color: var(--gold-3); }
 .ticker.is-paused .ticker-track, .marquee-wrap.is-paused .marquee-track { animation-play-state: paused; }
 .marquee:hover .marquee-track { animation-play-state: paused; }
 [data-theme="light"] .btn.ticker-toggle, [data-theme="light"] .btn.tech-toggle { background: #fffdf8; box-shadow: 0 6px 18px rgba(24, 20, 14, 0.12); }
+
+/* Round 35: the skip link lands focus on the main landmark; it is not an
+   interactive control, so do not draw a focus ring around the whole page. */
+main:focus, main:focus-visible { outline: none; }

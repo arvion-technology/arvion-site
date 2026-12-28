@@ -9515,7 +9515,7 @@ Measured in a fresh browser profile (empty cache) on Chromium 159 at 1440×900 o
 
 ### Accessibility
 
-One h1 per page, landmark regions, keyboard-visible focus, descriptive alt text, and a reduced-motion path with pause controls for the tilt, parallax, marquees, ring, demo and wall.
+One h1 per page, landmark regions, keyboard-visible focus, a skip link that lands focus on main, descriptive alt text, and a reduced-motion path with pause controls for the tilt, parallax, marquees, ticker, ring, demo and wall. Axe-core is clean on all 30 pages at 1440 and 390 px in both themes (120 page checks), and every page is readable with JavaScript off.
 
 
 
