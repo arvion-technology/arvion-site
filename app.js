@@ -2,7 +2,7 @@
 (() => {
   "use strict";
 
-  /* Screenshot mode: ?shot=1 renders the final state without waiting for animation. */
+  /* Screenshot mode: ?shot=1 renders the final state. */
   const SHOT = new URLSearchParams(location.search).has("shot");
   if (SHOT) {
     document.documentElement.classList.add("shot-mode");
@@ -28,8 +28,7 @@
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* Reveal a header control that was held data-pending (reserved, invisible, inert)
-     so enabling it never shifts the navigation. */
+  /* Reveal a data-pending header control so enabling it never shifts the nav. */
   const revealButton = (btn) => {
     if (!btn) return;
     btn.hidden = false;
@@ -120,8 +119,7 @@
     });
   }
 
-  /* ---------- sample card previews: hover/focus on pointer devices, plus an
-     explicit Preview button for touch and reduced-motion visitors ---------- */
+  /* ---------- sample card previews: pointer hover/focus + explicit Preview button ---------- */
   document.querySelectorAll(".sample-card[data-loop]").forEach((card) => {
     const media = card.querySelector(".sample-media");
     if (!media) return;
@@ -213,7 +211,7 @@
     card.addEventListener("blur", hide);
   });
 
-  /* ---------- FAQ: close siblings on open (except while preparing a printout) ---------- */
+  /* ---------- FAQ: close siblings on open (not while preparing a printout) ---------- */
   let printDetails = false;
   const faqItems = document.querySelectorAll(".faq-item");
   faqItems.forEach((item) => {
@@ -222,7 +220,7 @@
     });
   });
 
-  /* ---------- hero gold-dust particles (video + particles = the two ideas) ---------- */
+  /* ---------- hero gold-dust particles ---------- */
   const canvas = document.querySelector(".hero-particles");
   if (canvas && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
     const ctx = canvas.getContext("2d");
@@ -383,7 +381,7 @@
   } catch (e) { /* older browsers */ }
 
   /* ---------- section videos: load and play only when visible ---------- */
-  /* ---------- hero video: paint the poster first, fetch the film when the machine is idle ---------- */
+  /* ---------- hero video: poster first, film when idle ---------- */
   const heroVideo = document.querySelector("video[data-hero-video]");
   if (heroVideo) {
     const small = window.matchMedia("(max-width: 720px)").matches;
@@ -465,7 +463,7 @@
     spin();
   }
 
-  /* ---------- marquee: duplicate for a seamless loop (clones hidden from AT) ---------- */
+  /* ---------- marquee: duplicate track for a seamless loop (clones hidden from AT) ---------- */
   const track = document.querySelector(".marquee-track");
   if (track) {
     Array.from(track.children).forEach((el) => {
@@ -475,8 +473,7 @@
     });
   }
 
-  /* ---------- moving project carousel: auto-play with a pause control, keyboard
-     focus and reduced-motion respect ---------- */
+  /* ---------- moving project carousel: autoplay, Pause, keyboard, reduced motion ---------- */
   const moverImg = document.getElementById("mover-img");
   if (moverImg) {
     const SLIDES = [
@@ -632,6 +629,19 @@
       toggle.setAttribute("aria-expanded", String(open));
     });
     mobileMenu.querySelectorAll("a").forEach((a) => a.addEventListener("click", close));
+    // Close when keyboard focus leaves the menu/toggle, or when the pointer clicks outside it.
+    const closeIfFocusLeft = (e) => {
+      if (mobileMenu.hidden) return;
+      const to = e.relatedTarget;
+      if (!to || mobileMenu.contains(to) || toggle.contains(to)) return;
+      close();
+    };
+    mobileMenu.addEventListener("focusout", closeIfFocusLeft);
+    toggle.addEventListener("focusout", closeIfFocusLeft);
+    document.addEventListener("click", (e) => {
+      if (mobileMenu.hidden || mobileMenu.contains(e.target) || toggle.contains(e.target)) return;
+      close();
+    });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && !mobileMenu.hidden) { close(); toggle.focus(); }
     });
@@ -676,7 +686,7 @@
   const tickerTrack = document.getElementById("ticker-track");
   if (tickerTrack) tickerTrack.innerHTML += tickerTrack.innerHTML;
 
-  /* ---------- v6: build wall — seamless loop, plus a Pause/Play control ---------- */
+  /* ---------- v6: build wall — seamless loop + Pause/Play ---------- */
   const projMarquee = document.querySelector(".proj-marquee");
   const wallToggle = document.querySelector("[data-wall-toggle]");
   if (projMarquee && !reduceMotion) {
@@ -763,7 +773,7 @@
     });
   }
 
-  /* ---------- v5: right-side section rail (built from the section heads) ---------- */
+  /* ---------- v5: right-side section rail ---------- */
   const railHeads = Array.from(document.querySelectorAll(".section-head"));
   if (railHeads.length >= 3 && window.matchMedia("(min-width: 1200px)").matches) {
     const rail = document.createElement("nav");
@@ -886,7 +896,7 @@
     });
   }
 
-  /* ---------- v4: service index — the row for the panel in view stays lit ---------- */
+  /* ---------- v4: service index row highlight ---------- */
   const svcRows = Array.from(document.querySelectorAll(".svc-row"));
   const svcPanels = Array.from(document.querySelectorAll(".svc-panel"));
   if (svcRows.length && svcPanels.length && "IntersectionObserver" in window) {
@@ -907,7 +917,7 @@
     setSvc(svcPanels[0].dataset.svc);
   }
 
-  /* ---------- v3: 3D type — extrude the hero headline, tilt it with the pointer ---------- */
+  /* ---------- v3: 3D type — extrude the hero headline, tilt with the pointer ---------- */
   const type3d = document.querySelector("[data-type3d]");
   if (type3d) {
     const front = type3d.querySelector(".t3d-front");
@@ -973,7 +983,7 @@
     window.addEventListener("scroll", () => { if (!heroTick) { heroTick = true; requestAnimationFrame(drift); } }, { passive: true });
   }
 
-  /* ---------- v7: stable ids for FAQ answers and people, deep-linked from search ---------- */
+  /* ---------- v7: stable ids for FAQ answers and people ---------- */
   const slugId = (text) => (text || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 64).replace(/-+$/g, "");
   document.querySelectorAll("details.faq-item").forEach((item) => {
     const q = item.querySelector("summary");
@@ -1025,7 +1035,7 @@
   window.addEventListener("hashchange", revealHashTarget);
   revealHashTarget();
 
-  /* ---------- v7: on-site search palette (index built by build-search-index.py) ---------- */
+  /* ---------- v7: on-site search palette (build-search-index.py) ---------- */
   const searchOpeners = Array.from(document.querySelectorAll("[data-search-open]"));
   if (searchOpeners.length) {
     const isMac = /Mac|iPhone|iPad|iPod/.test((navigator.platform || "") + " " + (navigator.userAgent || ""));
@@ -2099,7 +2109,7 @@
   setNav();
 })();
 
-/* ---------- Project brief builder (guide: how-to-write-a-software-project-brief): browser-only. ---------- */
+/* ---------- Project brief builder (how-to-write-a-software-project-brief) ---------- */
 (() => {
   "use strict";
   const builder = document.getElementById("brief-builder");

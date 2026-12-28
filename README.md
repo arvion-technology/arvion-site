@@ -400,6 +400,8 @@ and `audit-claims.py` fails if they disagree).
   22/22, matrix35 clean, brief 53/53, claims/axe 36/36, nav 10/10, anchors 9/9, nojs33
   32/32, cluster34 28/28, sweep 30/30, audits OK, html-validate 0.
 
+- Landscape/zoom overlay fixes: aligned mobile menu, scrollable nav dropdown, viewport-bounded search (round 45): the nav is 82 px tall but the mobile menu started at a stale 66 px (its top 16 px sat behind the nav), the Services dropdown was 394 px tall and not scrollable (clipped by up to 163 px on short desktop viewports), the search panel overflowed a 320×225 viewport by 11 px, the mobile menu let focus tab out behind the overlay while staying open, and clicking outside did not close it. Fixed: `.mobile-menu` uses `top: var(--nav-h)`, `max-height: calc(100dvh - var(--nav-h))` (+ `100vh` fallback), safe-area padding and overscroll containment; `.nav-menu` is bounded by the viewport (`calc(100dvh - var(--nav-h) - 20px)`) and scrolls; `.search-panel` is clamped with `100%`/`dvh`; app.js closes the menu on focus-out and outside click. Verified: new `reflow45` **74/74** (30 pages × 844×390, 640×450, 568×320, 512×384, 320×225 = 150 page checks with no horizontal overflow; menu/dropdown/search fit and scroll; Tab-out/Escape/outside-click; intro; axe with menu and search open), before/after metrics (menu overlap **16→0 px**; dropdown bottom **463→387** at 1280×420; search bottom **236→209** at 320×225), matrix 180 checks, a11y35 22/22, sweep 30/30, claims 36/36, reduced 30/30, forced 35/35, print 30/30, search 29/29, csp40 8/8, no-JS 34/34, validators 0, audits OK. Weight unchanged at **79 KB gzipped / 362 KB raw** (80,477 gzip bytes, raw 370,897 B; 942 B of stale comments trimmed); HTML/llms/PDF unchanged (912,835 B). Live checks in `deliverables/v41/verification.txt`.
+
 - Strict `style-src` CSP, zero inline styles and a class-gated no-JS fallback (round 44): the
   last `'unsafe-inline'` in the policy is gone — `style-src 'self'`, with no `'unsafe-*'`
   source anywhere. All **50 inline `style` attributes** on 8 pages became classes /
@@ -480,6 +482,50 @@ are measured separately by `measure-site.mjs` against the live apex.
   `site.webmanifest`, all generated from the gold mark on the night-sky background.
 
 ## Changelog
+
+- **Landscape/zoom overlay fixes: aligned mobile menu, scrollable nav dropdown, viewport-bounded search (round 45)**
+  **The gaps found.** (1) `.mobile-menu` hardcoded `top: 66px` while the nav is
+  `var(--nav-h)` = 82 px, so the menu's top **16 px sat behind the nav** (first summary top
+  76 < nav bottom 82). (2) `.nav-menu` was 394 px tall with `overflow-y: visible`: at
+  1280×420 the bottom 43 px were cut off, at 1280×360 103 px, at 1366×300 163 px — the last
+  service links were unreachable. (3) `.search-panel`'s `max-height: min(80vh, 640px)`
+  ignored the modal's 56 px top padding: at 320×225 it ended at y=236, 11 px off-screen.
+  (4) Tab past the mobile menu's CTA left focus on the page behind while the menu stayed
+  open. (5) Clicking outside the open mobile menu did not close it.
+  **Fixes.** CSS (`styles-v3.css`): menu `top: var(--nav-h)`; `max-height: calc(100vh -
+  var(--nav-h))` then `calc(100dvh - var(--nav-h))`; `overscroll-behavior: contain`;
+  `padding-bottom: calc(26px + env(safe-area-inset-bottom, 0px))`. Dropdown:
+  `max-height: calc(100vh - var(--nav-h) - 20px)` / `calc(100dvh - var(--nav-h) - 20px)`;
+  `overflow-y: auto`. Search: `max-height: min(74vh, 640px, 100%)` and
+  `min(74dvh, 640px, 100%)`, mobile `min(80vh, 640px, 100%)` / `min(80dvh, 640px, 100%)`.
+  JS (`app.js`): the menu closes when focus moves to a control outside it (`focusout` +
+  `relatedTarget`) and on any click outside menu + toggle; Escape/return-focus unchanged.
+  **Before → after (measured on a clean HEAD copy vs the fixed tree).** Menu top 66 → 82
+  (overlap 16 → 0 px; summary top 76 → 92); menu bottom fits at 390×844, 844×390, 568×320
+  and 320×225 (max-height 762/308/238/143; content 519; CTA fully visible after scroll at
+  522–575 / 310–363 / 240–293 / 145–198). Dropdown bottom at 1280×420: 463 → 387 (viewport
+  420), `overflow-y` visible → auto, last link reachable after scroll; also bounded at
+  1280×360 (327), 1240×340 (307), 1366×300 (267). Search bottom at 320×225: 236 → 209
+  (viewport 225); 568×320: 312 → 304; 1280×300: 278 → 276; all of 1440×900, 844×390,
+  640×450, 568×320, 320×225 and 1280×300 now fit with the input visible and results
+  scrollable. Tab-out now closes the menu (focus continues to the hero CTA); clicking
+  outside closes it; Escape still returns focus to the toggle. Intro curtain already fit
+  all low viewports (content + skip hint inside 844×390, 568×320, 320×225).
+  **Tests.** New `reflow45.mjs` **74/74**: 30 pages × five constrained viewports (844×390,
+  640×450, 568×320, 512×384, 320×225) = 150 page checks with no horizontal overflow and
+  nav/toggle inside the viewport; menu alignment/scroll/Tab-out/Escape/outside-click at
+  four phone/landscape sizes; dropdown at five desktop heights; search at six viewports
+  (fit, results, Tab trap, Escape restore, no errors); intro at three sizes; axe clean with
+  the menu open at 844×390 and search results open at 568×320. Regression: matrix39 180
+  checks, a11y35 22/22, sweep 30/30, claims 36/36, reduced 30/30, forced 35/35, print
+  30/30, search 29/29, csp40 8/8, noJS 34/34, CSS validators/ESLint/html-validate/
+  spellcheck 0, audits OK.
+  **Weight.** Unchanged at **79 KB gzipped / 362 KB raw** (80,477 gzip bytes; raw 370,897 B,
+  303 B below 362.5 KB): fixes add ~955 B CSS + ~430 B JS; 942 B of stale comments were
+  trimmed (styles 551 B, app.js 389 B). HTML is untouched (index 76,714 B), llms unchanged
+  (16,723 / 261,543), PDF unchanged (912,835 B). Guards added in `audit-claims.py` for the
+  overlay tokens, the absence of the old 66 px geometry, the focus/outside-click handlers
+  and aria-controls on every page. Live checks in `deliverables/v41/verification.txt`.
 
 - **Strict style-src CSP, zero inline styles and a class-gated no-JS fallback (round 44)**
   **The gap.** The CSP still carried `style-src 'self' 'unsafe-inline'` — the only remaining

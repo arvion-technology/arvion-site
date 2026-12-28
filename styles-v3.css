@@ -174,6 +174,8 @@ h1 .gold, h2 .gold {
   opacity: 0; visibility: hidden; pointer-events: none;
   transition: opacity 0.28s ease, transform 0.35s var(--ease), visibility 0.28s;
   z-index: 95;
+  max-height: calc(100vh - var(--nav-h) - 20px); max-height: calc(100dvh - var(--nav-h) - 20px);
+  overflow-y: auto; overscroll-behavior: contain;
 }
 .nav-item:hover .nav-menu, .nav-item:focus-within .nav-menu, .nav-item.open .nav-menu {
   opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0);
@@ -211,11 +213,12 @@ h1 .gold, h2 .gold {
 
 /* Mobile menu */
 .mobile-menu {
-  top: 66px; background: rgba(6, 9, 16, 0.97);
+  top: var(--nav-h); background: rgba(6, 9, 16, 0.97);
   -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
   border-bottom: 1px solid var(--line);
-  padding: 10px clamp(20px, 6vw, 40px) 26px;
-  max-height: calc(100vh - 66px); overflow-y: auto;
+  padding: 10px clamp(20px, 6vw, 40px) calc(26px + env(safe-area-inset-bottom, 0px));
+  max-height: calc(100vh - var(--nav-h)); max-height: calc(100dvh - var(--nav-h));
+  overflow-y: auto; overscroll-behavior: contain;
 }
 .mobile-menu > a { padding: 14px 0; font-size: 17px; }
 .mobile-menu details { border-bottom: 1px solid var(--line); }
@@ -743,8 +746,7 @@ h1 .gold, h2 .gold {
 /* ---
    Intro curtain
    --- */
-/* Reserve the scrollbar gutter so the first-visit intro curtain (which locks
-   scrolling) cannot shift the page when it lifts. */
+/* Reserve the scrollbar gutter so the intro curtain cannot shift the page. */
 html { scrollbar-gutter: stable; }
 
 .intro {
@@ -811,9 +813,7 @@ html.intro-on, html.intro-on body { overflow: hidden; }
 [data-theme="light"] .card-media::after { background: linear-gradient(180deg, transparent 60%, rgba(247, 243, 233, 0.25)); }
 [data-theme="light"] .hero-log { background: linear-gradient(180deg, rgba(13, 20, 34, 0.95), rgba(8, 13, 23, 0.98)); }
 
-/* ---
-   Misc: tables, forms, prose, downloads, misc legacy safety
-   --- */
+/* Misc: tables, forms, prose, downloads, legacy safety. */
 .table-wrap { border-radius: 20px; border-color: var(--line); background: var(--surface); }
 .table-wrap:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 table.compare th { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.16em; }
@@ -833,9 +833,7 @@ table.compare th { font-family: var(--font-mono); font-size: 9.5px; letter-spaci
   .reveal, .section-head.reveal > * { transition: none; opacity: 1; transform: none; }
 }
 
-/* ---
-   3D type: touch entry, CTA dial, footer wordmark reveal
-   --- */
+/* 3D type: touch entry, CTA dial, footer wordmark reveal. */
 @keyframes t3dIn {
   from { transform: rotateX(34deg) rotateY(-26deg) translateY(22px); opacity: 0; }
 }
@@ -896,9 +894,7 @@ table.compare th { font-family: var(--font-mono); font-size: 9.5px; letter-spaci
   opacity: 1 !important; transform: none !important; transition: none !important;
 }
 
-/* ---
-   GEO: Quick answer band + citation card (28 Dec 2026)
-   --- */
+/* GEO: Quick answer band + citation card (28 Dec 2026). */
 .answer-band { padding-top: clamp(26px, 3.2vw, 44px); padding-bottom: clamp(26px, 3.2vw, 44px); }
 .answer-box {
   position: relative; overflow: hidden; max-width: 1080px; margin: 0 auto;
@@ -1001,9 +997,7 @@ table.compare th { font-family: var(--font-mono); font-size: 9.5px; letter-spaci
 .editorial-note a { color: var(--gold-2); border-bottom: 1px solid rgba(245, 194, 107, 0.3); }
 .editorial-note a:hover { color: var(--gold); }
 
-/* ---
-   v4: manifesto (word reveal) + Selected work gallery (28 Dec 2026)
-   --- */
+/* v4: manifesto (word reveal) + Selected work gallery (28 Dec 2026). */
 .manifesto { position: relative; overflow: hidden; padding-top: clamp(72px, 8.5vw, 130px); padding-bottom: clamp(72px, 8.5vw, 130px); }
 .manifesto-glow {
   position: absolute; left: 50%; top: 42%; width: min(92vw, 1150px); height: 620px; transform: translate(-50%, -50%);
@@ -1100,9 +1094,7 @@ table.compare th { font-family: var(--font-mono); font-size: 9.5px; letter-spaci
 .show-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; z-index: -2; }
 .show-card.is-playing > img { opacity: 0; }
 
-/* ---
-   v4: service index — sticky list on the left, large panels on the right
-   --- */
+/* v4: service index — sticky list on the left, large panels on the right. */
 .svc-section { position: relative; }
 .svc-index { display: grid; grid-template-columns: minmax(210px, 290px) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
 .svc-list { position: sticky; top: calc(var(--nav-h) + 26px); display: flex; flex-direction: column; gap: 2px; padding-top: 4px; }
@@ -1149,9 +1141,7 @@ table.compare th { font-family: var(--font-mono); font-size: 9.5px; letter-spaci
   .svc-panel { scroll-margin-top: calc(var(--nav-h) + 74px); }
 }
 
-/* ---
-   v4: page-transition veil, cursor labels, intro skip hint
-   --- */
+/* v4: page-transition veil, cursor labels, intro skip hint. */
 .page-veil {
   position: fixed; inset: 0; z-index: 600; display: grid; place-items: center;
   background: #05070d; opacity: 0; visibility: hidden; pointer-events: none;
@@ -1304,9 +1294,7 @@ main section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
   .proj-marquee .proj-track { animation: none !important; }
 }
 
-/* ---
-   v7: on-site search — nav button, palette, results (index built at publish)
-   --- */
+/* v7: on-site search — nav button, palette, results (index built at publish). */
 .nav-search {
   display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px;
   margin-left: -8px; flex: 0 0 auto;
@@ -1316,7 +1304,7 @@ main section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
 }
 .nav-search[hidden] { display: none; }
 .nav-search:hover { border-color: var(--gold); color: var(--gold); }
-/* Search and sound buttons are revealed by app.js; while pending they reserve their width invisibly. */
+/* Search/sound buttons are revealed by app.js; pending they reserve width invisibly. */
 .nav-search[data-pending], .nav-sound[data-pending] { visibility: hidden; pointer-events: none; }
 .nav-search svg { flex: none; opacity: 0.82; }
 .nav-search-kbd {
@@ -1343,7 +1331,7 @@ html.search-open { overflow: hidden; }
   opacity: 0; transition: opacity 0.22s ease;
 }
 .search-panel {
-  position: relative; width: min(700px, 100%); max-height: min(74vh, 640px);
+  position: relative; width: min(700px, 100%); max-height: min(74vh, 640px, 100%); max-height: min(74dvh, 640px, 100%);
   display: flex; flex-direction: column; overflow: hidden;
   background: linear-gradient(180deg, rgba(19, 25, 38, 0.985), rgba(9, 13, 22, 0.995));
   border: 1px solid rgba(245, 194, 107, 0.24); border-radius: 22px;
@@ -1420,7 +1408,7 @@ html.search-open { overflow: hidden; }
 .search-status { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 @media (max-width: 640px) {
   .search-modal { padding: 56px 10px 16px; }
-  .search-panel { border-radius: 18px; max-height: min(80vh, 640px); }
+  .search-panel { border-radius: 18px; max-height: min(80vh, 640px, 100%); max-height: min(80dvh, 640px, 100%); }
   .search-top { padding: 10px 12px 10px 16px; gap: 10px; }
   .search-input { font-size: 17px; height: 42px; }
   .search-item { grid-template-columns: 76px minmax(0, 1fr); gap: 10px; padding: 10px 9px; }
@@ -1451,9 +1439,7 @@ html.search-open { overflow: hidden; }
 /* stable deep-link targets for search results */
 details.faq-item[id], article.person[id] { scroll-margin-top: calc(var(--nav-h) + 24px); }
 
-/* ---
-   v8: optional ambient sound — header speaker, footer toggle, equalizer bars
-   --- */
+/* v8: optional ambient sound — header speaker, footer toggle, equalizer bars. */
 .nav-sound {
   display: inline-flex; align-items: center; justify-content: center;
   width: 38px; height: 38px; flex: none; margin-left: -8px;
@@ -1497,9 +1483,7 @@ details.faq-item[id], article.person[id] { scroll-margin-top: calc(var(--nav-h) 
 }
 @media print { .sound-toggle, .nav-sound { display: none !important; } }
 
-/* ---
-   v11: time-zone overlap figure (IT outsourcing guide)
-   --- */
+/* v11: time-zone overlap figure (IT outsourcing guide). */
 .tz-figure {
   margin: clamp(22px, 3vw, 40px) 0 0; padding: clamp(18px, 2.6vw, 34px);
   border: 1px solid var(--line); border-radius: 24px;
@@ -1849,9 +1833,7 @@ main h2[id] { scroll-margin-top: calc(var(--nav-h) + 28px); }
 [data-theme="light"] .slot-ics::before { color: var(--gold); }
 [data-theme="light"] .slot-ics:hover { border-color: rgba(133, 85, 20, 0.7); background: rgba(190, 130, 35, 0.13); }
 
-/* ---
-   v17: /time-in-kathmandu — live hero clock, facts, offsets and conversion
-   --- */
+/* v17: /time-in-kathmandu — live hero clock, facts, offsets and conversion. */
 .time-hero {
   position: relative; display: flex; flex-direction: column; gap: 4px; min-width: 0;
   padding: clamp(20px, 2.4vw, 30px);
@@ -2001,7 +1983,7 @@ table.compare.tz-table tr.is-home td.area { color: var(--gold-3); }
 [data-theme="light"] .day-win { background: rgba(190, 130, 35, 0.22); border-color: rgba(160, 105, 25, 0.45); }
 
 @media (max-width: 1000px) {
-  /* Collapse the split hero (about, services, work, time) properly here; the base rule overrode its media query. */
+  /* Collapse the split hero (about, services, work, time) here; base rule overrode its query. */
   .hero-page-inner.split { grid-template-columns: 1fr; gap: 22px; }
   .time-hero { margin-top: 0; max-width: 640px; }
   .time-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -2027,9 +2009,7 @@ table.compare.tz-table tr.is-home td.area { color: var(--gold-3); }
   table.compare.tz-table td:nth-child(3), table.compare.tz-table td:nth-child(4) { font-size: 11.5px; }
 }
 
-/* ---
-   v20: motion controls — a brake for every moving thing, touch previews
-   --- */
+/* v20: motion controls — a brake for every moving thing, touch previews. */
 
 /* Sample cards: demo link + Preview button (touch/reduced motion), hidden until app.js wires it. */
 .sample-card { position: relative; }
@@ -2052,8 +2032,7 @@ table.compare.tz-table tr.is-home td.area { color: var(--gold-3); }
   .sample-card[data-enhanced] .sample-preview { display: inline-flex; }
 }
 
-/* Samples copy: only promises what the current device can do, and only once
-   the previews are actually wired. */
+/* Samples copy promises only what the current device can do. */
 .hint-demo, .hint-touch, .hint-calm { display: none; }
 .samples.is-live .hint-demo { display: inline; }
 @media (hover: none), (pointer: coarse) {
@@ -2065,8 +2044,7 @@ table.compare.tz-table tr.is-home td.area { color: var(--gold-3); }
   .samples.is-live .hint-calm { display: inline; }
 }
 
-/* Ring: the "drag / arrow keys" copy and hint only appear when app.js has
-   actually enabled the 3D ring (wide viewport, motion allowed, no ringstatic). */
+/* Ring: the drag/arrow-keys copy appears only when app.js enables the 3D ring. */
 .ring-copy-live { display: none; }
 .ring-section.ring-live .ring-copy-live { display: inline; }
 .ring-section.ring-live .ring-copy-static { display: none; }
@@ -2107,9 +2085,7 @@ table.compare.tz-table tr.is-home td.area { color: var(--gold-3); }
 .wall-toggle[hidden] { display: none; }
 .proj-marquee.is-paused .proj-track { animation-play-state: paused; }
 
-/* ---
-   Round 30: project brief guide + in-browser brief builder
-   --- */
+/* Round 30: project brief guide + in-browser brief builder. */
 #builder, #template { scroll-margin-top: calc(var(--nav-h) + 18px); }
 .brief-example {
   border: 1px solid var(--line); border-radius: var(--radius);
@@ -2218,9 +2194,7 @@ table.compare.tz-table tr.is-home td.area { color: var(--gold-3); }
   .brief-form { padding: 18px; }
 }
 
-/* ---
-   Round 32: local pause controls for the homepage ticker and technology strip
-   --- */
+/* Round 32: pause controls for the ticker and technology strip. */
 .ticker-shell { position: relative; }
 .marquee-wrap { position: relative; }
 .btn.ticker-toggle, .btn.tech-toggle {
@@ -2236,12 +2210,10 @@ table.compare.tz-table tr.is-home td.area { color: var(--gold-3); }
 .marquee:hover .marquee-track { animation-play-state: paused; }
 [data-theme="light"] .btn.ticker-toggle, [data-theme="light"] .btn.tech-toggle { background: #fffdf8; box-shadow: 0 6px 18px rgba(24, 20, 14, 0.12); }
 
-/* Round 35: the skip link lands focus on the main landmark; it is not an
-   interactive control, so do not draw a focus ring around the whole page. */
+/* Round 35: the skip link lands focus on main, so no focus ring on the whole page. */
 main:focus, main:focus-visible { outline: none; }
 
-/* Round 37: the log cursor and scroll cue were the last infinite CSS animations;
-   stop them under reduced motion (everything else is already static). */
+/* Round 37: stop the log cursor and scroll cue under reduced motion. */
 @media (prefers-reduced-motion: reduce) {
   .blink, .scroll-cue span { animation: none !important; }
 }
