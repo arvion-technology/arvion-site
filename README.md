@@ -105,6 +105,7 @@ The HTML files in this folder are the source. There is no page generator.
 ```bash
 node _factory/scripts/sync-shared.mjs          # copy the nav + footer from index.html into every page
 python3 _factory/scripts/build-search-index.py # rebuild search-index.json for the ⌘K palette
+node _factory/scripts/build-og-cards.mjs        # render missing share cards + sync og/twitter image meta
 bash _factory/scripts/build-advantage-pdf.sh    # re-capture screenshots and rebuild the PDF
 ```
 
@@ -127,6 +128,8 @@ that owns it.
 - Responsive audit at 390 / 768 / 1024 / 1440 px across all pages: no horizontal overflow.
 - Search: opens by click and Ctrl/⌘+K, traps and restores focus, fetches the index only on
   first use; axe-core clean with the palette open on desktop and mobile.
+- Social: every indexable page has its own absolute `og:image` (1200×630, file present),
+  width/height, `og:image:alt`, and matching `twitter:image` / `twitter:image:alt`.
 - Accessibility tree audit: zero unnamed links, buttons or inputs, exactly one `h1` per page,
   no heading-level skips, visible focus on every control.
 - Contrast: every text pair passes WCAG AA in both themes.
@@ -157,6 +160,10 @@ unrelated casino site when this was measured.
   `site.webmanifest`, all generated from the gold mark on the night-sky background.
 
 ## Changelog
+
+- **Share cards** a dedicated 1200×630 social card for every indexable page (14 new cards
+  rendered from the site's own fonts and lockup by `build-og-cards.mjs`) plus complete
+  `og:image` / `twitter:image` metadata — width, height and alt text on all 26 pages.
 
 - **Ambient sound** an optional, off-by-default WebAudio bed (Dsus2 pad, generated reverb
   and air — no audio files) with a header speaker and a footer equalizer toggle; remembered in
