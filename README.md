@@ -179,6 +179,7 @@ Validate before deploying:
 
 ```bash
 python3 _factory/scripts/audit-site.py          # pages, sitemap, titles, links, JSON-LD, assets
+python3 _factory/scripts/audit-schema.py        # JSON-LD graph integrity: ids, refs, canonicals, FAQ anchors, HowTo
 python3 _factory/scripts/audit-claims.py        # cross-file fact consistency (see GEO below)
 npx html-validate --config /tmp/pw/.htmlvalidate.json *.html
 ```
@@ -393,6 +394,14 @@ and `audit-claims.py` fails if they disagree).
   22/22, matrix35 clean, brief 53/53, claims/axe 36/36, nav 10/10, anchors 9/9, nojs33
   32/32, cluster34 28/28, sweep 30/30, audits OK, html-validate 0.
 
+- JSON-LD integrity, schema fixes and external link health (round 36): `audit-schema.py`
+  passes on all 30 pages / 164 nodes (ids, refs, canonicals, breadcrumbs, FAQ anchors,
+  HowTo, media, selectors, URLs); every Article now has about/isPartOf; 404 carries the
+  org node so every graph is self-contained; all 55 external URLs (42 demos, Labs, GitHub)
+  and 32 self-canonical URLs respond; code 78 KB/364 KB and PDF 894,628 bytes unchanged;
+  tests: audit-schema OK, external links 55/55 + 32/32, nav 10/10, anchors 9/9, brief
+  53/53, nojs 32/32, sweep 30/30, audits OK, html-validate 0.
+
 ## Competitor measurements
 
 `_factory/scripts/measure-competitors.mjs` loads a list of studio home pages in headless Chrome
@@ -425,6 +434,28 @@ are measured separately by `measure-site.mjs` against the live apex.
   `site.webmanifest`, all generated from the gold mark on the night-sky background.
 
 ## Changelog
+
+- **JSON-LD integrity audit, external link health and two schema fixes (round 36)**
+  new `_factory/scripts/audit-schema.py` validates the graph on all 30 pages: exactly one
+  organisation, WebSite and WebPage per page; `@id` references resolve; WebPage/Article/
+  HowTo URLs agree with the canonical; breadcrumbs are sequential, start at Home and end
+  at the canonical; FAQPage questions map to static `faq-<slug>` anchors; HowTo steps are
+  sequential; Article/VideoObject media resolve to local files; the guides CollectionPage
+  `hasPart` resolves; speakable selectors exist; internal schema URLs resolve and no
+  `.html` or `http://` URLs appear. `--root` validates fetched live HTML. It found and
+  fixed two real gaps: three older guide Articles (choosing, cost, payments) lacked
+  `about`/`isPartOf` — `geo-schema.py` now fills both on every Article — and 404's
+  WebSite/WebPage referenced an organisation node the page did not define; 404 now
+  carries the ProfessionalService node, so all 30 pages have a self-contained graph.
+  Re-running geo-schema also normalised the JSON-LD block to the end of `<head>` after
+  the RSS/no-script links. Result: “schema OK: 30 pages, 164 JSON-LD nodes,
+  ids/refs/canonicals/breadcrumbs/FAQ anchors/HowTo/images/selectors/URLs consistent”.
+  External link health was audited too: 55 unique external URLs (42 project demos, Labs
+  case pages/demos, GitHub) and 32 self-canonical URLs all respond 200/3xx. Code weight
+  remains 78 KB gzipped (364 KB raw; 79,673 gzip bytes); the 9-page PDF (894,628 bytes)
+  is unchanged; counts are unchanged (237 search items / 138 answers). Tests:
+  audit-schema OK, external links 55/55 + 32/32, nav 10/10, anchors 9/9, brief 53/53,
+  nojs 32/32, sweep 30/30, audits OK, html-validate 0.
 
 - **Focusable skip-link target, keyboard/nav audit, cross-mode axe matrix and published accessibility evidence (round 35)**
   every page's `<main id="main">` now carries `tabindex="-1"`, so activating the skip
