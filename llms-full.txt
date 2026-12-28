@@ -1309,7 +1309,7 @@ Arvion Technologies is a product engineering studio in Kathmandu, Nepal, with a 
 
 
 
-- Nine named people in Kathmandu and regional leads in Australia, the UK, the Nordics and North America.
+- A team of nine named people, with regional leads in Australia, the UK, the Nordics and North America.
 - Six delivery stages, each with a written deliverable and a dated build log.
 - Written reply within one business day from info@arviontech.net.
 
@@ -4641,6 +4641,12 @@ The four pricing models, the six things that move the number, and how to read a 
 
 
 
+**How this guide was written** By the Arvion Technologies team in Kathmandu, from the questions clients ask us before they sign. Last reviewed 28 December 2026. If something here is wrong or out of date, email info@arviontech.net and we will correct it.
+
+
+
+
+
 
 
 Cite this page
@@ -4712,7 +4718,7 @@ Quick answer
 
 
 
-Software in Nepal is priced by the work, not by a list price. Studios charge a fixed price per milestone, a monthly dedicated team, hourly, or by retainer, and the scope, exclusions and QA responsibility move the number more than the hourly rate.
+Software in Nepal is priced by the work, not by a list price. Studios charge a fixed price per project, a fixed price per milestone, a monthly team, or hourly, and the scope, exclusions and QA responsibility move the number more than the hourly rate.
 
 
 
@@ -4966,6 +4972,12 @@ Instead of a headline number, budget by milestone: discovery, a working first ve
 No. The scope is the same and the price is the same. What changes is the currency on the invoice and the transfer fee, which should be stated in the proposal.
 
 
+
+
+
+
+
+**How this guide was written** By the Arvion Technologies team in Kathmandu, from the questions clients ask us before they sign. Last reviewed 28 December 2026. If something here is wrong or out of date, email info@arviontech.net and we will correct it.
 
 
 
@@ -5275,6 +5287,12 @@ Not the gateway — the integration. Callbacks that are not idempotent, missing 
 A straightforward checkout is days of work. Marketplaces with payouts, fees and refunds take longer, and the plan should say which is which before anyone writes code.
 
 
+
+
+
+
+
+**How this guide was written** By the Arvion Technologies team in Kathmandu, from the questions clients ask us before they sign. Last reviewed 28 December 2026. If something here is wrong or out of date, email info@arviontech.net and we will correct it.
 
 
 
