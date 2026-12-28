@@ -153,6 +153,9 @@ unrelated casino site when this was measured.
 
 ## Changelog
 
+- **Transition polish** branded page-transition veil between internal pages, cursor labels on
+  work cards ("View" / "Demo"), and an intro skip hint.
+
 - **Service index** sticky nine-service list + large image panels on the homepage; deep-link
   `#svc-*` ids on the /services detail cards.
 
