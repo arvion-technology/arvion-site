@@ -356,6 +356,76 @@ Regional leads, one delivery team, overlapping hours with the UK, Europe and the
 
 
 
+Open source
+
+
+
+## Forty-two builds,
+*in the open.*
+
+
+
+Every project in our public catalogue is MIT licensed, runs tests in CI and keeps a README that states its limits. Hover the wall to pause it.
+
+
+
+
+
+ Atlas Portal
+ AWS Baseline
+ Bazaar App
+ CI Templates
+ Compose Cookbook
+ Design System
+ Deskly
+ DocMind
+ EnvSafe
+ EventPass
+ Findr
+ FlagKit
+ ForecastLab
+ Gatekeeper
+ Ghar Ko Sathi
+ Helm Ops
+ InvoiceFlow
+ K8s Blueprint
+ Landing Kit
+ LeadPipe
+ LeadScout
+
+
+
+
+ LedgerBox
+ MockForge
+ Motion Lab
+ Northwind API
+ Notewise
+ PeopleOps
+ PromptOps
+ Pulse
+ QueueKit
+ RAGForge
+ Relay
+ SchoolKit
+ SearchLite
+ SlotWise
+ SocketChat
+ Bazaar Store
+ SyncKit
+ Tally API
+ TypeForge
+ Vantage
+ Whiteboard
+
+
+
+ [All 42 projects →](https://arvion-technology.github.io/labs/)
+
+
+
+
+
 
 What we build
 

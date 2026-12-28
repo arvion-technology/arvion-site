@@ -153,6 +153,12 @@ unrelated casino site when this was measured.
 
 ## Changelog
 
+- **Build wall** a two-row animated wall of all 42 open-source project names on the homepage
+  (between the measured bento and the services index), paused on hover with a static wrapped
+  fallback for no-JS and reduced motion; the section rail labels now reveal on rail hover so
+  they cannot overlap wide copy. Full-site axe sweep across all 26 pages: 0 violations,
+  0 px overflow, 0 JS errors.
+
 - **Landing-page figures** the same captioned photo band on all eight service landing pages.
 
 - **Guide reading experience** a captioned figure band on each guide, a right-side section

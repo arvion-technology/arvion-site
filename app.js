@@ -526,6 +526,20 @@
   const tickerTrack = document.getElementById("ticker-track");
   if (tickerTrack) tickerTrack.innerHTML += tickerTrack.innerHTML;
 
+  /* ---------- v6: build wall — duplicate each row once so the loop is seamless ---------- */
+  const projMarquee = document.querySelector(".proj-marquee");
+  if (projMarquee && !reduceMotion) {
+    projMarquee.classList.add("is-running");
+    projMarquee.querySelectorAll("[data-proj-track]").forEach((track, i) => {
+      Array.from(track.children).forEach((tile) => {
+        const clone = tile.cloneNode(true);
+        clone.setAttribute("aria-hidden", "true");
+        track.appendChild(clone);
+      });
+      track.dataset.run = String(i + 1);
+    });
+  }
+
   /* ---------- v3: number every section eyebrow (01, 02, ...) ---------- */
   document.querySelectorAll(".section-head .eyebrow").forEach((el, i) => {
     if (el.querySelector(".eyebrow-n")) return;
