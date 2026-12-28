@@ -104,6 +104,7 @@ The HTML files in this folder are the source. There is no page generator.
 
 ```bash
 node _factory/scripts/sync-shared.mjs          # copy the nav + footer from index.html into every page
+python3 _factory/scripts/build-search-index.py # rebuild search-index.json for the ⌘K palette
 bash _factory/scripts/build-advantage-pdf.sh    # re-capture screenshots and rebuild the PDF
 ```
 
@@ -122,6 +123,8 @@ that owns it.
 ## Verified each release
 
 - Responsive audit at 390 / 768 / 1024 / 1440 px across all pages: no horizontal overflow.
+- Search: opens by click and Ctrl/⌘+K, traps and restores focus, fetches the index only on
+  first use; axe-core clean with the palette open on desktop and mobile.
 - Accessibility tree audit: zero unnamed links, buttons or inputs, exactly one `h1` per page,
   no heading-level skips, visible focus on every control.
 - Contrast: every text pair passes WCAG AA in both themes.
@@ -152,6 +155,12 @@ unrelated casino site when this was measured.
   `site.webmanifest`, all generated from the gold mark on the night-sky background.
 
 ## Changelog
+
+- **Search** a dependency-free ⌘K / Ctrl K palette on every page, built from
+  `search-index.json` (25 pages, 9 services, 84 answers, 42 projects, 18 people) with
+  keyboard navigation, highlighting, deep links into FAQ answers and people, and idle /
+  empty / error states. Nav breakpoints cleaned up so the button and CTA fit from 390 px
+  up; Ghar Ko Sathi dropdown copy fixed; FAQ page now highlights Resources.
 
 - **Build wall** a two-row animated wall of all 42 open-source project names on the homepage
   (between the measured bento and the services index), paused on hover with a static wrapped

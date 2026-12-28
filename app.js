@@ -486,7 +486,7 @@
       if (e.key === "Escape" && !mobileMenu.hidden) { close(); toggle.focus(); }
     });
     if (new URLSearchParams(location.search).has("menu")) { mobileMenu.hidden = false; toggle.setAttribute("aria-expanded", "true"); }
-    window.addEventListener("resize", () => { if (window.innerWidth > 880) close(); }, { passive: true });
+    window.addEventListener("resize", () => { if (window.innerWidth > 1179) close(); }, { passive: true });
   }
 
   /* ---------- v3: intro curtain (first visit, home only) ---------- */
@@ -782,6 +782,372 @@
       heroInner.style.opacity = String(Math.max(0, 1 - k * 1.1));
     };
     window.addEventListener("scroll", () => { if (!heroTick) { heroTick = true; requestAnimationFrame(drift); } }, { passive: true });
+  }
+
+  /* ---------- v7: stable ids for FAQ answers and people, deep-linked from search ---------- */
+  const slugId = (text) => (text || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 64).replace(/-+$/g, "");
+  document.querySelectorAll("details.faq-item").forEach((item) => {
+    const q = item.querySelector("summary");
+    if (q && !item.id) item.id = "faq-" + slugId(q.textContent || "");
+  });
+  document.querySelectorAll("article.person").forEach((card) => {
+    const name = card.querySelector("h3");
+    if (name && !card.id) card.id = "person-" + slugId(name.textContent || "");
+  });
+  const revealHashTarget = () => {
+    const raw = (location.hash || "").slice(1);
+    if (!raw || !/^(faq|person)-/.test(raw)) return;
+    let el = null;
+    try { el = document.getElementById(decodeURIComponent(raw)); } catch (err) { el = document.getElementById(raw); }
+    if (!el) return;
+    // Opening one answer closes the previously open one (and the page may start with another
+    // answer open), so wait for that initial toggle before opening ours, then keep re-opening and
+    // re-aligning while late fonts or images move the page — until the visitor takes over.
+    let cancelled = false;
+    let ro = null;
+    const stop = () => { cancelled = true; if (ro) ro.disconnect(); };
+    const settle = () => {
+      if (cancelled || !el.isConnected) return;
+      if (el.tagName === "DETAILS" && !el.open) el.open = true;
+      const want = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+      const top = el.getBoundingClientRect().top;
+      if (Math.abs(top - want) > 4) {
+        window.scrollTo({ top: Math.max(0, window.scrollY + top - want), behavior: "instant" });
+      }
+    };
+    window.addEventListener("wheel", stop, { passive: true, once: true });
+    window.addEventListener("touchstart", stop, { passive: true, once: true });
+    window.addEventListener("keydown", stop, { once: true });
+    window.addEventListener("pointerdown", stop, { once: true });
+    window.setTimeout(settle, 30);
+    if ("ResizeObserver" in window) {
+      ro = new ResizeObserver(settle);
+      ro.observe(document.body);
+    }
+    let nudges = 0;
+    const nudge = () => { settle(); if (++nudges < 16) window.setTimeout(nudge, 120); };
+    window.setTimeout(nudge, 120);
+    window.addEventListener("load", () => { if (!cancelled) settle(); }, { once: true });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => { if (!cancelled) settle(); }).catch(() => {});
+    }
+    window.setTimeout(stop, 5000);
+  };
+  window.addEventListener("hashchange", revealHashTarget);
+  revealHashTarget();
+
+  /* ---------- v7: on-site search palette (index built by build-search-index.py) ---------- */
+  const searchOpeners = Array.from(document.querySelectorAll("[data-search-open]"));
+  if (searchOpeners.length) {
+    const isMac = /Mac|iPhone|iPad|iPod/.test((navigator.platform || "") + " " + (navigator.userAgent || ""));
+    const STOP = new Set(["the", "a", "an", "of", "to", "in", "on", "for", "and", "or", "is", "are", "was", "be", "do", "does", "did", "how", "what", "who", "why", "when", "where", "which", "can", "could", "should", "we", "you", "your", "our", "my", "i", "me", "it", "its", "with", "at", "by", "from", "as", "vs", "about", "that", "this", "have", "has", "much", "many", "there"]);
+    const PRIORITY = { Home: 0, Page: 2, Service: 1, Guide: 2, "Case study": 3, Answer: 2, Person: 5, Project: 4, Labs: 5 };
+    const SUGGESTIONS = ["software cost", "eSewa vs Khalti", "AI features", "outsourcing", "Ghar Ko Sathi", "internship"];
+    const QUICK = [
+      ["services.html", "All services"],
+      ["work.html", "Work and case studies"],
+      ["guides.html", "Guides for buyers"],
+      ["faq.html", "Questions and answers"],
+      ["press-kit.html", "Press kit"],
+      ["contact.html", "Contact"],
+    ];
+
+    const modal = document.createElement("div");
+    modal.className = "search-modal";
+    modal.id = "site-search";
+    modal.hidden = true;
+    modal.innerHTML =
+      '<div class="search-backdrop" data-search-close></div>' +
+      '<div class="search-panel" role="dialog" aria-modal="true" aria-label="Search Arvion Technologies">' +
+        '<div class="search-top">' +
+          '<span class="search-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.4"/><path d="m15.8 15.8 4.7 4.7"/></svg></span>' +
+          '<input class="search-input" id="search-input" type="search" name="q" placeholder="Search services, answers, guides, projects…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-controls="search-results" aria-label="Search this site" />' +
+          '<button class="search-esc" type="button" data-search-close aria-label="Close search: Esc">Esc</button>' +
+        '</div>' +
+        '<div class="search-body">' +
+          '<div class="search-results" id="search-results"></div>' +
+          '<div class="search-status" role="status" aria-live="polite" id="search-status"></div>' +
+        '</div>' +
+        '<div class="search-foot">' +
+          '<span><kbd>↑</kbd><kbd>↓</kbd> to move</span>' +
+          '<span><kbd>↵</kbd> to open</span>' +
+          '<span><kbd>esc</kbd> to close</span>' +
+          '<span class="search-note">Indexed locally · zero trackers</span>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(modal);
+
+    const input = modal.querySelector("#search-input");
+    const resultsEl = modal.querySelector("#search-results");
+    const statusEl = modal.querySelector("#search-status");
+    const noteEl = modal.querySelector(".search-note");
+    let indexDoc = null;
+    let indexPromise = null;
+    let indexFailed = false;
+    let isOpen = false;
+    let lastFocus = null;
+    let active = -1;
+
+    const norm = (s) => (s || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
+    const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+    const loadIndex = () => {
+      if (!indexPromise) {
+        indexPromise = fetch("search-index.json")
+          .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+          .then((doc) => { indexDoc = doc; return doc; })
+          .catch((err) => { indexFailed = true; throw err; });
+      }
+      return indexPromise;
+    };
+
+    const termsOf = (query) => {
+      const raw = norm(query).split(/[^a-z0-9]+/).filter(Boolean);
+      const kept = raw.filter((w) => w.length > 1 && !STOP.has(w));
+      const picked = kept.length ? kept : raw;
+      return Array.from(new Set(picked)).sort((a, b) => b.length - a.length).slice(0, 8);
+    };
+
+    const score = (item, terms) => {
+      const t = norm(item.t);
+      const s = norm(item.s);
+      const k = norm(item.k);
+      const c = norm(item.c);
+      let total = 0;
+      for (const term of terms) {
+        const re = new RegExp("(^|[^a-z0-9])" + escRe(term));
+        let best = 0;
+        if (t === term) best = 150;
+        else if (t.startsWith(term)) best = 100;
+        else if (re.test(t)) best = 76;
+        else if (t.includes(term)) best = 48;
+        if (re.test(k)) best = Math.max(best, 42);
+        if (re.test(s)) best = Math.max(best, 24);
+        if (re.test(c)) best = Math.max(best, 12);
+        if (!best) return 0;
+        total += best;
+      }
+      if (t === terms.join(" ")) total += 90;
+      total -= Math.min(t.length, 90) * 0.12;
+      total += (10 - (PRIORITY[item.c] ?? 5)) * 0.5;
+      return total;
+    };
+
+    const highlight = (text, terms) => {
+      const frag = document.createDocumentFragment();
+      if (!text) return frag;
+      if (!terms.length) { frag.appendChild(document.createTextNode(text)); return frag; }
+      const re = new RegExp("(^|[^A-Za-z0-9])(" + terms.map(escRe).join("|") + ")", "ig");
+      let last = 0;
+      let m;
+      while ((m = re.exec(text))) {
+        const start = m.index + m[1].length;
+        if (start > last) frag.appendChild(document.createTextNode(text.slice(last, start)));
+        const mark = document.createElement("mark");
+        mark.textContent = text.slice(start, start + m[2].length);
+        frag.appendChild(mark);
+        last = start + m[2].length;
+        if (re.lastIndex === m.index) re.lastIndex++;
+      }
+      if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+      return frag;
+    };
+
+    const chipRow = (labels) => {
+      const wrap = document.createElement("div");
+      wrap.className = "search-chips";
+      labels.forEach((label) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "search-chip";
+        b.textContent = label;
+        b.addEventListener("click", () => { input.value = label; input.focus(); run(); });
+        wrap.appendChild(b);
+      });
+      return wrap;
+    };
+
+    const setActive = (i) => {
+      const nodes = resultsEl.querySelectorAll(".search-item");
+      if (!nodes.length) { active = -1; return; }
+      active = Math.max(0, Math.min(nodes.length - 1, i));
+      nodes.forEach((node, idx) => node.classList.toggle("is-active", idx === active));
+      const el = nodes[active];
+      if (el && el.scrollIntoView) el.scrollIntoView({ block: "nearest" });
+    };
+
+    const renderIdle = () => {
+      resultsEl.textContent = "";
+      const wrap = document.createElement("div");
+      wrap.className = "search-idle";
+      const l1 = document.createElement("p"); l1.className = "search-label"; l1.textContent = "Try a search"; wrap.appendChild(l1);
+      wrap.appendChild(chipRow(SUGGESTIONS));
+      const l2 = document.createElement("p"); l2.className = "search-label"; l2.textContent = "Jump to"; wrap.appendChild(l2);
+      const quick = document.createElement("div"); quick.className = "search-quick";
+      QUICK.forEach(([href, label]) => {
+        const a = document.createElement("a"); a.href = href;
+        const arrow = document.createElement("span"); arrow.setAttribute("aria-hidden", "true"); arrow.textContent = "→";
+        const b = document.createElement("b"); b.textContent = label;
+        a.append(arrow, b);
+        a.addEventListener("click", () => closeSearch(false));
+        quick.appendChild(a);
+      });
+      wrap.appendChild(quick);
+      resultsEl.appendChild(wrap);
+      noteEl.textContent = indexDoc ? indexDoc.items.length + " entries · zero trackers" : "Indexed locally · zero trackers";
+      statusEl.textContent = "Type to search pages, services, answers, projects and people.";
+      active = -1;
+    };
+
+    const renderEmpty = (query) => {
+      resultsEl.textContent = "";
+      const wrap = document.createElement("div");
+      wrap.className = "search-empty";
+      const p1 = document.createElement("p");
+      const b = document.createElement("b"); b.textContent = "No matches for “" + query + "”.";
+      p1.appendChild(b); wrap.appendChild(p1);
+      const p2 = document.createElement("p"); p2.textContent = "Try a shorter word, or one of these:"; wrap.appendChild(p2);
+      wrap.appendChild(chipRow(SUGGESTIONS));
+      const p3 = document.createElement("p"); p3.className = "search-empty-mail";
+      p3.appendChild(document.createTextNode("Or email "));
+      const mail = document.createElement("a"); mail.href = "mailto:info@arviontech.net"; mail.textContent = "info@arviontech.net";
+      p3.appendChild(mail);
+      p3.appendChild(document.createTextNode(" — we reply within one business day."));
+      wrap.appendChild(p3);
+      resultsEl.appendChild(wrap);
+      statusEl.textContent = "No results for " + query;
+      active = -1;
+    };
+
+    const renderError = () => {
+      resultsEl.textContent = "";
+      const wrap = document.createElement("div");
+      wrap.className = "search-empty";
+      const p1 = document.createElement("p");
+      const b = document.createElement("b"); b.textContent = "Search is unavailable right now.";
+      p1.appendChild(b); wrap.appendChild(p1);
+      const p2 = document.createElement("p");
+      const links = [["services.html", "Services"], ["guides.html", "Guides"], ["faq.html", "Questions and answers"], ["contact.html", "Contact"]];
+      p2.appendChild(document.createTextNode("You can still browse "));
+      links.forEach(([href, label], i) => {
+        if (i) p2.appendChild(document.createTextNode(i === links.length - 1 ? " or " : ", "));
+        const a = document.createElement("a"); a.href = href; a.textContent = label; p2.appendChild(a);
+      });
+      p2.appendChild(document.createTextNode("."));
+      wrap.appendChild(p2);
+      resultsEl.appendChild(wrap);
+      statusEl.textContent = "Search unavailable";
+      active = -1;
+    };
+
+    const renderResults = (list, query, terms) => {
+      resultsEl.textContent = "";
+      if (!list.length) { renderEmpty(query); return; }
+      list.forEach((item) => {
+        const a = document.createElement("a");
+        a.className = "search-item";
+        a.href = item.u;
+        if (item.x) { a.target = "_blank"; a.rel = "noopener"; }
+        const kind = document.createElement("span"); kind.className = "search-kind"; kind.textContent = item.c;
+        const text = document.createElement("span"); text.className = "search-text";
+        const title = document.createElement("span"); title.className = "search-title"; title.appendChild(highlight(item.t, terms));
+        const snip = document.createElement("span"); snip.className = "search-snippet"; snip.appendChild(highlight(item.s || "", terms));
+        text.append(title, snip);
+        const go = document.createElement("span"); go.className = "search-go"; go.setAttribute("aria-hidden", "true"); go.textContent = item.x ? "↗" : "↵";
+        a.append(kind, text, go);
+        a.addEventListener("click", () => closeSearch(false));
+        resultsEl.appendChild(a);
+      });
+      statusEl.textContent = list.length + (list.length === 1 ? " result" : " results") + " for " + query;
+      setActive(0);
+    };
+
+    function run() {
+      const query = (input.value || "").trim();
+      if (!query) { renderIdle(); return; }
+      if (indexFailed) { renderError(); return; }
+      if (!indexDoc) {
+        resultsEl.textContent = "";
+        const load = document.createElement("div"); load.className = "search-loading"; load.textContent = "Loading the index…";
+        resultsEl.appendChild(load);
+        statusEl.textContent = "Loading search index";
+        loadIndex()
+          .then(() => { if (isOpen && (input.value || "").trim() === query) run(); })
+          .catch(() => { if (isOpen) renderError(); });
+        return;
+      }
+      const terms = termsOf(query);
+      const hits = [];
+      indexDoc.items.forEach((item) => { const sc = score(item, terms); if (sc > 0) hits.push([sc, item]); });
+      hits.sort((a, b) => b[0] - a[0] || a[1].t.length - b[1].t.length);
+      renderResults(hits.slice(0, 14).map((h) => h[1]), query, terms);
+    }
+
+    function openSearch() {
+      if (isOpen) return;
+      if (mobileMenu && !mobileMenu.hidden) { mobileMenu.hidden = true; if (toggle) toggle.setAttribute("aria-expanded", "false"); }
+      isOpen = true;
+      lastFocus = document.activeElement;
+      modal.hidden = false;
+      document.documentElement.classList.add("search-open");
+      if (reduceMotion) modal.classList.add("open");
+      else requestAnimationFrame(() => modal.classList.add("open"));
+      input.focus({ preventScroll: true });
+      if (input.value) input.select();
+      run();
+    }
+
+    function closeSearch(restoreFocus) {
+      if (!isOpen) return;
+      isOpen = false;
+      modal.classList.remove("open");
+      document.documentElement.classList.remove("search-open");
+      const done = () => { if (!isOpen) modal.hidden = true; };
+      if (reduceMotion) done(); else window.setTimeout(done, 210);
+      if (restoreFocus !== false && lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    }
+
+    searchOpeners.forEach((btn) => {
+      btn.hidden = false;
+      btn.setAttribute("aria-keyshortcuts", "Control+K Meta+K");
+      const hint = btn.querySelector("[data-search-kbd]");
+      const shortcut = isMac ? "⌘K" : "Ctrl K";
+      if (hint) hint.textContent = shortcut;
+      btn.setAttribute("aria-label", "Search this site: " + shortcut);
+      btn.addEventListener("click", () => { if (isOpen) closeSearch(); else openSearch(); });
+      const warm = () => { loadIndex().catch(() => {}); };
+      btn.addEventListener("pointerenter", warm, { once: true });
+      btn.addEventListener("focus", warm, { once: true });
+    });
+    modal.querySelectorAll("[data-search-close]").forEach((el) => {
+      el.addEventListener("click", () => closeSearch());
+    });
+    input.addEventListener("input", run);
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") { e.preventDefault(); setActive(active + 1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); setActive(active - 1); }
+      else if (e.key === "Enter") {
+        const node = resultsEl.querySelectorAll(".search-item")[active];
+        if (node) { e.preventDefault(); node.click(); }
+      }
+    });
+    modal.addEventListener("keydown", (e) => {
+      if (e.key !== "Tab") return;
+      const focusables = Array.from(modal.querySelectorAll('button, a[href], input')).filter((el) => el.offsetParent !== null);
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    document.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && !e.altKey && (e.key === "k" || e.key === "K")) {
+        e.preventDefault();
+        if (isOpen) closeSearch(); else openSearch();
+        return;
+      }
+      if (e.key === "Escape" && isOpen) { e.preventDefault(); closeSearch(); }
+    });
   }
 
   window.addEventListener("scroll", () => { setProgress(); setNav(); }, { passive: true });
