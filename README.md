@@ -345,7 +345,10 @@ are measured separately by `measure-site.mjs` against the live apex.
   `/downloads/` because `/assets/*` is immutable for a year — the edge had kept serving the
   30 Nov PDFs at the old URLs. Footer and why-us links, the builder, the audit and
   `_headers` (`/downloads/*` revalidates) were updated; `/assets` files that change need a
-  new filename.
+  new filename. The two superseded `/assets/*.pdf` URLs stay cached at the edge until their
+  immutable TTL expires; they are unlinked (footer and why-us use `/downloads/`),
+  `_redirects` forwards them for uncached edges, and the available token cannot purge the
+  zone.
 
 - **Motion controls and touch previews** every auto-moving element now has a visible brake,
   and hover-only demo previews have a tap/keyboard path. `/work`: Pause/Play for the
