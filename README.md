@@ -280,7 +280,7 @@ and `audit-claims.py` fails if they disagree).
   one warm-up run discarded, slowest of three measured runs):
   home 1.00 s largest paint / 0.0000 layout shift / 22 requests / 1.2 MB; work 0.93 s /
   0.0000 / 23 / 1.1 MB; why us 0.91 s / 0.0000 / 19 / 1.0 MB; contact 0.95 s / 0.0000 /
-  19 / 1.0 MB; zero third-party requests. Code is 78 KB gzipped (364 KB raw); the hero
+  19 / 1.0 MB; zero third-party requests. Code is 78 KB gzipped (361 KB raw); the hero
   video is 718 KB and the home page without it is 526 KB. Raw runs are published at
   `/site-measurements.json` and linked from why-us; `audit-claims.py` now checks count
   claims (guides 29 FAQs, why-us 28 pages, README 28 indexable, press-kit 28 pages),
@@ -329,7 +329,7 @@ and `audit-claims.py` fails if they disagree).
   `_factory/scripts/measure-site.mjs`): largest paint 0.91–1.00 s (home 1.00 s), **layout
   shift 0.0000 on all four pages** (the sample is home, work, why-us and contact),
   19–23 requests and 1.0–1.2 MB per page, zero
-  third-party requests. Code is 78 KB gzipped (364 KB raw); the hero video is 718 KB and
+  third-party requests. Code is 78 KB gzipped (361 KB raw); the hero video is 718 KB and
   the home page without it is 526 KB. Raw runs: `_factory/docs/site-measurements.json`,
   also published at `/site-measurements.json`.
 
@@ -397,6 +397,8 @@ and `audit-claims.py` fails if they disagree).
   22/22, matrix35 clean, brief 53/53, claims/axe 36/36, nav 10/10, anchors 9/9, nojs33
   32/32, cluster34 28/28, sweep 30/30, audits OK, html-validate 0.
 
+- Hashed-script CSP, extra security headers, forced-colors support and a verified-facts llms.txt (round 40): `_headers` now sends `script-src 'self'` plus the two SHA-256 hashes of the only inline scripts (theme-init on all 30 pages, intro-init on index) — no script `'unsafe-inline'` — with `object-src 'none'`, Cross-Origin-Opener-Policy `same-origin`, Cross-Origin-Resource-Policy `same-origin` and `X-Permitted-Cross-Domain-Policies: none`. Enforced locally through a CSP-injecting Playwright route: theme restore, intro curtain, theme toggle, 5 pages and the search palette all run with 0 `securitypolicyviolation` events and 0 console errors; `audit-claims.py` guards the hashes and forbids script `unsafe-inline`. New `@media (forced-colors: active)` support drops decorative hero/video footage so copy sits on Canvas, flattens gradient text, forces CanvasText fills, keeps the hamburger bars/carousel dots/chart bars/check bullets visible with system colours, and underlines the two prose links that relied on colour alone (WCAG 1.4.1); forced-colors sweep = 35 page checks (30 desktop + 5 mobile), 0 non-contrast axe violations, 0 overflow. `llms.txt` gained a “Trust and verification (verified 29 December 2026)” section (180-check accessibility matrix, Lighthouse 100s, privacy sweep, security headers, code weight, SEO/GEO counts, spellcheck, PDFs): 16,533 bytes; llms-full 261,353. Comment banners in `styles-v3.css` were normalised (4.5 KB of dashes removed) and the forced-colors CSS added, so code weight fell to **78 KB gzipped / 361 KB raw** (80,284 gzip bytes); the PDF was rebuilt (9 pages, 887,721 bytes) and now quotes 361 KB; README current figures and PDF source updated; claims audit OK. Tests: csp40 5/5, forced40 35/35 clean, matrix39 clean (180 checks), claims 36/36, sweep 30/30, reduced 30/30, audits OK, html-validate 0; live checks in `deliverables/v36/verification.txt`.
+
 - True WCAG 2.2 matrix (incl. light theme), 320 px reflow, footer/nav fixes and a 30-page spellcheck (round 39): a corrected shot-mode axe matrix (30 pages × 1440/390/320 × dark/light = 180 page checks, plus 30 text-spacing and 30 no-JS) found and fixed three real issues — light-theme contrast on `.wf-num` workflow badges (`#17120a` on `#855514` = 2.93:1 → white = 6.35:1; also applied to the mobile-menu CTA and skip link), footer links below the 24 px WCAG 2.5.8 target minimum (18.8 px tall → 26 px targets), and the nav menu button shrinking to 20 px and sitting 4 px past a 320 px viewport (now 40×40 px in a compact ≤380 px nav). The round-35 light theme had never been truly audited: those runs waited 260 ms after DOMContentLoaded without shot mode, so axe left color-contrast in the incomplete bucket; matrix39 waits for load + 550 ms in shot mode and includes WCAG 2.2 rules. Result: 0 axe violations, 0 overflow across 180 checks; text-spacing 1.4.12 clean on 30 pages; no-JS clean on 30 pages. cspell (en-GB + 85-word allowlist): 30 pages, 292,909 characters, 0 unknown words. Code stays 78 KB/364 KB (79,977 gzip bytes); PDF 894,628 unchanged; tests: matrix39 clean, claims 36/36, a11y 22/22, nojs 33/33, reduced 30/30, sweep 30/30, nav 10/10, CLS 0.0000, audits OK, html-validate 0.
 
 - Independent Lighthouse audit, image dimensions, social-card gates and a no-JS contact/header fix (round 38): Lighthouse 13.9.1 baseline on 8 mobile pages + 3 desktop pages — Accessibility 100 and SEO 100 on all 11; Best Practices 100 on 10/11 (contact was 77, fixed to 100); Performance 98–100 (desktop 100/100/100, home mobile 99, CLS 0 everywhere). Post-fix live re-runs: contact 99/100/100/100, home mobile 99/100/100/100, work mobile 98/100/100/100, home and brief desktop 100 on all four; `unsized-images` cleared on all five. 34 content images (17 files) across 7 pages gained explicit width/height; the contact page no longer uses `action="mailto:"` (which conflict with `form-action 'self'` and produced the Lighthouse "insecure request"/mixed-content flags) — JS form unchanged, JS-off visitors get a styled pre-filled email fallback; JS-off header now stays solid when scrolling. `audit-site.py` now requires OG/Twitter completeness (30/30, local 1200×630 cards, `og:url`=canonical), width+height+alt on all 252 content images, and unique titles/descriptions. URL matrix: all 29 pages' `.html`/trailing-slash forms 308 to the canonical clean URL; unknown paths 404 with the noindex custom page. Crawl graph: all 28 non-home pages one click from home, 29 distinct inlinks each, no orphans except 404. Code 78 KB/364 KB (79,919 gzip bytes); PDF 894,628 unchanged; tests: Lighthouse 11-run baseline + 5 post-fix runs (contact local 100/100/100), nojs33 33/33, claims 36/36, anchors 9/9, nav 10/10, sweep 30/30, reduced 30/30, CLS 0.0000, audits OK, html-validate 0.
@@ -453,6 +455,42 @@ are measured separately by `measure-site.mjs` against the live apex.
   `site.webmanifest`, all generated from the gold mark on the night-sky background.
 
 ## Changelog
+
+- **Hashed-script CSP, extra security headers, forced-colors support and verified facts in llms.txt (round 40)**
+  **Security headers.** The Content-Security-Policy no longer allows script
+  `'unsafe-inline'`. There are exactly two executable inline scripts in the whole site —
+  the theme-init snippet on all 30 pages and the intro-init snippet on index — and both
+  are now allowed by SHA-256 hash alongside `script-src 'self'`; JSON-LD blocks are data,
+  not scripts. `object-src 'none'` was added, and the site now also sends
+  `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Resource-Policy: same-origin`
+  and `X-Permitted-Cross-Domain-Policies: none`. Verified under real enforcement with a
+  Playwright route that injects the CSP header: saved-light theme restore, the intro
+  curtain, theme toggling, five pages and the app.js search palette all load with **0
+  `securitypolicyviolation` events and 0 console errors**. `audit-claims.py` now fails if
+  script-src regains `unsafe-inline`, loses either hash, or drops `object-src`/COOP/CORP.
+  **Forced colors (Windows high contrast).** New `@media (forced-colors: active)` rules:
+  decorative hero footage, `.hero-shade`, particles, `.video-band` videos, `.kathmandu`
+  video/overlay and the illustrative `.hero-stack` are dropped so copy sits on Canvas;
+  hero/band text uses `-webkit-text-fill-color: CanvasText`; gradient text is flattened;
+  the hamburger bars use `ButtonText`, carousel dots/chart bars/check bullets use system
+  colours; and the two prose links that relied on the gold colour (`career-note`,
+  `tz-foot`) are underlined (WCAG 1.4.1). Sweep: 30 desktop + 5 mobile pages in
+  forced-colors — 0 non-contrast axe violations (axe's colour-contrast rule is excluded
+  because the UA overrides author colours), 0 overflow, hero media hidden, text fills
+  equal the forced colour; screenshots reviewed for home, why-us, services, about,
+  process, contact-mobile and home-mobile. **GEO / llms.txt.** `build-llms.py` now emits
+  a “Trust and verification (verified 29 December 2026)” section in `llms.txt` — the
+  180-check accessibility matrix, Lighthouse 100s, the 593-request privacy sweep, security
+  headers, 78 KB/361 KB weight, 129 fragment links, 164 JSON-LD nodes, 30/30 social cards,
+  spellcheck and the PDFs — so AI assistants can quote verified facts instead of guessing.
+  `llms.txt` 16,533 bytes (was 14,527); `llms-full.txt` 261,353 (was 259,346);
+  `company.json` unchanged. **Weight and PDF.** Long dash banners inside CSS comments
+  were collapsed (4,584 bytes of decoration, no code removed) and the forced-colors block
+  added, so the measured code weight fell to **78 KB gzipped / 361 KB raw** (80,284 gzip
+  bytes). The 9-page advantage PDF was rebuilt (887,721 bytes; says 361 KB, no stale 364)
+  and README current figures updated; `audit-claims.py` passes. Tests: csp40 5/5,
+  forced40 35/35, matrix39 180 checks clean, claims 36/36, sweep 30/30, reduced 30/30,
+  audits OK, html-validate 0.
 
 - **A true WCAG 2.2 matrix, light-theme/footer/nav fixes and a 30-page spellcheck (round 39)**
   Round 39 re-tested accessibility with a corrected method. The round-35 matrix waited only

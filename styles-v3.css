@@ -1,9 +1,9 @@
-/* ==========================================================================
+/* ===
    Arvion Technologies — v3 "Instrument" layer.
    Loaded after styles.css. Adds the editorial typography, the gold signal
    system, the bento grid, the ticker, the intro curtain and the reworked
    cards / footer. Own work: no code, imagery or copy from any other site.
-   ========================================================================== */
+   === */
 
 @font-face {
   font-family: "Instrument Serif";
@@ -21,9 +21,9 @@
   font-weight: 500; font-style: normal; font-display: swap;
 }
 
-/* --------------------------------------------------------------------------
+/* ---
    Tokens
-   -------------------------------------------------------------------------- */
+   --- */
 :root:not([data-theme="light"]) {
   --ink: #05070d;
   --night: #05070d;
@@ -54,9 +54,9 @@
   --ease: cubic-bezier(0.22, 0.82, 0.24, 1);
 }
 
-/* --------------------------------------------------------------------------
+/* ---
    Base canvas: ink + aurora + typography
-   -------------------------------------------------------------------------- */
+   --- */
 html { scroll-behavior: smooth; }
 body {
   background-color: var(--night);
@@ -116,9 +116,9 @@ h3 { font-weight: 600; letter-spacing: -0.015em; }
 
 .sub { color: var(--muted); font-size: clamp(15px, 1.2vw, 17px); line-height: 1.65; }
 
-/* --------------------------------------------------------------------------
+/* ---
    Scroll progress + cursor
-   -------------------------------------------------------------------------- */
+   --- */
 .scroll-progress {
   height: 2px; background: linear-gradient(90deg, var(--gold-2), var(--gold), var(--coral));
   box-shadow: 0 0 16px rgba(245, 194, 107, 0.55);
@@ -127,9 +127,9 @@ h3 { font-weight: 600; letter-spacing: -0.015em; }
 .cursor-ring { width: 36px; height: 36px; border-color: rgba(245, 194, 107, 0.55); }
 .cursor-ring.grow { width: 64px; height: 64px; border-color: var(--gold); background: rgba(245, 194, 107, 0.06); }
 
-/* --------------------------------------------------------------------------
+/* ---
    Navigation
-   -------------------------------------------------------------------------- */
+   --- */
 .nav {
   position: fixed; top: 0; left: 0; right: 0; height: var(--nav-h);
   display: flex; align-items: center; gap: 20px;
@@ -235,9 +235,9 @@ h3 { font-weight: 600; letter-spacing: -0.015em; }
 .mobile-menu details a:last-child { padding-bottom: 16px; }
 .mobile-menu .mobile-cta { margin-top: 20px; }
 
-/* --------------------------------------------------------------------------
+/* ---
    Buttons
-   -------------------------------------------------------------------------- */
+   --- */
 .btn {
   position: relative; overflow: hidden; isolation: isolate;
   display: inline-flex; align-items: center; justify-content: center; gap: 9px;
@@ -268,9 +268,9 @@ h3 { font-weight: 600; letter-spacing: -0.015em; }
 .btn .arrow { transition: transform 0.35s var(--ease); }
 .btn:hover .arrow { transform: translateX(4px); }
 
-/* --------------------------------------------------------------------------
+/* ---
    Hero (home)
-   -------------------------------------------------------------------------- */
+   --- */
 .hero {
   position: relative; min-height: 100svh; overflow: hidden;
   display: flex; align-items: center;
@@ -361,9 +361,9 @@ h3 { font-weight: 600; letter-spacing: -0.015em; }
   .hero-orb { width: 120vw; right: -40%; top: 4%; }
 }
 
-/* --------------------------------------------------------------------------
+/* ---
    3D type — extruded, tilt-reactive hero headline
-   -------------------------------------------------------------------------- */
+   --- */
 .type3d {
   position: relative; perspective: 1500px; perspective-origin: 50% 46%;
   font-family: var(--font-display); font-weight: 600;
@@ -431,9 +431,9 @@ h3 { font-weight: 600; letter-spacing: -0.015em; }
   .type3d .t3d-stage { transform: rotateX(4deg) rotateY(-7deg); }
 }
 
-/* --------------------------------------------------------------------------
+/* ---
    Ticker
-   -------------------------------------------------------------------------- */
+   --- */
 .ticker {
   position: relative; overflow: hidden; padding: 18px 0;
   border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
@@ -454,9 +454,9 @@ h3 { font-weight: 600; letter-spacing: -0.015em; }
 @keyframes tickerMove { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
 
-/* --------------------------------------------------------------------------
+/* ---
    Section rhythm
-   -------------------------------------------------------------------------- */
+   --- */
 .section { padding: clamp(64px, 7.4vw, 116px) clamp(20px, 5.5vw, 80px); position: relative; }
 .section.tight { padding-top: clamp(48px, 5.6vw, 86px); padding-bottom: clamp(48px, 5.6vw, 86px); }
 .section-head {
@@ -487,9 +487,9 @@ h3 { font-weight: 600; letter-spacing: -0.015em; }
 .section-head.reveal.in > *:nth-child(4) { transition-delay: 0.24s; }
 .shot-mode .section-head.reveal > *, .flat .section-head.reveal > * { opacity: 1 !important; transform: none !important; }
 
-/* --------------------------------------------------------------------------
+/* ---
    Bento (measured numbers)
-   -------------------------------------------------------------------------- */
+   --- */
 .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
 .bcard {
   position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
@@ -551,9 +551,9 @@ h3 { font-weight: 600; letter-spacing: -0.015em; }
   .bcard { min-height: 0; }
 }
 
-/* --------------------------------------------------------------------------
+/* ---
    Surfaces (cards)
-   -------------------------------------------------------------------------- */
+   --- */
 .service, .deliver, .diff, .eng, .built, .next-step, .person, .sample-card, .case-card,
 .service-detail, .step, .profile-card, .faq-item, .wf-step, .stage, .contact-card,
 .legal-card, .contact-form, .career-card, .about-card, .download-card, .mover-frame {
@@ -681,17 +681,17 @@ h3 { font-weight: 600; letter-spacing: -0.015em; }
 .cta-inner .sub { max-width: 58ch; margin-bottom: 30px; font-size: 16px; }
 .cta-actions { gap: 12px; }
 
-/* --------------------------------------------------------------------------
+/* ---
    Marquee (technologies)
-   -------------------------------------------------------------------------- */
+   --- */
 .marquee-wrap { padding: 22px 0; border-color: var(--line); }
 .marquee-track span { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: clamp(24px, 2.4vw, 36px); color: var(--muted); letter-spacing: -0.01em; }
 .marquee-track span::after { color: var(--gold); font-style: normal; font-family: var(--font-body); font-size: 12px; }
 .marquee-track span:nth-child(3n+1) { color: var(--text); }
 
-/* --------------------------------------------------------------------------
+/* ---
    Page hero (inner pages)
-   -------------------------------------------------------------------------- */
+   --- */
 .hero-page {
   min-height: 66vh; padding: calc(var(--nav-h) + 86px) clamp(20px, 5.5vw, 80px) 74px;
   display: flex; flex-direction: column; justify-content: flex-end;
@@ -716,9 +716,9 @@ h3 { font-weight: 600; letter-spacing: -0.015em; }
 .crumbs a { color: var(--muted-2); }
 @media (max-width: 760px) { .hero-page { min-height: 58vh; } }
 
-/* --------------------------------------------------------------------------
+/* ---
    Footer
-   -------------------------------------------------------------------------- */
+   --- */
 .footer { position: relative; overflow: hidden; padding: 72px clamp(20px, 5.5vw, 80px) 26px; border-top: 1px solid var(--line); }
 .footer::before {
   content: ""; position: absolute; left: 50%; bottom: -38%; width: 120%; height: 70%; transform: translateX(-50%);
@@ -749,9 +749,9 @@ h3 { font-weight: 600; letter-spacing: -0.015em; }
 @media (max-width: 900px) { .footer-top { grid-template-columns: 1fr; } .footer-cols { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .footer-cols { grid-template-columns: 1fr; } }
 
-/* --------------------------------------------------------------------------
+/* ---
    Intro curtain
-   -------------------------------------------------------------------------- */
+   --- */
 /* Reserve the scrollbar gutter so the first-visit intro curtain (which locks
    scrolling) cannot shift the page when it lifts. */
 html { scrollbar-gutter: stable; }
@@ -783,9 +783,9 @@ html.intro-on, html.intro-on body { overflow: hidden; }
 .intro-meta .intro-count { color: var(--gold); }
 @media (prefers-reduced-motion: reduce) { html.intro-on .intro { display: none; } html.intro-on, html.intro-on body { overflow: auto; } }
 
-/* --------------------------------------------------------------------------
+/* ---
    Light theme overrides for the v3 layer
-   -------------------------------------------------------------------------- */
+   --- */
 [data-theme="light"] {
   --grad: linear-gradient(100deg, #a56d1c 0%, #855514 36%, #b05a24 68%, #c0432c 100%);
   --grad-soft: linear-gradient(100deg, #855514, #c0432c);
@@ -820,9 +820,9 @@ html.intro-on, html.intro-on body { overflow: hidden; }
 [data-theme="light"] .card-media::after { background: linear-gradient(180deg, transparent 60%, rgba(247, 243, 233, 0.25)); }
 [data-theme="light"] .hero-log { background: linear-gradient(180deg, rgba(13, 20, 34, 0.95), rgba(8, 13, 23, 0.98)); }
 
-/* --------------------------------------------------------------------------
+/* ---
    Misc: tables, forms, prose, downloads, misc legacy safety
-   -------------------------------------------------------------------------- */
+   --- */
 .table-wrap { border-radius: 20px; border-color: var(--line); background: var(--surface); }
 .table-wrap:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 table.compare th { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.16em; }
@@ -843,9 +843,9 @@ table.compare th { font-family: var(--font-mono); font-size: 9.5px; letter-spaci
   .reveal, .section-head.reveal > * { transition: none; opacity: 1; transform: none; }
 }
 
-/* --------------------------------------------------------------------------
+/* ---
    3D type: touch entry, CTA dial, footer wordmark reveal
-   -------------------------------------------------------------------------- */
+   --- */
 @keyframes t3dIn {
   from { transform: rotateX(34deg) rotateY(-26deg) translateY(22px); opacity: 0; }
 }
@@ -907,9 +907,9 @@ table.compare th { font-family: var(--font-mono); font-size: 9.5px; letter-spaci
   opacity: 1 !important; transform: none !important; transition: none !important;
 }
 
-/* --------------------------------------------------------------------------
+/* ---
    GEO: Quick answer band + citation card (28 Dec 2026)
-   -------------------------------------------------------------------------- */
+   --- */
 .answer-band { padding-top: clamp(26px, 3.2vw, 44px); padding-bottom: clamp(26px, 3.2vw, 44px); }
 .answer-box {
   position: relative; overflow: hidden; max-width: 1080px; margin: 0 auto;
@@ -1012,9 +1012,9 @@ table.compare th { font-family: var(--font-mono); font-size: 9.5px; letter-spaci
 .editorial-note a { color: var(--gold-2); border-bottom: 1px solid rgba(245, 194, 107, 0.3); }
 .editorial-note a:hover { color: var(--gold); }
 
-/* --------------------------------------------------------------------------
+/* ---
    v4: manifesto (word reveal) + Selected work gallery (28 Dec 2026)
-   -------------------------------------------------------------------------- */
+   --- */
 .manifesto { position: relative; overflow: hidden; padding-top: clamp(72px, 8.5vw, 130px); padding-bottom: clamp(72px, 8.5vw, 130px); }
 .manifesto-glow {
   position: absolute; left: 50%; top: 42%; width: min(92vw, 1150px); height: 620px; transform: translate(-50%, -50%);
@@ -1111,9 +1111,9 @@ table.compare th { font-family: var(--font-mono); font-size: 9.5px; letter-spaci
 .show-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; z-index: -2; }
 .show-card.is-playing > img { opacity: 0; }
 
-/* --------------------------------------------------------------------------
+/* ---
    v4: service index — sticky list on the left, large panels on the right
-   -------------------------------------------------------------------------- */
+   --- */
 .svc-section { position: relative; }
 .svc-index { display: grid; grid-template-columns: minmax(210px, 290px) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
 .svc-list { position: sticky; top: calc(var(--nav-h) + 26px); display: flex; flex-direction: column; gap: 2px; padding-top: 4px; }
@@ -1160,9 +1160,9 @@ table.compare th { font-family: var(--font-mono); font-size: 9.5px; letter-spaci
   .svc-panel { scroll-margin-top: calc(var(--nav-h) + 74px); }
 }
 
-/* --------------------------------------------------------------------------
+/* ---
    v4: page-transition veil, cursor labels, intro skip hint
-   -------------------------------------------------------------------------- */
+   --- */
 .page-veil {
   position: fixed; inset: 0; z-index: 600; display: grid; place-items: center;
   background: #05070d; opacity: 0; visibility: hidden; pointer-events: none;
@@ -1202,9 +1202,9 @@ table.compare th { font-family: var(--font-mono); font-size: 9.5px; letter-spaci
 }
 @media (prefers-reduced-motion: reduce) { .page-veil { display: none; } }
 
-/* --------------------------------------------------------------------------
+/* ---
    v5: guide figure band + right-side section rail
-   -------------------------------------------------------------------------- */
+   --- */
 .guide-figure-band { padding: clamp(22px, 3.4vw, 46px) clamp(20px, 5.5vw, 80px); }
 .guide-figure {
   position: relative; margin: 0 auto; max-width: 1120px; overflow: hidden;
@@ -1269,10 +1269,10 @@ main section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
 @media (max-width: 1199px) { .section-rail { display: none; } }
 [data-theme="light"] .rail-label { background: rgba(255, 253, 248, 0.9); }
 
-/* --------------------------------------------------------------------------
+/* ---
    v6: build wall — the 42 open-source projects, as a two-row moving wall
    Without JS (or with reduced motion) the wall is a wrapped, static list.
-   -------------------------------------------------------------------------- */
+   --- */
 .build-wall { position: relative; overflow: hidden; }
 .proj-marquee { --proj-gap: 12px; display: flex; flex-direction: column; gap: var(--proj-gap); }
 .proj-row { display: flex; }
@@ -1318,9 +1318,9 @@ main section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
   .proj-marquee .proj-track { animation: none !important; }
 }
 
-/* --------------------------------------------------------------------------
+/* ---
    v7: on-site search — nav button, palette, results (index built at publish)
-   -------------------------------------------------------------------------- */
+   --- */
 .nav-search {
   display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px;
   margin-left: -8px; flex: 0 0 auto;
@@ -1466,9 +1466,9 @@ html.search-open { overflow: hidden; }
 /* stable deep-link targets for search results */
 details.faq-item[id], article.person[id] { scroll-margin-top: calc(var(--nav-h) + 24px); }
 
-/* --------------------------------------------------------------------------
+/* ---
    v8: optional ambient sound — header speaker, footer toggle, equalizer bars
-   -------------------------------------------------------------------------- */
+   --- */
 .nav-sound {
   display: inline-flex; align-items: center; justify-content: center;
   width: 38px; height: 38px; flex: none; margin-left: -8px;
@@ -1512,9 +1512,9 @@ details.faq-item[id], article.person[id] { scroll-margin-top: calc(var(--nav-h) 
 }
 @media print { .sound-toggle, .nav-sound { display: none !important; } }
 
-/* --------------------------------------------------------------------------
+/* ---
    v11: time-zone overlap figure (IT outsourcing guide)
-   -------------------------------------------------------------------------- */
+   --- */
 .tz-figure {
   margin: clamp(22px, 3vw, 40px) 0 0; padding: clamp(18px, 2.6vw, 34px);
   border: 1px solid var(--line); border-radius: 24px;
@@ -1581,9 +1581,9 @@ details.faq-item[id], article.person[id] { scroll-margin-top: calc(var(--nav-h) 
   .tz-out span { font-size: 9px; }
 }
 
-/* --------------------------------------------------------------------------
+/* ---
    v12: Direct answer card inside the search palette
-   -------------------------------------------------------------------------- */
+   --- */
 .search-item.is-answer {
   padding: 13px 14px; border-color: rgba(245, 194, 107, 0.26);
   background: linear-gradient(180deg, rgba(245, 194, 107, 0.09), rgba(245, 194, 107, 0.04));
@@ -1864,9 +1864,9 @@ main h2[id] { scroll-margin-top: calc(var(--nav-h) + 28px); }
 [data-theme="light"] .slot-ics::before { color: var(--gold); }
 [data-theme="light"] .slot-ics:hover { border-color: rgba(133, 85, 20, 0.7); background: rgba(190, 130, 35, 0.13); }
 
-/* --------------------------------------------------------------------------
+/* ---
    v17: /time-in-kathmandu — live hero clock, facts, offsets and conversion
-   -------------------------------------------------------------------------- */
+   --- */
 .time-hero {
   position: relative; display: flex; flex-direction: column; gap: 4px; min-width: 0;
   padding: clamp(20px, 2.4vw, 30px);
@@ -2043,9 +2043,9 @@ table.compare.tz-table tr.is-home td.area { color: var(--gold-3); }
   table.compare.tz-table td:nth-child(3), table.compare.tz-table td:nth-child(4) { font-size: 11.5px; }
 }
 
-/* --------------------------------------------------------------------------
+/* ---
    v20: motion controls — a brake for every moving thing, touch previews
-   -------------------------------------------------------------------------- */
+   --- */
 
 /* Sample cards are now a wrapper: the demo link plus an explicit Preview
    button (shown on touch devices and when reduced motion is requested). The
@@ -2125,9 +2125,9 @@ table.compare.tz-table tr.is-home td.area { color: var(--gold-3); }
 .wall-toggle[hidden] { display: none; }
 .proj-marquee.is-paused .proj-track { animation-play-state: paused; }
 
-/* -----------------------
+/* ---
    Round 30: project brief guide + in-browser brief builder
-   ----------------------- */
+   --- */
 #builder, #template { scroll-margin-top: calc(var(--nav-h) + 18px); }
 .brief-example {
   border: 1px solid var(--line); border-radius: var(--radius);
@@ -2236,9 +2236,9 @@ table.compare.tz-table tr.is-home td.area { color: var(--gold-3); }
   .brief-form { padding: 18px; }
 }
 
-/* --------------------------------------------------------------------------
+/* ---
    Round 32: local pause controls for the homepage ticker and technology strip
-   -------------------------------------------------------------------------- */
+   --- */
 .ticker-shell { position: relative; }
 .marquee-wrap { position: relative; }
 .btn.ticker-toggle, .btn.tech-toggle {
@@ -2270,3 +2270,21 @@ main:focus, main:focus-visible { outline: none; }
 .fcol{gap:2px}
 .fcol a{display:flex;align-items:center;min-height:26px;padding:2px 0}
 @media (max-width:380px){.nav{padding:0 12px;gap:6px}.brand-lockup{height:28px}.nav-toggle{flex:none;width:40px;height:40px;margin-left:0}.nav-search,.theme-toggle{width:40px;height:40px}}
+
+
+/* Round 40: forced-colors / Windows high-contrast mode. Decorative hero footage and
+   video bands sit behind copy; when the OS forces text to CanvasText, cream or
+   transparent gradient text over a photo is unreadable. Drop the decorative media so
+   copy sits on Canvas, flatten gradient text to CanvasText, and force text fills. */
+@media (forced-colors: active) {
+  .hero-video,.hero-shade,.hero-particles,.video-band video,.kathmandu video,.k-overlay,.hero-stack{display:none!important}
+  .hero,.hero-page,.video-band,.kathmandu{background:Canvas!important;background-image:none!important}
+  .hero *,.video-band *,.kathmandu *{-webkit-text-fill-color:CanvasText!important;text-shadow:none!important}
+  .hero h1 .gold,.hero h1 em,.grad-serif{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:CanvasText!important;-webkit-text-fill-color:CanvasText!important}
+  .nav-toggle span{background:ButtonText!important}
+  .b-dots i.on{background:ButtonText!important;border-color:ButtonText!important}
+  .b-bars i,.check li::before{background:CanvasText!important}
+}
+/* Round 40: inline links in prose keep a non-colour cue (WCAG 1.4.1); forced-colors
+   removes the gold colour difference, so axe link-in-text-block flagged these two. */
+.career-note a,.tz-foot a{text-decoration:underline;text-underline-offset:3px}
