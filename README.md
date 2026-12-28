@@ -220,10 +220,14 @@ and `audit-claims.py` fails if they disagree).
 
 - Responsive audit at 390 / 768 / 1024 / 1440 px across all pages: no horizontal overflow.
 - Search: opens by click and Ctrl/⌘+K, traps and restores focus, fetches the index only on
-  first use; question queries show a Direct answer card with the full answer and source;
-  a +80 phrase bonus when a 3+ word query appears whole in the question keeps "what time is
-  it in kathmandu" on the FAQ answer while "kathmandu time" returns the reference page;
-  axe-core clean with the palette and the answer card open on desktop and mobile.
+  the first query; the index covers each page's visible body copy plus grounded buyer
+  aliases (round 49), so terms the copy states in other words ("pricing", "ecommerce",
+  "security", "experience", "founders", "jobs", "hire flutter developer") reach the page
+  that answers them while unsupported terms stay empty; question queries show a Direct
+  answer card with the full answer and source; a +80 phrase bonus when a 3+ word query
+  appears whole in the question keeps "what time is it in kathmandu" on the FAQ answer
+  while "kathmandu time" returns the reference page; axe-core clean with the palette and
+  the answer card open on desktop and mobile.
 - Social: every indexable page has its own absolute `og:image` (1200×630, file present),
   width/height, `og:image:alt`, and matching `twitter:image` / `twitter:image:alt`.
 - Structured data: BreadcrumbList mirrors each page's visible crumbs; guides carry Article
@@ -400,6 +404,8 @@ and `audit-claims.py` fails if they disagree).
   22/22, matrix35 clean, brief 53/53, claims/axe 36/36, nav 10/10, anchors 9/9, nojs33
   32/32, cluster34 28/28, sweep 30/30, audits OK, html-validate 0.
 
+- On-site search relevance: visible body copy, compound joins and grounded buyer aliases (round 49): the ⌘K palette returned zero for **11 of 64 realistic buyer queries** (a 103-query probe returned zero for 32) and mis-ranked `company profile` and `support after launch`. The index now also covers each page's visible body copy inside `<main>` — paragraphs, list items, table rows, definition lists and span-only tech strips — capped at 4,800 chars per page, while FAQ and Quick answers are indexed once as their own Answer entries instead of being duplicated inside page cores. Hyphenated compounds also index their closed form (`e-commerce`→`ecommerce`, `post-launch`→`postlaunch`; `timezone` is an explicit alias on the time page only, so passing "time-zone" mentions elsewhere do not outrank it). Grounded `KEYWORD_EXTRAS`/`ANSWER_KEYWORDS` route what the copy expresses in other words: `pricing`/`software pricing`→cost guide, `security`→Cloud & DevOps, `experience`→Work, `founders`→About, `jobs`→Careers, `ecommerce`→web development, `hire flutter developer`→mobile, `company profile`/`startup`/`education`/`industries`→press kit, `aws migration`/`cloud migration`→Cloud & DevOps, `warranty`/`guarantee`/`support after launch`/`postlaunch`→the after-launch answer (which promises no warranty; it states the runbook, handover, monitoring and monthly team actually provided), `ip ownership`→the code-ownership answer. Four generic words (`pricing`, `experience`, `founders`, `jobs`) are kept out of other entries' keywords so the title-weighted scorer cannot put a passing mention ahead of the page that answers it; the copy does not claim NGO/healthcare work or Django/Laravel/Shopify/WooCommerce/Figma/MySQL/PayPal/GDPR/WCAG/agile/scrum terms, so those stay honestly empty. No HTML, CSS or JS changed. Index: **237 items / 138 answers** unchanged, **297,011 bytes (290.0 KB) / 65,749 gzip / 49,896 brotli** (was 213,113 B), still fetched only on the first query. Verified: search49 **35/35** (64-query buyer matrix with expected top-1 pages, 26 recall variants, 14 absent terms stay empty, index invariants, lazy fetch, Direct answer card, no-results fallback), searchcov41 **29/29 rank #1**, searcha11y31 13/13, search48 zeros **11→2** (only NGO and healthcare), 103-query probe zeros **32→14**, searchdeep/time/focus/anchors/cluster/error suites pass, audits OK, code weight unchanged at **79 KB gzipped / 362 KB raw**. Live checks in `deliverables/v45/verification.txt`.
+
 - Accessibility semantics: input purpose, table headers, and an announced contact-form status (round 48): the contact form now carries `autocomplete="name"` / `"email"` / `"organization"` on its personal-data fields (WCAG 1.3.5; `brief-project` already had `organization`), the two `/why-us` tables gained screen-reader captions (“Agency site compared with this site”, “Measured page performance: four representative pages”) and `scope="col"` on all 8 headers (the Kathmandu table already had both), and submitting the contact form now announces “Opening your email app with this brief. If nothing opens, write to info@arviontech.net.” through a `role="status"` / `aria-live="polite"` `.form-status` region (WCAG 4.1.3), hidden while empty and cleared when any field is edited. `audit-site.py` now guards table caption/scope, labelled `<nav>` landmarks, personal-data `autocomplete`, and the contact-status wiring: **tables 3/3 captioned, 12/12 headers scoped, autocomplete 4/4, navs 48/48 labelled**. Verified: a11y48 10/10 (45 form controls labelled, 76 nav landmarks, 0 nameless controls, status announced/cleared, axe clean with the status visible in dark desktop and light mobile, axe clean on why-us tables), alt/link audit clean (6 empty alts are redundant/decorative; no generic/filename alt, no vague link text), matrix 180 checks, sweep 30/30, claims 36/36, csp40 8/8, noJS 34/34, reflow45 74/74, meta47 11/11, audits OK, html-validate/spellcheck/CSS/ESLint 0. Weight still **79 KB gzipped / 362 KB raw** (80,463 gzip bytes; raw 371,006 B; 194 B headroom); llms-full 261,730 B (+91 from captions; trust copy count updated to 292,998 chars), llms.txt 16,819 B and company.json unchanged; PDF unchanged (912,835 B). Live checks in `deliverables/v44/verification.txt`.
 
 - GEO/social metadata completeness: `og:locale`, article OG tags, `ContactPage`/`AboutPage` subtypes and image-sitemap titles (round 47): every page now carries `og:locale` `en_GB` (30/30); the **8 Article pages** (6 guides + 2 case studies) carry matching `article:published_time`, `article:modified_time`, `article:author` and `article:section` Open Graph tags derived from their JSON-LD Article dates, and both case studies now use `og:type=article` (was `website`); the 22 non-Article pages stay `og:type=website` with no `article:*` tags. Schema: contact `WebPage` `@type` is `["WebPage","ContactPage"]`, about is `["WebPage","AboutPage"]`; guides keeps `CollectionPage` + `hasPart` (6); node count unchanged at **164**; `audit-schema.py` now understands multi-type WebPage nodes and `geo-schema.py` is idempotent again (fixed a set-of-`@type` list bug caught on rerun). Sitemap: all **39 image entries** now carry `<image:title>` from the image’s alt (OG alt for share cards, per-page alt for content images, cross-page fallback for four decorative placements; max 97 chars, no URL titles); sitemap 10,346 → **12,745 B**, XML-valid, idempotent builder `add-sitemap-image-titles.py`. `audit-site.py` now guards `og:locale`, `article:*` vs JSON-LD dates, sitemap image titles and XML parse. Also re-verified in this round: external links **55/55** + self-canonical **32/32**, a keyboard-focus crawl of **1,569 tab stops** across 13 pages × desktop/mobile with **0 obscured and 0 missing focus rings**, and axe clean on light/dark menu, search-results and dropdown states. Local: meta47 11/11, matrix 180 checks, sweep 30/30, claims 36/36, csp40 8/8, noJS 34/34, reflow45 74/74, audits OK, validators 0. Weight still **79 KB gzipped / 362 KB raw** (80,486 gzip bytes; raw 370,942 B; index 76,714 → 76,759); PDF (912,835 B), llms (16,819 / 261,639) and search-index unchanged. Live checks in `deliverables/v43/verification.txt`.
@@ -488,6 +494,60 @@ are measured separately by `measure-site.mjs` against the live apex.
   `site.webmanifest`, all generated from the gold mark on the night-sky background.
 
 ## Changelog
+
+- **On-site search relevance: visible body copy, compound joins and grounded buyer aliases (round 49)**
+  **The gaps.** A 64-query buyer probe of the ⌘K palette returned **zero** for 11 queries —
+  `hire flutter developer`, `warranty`, `startup`, `ecommerce`, `pricing`, `security`,
+  `founders`, `experience`, `ngo`, `healthcare`, `education` — and a 103-query probe
+  returned zero for 32; two queries landed on the wrong page (`company profile` →
+  Digital Marketing instead of the press kit, `support after launch` → the mobile-app
+  service instead of the after-launch answer). Cause: the index only carried title,
+  description, slug, headings, section intros and FAQ text. Body copy holding 24 mentions
+  of pricing, security groups, "startups", "education", PHP/Java, Firebase/Supabase,
+  WordPress and Core Web Vitals was never indexed; `e-commerce` did not match `ecommerce`
+  because the palette splits queries on punctuation; and the scorer requires every query
+  term, so one absent word emptied a multi-word query.
+  **Fixes (`build-search-index.py` only; no HTML/CSS/JS change).** (1) Page entries now
+  index visible body copy inside `<main>`: block boundaries become line breaks so
+  paragraph, list, table-row, definition and span-strip text is captured in document
+  order, capped at 4,800 chars per page, excluding blocks already indexed in full.
+  (2) FAQ and Quick answers are indexed once as their own Answer entries; page cores no
+  longer repeat them, which frees the budget for body copy and keeps 110 FAQ / 28 Quick
+  anchors unchanged. (3) Every page's keywords gain the closed form of hyphenated
+  compounds in its body copy (`e-commerce`→`ecommerce`, `post-launch`→`postlaunch`);
+  `timezone` is an explicit alias on the time page only, so "time-zone" mentions on FAQ/IT
+  pages do not outrank it. (4) Grounded `KEYWORD_EXTRAS`/`ANSWER_KEYWORDS`: cost guide
+  `pricing`/`software pricing`/`pricing models`; Cloud & DevOps `security`, `aws
+  migration`, `cloud migration`; Work `experience`, `track record`, `past work`; About
+  `founders`; Careers `jobs`; web development `ecommerce`, `e-commerce`, `online store`,
+  `online shop`; mobile `hire flutter developer`, `flutter developers`; press kit
+  `company profile`, `startup`, `education`, `industries served`, `fintech`, `logistics`,
+  `SaaS`; the after-launch answer `support after launch`, `post-launch`, `postlaunch`,
+  `maintenance`, `warranty`, `guarantee`, `handover`, `runbook`; the code-ownership answer
+  `ip ownership`, `intellectual property`, `source code ownership`; why-us `privacy`,
+  `cookies`, `trackers`; the home tech strip, why-us tables and brief example become
+  findable through body copy. (5) Routing guard for the title-weighted scorer: `pricing`
+  (→cost guide), `experience` (→Work), `founder(s)` (→About) and `job(s)` (→Careers) are
+  removed from every other entry's keywords, so a passing mention on a shorter-titled
+  page cannot outrank the page that answers; the target pages keep the word through their
+  own copy/extras. (6) Honesty: nothing is added for terms the site does not claim. NGO,
+  healthcare, Django, Laravel, Shopify, WooCommerce, Figma, MySQL, refactor, WCAG, GDPR,
+  PayPal, agile and scrum still return the no-results state (with the existing suggestions
+  and inbox fallback). "Warranty"/"guarantee" route to the after-launch answer, which
+  states what is actually provided (runbook, handover, monitoring/backups, monthly team)
+  and promises no warranty.
+  **Verified.** New `search49` **35/35** (index invariants; 64-query buyer matrix with
+  expected top-1 pages; 26 recall variants; 14 unsupported terms empty; lazy fetch only on
+  first query; Direct answer card; no-results fallback), searchcov41 **29/29 rank #1**,
+  searcha11y31 13/13, search48 zeros **11→2** (NGO/healthcare only), 103-query probe
+  zeros **32→14**, searchdeep/time/focus/anchors/cluster/error suites pass, audit-site/
+  schema/claims OK. Index 237 items / 138 answers unchanged; **297,011 bytes / 65,749
+  gzip / 49,896 brotli** (was 213,113 B), lazily fetched on the first query. Code weight
+  unchanged at 79 KB gzipped / 362 KB raw; PDF/llms/measurements unchanged.
+  **Residuals.** 14 absent-term queries stay empty; 3–4 letter queries still use the
+  existing scorer's unanchored title substring (`ios` matches "studios"), unchanged;
+  `privacy` ranks the mobile app page (app privacy labels) above why-us; owner-side
+  content/DNS items unchanged. No perfection claim.
 
 - **Accessibility semantics: input purpose, table headers, and an announced contact-form status (round 48)**
   **The gaps.** (1) The contact form collected name, email and company without
