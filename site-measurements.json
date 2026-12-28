@@ -14,7 +14,8 @@
     "requests": "document + every resource request observed on the network",
     "transfer": "transferSize for the document and every resource, KB",
     "thirdParty": "distinct http(s) origins other than https://arviontech.net (data: images are not network requests)",
-    "note": "One warm-up run per page is discarded before measuring; run on an otherwise idle machine (concurrent browser work skews timings). Lazy media below the fold (listening videos, sample recordings) is not fetched on load and is not part of this transfer."
+    "note": "One warm-up run per page is discarded before measuring; run on an otherwise idle machine (concurrent browser work skews timings). Lazy media below the fold (listening videos, sample recordings) is not fetched on load and is not part of this transfer.",
+    "sample": "four representative pages: home, work, why-us and contact"
   },
   "pages": {
     "home": {
@@ -65,9 +66,9 @@
       "styles-v3.css",
       "app.js"
     ],
-    "rawKB": 361,
-    "gzipBytes": 79043,
-    "gzipKB": 77,
+    "rawKB": 363,
+    "gzipBytes": 79537,
+    "gzipKB": 78,
     "heroVideoKB": 718,
     "homeWithoutHeroVideoKB": 526
   },

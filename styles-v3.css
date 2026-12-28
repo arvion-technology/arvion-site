@@ -2243,3 +2243,21 @@ table.compare.tz-table tr.is-home td.area { color: var(--gold-3); }
   .brief-actions .btn { flex: 1 1 auto; justify-content: center; }
   .brief-form { padding: 18px; }
 }
+
+/* --------------------------------------------------------------------------
+   Round 32: local pause controls for the homepage ticker and technology strip
+   -------------------------------------------------------------------------- */
+.ticker-shell { position: relative; }
+.marquee-wrap { position: relative; }
+.btn.ticker-toggle, .btn.tech-toggle {
+  position: absolute; right: clamp(10px, 2.5vw, 28px); top: 50%; transform: translateY(-50%);
+  z-index: 3; padding: 7px 13px; font-size: 11px; letter-spacing: 0.04em;
+  background: var(--night); color: var(--muted); border-color: var(--line-strong);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+.btn.ticker-toggle:hover, .btn.ticker-toggle:focus-visible,
+.btn.tech-toggle:hover, .btn.tech-toggle:focus-visible { border-color: var(--gold); color: var(--gold); }
+.ticker-toggle[hidden], .tech-toggle[hidden] { display: none; }
+.ticker.is-paused .ticker-track, .marquee-wrap.is-paused .marquee-track { animation-play-state: paused; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+[data-theme="light"] .btn.ticker-toggle, [data-theme="light"] .btn.tech-toggle { background: #fffdf8; box-shadow: 0 6px 18px rgba(24, 20, 14, 0.12); }

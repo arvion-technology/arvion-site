@@ -314,7 +314,6 @@
   if (themeBtn) {
     const syncTheme = () => {
       const light = rootEl.dataset.theme === "light";
-      themeBtn.setAttribute("aria-pressed", String(light));
       themeBtn.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
     };
     syncTheme();
@@ -448,9 +447,15 @@
     spin();
   }
 
-  /* ---------- marquee: duplicate for a seamless loop ---------- */
+  /* ---------- marquee: duplicate for a seamless loop (clones hidden from AT) ---------- */
   const track = document.querySelector(".marquee-track");
-  if (track) track.innerHTML += track.innerHTML;
+  if (track) {
+    Array.from(track.children).forEach((el) => {
+      const clone = el.cloneNode(true);
+      clone.setAttribute("aria-hidden", "true");
+      track.appendChild(clone);
+    });
+  }
 
   /* ---------- moving project carousel: auto-play with a pause control, keyboard
      focus and reduced-motion respect ---------- */
@@ -678,6 +683,32 @@
       wallToggle.addEventListener("click", () => { projMarquee.classList.toggle("is-paused"); syncWall(); });
       syncWall();
     }
+  }
+
+  /* ---------- ticker and technology strip: local pause controls ---------- */
+  const tickerEl = document.querySelector(".ticker");
+  const tickerToggle = document.querySelector("[data-ticker-toggle]");
+  if (tickerEl && tickerToggle && !reduceMotion) {
+    tickerToggle.hidden = false;
+    const syncTicker = () => {
+      const paused = tickerEl.classList.contains("is-paused");
+      tickerToggle.textContent = paused ? "Play ticker" : "Pause ticker";
+      tickerToggle.title = paused ? "Let the ticker scroll again" : "Stop the ticker from scrolling";
+    };
+    tickerToggle.addEventListener("click", () => { tickerEl.classList.toggle("is-paused"); syncTicker(); });
+    syncTicker();
+  }
+  const techWrap = document.querySelector(".marquee-wrap");
+  const techToggle = document.querySelector("[data-tech-toggle]");
+  if (techWrap && techToggle && !reduceMotion) {
+    techToggle.hidden = false;
+    const syncTech = () => {
+      const paused = techWrap.classList.contains("is-paused");
+      techToggle.textContent = paused ? "Play tech strip" : "Pause tech strip";
+      techToggle.title = paused ? "Let the technology strip scroll again" : "Stop the technology strip from scrolling";
+    };
+    techToggle.addEventListener("click", () => { techWrap.classList.toggle("is-paused"); syncTech(); });
+    syncTech();
   }
 
   /* ---------- v3: number every section eyebrow (01, 02, ...) ---------- */

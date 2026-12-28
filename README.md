@@ -269,11 +269,12 @@ and `audit-claims.py` fails if they disagree).
   `/time-in-kathmandu` corrected to its own share card.
 - Claims truth pass and live measurements (round 28):
   `_factory/scripts/measure-site.mjs` measured the live site on 28 December 2026
-  (Chromium 159, 1440×900, fresh profile, empty cache; live numbers re-taken in round 30
-  after the round-30 build; one warm-up run discarded, slowest of three measured runs):
+  (Chromium 159, 1440×900, fresh profile, empty cache; four representative pages — home,
+  work, why-us and contact; live numbers re-taken in round 30 after the round-30 build;
+  one warm-up run discarded, slowest of three measured runs):
   home 1.00 s largest paint / 0.0000 layout shift / 22 requests / 1.2 MB; work 0.93 s /
   0.0000 / 23 / 1.1 MB; why us 0.91 s / 0.0000 / 19 / 1.0 MB; contact 0.95 s / 0.0000 /
-  19 / 1.0 MB; zero third-party requests. Code is 77 KB gzipped (361 KB raw); the hero
+  19 / 1.0 MB; zero third-party requests. Code is 78 KB gzipped (363 KB raw); the hero
   video is 718 KB and the home page without it is 526 KB. Raw runs are published at
   `/site-measurements.json` and linked from why-us; `audit-claims.py` now checks count
   claims (guides 29 FAQs, why-us 28 pages, README 28 indexable, press-kit 28 pages),
@@ -320,8 +321,9 @@ and `audit-claims.py` fails if they disagree).
 - Field performance on the live site (Chromium 159, fresh profile, 1440×900, 28 Dec 2026;
   one warm-up discarded then three measured runs, slowest reported,
   `_factory/scripts/measure-site.mjs`): largest paint 0.91–1.00 s (home 1.00 s), **layout
-  shift 0.0000 on all four pages**, 19–23 requests and 1.0–1.2 MB per page, zero
-  third-party requests. Code is 77 KB gzipped (361 KB raw); the hero video is 718 KB and
+  shift 0.0000 on all four pages** (the sample is home, work, why-us and contact),
+  19–23 requests and 1.0–1.2 MB per page, zero
+  third-party requests. Code is 78 KB gzipped (363 KB raw); the hero video is 718 KB and
   the home page without it is 526 KB. Raw runs: `_factory/docs/site-measurements.json`,
   also published at `/site-measurements.json`.
 
@@ -333,7 +335,7 @@ and `audit-claims.py` fails if they disagree).
   (6); new page axe-clean at 1440 and 390 with no horizontal overflow; 53/53 brief guide
   and builder checks (build, example, live update, copy, template copy, mailto hand-off,
   clear, XSS-as-text, no network/storage, light/mobile/no-JS); search finds the guide and
-  the brief-vs-scope Direct answer; code 77 KB gzipped (361 KB raw); advantage PDF 9 pages
+  the brief-vs-scope Direct answer; code 78 KB gzipped (363 KB raw); advantage PDF 9 pages
   (competitor 6); re-measured live after the build: home 1.00 s, work 0.93 s, why us
   0.91 s, contact 0.95 s, CLS 0.0000, home without video 526 KB; full sweep 30/30,
   motion 77/77, video matrix, search suites, audits OK, html-validate 0.
@@ -349,6 +351,15 @@ and `audit-claims.py` fails if they disagree).
   anchors/feed 9/9, search a11y 13/13, search 10-query/fallback/time/deep-link, sweep
   30/30, motion 77/77, audits OK, html-validate 0; clean 28 Dec measurement retained
   (29 Dec re-run discarded under host load; see changelog).
+
+- Ticker/tech-strip pause controls, sample disclosure and schema/aria polish (round 32):
+  ticker + technology strip each have a Pause/Play control (keyboard, touch, hover pause,
+  reduced-motion hidden, no-JS hidden, no layout shift; home CLS 0.0000 with scrollbars);
+  cloned tech-strip spans are aria-hidden; theme toggle has no aria-pressed; PAN is
+  `taxID` on all 29 org pages; the four-page sample is stated in why-us/PDF/README/JSON;
+  code 78 KB gzipped (363 KB raw); advantage PDF 9 pages (909,965 bytes); tests:
+  motion32 25/25, brief 53/53, claims/axe 36/36, nav/preload 10/10, anchors/feed 9/9,
+  search a11y 13/13, search suites, sweep 30/30, motion 77/77, audits OK, html-validate 0.
 
 ## Competitor measurements
 
@@ -382,6 +393,26 @@ are measured separately by `measure-site.mjs` against the live apex.
   `site.webmanifest`, all generated from the gold mark on the night-sky background.
 
 ## Changelog
+
+- **Ticker and technology-strip pause controls, sample disclosure and schema/aria polish (round 32)**
+  the homepage ticker and technology strip now have local Pause/Play controls
+  (`data-ticker-toggle`, `data-tech-toggle`): rendered `hidden` until app.js wires them,
+  absolutely positioned at the right edge so revealing them causes no layout shift, and
+  toggling `is-paused` pauses only that strip; hover still pauses both strips, reduced
+  motion hides the controls and disables the animation, and no-JS shows no dead buttons.
+  The technology strip's duplicated loop spans are cloned with `aria-hidden="true"` so a
+  screen reader hears each technology once; the ticker control sits outside the ticker's
+  `aria-hidden` wrapper. The theme toggle no longer mixes a changing label with
+  `aria-pressed` (dynamic label only). PAN is now published as schema.org `taxID` rather
+  than `vatID` on all 29 pages with organisation schema. The measurement record states its
+  sample explicitly — four representative pages (home, work, why-us, contact) — in
+  why-us, the PDF lede, README, `measure-site.mjs` and both `site-measurements.json`
+  copies; no re-measure was taken while the shared host was under load. Code weight 78 KB
+  gzipped (363 KB raw); advantage PDF rebuilt at 9 pages (909,965 bytes); llms-full.txt
+  251,702 bytes; site-measurements.json 3,950 bytes. Tests: motion32 25/25 (controls,
+  hover, clones, theme, reduced motion, no-JS, mobile, axe), home CLS 0.0000 with
+  scrollbars, brief 53/53, claims/axe 36/36, nav 10/10, anchors 9/9, search a11y 13/13,
+  search suites, sweep 30/30, motion 77/77, audits OK, html-validate 0.
 
 - **Static FAQ anchors, accessible search, guides RSS and internal-doc hardening (round 31)**
   every one of the 130 FAQ details now carries a static `id="faq-<slug>"` written by

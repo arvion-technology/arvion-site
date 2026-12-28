@@ -199,12 +199,15 @@ An illustrative example of the log every client can read.
 
 
 
+
  **42** open-source projects, MIT licensed
  **2** products we own and build
  **0** third-party requests on this site
  **9** named people, **7** advisors
  Kathmandu · Australia · London · Finland · USA
  **6** buyer guides, written before you sign
+
+
 
 
 
@@ -606,6 +609,7 @@ Search, content and paid campaigns that turn traffic into enquiries.
 
 
  TypeScriptReactNext.jsVue 3NestJSRustGoC#JavaPHPPythonFlutterPostgreSQLDockerKubernetesTerraformeSewaKhalti
+
 
 
 
@@ -8895,7 +8899,7 @@ first sample of the work.
 A studio that ships a fast, honest, tested page will ship a fast, honest, tested product. Here is the evidence, and the things this site does that a typical agency site does not.
 
  [See the work](https://arviontech.net/work)[Start a project](https://arviontech.net/contact)
- **29**pages, every one with a video hero**2**themes, dark and day**77 KB**HTML, CSS and JS, gzipped**0**trackers or cookies
+ **29**pages, every one with a video hero**2**themes, dark and day**78 KB**HTML, CSS and JS, gzipped**0**trackers or cookies
 
 
 
@@ -9018,7 +9022,7 @@ Not a named competitor, but the shape of one: what a buyer has already seen four
 
 - One inbox read by engineers, and a stated one-business-day reply
 
-- 77 KB of gzipped code, no framework, zero third-party requests, no cookie banner because no cookies
+- 78 KB of gzipped code, no framework, zero third-party requests, no cookie banner because no cookies
 
 - Three engagement models with what each includes
 
@@ -9067,7 +9071,7 @@ The same table as the PDF, kept on the page so it can be read on a phone without
 
  | Contact | A form into a shared inbox. | One live inbox, a reply in one business day, a composed brief.
 
- | Performance | Page builders, 3 to 8 MB, dozens of scripts. | 77 KB of gzipped code, two stylesheets and one script file, no framework.
+ | Performance | Page builders, 3 to 8 MB, dozens of scripts. | 78 KB of gzipped code, two stylesheets and one script file, no framework.
 
  | Privacy | Analytics, chat widgets, pixels. | No analytics, no cookies, no third-party requests.
 
@@ -9157,7 +9161,7 @@ The craft in numbers
 
 
 
-Measured in a fresh browser profile (empty cache) on Chromium 159 at 1440×900 over the public internet, 28 December 2026; one warm-up run per page is discarded and the slowest of three measured runs is shown (the machine otherwise idle), and the first-visit intro on the home page is included. Requests count the document and every HTTP resource fetched in the first four seconds. The hero video is 718 KB of the home page transfer and loads only on desktop, once the browser is idle; without it the home page is 526 KB. Below-the-fold recordings and listening videos load only when you scroll to them. Method, all three runs per page and the code weight are in [site-measurements.json](https://arviontech.net/site-measurements.json); the measuring script is _factory/scripts/measure-site.mjs in the repository.
+Measured in a fresh browser profile (empty cache) on Chromium 159 at 1440×900 over the public internet, 28 December 2026; one warm-up run per page is discarded and the slowest of three measured runs is shown (the machine otherwise idle), and the first-visit intro on the home page is included. The sample is four representative pages: home, work, why us and contact. Requests count the document and every HTTP resource fetched in the first four seconds. The hero video is 718 KB of the home page transfer and loads only on desktop, once the browser is idle; without it the home page is 526 KB. Below-the-fold recordings and listening videos load only when you scroll to them. Method, all three runs per page and the code weight are in [site-measurements.json](https://arviontech.net/site-measurements.json); the measuring script is _factory/scripts/measure-site.mjs in the repository.
 
 
 
