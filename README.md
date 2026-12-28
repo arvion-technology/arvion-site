@@ -129,7 +129,8 @@ that owns it.
 
 - Responsive audit at 390 / 768 / 1024 / 1440 px across all pages: no horizontal overflow.
 - Search: opens by click and Ctrl/⌘+K, traps and restores focus, fetches the index only on
-  first use; axe-core clean with the palette open on desktop and mobile.
+  first use; question queries show a Direct answer card with the full answer and source;
+  axe-core clean with the palette and the answer card open on desktop and mobile.
 - Social: every indexable page has its own absolute `og:image` (1200×630, file present),
   width/height, `og:image:alt`, and matching `twitter:image` / `twitter:image:alt`.
 - Structured data: BreadcrumbList mirrors each page's visible crumbs; guides carry Article
@@ -164,6 +165,11 @@ unrelated casino site when this was measured.
   `site.webmanifest`, all generated from the gold mark on the night-sky background.
 
 ## Changelog
+
+- **Direct answers in search** question-shaped queries now lift the matching FAQ answer
+  into an expanded "Direct answer" card (full answer, highlights, source line) and the idle
+  chips are real buyer questions; index carries full answer text + source names. Enter opens
+  the deep-linked FAQ answer.
 
 - **IT outsourcing guide** a fifth guide (`/it-outsourcing-nepal`): three engagement models,
   a drawn time-zone overlap figure (Sydney, London, Helsinki, New York against a Kathmandu

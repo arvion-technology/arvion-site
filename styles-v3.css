@@ -1572,3 +1572,44 @@ details.faq-item[id], article.person[id] { scroll-margin-top: calc(var(--nav-h) 
   .tz-where span { font-size: 9px; }
   .tz-out span { font-size: 9px; }
 }
+
+/* --------------------------------------------------------------------------
+   v12: Direct answer card inside the search palette
+   -------------------------------------------------------------------------- */
+.search-item.is-answer {
+  padding: 13px 14px; border-color: rgba(245, 194, 107, 0.26);
+  background: linear-gradient(180deg, rgba(245, 194, 107, 0.09), rgba(245, 194, 107, 0.04));
+}
+.search-item.is-answer:hover, .search-item.is-answer.is-active {
+  border-color: rgba(245, 194, 107, 0.5);
+  background: linear-gradient(180deg, rgba(245, 194, 107, 0.13), rgba(245, 194, 107, 0.06));
+}
+.search-best {
+  display: block; margin-bottom: 5px;
+  font-family: var(--font-mono); font-weight: 500; font-size: 8.5px; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--gold);
+}
+.search-item.is-answer .search-title { font-size: 16.5px; }
+.search-item.is-answer .search-snippet {
+  margin-top: 6px; font-size: 13.5px; line-height: 1.62; color: var(--text); opacity: 0.92;
+}
+.search-source {
+  display: block; margin-top: 9px;
+  font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-2);
+}
+.search-source b { color: var(--muted); font-weight: 500; }
+[data-theme="light"] .search-item.is-answer {
+  border-color: rgba(160, 105, 25, 0.3);
+  background: linear-gradient(180deg, rgba(190, 130, 35, 0.1), rgba(190, 130, 35, 0.04));
+}
+[data-theme="light"] .search-item.is-answer:hover, [data-theme="light"] .search-item.is-answer.is-active {
+  border-color: rgba(160, 105, 25, 0.5);
+  background: linear-gradient(180deg, rgba(190, 130, 35, 0.14), rgba(190, 130, 35, 0.06));
+}
+@media (max-width: 640px) {
+  .search-item.is-answer { padding: 11px 10px; }
+  .search-item.is-answer .search-title { font-size: 15px; }
+  .search-item.is-answer .search-snippet { font-size: 12.5px; line-height: 1.58; }
+  .search-best { font-size: 8px; }
+  .search-source { font-size: 8.5px; }
+}

@@ -842,7 +842,7 @@
     const isMac = /Mac|iPhone|iPad|iPod/.test((navigator.platform || "") + " " + (navigator.userAgent || ""));
     const STOP = new Set(["the", "a", "an", "of", "to", "in", "on", "for", "and", "or", "is", "are", "was", "be", "do", "does", "did", "how", "what", "who", "why", "when", "where", "which", "can", "could", "should", "we", "you", "your", "our", "my", "i", "me", "it", "its", "with", "at", "by", "from", "as", "vs", "about", "that", "this", "have", "has", "much", "many", "there"]);
     const PRIORITY = { Home: 0, Page: 2, Service: 1, Guide: 2, "Case study": 3, Answer: 2, Person: 5, Project: 4, Labs: 5 };
-    const SUGGESTIONS = ["software cost", "eSewa vs Khalti", "AI features", "outsourcing", "Ghar Ko Sathi", "internship"];
+    const SUGGESTIONS = ["How much does software cost?", "Who owns the code?", "Is Nepal good for outsourcing?", "How long does a project take?", "eSewa or Khalti?", "How do you stop AI making things up?"];
     const QUICK = [
       ["services.html", "All services"],
       ["work.html", "Work and case studies"],
@@ -1057,16 +1057,30 @@
     const renderResults = (list, query, terms, close) => {
       resultsEl.textContent = "";
       if (!list.length) { renderEmpty(query); return; }
-      list.forEach((item) => {
+      const answerFirst = !close && list[0] && list[0].c === "Answer" && list[0].a;
+      list.forEach((item, idx) => {
+        const isAnswer = answerFirst && idx === 0;
         const a = document.createElement("a");
-        a.className = "search-item";
+        a.className = "search-item" + (isAnswer ? " is-answer" : "");
         a.href = item.u;
         if (item.x) { a.target = "_blank"; a.rel = "noopener"; }
         const kind = document.createElement("span"); kind.className = "search-kind"; kind.textContent = item.c;
         const text = document.createElement("span"); text.className = "search-text";
+        if (isAnswer) {
+          const best = document.createElement("span"); best.className = "search-best"; best.textContent = "Direct answer";
+          text.appendChild(best);
+        }
         const title = document.createElement("span"); title.className = "search-title"; title.appendChild(highlight(item.t, terms));
-        const snip = document.createElement("span"); snip.className = "search-snippet"; snip.appendChild(highlight(item.s || "", terms));
+        const snip = document.createElement("span"); snip.className = "search-snippet";
+        snip.appendChild(highlight((isAnswer ? item.a : item.s) || "", terms));
         text.append(title, snip);
+        if (isAnswer) {
+          const src = document.createElement("span"); src.className = "search-source";
+          src.appendChild(document.createTextNode("Arvion Technologies · "));
+          const b = document.createElement("b"); b.textContent = (item.src || "FAQ") + " · read the full answer →";
+          src.appendChild(b);
+          text.appendChild(src);
+        }
         const go = document.createElement("span"); go.className = "search-go"; go.setAttribute("aria-hidden", "true"); go.textContent = item.x ? "↗" : "↵";
         a.append(kind, text, go);
         a.addEventListener("click", () => closeSearch(false));
@@ -1074,7 +1088,7 @@
       });
       statusEl.textContent = close
         ? list.length + (list.length === 1 ? " close match" : " close matches") + " for " + query
-        : list.length + (list.length === 1 ? " result" : " results") + " for " + query;
+        : (answerFirst ? "Direct answer + " : "") + list.length + (list.length === 1 ? " result" : " results") + " for " + query;
       setActive(0);
     };
 
@@ -1093,12 +1107,13 @@
         return;
       }
       const terms = termsOf(query);
+      const question = /^(how|what|who|why|when|where|which|can|could|do|does|did|is|are|should|will|would)\b/i.test(query);
       const exact = [];
       const partial = [];
       indexDoc.items.forEach((item) => {
         const sc = score(item, terms);
         if (!sc.matched) return;
-        if (sc.matched === terms.length) exact.push({ item, score: sc.score });
+        if (sc.matched === terms.length) exact.push({ item, score: sc.score + (question && item.c === "Answer" ? 60 : 0) });
         partial.push({ item, matched: sc.matched, score: sc.score });
       });
       if (exact.length) {
