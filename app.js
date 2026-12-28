@@ -213,11 +213,12 @@
     card.addEventListener("blur", hide);
   });
 
-  /* ---------- FAQ: close siblings on open ---------- */
+  /* ---------- FAQ: close siblings on open (except while preparing a printout) ---------- */
+  let printDetails = false;
   const faqItems = document.querySelectorAll(".faq-item");
   faqItems.forEach((item) => {
     item.addEventListener("toggle", () => {
-      if (item.open) faqItems.forEach((o) => { if (o !== item) o.open = false; });
+      if (item.open && !printDetails) faqItems.forEach((o) => { if (o !== item) o.open = false; });
     });
   });
 
@@ -363,6 +364,23 @@
     window.addEventListener("resize", onScrollParallax, { passive: true });
     updateParallax();
   }
+
+  /* ---------- print: open every <details> so FAQ answers print ---------- */
+  const openForPrint = () => {
+    printDetails = true;
+    document.querySelectorAll("details").forEach((d) => { if (!d.open) d.open = true; });
+    // toggle events are queued; keep the guard through them, then restore accordion behaviour
+    setTimeout(() => { printDetails = false; }, 350);
+  };
+  window.addEventListener("beforeprint", openForPrint);
+  window.addEventListener("afterprint", () => { printDetails = false; });
+  try {
+    const printMQ = window.matchMedia("print");
+    const onPrint = (e) => { if (e.matches) openForPrint(); else printDetails = false; };
+    if (printMQ.addEventListener) printMQ.addEventListener("change", onPrint);
+    else if (printMQ.addListener) printMQ.addListener(onPrint);
+    if (printMQ.matches) openForPrint();
+  } catch (e) { /* older browsers */ }
 
   /* ---------- section videos: load and play only when visible ---------- */
   /* ---------- hero video: paint the poster first, fetch the film when the machine is idle ---------- */

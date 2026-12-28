@@ -1,9 +1,4 @@
-/* ===
-   Arvion Technologies — v3 "Instrument" layer.
-   Loaded after styles.css. Adds the editorial typography, the gold signal
-   system, the bento grid, the ticker, the intro curtain and the reworked
-   cards / footer. Own work: no code, imagery or copy from any other site.
-   === */
+/* Arvion Technologies — v3 "Instrument" layer (loaded after styles.css). Own work. */
 
 @font-face {
   font-family: "Instrument Serif";
@@ -2266,10 +2261,7 @@ main:focus, main:focus-visible { outline: none; }
 .fcol a{display:flex;align-items:center;min-height:26px;padding:2px 0}
 @media (max-width:380px){.nav{padding:0 12px;gap:6px}.brand-lockup{height:28px}.nav-toggle{flex:none;width:40px;height:40px;margin-left:0}.nav-search,.theme-toggle{width:40px;height:40px}}
 
-/* Round 40: forced-colors / Windows high-contrast mode. Decorative hero footage and
-   video bands sit behind copy; when the OS forces text to CanvasText, cream or
-   transparent gradient text over a photo is unreadable. Drop the decorative media so
-   copy sits on Canvas, flatten gradient text to CanvasText, and force text fills. */
+/* Round 40: forced-colors (Windows high contrast) — drop decorative media, flatten gradient text. */
 @media (forced-colors: active) {
   .hero-video,.hero-shade,.hero-particles,.video-band video,.kathmandu video,.k-overlay,.hero-stack{display:none!important}
   .hero,.hero-page,.video-band,.kathmandu{background:Canvas!important;background-image:none!important}
@@ -2282,3 +2274,35 @@ main:focus, main:focus-visible { outline: none; }
 /* Round 40: inline links in prose keep a non-colour cue (WCAG 1.4.1); forced-colors
    removes the gold colour difference, so axe link-in-text-block flagged these two. */
 .career-note a,.tz-foot a{text-decoration:underline;text-underline-offset:3px}
+
+/* Round 43: print — black-on-white, no nav/decor media, FAQ answers open, compact footer. */
+@media print{
+:root,html,body,[data-theme="light"],.hero,.hero-page,.cta-band{--night:#fff!important;--navy:#fff!important;--surface:#fff!important;--surface-2:#fff!important;--text:#111!important;--muted:#333!important;--muted-2:#555!important;--line:#c8c8c8!important;--line-strong:#999!important;--gold:#7a4a00!important;--gold-2:#7a4a00!important;--gold-3:#7a4a00!important;--green:#14532d!important;--blue:#1e40af!important;--coral:#9a3412!important;--grad:none!important}
+*{filter:none!important;backdrop-filter:none!important;box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+html,body{background:#fff!important;background-image:none!important;color:#111!important}
+.reveal{opacity:1!important;transform:none!important}
+.nav,.mobile-menu,.theme-toggle,.nav-toggle,.nav-search,.nav-sound,.skip,.scroll-cue,.scroll-progress,.ticker,.tech-strip,.ticker-toggle,.tech-toggle,.wall-toggle,.sound-toggle,.search-modal,.hero-shade,.hero-grain,.hero-orb,.hero-stack,.hero-log,.hero-cta,.cta-actions,.mover-stage,.sample-grid,.sample-media,.show-grid,.show-card,.svc-panel-media,.product-shot,.photo,.photo-grid,.video-band,.kathmandu,.ring-section,.proj-marquee,.marquee-track,.faq-filter,.brief-builder,#brief-builder,.cursor-dot,.cursor-ring,.intro,.cta-glow,.contact-glow,.footer-top,.footer-mark,.t3d-layer,.type3d::before,video,canvas{display:none!important}
+.hero,.hero-page,.cta-band,.build-band,.answer-box{background:#fff!important;background-image:none!important}
+.hero,.hero-page{min-height:0!important;padding:8px 0 4px!important}
+.hero-inner,.hero-row,.hero-page-inner.split{display:block!important}
+.hero *,.hero-page *,.cta-band *,.build-band *{color:var(--text)!important;-webkit-text-fill-color:currentColor!important}
+.hero h1,.hero-page h1,.type3d h1.t3d-front{font-size:26pt!important;line-height:1.12!important;background:none!important;color:#111!important;-webkit-text-fill-color:#111!important}
+.hero h1 .gold,.grad-serif,.grad-text,h1 .gold,h2 .gold,.b-num,.b-num small,.type3d h1.t3d-front em{background:none!important;color:#111!important;-webkit-text-fill-color:#111!important}
+.type3d{perspective:none!important;font-size:26pt!important}
+.type3d .t3d-stage,.type3d .t3d-tilt{transform:none!important}
+.btn.gold,.wf-num{background:#7a4a00!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+a{color:#111!important;text-decoration:underline!important}
+h1,h2,h3,h4{break-after:avoid}
+figure,table,.faq-item,.wf-step,.step,.bcard,.case-card,.deliver{break-inside:avoid}
+img{max-width:100%!important;max-height:70mm!important;width:auto!important;height:auto!important}
+details>*:not(summary){display:block!important}
+details>summary{list-style:none}
+.footer{border-top:1px solid #c8c8c8!important;padding:10px 0 0!important}
+.answer-box,.clock-band{background:#fff!important;background-image:none!important}
+.answer-box *,.clock-band *{color:var(--text)!important;-webkit-text-fill-color:currentColor!important}
+.answer-k,.clock-kicker,.clock-zone{color:#7a4a00!important}
+.guide-figure *{color:#e8edf7!important;-webkit-text-fill-color:currentColor!important}
+.guide-figure b{color:#ffd98a!important}
+.tf-v{background:none!important;color:#7a4a00!important;-webkit-text-fill-color:#7a4a00!important}
+.tz-behind{color:#1e40af!important}
+}

@@ -13,11 +13,17 @@
   <url>
     <loc>https://arviontech.net/ai-development-nepal</loc>
     <lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority>
-  </url>
+    <image:image>
+    <image:loc>https://arviontech.net/assets/img/og/service-ai.jpg</image:loc>
+  </image:image>
+</url>
   <url>
     <loc>https://arviontech.net/ai-features-guide-nepal</loc>
     <lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority>
-  </url>
+    <image:image>
+    <image:loc>https://arviontech.net/assets/img/og/guide-ai.jpg</image:loc>
+  </image:image>
+</url>
   <url>
     <loc>https://arviontech.net/careers</loc>
     <lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
@@ -57,7 +63,10 @@
   <url>
     <loc>https://arviontech.net/cloud-devops-nepal</loc>
     <lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority>
-  </url>
+    <image:image>
+    <image:loc>https://arviontech.net/assets/img/og/service-cloud.jpg</image:loc>
+  </image:image>
+</url>
   <url>
     <loc>https://arviontech.net/contact</loc>
     <lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
@@ -73,27 +82,45 @@
   <url>
     <loc>https://arviontech.net/digital-marketing-kathmandu</loc>
     <lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority>
-  </url>
+    <image:image>
+    <image:loc>https://arviontech.net/assets/img/og/service-marketing.jpg</image:loc>
+  </image:image>
+</url>
   <url>
     <loc>https://arviontech.net/esewa-vs-khalti-payment-gateway-nepal</loc>
     <lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority>
-  </url>
+    <image:image>
+    <image:loc>https://arviontech.net/assets/img/og/guide-payments.jpg</image:loc>
+  </image:image>
+</url>
   <url>
     <loc>https://arviontech.net/faq</loc>
     <lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
-  </url>
+    <image:image>
+    <image:loc>https://arviontech.net/assets/img/og/faq.jpg</image:loc>
+  </image:image>
+</url>
   <url>
     <loc>https://arviontech.net/guides</loc>
     <lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority>
-  </url>
+    <image:image>
+    <image:loc>https://arviontech.net/assets/img/og/guides.jpg</image:loc>
+  </image:image>
+</url>
   <url>
     <loc>https://arviontech.net/how-to-choose-software-development-company-nepal</loc>
     <lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority>
-  </url>
+    <image:image>
+    <image:loc>https://arviontech.net/assets/img/og/guide-choose.jpg</image:loc>
+  </image:image>
+</url>
   <url>
     <loc>https://arviontech.net/how-to-write-a-software-project-brief</loc>
     <lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority>
-  </url>
+    <image:image>
+    <image:loc>https://arviontech.net/assets/img/og/guide-brief.jpg</image:loc>
+  </image:image>
+</url>
   <url>
     <loc>https://arviontech.net/</loc>
     <lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>1.0</priority>
@@ -109,15 +136,24 @@
   <url>
     <loc>https://arviontech.net/it-outsourcing-nepal</loc>
     <lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority>
-  </url>
+    <image:image>
+    <image:loc>https://arviontech.net/assets/img/og/guide-outsourcing.jpg</image:loc>
+  </image:image>
+</url>
   <url>
     <loc>https://arviontech.net/mobile-app-development-nepal</loc>
     <lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority>
-  </url>
+    <image:image>
+    <image:loc>https://arviontech.net/assets/img/og/service-mobile.jpg</image:loc>
+  </image:image>
+</url>
   <url>
     <loc>https://arviontech.net/payment-integration-nepal</loc>
     <lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority>
-  </url>
+    <image:image>
+    <image:loc>https://arviontech.net/assets/img/og/service-payments.jpg</image:loc>
+  </image:image>
+</url>
   <url>
     <loc>https://arviontech.net/people</loc>
     <lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
@@ -133,7 +169,10 @@
   <url>
     <loc>https://arviontech.net/press-kit</loc>
     <lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority>
-  </url>
+    <image:image>
+    <image:loc>https://arviontech.net/assets/img/og/press-kit.jpg</image:loc>
+  </image:image>
+</url>
   <url>
     <loc>https://arviontech.net/process</loc>
     <lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
@@ -159,27 +198,45 @@
   <url>
     <loc>https://arviontech.net/software-development-company-kathmandu</loc>
     <lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority>
-  </url>
+    <image:image>
+    <image:loc>https://arviontech.net/assets/img/og/service-software.jpg</image:loc>
+  </image:image>
+</url>
   <url>
     <loc>https://arviontech.net/software-development-cost-nepal</loc>
     <lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority>
-  </url>
+    <image:image>
+    <image:loc>https://arviontech.net/assets/img/og/guide-cost.jpg</image:loc>
+  </image:image>
+</url>
   <url>
     <loc>https://arviontech.net/software-outsourcing-nepal</loc>
     <lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority>
-  </url>
+    <image:image>
+    <image:loc>https://arviontech.net/assets/img/og/service-outsourcing.jpg</image:loc>
+  </image:image>
+</url>
   <url>
     <loc>https://arviontech.net/time-in-kathmandu</loc>
     <lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
-  </url>
+    <image:image>
+    <image:loc>https://arviontech.net/assets/img/og/time-in-kathmandu.jpg</image:loc>
+  </image:image>
+</url>
   <url>
     <loc>https://arviontech.net/web-development-kathmandu</loc>
     <lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority>
-  </url>
+    <image:image>
+    <image:loc>https://arviontech.net/assets/img/og/service-web.jpg</image:loc>
+  </image:image>
+</url>
   <url>
     <loc>https://arviontech.net/why-us</loc>
     <lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
-  </url>
+    <image:image>
+    <image:loc>https://arviontech.net/assets/img/og/why.jpg</image:loc>
+  </image:image>
+</url>
   <url>
     <loc>https://arviontech.net/work</loc>
     <lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>

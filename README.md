@@ -280,7 +280,7 @@ and `audit-claims.py` fails if they disagree).
   one warm-up run discarded, slowest of three measured runs):
   home 1.00 s largest paint / 0.0000 layout shift / 22 requests / 1.2 MB; work 0.93 s /
   0.0000 / 23 / 1.1 MB; why us 0.91 s / 0.0000 / 19 / 1.0 MB; contact 0.95 s / 0.0000 /
-  19 / 1.0 MB; zero third-party requests. Code is 78 KB gzipped (358 KB raw); the hero
+  19 / 1.0 MB; zero third-party requests. Code is 79 KB gzipped (362 KB raw); the hero
   video is 718 KB and the home page without it is 526 KB. Raw runs are published at
   `/site-measurements.json` and linked from why-us; `audit-claims.py` now checks count
   claims (guides 29 FAQs, why-us 28 pages, README 28 indexable, press-kit 28 pages),
@@ -329,7 +329,7 @@ and `audit-claims.py` fails if they disagree).
   `_factory/scripts/measure-site.mjs`): largest paint 0.91–1.00 s (home 1.00 s), **layout
   shift 0.0000 on all four pages** (the sample is home, work, why-us and contact),
   19–23 requests and 1.0–1.2 MB per page, zero
-  third-party requests. Code is 78 KB gzipped (358 KB raw); the hero video is 718 KB and
+  third-party requests. Code is 79 KB gzipped (362 KB raw); the hero video is 718 KB and
   the home page without it is 526 KB. Raw runs: `_factory/docs/site-measurements.json`,
   also published at `/site-measurements.json`.
 
@@ -397,6 +397,8 @@ and `audit-claims.py` fails if they disagree).
   22/22, matrix35 clean, brief 53/53, claims/axe 36/36, nav 10/10, anchors 9/9, nojs33
   32/32, cluster34 28/28, sweep 30/30, audits OK, html-validate 0.
 
+- Print stylesheet, sitemap image coverage and manifest polish (round 43): the site had almost no print CSS (printing home produced a 31 MB, 20-page dark PDF). Added a compact `@media print` layer: black-on-white palette, nav/menus/controls/tickers/decorative media/showcase grids hidden, hero 3D layers flattened (`t3d-layer` hidden), `.reveal` forced visible, answer boxes/clock band/guide-figure/time-fact contrast fixed, content images capped at 70 mm, compact footer, FAQ answers all printed via a `beforeprint`/print-media handler with an accordion guard. Print audit in Chromium print emulation: **30/30 pages clean** (0 low-contrast text, 0 WCAG 2.2 AA axe violations, 0 overflow). Print PDFs: home 14 pp / 1.74 MB (was 20 pp / 31 MB), brief guide 11 pp / 277 KB, FAQ 9 pp / 232 KB with all 31 answers, why-us 8 pp / 282 KB, contact 7 pp / 1.11 MB. Sitemap now carries an image entry for **all 29 URLs** (19 added; 39 image entries, all files exist); manifest gained `id`/`lang`/`dir` and its theme colour now matches the pages’ `#070a12`. Code weight is **79 KB gzipped / 362 KB raw** (80,738 gzip bytes; was 78/358 — print CSS ≈3.4 KB + print JS ≈0.96 KB, offset by trimming 519 B of old comment text). PDF rebuilt (9 pages, **912,835 bytes**, Tagged, says 79 KB/362 KB); README current figures, why-us’s 3 weight mentions, llms trust facts and measurements updated; llms sizes unchanged (16,666 / 261,486). audit guards added for print CSS/JS, sitemap image coverage and manifest. Screen styling was untouched (only `@media print` added; comments trimmed), and claims 36/36, CSP 5/5, reduced 30/30, forced-colors 35/35, sweep 30/30 and search 29/29 were rerun; CSS validators 0, ESLint 0, html-validate 0, audits OK. Live checks in `deliverables/v39/verification.txt`.
+
 - Dead-CSS cleanup, code-quality checks and media-behaviour verification (round 42): removed 35 fully dead CSS rules (old `.page-hero*`, `.stage-*`, `.step-num/.step-out`, `.service-grid`, `.contact-glow/.contact-actions`, `.hero-stats*`, `.phone-notch`, `.process-grid`, `.people-grid.solo`, `.card-media.service-media`, `.decor-idx`, `.svc-top`, `.bcard.span-7/8`…) and 5 dead selectors from grouped rules — leftovers from earlier designs, absent from every HTML page and from app.js. Code weight fell to **78 KB gzipped / 358 KB raw** (79,745 gzip bytes; was 80,312 / 361 KB); the PDF was rebuilt (9 pages, **886,720 bytes**, says 358 KB, still Tagged and titled) and README current figures, the PDF source, the llms.txt trust facts and `site-measurements.json` were updated; audit-claims passes. Proved no visual change: a computed-style snapshot of **16,183 elements** across 8 pages × 3 modes (desktop dark/mobile dark/desktop light) showed **zero static-style differences** — only animation-frame rects/opacity/a typing-cursor width and one transitioning border colour. Code quality: both stylesheets pass `csstree-validator` (0 errors), `app.js` passes ESLint `no-undef` (0 errors), people.html already carries 16 `Person` nodes with `jobTitle`/`worksFor`, and media behaviour is verified — desktop loads the hero film and loads/plays below-the-fold loops only when scrolled into view; Save-Data and reduced-motion fetch **0 mp4s** (posters only); mobile skips the hero film and plays loops on view. Tests: matrix39 180 checks clean, forced40 35/35, reduced 30/30, sweep 30/30, claims 36/36, csp40 5/5, audits OK, html-validate 0; live checks in `deliverables/v38/verification.txt`.
 
 - Hero-poster LCP preload, RFC 9116 security.txt, language-marked Nepali product names and a 29-page search coverage audit (round 41): every page now preloads `assets/img/hero-poster.webp` with `fetchpriority="high"` in `<head>` (the video poster is the LCP element; Lighthouse LCP insight flipped `priorityHinted` false → true and the poster request Medium → High, local LCP 3.4 → 3.2 s with a single request). Added `/security.txt` (Contact info@arviontech.net, Expires 2027-12-31, Preferred-Languages en, Canonical `/.well-known/security.txt`) with a `/.well-known/security.txt → /security.txt 200` rewrite, guarded by audit-claims; the llms.txt trust section now points to it. The six Devanagari product-name elements on index, work and the two case studies carry `lang="ne"` (screen-reader pronunciation), guarded by audit-claims. Search coverage: all 29 pages rank #1 for their own title query in the on-site palette. Re-verified external links 55/55 + 32/32; the 9-page advantage PDF is already tagged, titled and A4 (887,721 bytes); TLS is Google Trust Services WE1 on apex and www (valid to 28 Feb 2027, TLS 1.2 + 1.3). Owner-side DNS finding: SPF, Cloudflare MX and a Google site-verification TXT exist, but there is **no DMARC record, no DKIM selector and no CAA** — exact records to add are in `deliverables/v37/owner-actions.txt` (no DNS was changed here). Code 78 KB/361 KB (80,312 gzip bytes); llms.txt 16,666 and llms-full 261,486 (+133 for the disclosure line); PDF 887,721 unchanged. Tests: csp40 5/5, claims 36/36, privacy 30/30, audits OK, html-validate 0; live checks in `deliverables/v37/verification.txt`.
@@ -459,6 +461,40 @@ are measured separately by `measure-site.mjs` against the live apex.
   `site.webmanifest`, all generated from the gold mark on the night-sky background.
 
 ## Changelog
+
+- **Print stylesheet, sitemap image coverage and manifest polish (round 43)**
+  Printing the site had never been designed: the only print rules hid the search and
+  sound controls, so paper output kept the dark theme, the nav, the hero video and 3D
+  heading layers — home printed as **20 pages / 31 MB**, and text over media could be
+  unreadable. Added a compact `@media print` block to `styles-v3.css`: a light print
+  palette (black on white, dark-gold accents), nav/mobile menu/theme/search/sound/skip/
+  scroll-cue/ticker/tech-strip/toggles/search modal/hero video+shade+grain+orb+log+stack/
+  mover/sample grids/showcase grids/product shots/photo grids/video band/kathmandu/ring/
+  marquee/FAQ filters/brief builder/cursor/intro/glows/footer-top/footer-mark hidden,
+  `.reveal` forced visible, 3D type flattened (`.t3d-layer` copies and transforms off,
+  gradient text set solid), hero single-column, answer boxes/clock band/guide-figure
+  captions/time-facts/`.tz-behind` given legible print colours, content images capped at
+  70 mm, cards/figures/tables kept from breaking across pages, and a compact footer.
+  **FAQ answers:** closed `<details>` cannot be opened by CSS, so `app.js` opens every
+  `<details>` on `beforeprint` and on the `print` media query, with a guard that stops
+  the FAQ accordion from closing siblings while the printout is prepared. **Results:** a
+  30-page Chromium print-emulation audit shows **0 low-contrast text elements, 0 axe
+  WCAG 2.2 AA violations and 0 overflow**; print PDFs are home 14 pp / **1.74 MB**,
+  brief 11 pp / 277 KB, FAQ 9 pp / 232 KB (all 31 answers printed), why-us 8 pp / 282 KB,
+  contact 7 pp / 1.11 MB. **Sitemap:** 19 pages had no image entry; each now carries its
+  1200×630 Open Graph image — **29/29 sitemap URLs with images** (39 entries, all files
+  exist). **Manifest:** `id: "/"`, `lang: "en"`, `dir: "ltr"`, and `theme_color`/
+  `background_color` `#070a12` matching the 30 pages’ `theme-color`. **Audit guards:**
+  sitemap image coverage/files and manifest identity in `audit-site.py`; print CSS tokens,
+  the print `<details>` handler and manifest values in `audit-claims.py`. **Weight:**
+  code is now **79 KB gzipped / 362 KB raw** (80,738 gzip bytes; was 78 KB/358 KB) —
+  print support adds ~4 KB raw / ~1 KB gzip; 519 bytes of old comment text were trimmed.
+  PDF rebuilt (9 pages, **912,835 bytes**, Tagged, 79 KB/362 KB); why-us (3 mentions),
+  README current figures, llms trust facts and measurements updated; llms sizes unchanged.
+  Static checks: `csstree-validator` 0 on both stylesheets, ESLint `no-undef` 0, html-
+  validate 0. Screen styling was not changed (only `@media print` + comments + the print
+  handler), and claims 36/36, csp40 5/5, reduced 30/30, forced-colors 35/35, sweep 30/30
+  and search 29/29 were rerun. Live checks in `deliverables/v39/verification.txt`.
 
 - **Dead-CSS removal, static code checks and media-behaviour verification (round 42)**
   Lighthouse had been reporting unused CSS, so the stylesheets were audited against every
