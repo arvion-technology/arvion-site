@@ -249,23 +249,23 @@
     <p class="sub">Something else? Email <a href="mailto:info@arviontech.net">info@arviontech.net</a> and a senior engineer will answer.</p>
   </div>
   <div class="faq-list">
-    <details class="faq-item reveal" open>
+    <details class="faq-item reveal" id="faq-which-payment-gateways-can-you-integrate" open>
       <summary>Which payment gateways can you integrate?</summary>
       <p>eSewa and Khalti domestically, Stripe for international cards, and bank or connectIPS flows where the business needs them. We also integrate wallets, QR flows and COD reconciliation for marketplaces.</p>
     </details>
-    <details class="faq-item reveal">
+    <details class="faq-item reveal" id="faq-how-do-you-handle-failed-payments">
       <summary>How do you handle failed payments?</summary>
       <p>Every callback is idempotent and every failure is logged with the gateway reference, so a retry cannot double-charge and a failed transaction can be matched to the order. Refunds are tested as carefully as payments.</p>
     </details>
-    <details class="faq-item reveal">
+    <details class="faq-item reveal" id="faq-can-you-reconcile-the-month-end-report">
       <summary>Can you reconcile the month-end report?</summary>
       <p>Yes. The reconciliation job compares our ledger, the gateway settlement report and the bank statement, and flags the differences rather than hiding them in a spreadsheet.</p>
     </details>
-    <details class="faq-item reveal">
+    <details class="faq-item reveal" id="faq-is-pci-scope-a-problem-for-us">
       <summary>Is PCI scope a problem for us?</summary>
       <p>If card data never touches your servers, the scope stays small. We keep card details inside Stripe elements and never store numbers, which keeps your compliance burden where it belongs.</p>
     </details>
-    <details class="faq-item reveal">
+    <details class="faq-item reveal" id="faq-how-long-does-an-integration-take">
       <summary>How long does an integration take?</summary>
       <p>A straightforward eSewa or Khalti checkout is days, not months. Marketplaces with payouts, fees and refunds take longer, and the plan states which is which.</p>
     </details>

@@ -1001,12 +1001,13 @@
       '<div class="search-panel" role="dialog" aria-modal="true" aria-label="Search Arvion Technologies">' +
         '<div class="search-top">' +
           '<span class="search-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.4"/><path d="m15.8 15.8 4.7 4.7"/></svg></span>' +
-          '<input class="search-input" id="search-input" type="search" name="q" placeholder="Search services, answers, guides, projects…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-controls="search-results" aria-label="Search this site" />' +
+          '<input class="search-input" id="search-input" type="search" name="q" placeholder="Search services, answers, guides, projects…" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-haspopup="listbox" aria-controls="search-results" aria-label="Search this site" />' +
           '<button class="search-esc" type="button" data-search-close aria-label="Close search: Esc">Esc</button>' +
         '</div>' +
         '<div class="search-body">' +
           '<div class="search-results" id="search-results"></div>' +
           '<div class="search-status" role="status" aria-live="polite" id="search-status"></div>' +
+          '<div class="search-status" role="status" aria-live="polite" id="search-active"></div>' +
         '</div>' +
         '<div class="search-foot">' +
           '<span><kbd>↑</kbd><kbd>↓</kbd> to move</span>' +
@@ -1020,6 +1021,7 @@
     const input = modal.querySelector("#search-input");
     const resultsEl = modal.querySelector("#search-results");
     const statusEl = modal.querySelector("#search-status");
+    const activeEl = modal.querySelector("#search-active");
     const noteEl = modal.querySelector(".search-note");
     let indexDoc = null;
     let indexPromise = null;
@@ -1027,6 +1029,19 @@
     let isOpen = false;
     let lastFocus = null;
     let active = -1;
+
+    const setExpanded = (open) => {
+      input.setAttribute("aria-expanded", String(open));
+      if (!open) {
+        input.removeAttribute("aria-activedescendant");
+        if (activeEl) activeEl.textContent = "";
+      }
+    };
+    const clearActive = () => {
+      active = -1;
+      input.removeAttribute("aria-activedescendant");
+      if (activeEl) activeEl.textContent = "";
+    };
 
     const norm = (s) => (s || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
     const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -1123,17 +1138,28 @@
       return wrap;
     };
 
-    const setActive = (i) => {
+    const setActive = (i, announce) => {
       const nodes = resultsEl.querySelectorAll(".search-item");
-      if (!nodes.length) { active = -1; return; }
+      if (!nodes.length) { clearActive(); return; }
       active = Math.max(0, Math.min(nodes.length - 1, i));
-      nodes.forEach((node, idx) => node.classList.toggle("is-active", idx === active));
+      nodes.forEach((node, idx) => {
+        node.classList.toggle("is-active", idx === active);
+        node.setAttribute("aria-selected", String(idx === active));
+      });
       const el = nodes[active];
+      if (el && el.id) input.setAttribute("aria-activedescendant", el.id);
+      if (activeEl && announce !== false) {
+        activeEl.textContent = "Result " + (active + 1) + " of " + nodes.length + ": " + (el.dataset.announce || el.textContent || "").trim();
+      }
       if (el && el.scrollIntoView) el.scrollIntoView({ block: "nearest" });
     };
 
     const renderIdle = () => {
       resultsEl.textContent = "";
+      setExpanded(false);
+      resultsEl.removeAttribute("role");
+      resultsEl.removeAttribute("aria-label");
+      clearActive();
       const wrap = document.createElement("div");
       wrap.className = "search-idle";
       const l1 = document.createElement("p"); l1.className = "search-label"; l1.textContent = "Try a search"; wrap.appendChild(l1);
@@ -1152,11 +1178,14 @@
       resultsEl.appendChild(wrap);
       noteEl.textContent = indexDoc ? indexDoc.items.length + " entries · zero trackers" : "Indexed locally · zero trackers";
       statusEl.textContent = "Type to search pages, services, answers, projects and people.";
-      active = -1;
     };
 
     const renderEmpty = (query) => {
       resultsEl.textContent = "";
+      setExpanded(false);
+      resultsEl.removeAttribute("role");
+      resultsEl.removeAttribute("aria-label");
+      clearActive();
       const wrap = document.createElement("div");
       wrap.className = "search-empty";
       const p1 = document.createElement("p");
@@ -1172,11 +1201,14 @@
       wrap.appendChild(p3);
       resultsEl.appendChild(wrap);
       statusEl.textContent = "No results for " + query;
-      active = -1;
     };
 
     const renderError = () => {
       resultsEl.textContent = "";
+      setExpanded(false);
+      resultsEl.removeAttribute("role");
+      resultsEl.removeAttribute("aria-label");
+      clearActive();
       const wrap = document.createElement("div");
       wrap.className = "search-empty";
       const p1 = document.createElement("p");
@@ -1193,18 +1225,24 @@
       wrap.appendChild(p2);
       resultsEl.appendChild(wrap);
       statusEl.textContent = "Search unavailable";
-      active = -1;
     };
 
     const renderResults = (list, query, terms, close) => {
       resultsEl.textContent = "";
       if (!list.length) { renderEmpty(query); return; }
+      resultsEl.setAttribute("role", "listbox");
+      resultsEl.setAttribute("aria-label", "Search results");
       const answerFirst = !close && list[0] && list[0].c === "Answer" && list[0].a;
       list.forEach((item, idx) => {
         const isAnswer = answerFirst && idx === 0;
         const a = document.createElement("a");
         a.className = "search-item" + (isAnswer ? " is-answer" : "");
         a.href = item.u;
+        a.id = "search-opt-" + idx;
+        a.tabIndex = -1;
+        a.setAttribute("role", "option");
+        a.setAttribute("aria-selected", "false");
+        a.dataset.announce = (item.c || "Result") + ": " + item.t + (item.x ? " (opens in a new tab)" : "");
         if (item.x) { a.target = "_blank"; a.rel = "noopener"; }
         const kind = document.createElement("span"); kind.className = "search-kind"; kind.textContent = item.c;
         const text = document.createElement("span"); text.className = "search-text";
@@ -1231,7 +1269,8 @@
       statusEl.textContent = close
         ? list.length + (list.length === 1 ? " close match" : " close matches") + " for " + query
         : (answerFirst ? "Direct answer + " : "") + list.length + (list.length === 1 ? " result" : " results") + " for " + query;
-      setActive(0);
+      setExpanded(true);
+      setActive(0, false);
     };
 
     function run() {
@@ -1240,6 +1279,10 @@
       if (indexFailed) { renderError(); return; }
       if (!indexDoc) {
         resultsEl.textContent = "";
+        setExpanded(false);
+        resultsEl.removeAttribute("role");
+        resultsEl.removeAttribute("aria-label");
+        clearActive();
         const load = document.createElement("div"); load.className = "search-loading"; load.textContent = "Loading the index…";
         resultsEl.appendChild(load);
         statusEl.textContent = "Loading search index";
@@ -1288,6 +1331,10 @@
     function closeSearch(restoreFocus) {
       if (!isOpen) return;
       isOpen = false;
+      setExpanded(false);
+      resultsEl.removeAttribute("role");
+      resultsEl.removeAttribute("aria-label");
+      clearActive();
       modal.classList.remove("open");
       document.documentElement.classList.remove("search-open");
       const done = () => { if (!isOpen) modal.hidden = true; };
@@ -1321,7 +1368,7 @@
     });
     modal.addEventListener("keydown", (e) => {
       if (e.key !== "Tab") return;
-      const focusables = Array.from(modal.querySelectorAll('button, a[href], input')).filter((el) => el.offsetParent !== null);
+      const focusables = Array.from(modal.querySelectorAll('button, a[href]:not([tabindex="-1"]), input')).filter((el) => el.offsetParent !== null);
       if (!focusables.length) return;
       const first = focusables[0];
       const last = focusables[focusables.length - 1];

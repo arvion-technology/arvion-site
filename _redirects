@@ -1,3 +1,7 @@
 # Old PDF locations (under immutable /assets) now live in /downloads; keep old links working.
 /assets/arvion-website-advantage.pdf /downloads/arvion-website-advantage.pdf 301
 /assets/arvion-competitor-comparison.pdf /downloads/arvion-competitor-comparison.pdf 301
+
+# Internal repo documentation is not site content; send old links home.
+/README.md / 301
+/seo-checklist.md / 301

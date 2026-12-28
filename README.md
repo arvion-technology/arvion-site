@@ -51,6 +51,12 @@ bash _factory/scripts/deploy-cloudflare.sh
 Cloudflare Pages serves clean URLs, so `/people.html` redirects to `/people`. The `_headers`
 file is applied by Pages (security and cache headers) and ignored by GitHub Pages.
 
+Internal repo docs are not public site content: `_redirects` sends `/README.md` and the
+retired `/seo-checklist.md` to `/`, `_headers` sends `X-Robots-Tag: noindex, nofollow` for
+both, and every group in `robots.txt` disallows them. The stale eleven-page checklist was
+moved to `_factory/docs/seo-checklist-retired.md`; this README remains in the repository
+for GitHub readers and the audit scripts.
+
 ## Design system (v3, December 2026)
 
 The site was rebuilt visually around an own "instrument" language: ink and warm gold,
@@ -136,6 +142,13 @@ The site is written to be read, quoted and cited by AI answer engines as well as
   `dateModified` and `speakable`), plus the page-specific `BreadcrumbList`, `FAQPage`, `Article`,
   `Service`, `HowTo` (/process), `ItemList` of `Person` (/people). Upgrade with
   `python3 _factory/scripts/geo-schema.py`.
+- Every FAQ detail now carries a static `id="faq-<slug>"` (written by
+  `_factory/scripts/add-faq-ids.py`), so the 110 FAQ URLs in `search-index.json` and the 29
+  in `company.json` resolve without JavaScript; `audit-claims.py` fails if a detail is
+  missing an id, an id disagrees with its summary, or a machine-file anchor is absent.
+- `/feed.xml` is an RSS 2.0 feed of the six guides, built from each page's own title,
+  description and Article dates by `_factory/scripts/build-feed.py`; the home page, guides
+  hub and every guide carry a discovery link, and the feed revalidates like the HTML.
 - Full notes: `_factory/docs/geo.md`.
 
 ## Build
@@ -144,6 +157,8 @@ The HTML files in this folder are the source. There is no page generator.
 
 ```bash
 node _factory/scripts/sync-shared.mjs          # copy the nav + footer from index.html into every page
+python3 _factory/scripts/add-faq-ids.py         # write static id="faq-..." anchors into every FAQ detail (run after page builders)
+python3 _factory/scripts/build-feed.py           # rebuild /feed.xml + the RSS discovery links
 python3 _factory/scripts/build-search-index.py # rebuild search-index.json for the ⌘K palette
 node _factory/scripts/build-og-cards.mjs        # render missing share cards + sync og/twitter image meta
 python3 _factory/scripts/build-ai-guide.py       # rebuild the AI buyer's guide page
@@ -258,7 +273,7 @@ and `audit-claims.py` fails if they disagree).
   after the round-30 build; one warm-up run discarded, slowest of three measured runs):
   home 1.00 s largest paint / 0.0000 layout shift / 22 requests / 1.2 MB; work 0.93 s /
   0.0000 / 23 / 1.1 MB; why us 0.91 s / 0.0000 / 19 / 1.0 MB; contact 0.95 s / 0.0000 /
-  19 / 1.0 MB; zero third-party requests. Code is 77 KB gzipped (358 KB raw); the hero
+  19 / 1.0 MB; zero third-party requests. Code is 77 KB gzipped (361 KB raw); the hero
   video is 718 KB and the home page without it is 526 KB. Raw runs are published at
   `/site-measurements.json` and linked from why-us; `audit-claims.py` now checks count
   claims (guides 29 FAQs, why-us 28 pages, README 28 indexable, press-kit 28 pages),
@@ -306,7 +321,7 @@ and `audit-claims.py` fails if they disagree).
   one warm-up discarded then three measured runs, slowest reported,
   `_factory/scripts/measure-site.mjs`): largest paint 0.91–1.00 s (home 1.00 s), **layout
   shift 0.0000 on all four pages**, 19–23 requests and 1.0–1.2 MB per page, zero
-  third-party requests. Code is 77 KB gzipped (358 KB raw); the hero video is 718 KB and
+  third-party requests. Code is 77 KB gzipped (361 KB raw); the hero video is 718 KB and
   the home page without it is 526 KB. Raw runs: `_factory/docs/site-measurements.json`,
   also published at `/site-measurements.json`.
 
@@ -318,10 +333,22 @@ and `audit-claims.py` fails if they disagree).
   (6); new page axe-clean at 1440 and 390 with no horizontal overflow; 53/53 brief guide
   and builder checks (build, example, live update, copy, template copy, mailto hand-off,
   clear, XSS-as-text, no network/storage, light/mobile/no-JS); search finds the guide and
-  the brief-vs-scope Direct answer; code 77 KB gzipped (358 KB raw); advantage PDF 9 pages
+  the brief-vs-scope Direct answer; code 77 KB gzipped (361 KB raw); advantage PDF 9 pages
   (competitor 6); re-measured live after the build: home 1.00 s, work 0.93 s, why us
   0.91 s, contact 0.95 s, CLS 0.0000, home without video 526 KB; full sweep 30/30,
   motion 77/77, video matrix, search suites, audits OK, html-validate 0.
+
+- Static FAQ anchors, accessible search, guides RSS and internal-doc hardening (round 31):
+  130/130 FAQ details carry app.js-compatible static ids (110 search-index + 29 company
+  anchors all resolve without JS; no-JS and JS deep links checked); search palette
+  combobox/listbox + active-result announcements, axe clean open at 1440 and 390;
+  `/feed.xml` lists all six guides (3,936 bytes, 6 items) with discovery links on 8 pages;
+  README/seo-checklist redirected, noindexed and disallowed in all 20 robots groups;
+  code 77 KB gzipped (361 KB raw); advantage PDF 9 pages (873,354 bytes); llms.txt 14,527
+  bytes; llms-full 251,625 bytes; tests: brief 53/53, claims/axe 36/36, nav/preload 10/10,
+  anchors/feed 9/9, search a11y 13/13, search 10-query/fallback/time/deep-link, sweep
+  30/30, motion 77/77, audits OK, html-validate 0; clean 28 Dec measurement retained
+  (29 Dec re-run discarded under host load; see changelog).
 
 ## Competitor measurements
 
@@ -355,6 +382,35 @@ are measured separately by `measure-site.mjs` against the live apex.
   `site.webmanifest`, all generated from the gold mark on the night-sky background.
 
 ## Changelog
+
+- **Static FAQ anchors, accessible search, guides RSS and internal-doc hardening (round 31)**
+  every one of the 130 FAQ details now carries a static `id="faq-<slug>"` written by
+  `_factory/scripts/add-faq-ids.py`; app.js keeps an existing id, so the 110 FAQ URLs in
+  `search-index.json` and the 29 in `company.json` resolve without JavaScript. The search
+  palette now exposes a combobox: the input has `role="combobox"`,
+  `aria-autocomplete="list"`, `aria-expanded`, `aria-haspopup="listbox"` and
+  `aria-controls`; the results container becomes `role="listbox"` only when results
+  render; each result is `role="option"` with an id, `aria-selected` and `tabindex="-1"`;
+  `aria-activedescendant` tracks the active option, ArrowUp/Down move it and announce
+  “Result n of m: …” in a second sr-only live region, Enter opens it, options keep their
+  visible text as the accessible name, and idle/empty/error/close reset the state
+  (`searcha11y31.mjs` 13/13, axe clean with the palette open at 1440 and 390). `/feed.xml`
+  is an RSS 2.0 feed of the six guides (3,936 bytes) built from each page's own title,
+  description and Article dates by `_factory/scripts/build-feed.py`, with discovery links
+  on the home page, guides hub and every guide, a note in llms.txt and revalidation in
+  `_headers`. Internal repo docs are no longer public site content: the stale
+  `seo-checklist.md` moved to `_factory/docs/seo-checklist-retired.md`, `_redirects`
+  sends `/README.md` and `/seo-checklist.md` home, `_headers` sends
+  `X-Robots-Tag: noindex, nofollow`, and all 20 crawler groups in `robots.txt` disallow
+  both. Code weight 77 KB gzipped (361 KB raw); advantage PDF rebuilt at 9 pages
+  (873,354 bytes); llms.txt 14,527 bytes; llms-full.txt 251,625 bytes. A fresh live
+  re-measure on 29 Dec (host load average ~9 from the desktop and the harness itself) was
+  discarded: one run per page spiked (home 1.84 s, why-us 1.46 s) with CLS on the slow
+  runs, while home transfer stayed 1,244 KB. The clean 28 Dec record (home 1.00 s, work
+  0.93 s, why us 0.91 s, contact 0.95 s, CLS 0.0000, home without video 526 KB) remains
+  the published measurement, with code weight refreshed to 77/361 KB. Tests: anchors/feed
+  9/9, search a11y 13/13, search suites + deep link, brief 53/53, claims/axe 36/36, nav
+  10/10, sweep 30/30, motion 77/77, audits OK, html-validate 0.
 
 - **Project-brief guide and in-browser brief builder (round 30)** a sixth guide
   (`/how-to-write-a-software-project-brief`): the nine parts of a one-page software

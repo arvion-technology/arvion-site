@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Arvion Technologies — guides for software buyers</title>
+    <link>https://arviontech.net/guides</link>
+    <atom:link href="https://arviontech.net/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Practical guides from Arvion Technologies, Kathmandu: choosing a software company in Nepal, what development costs, payments, AI features, IT outsourcing and writing a project brief.</description>
+    <language>en</language>
+    <copyright>Arvion Technologies Pvt. Ltd.</copyright>
+    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0545</lastBuildDate>
+    <item>
+      <title>How to write a software project brief</title>
+      <link>https://arviontech.net/how-to-write-a-software-project-brief</link>
+      <guid isPermaLink="true">https://arviontech.net/how-to-write-a-software-project-brief</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0545</pubDate>
+      <description>How to write a software project brief: the nine parts that get a useful reply, a copyable template, an interactive builder and six common mistakes.</description>
+      <category>Guide</category>
+    </item>
+    <item>
+      <title>How IT outsourcing to Nepal actually works</title>
+      <link>https://arviontech.net/it-outsourcing-nepal</link>
+      <guid isPermaLink="true">https://arviontech.net/it-outsourcing-nepal</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0545</pubDate>
+      <description>How IT outsourcing to Nepal works: the three engagement models, overlap hours by region, contracts, IP, handover and what to ask an outsourcing company.</description>
+      <category>Guide</category>
+    </item>
+    <item>
+      <title>How to scope an AI feature that pays for itself</title>
+      <link>https://arviontech.net/ai-features-guide-nepal</link>
+      <guid isPermaLink="true">https://arviontech.net/ai-features-guide-nepal</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0545</pubDate>
+      <description>How to scope an AI feature in Nepal: where AI pays, where it does not, five numbers to measure, a two-week proof and eight questions to ask a vendor.</description>
+      <category>Guide</category>
+    </item>
+    <item>
+      <title>How to choose a software development company in Nepal</title>
+      <link>https://arviontech.net/how-to-choose-software-development-company-nepal</link>
+      <guid isPermaLink="true">https://arviontech.net/how-to-choose-software-development-company-nepal</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0545</pubDate>
+      <description>Twelve questions to ask a software company in Nepal, the red flags worth walking away from, and what a fair proposal contains. A practical guide.</description>
+      <category>Guide</category>
+    </item>
+    <item>
+      <title>What software development costs in Nepal, and why quotes differ</title>
+      <link>https://arviontech.net/software-development-cost-nepal</link>
+      <guid isPermaLink="true">https://arviontech.net/software-development-cost-nepal</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0545</pubDate>
+      <description>How software development is priced in Nepal: four models, six cost drivers, how to read a quote and how to budget a first release in three stages.</description>
+      <category>Guide</category>
+    </item>
+    <item>
+      <title>eSewa or Khalti: a practical comparison for Nepali products</title>
+      <link>https://arviontech.net/esewa-vs-khalti-payment-gateway-nepal</link>
+      <guid isPermaLink="true">https://arviontech.net/esewa-vs-khalti-payment-gateway-nepal</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0545</pubDate>
+      <description>eSewa and Khalti compared for Nepali products: what both do well, eight things that differ, the integration rules that matter, and when to add Stripe.</description>
+      <category>Guide</category>
+    </item>
+  </channel>
+</rss>

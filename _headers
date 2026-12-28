@@ -20,3 +20,13 @@
 
 /search-index.json
   Cache-Control: public, max-age=0, must-revalidate
+
+/feed.xml
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Internal repo docs are not site content (redirected above); noindex anyway.
+/README.md
+  X-Robots-Tag: noindex, nofollow
+
+/seo-checklist.md
+  X-Robots-Tag: noindex, nofollow

@@ -1,49 +1,91 @@
 # Arvion Technologies, https://arviontech.net
 # All crawlers are welcome, including AI search and answer engines.
 # The site is static HTML: no JavaScript is needed to read any page.
+# Internal repo docs (/README.md, /seo-checklist.md) are not site content:
+# the README redirects home, the checklist is removed, and both are noindexed.
 
 User-agent: *
 Allow: /
+Disallow: /README.md
+Disallow: /seo-checklist.md
 
 # AI search, answer and training crawlers, named explicitly so the welcome is on record.
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /README.md
+Disallow: /seo-checklist.md
 User-agent: GPTBot
 Allow: /
+Disallow: /README.md
+Disallow: /seo-checklist.md
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /README.md
+Disallow: /seo-checklist.md
 User-agent: PerplexityBot
 Allow: /
+Disallow: /README.md
+Disallow: /seo-checklist.md
 User-agent: Perplexity-User
 Allow: /
+Disallow: /README.md
+Disallow: /seo-checklist.md
 User-agent: ClaudeBot
 Allow: /
+Disallow: /README.md
+Disallow: /seo-checklist.md
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /README.md
+Disallow: /seo-checklist.md
 User-agent: Claude-User
 Allow: /
+Disallow: /README.md
+Disallow: /seo-checklist.md
 User-agent: anthropic-ai
 Allow: /
+Disallow: /README.md
+Disallow: /seo-checklist.md
 User-agent: Googlebot
 Allow: /
+Disallow: /README.md
+Disallow: /seo-checklist.md
 User-agent: Google-Extended
 Allow: /
+Disallow: /README.md
+Disallow: /seo-checklist.md
 User-agent: Applebot
 Allow: /
+Disallow: /README.md
+Disallow: /seo-checklist.md
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /README.md
+Disallow: /seo-checklist.md
 User-agent: Bingbot
 Allow: /
+Disallow: /README.md
+Disallow: /seo-checklist.md
 User-agent: CCBot
 Allow: /
+Disallow: /README.md
+Disallow: /seo-checklist.md
 User-agent: meta-externalagent
 Allow: /
+Disallow: /README.md
+Disallow: /seo-checklist.md
 User-agent: Amazonbot
 Allow: /
+Disallow: /README.md
+Disallow: /seo-checklist.md
 User-agent: DuckAssistBot
 Allow: /
+Disallow: /README.md
+Disallow: /seo-checklist.md
 User-agent: cohere-ai
 Allow: /
+Disallow: /README.md
+Disallow: /seo-checklist.md
 
 Sitemap: https://arviontech.net/sitemap.xml
 # Plain-language index for language models: https://arviontech.net/llms.txt
