@@ -1408,6 +1408,15 @@
     const statusTitle = clockBand.querySelector("[data-clock-status]");
     const statusSub = clockBand.querySelector("[data-clock-status-sub]");
     const overlapEl = clockBand.querySelector("[data-clock-overlap]");
+    const slotListEl = clockBand.querySelector("[data-slots]");
+    const slotCopyEl = clockBand.querySelector("[data-slot-copy]");
+    const slotConfirmEl = clockBand.querySelector("[data-slot-confirm]");
+    const DEFAULT_SLOT_COPY = slotCopyEl ? slotCopyEl.textContent : "";
+    const briefMessage = document.getElementById("cf-message");
+    let slotSignature = "";
+    let selectedSlotKey = null;
+    let selectedSlot = null;
+    let insertedSlotLine = null;
     const setClockText = (el, text) => { if (el && el.textContent !== text) el.textContent = text; };
     const fmtOffset = (mins) => {
       const abs = Math.abs(mins);
@@ -1471,10 +1480,10 @@
       };
       // Kathmandu's 09:30–18:30 day only means something to the visitor once it is
       // drawn against their own 09:00–18:00 local day and their current UTC offset.
-      const overlapFor = (diff) => {
-        if (diff === 0) return "You keep Kathmandu time — our 09:30–18:30 day is your day.";
-        const start = KTM_START - diff;
-        const end = KTM_END - diff;
+      const overlapInfo = (diff) => {
+        if (diff === 0) return { total: 510, text: "You keep Kathmandu time — our 09:30–18:30 day is your day." };
+        const start = ((KTM_START - diff) % 1440 + 1440) % 1440;
+        const end = ((KTM_END - diff) % 1440 + 1440) % 1440;
         const segs = start < end ? [[start, end]] : [[start, 1440], [0, end]];
         const hits = [];
         let total = 0;
@@ -1484,11 +1493,164 @@
           if (hi > lo) { hits.push([lo, hi]); total += hi - lo; }
         });
         if (!total) {
-          return "A standard 09:00–18:00 day in your zone does not overlap our 09:30–18:30 — we agree a window at the edge, and a regional lead covers calls.";
+          return { total: 0, text: "A standard 09:00–18:00 day in your zone does not overlap our 09:30–18:30 — we agree a window at the edge, and a regional lead covers calls." };
         }
         const spans = hits.map(([a, b]) => hhmm(a) + "–" + hhmm(b)).join(" and ");
-        return "Your 09:00–18:00 day overlaps ours " + spans + " your time (" + fmtDuration(total) + ").";
+        return { total, text: "Your 09:00–18:00 day overlaps ours " + spans + " your time (" + fmtDuration(total) + ")." };
       };
+
+      // ---- call-window planner: the next weekday 30-minute windows inside both days ----
+      const visitorWallOf = (date) => {
+        const d = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+        return { h: d.getUTCHours(), m: d.getUTCMinutes(), s: d.getUTCSeconds(), dow: d.getUTCDay(), y: d.getUTCFullYear(), mo: d.getUTCMonth(), d: d.getUTCDate() };
+      };
+      const ktmWallOf = (date) => {
+        const d = new Date(date.getTime() + KTM_OFFSET * 60000);
+        return { h: d.getUTCHours(), m: d.getUTCMinutes(), dow: d.getUTCDay() };
+      };
+      const localDateKey = (w) => w.y + "-" + w.mo + "-" + w.d;
+
+      const buildSlots = (now) => {
+        // Work from the start of the current minute so slot instants land exactly on
+        // :00/:30 (stable keys across minute ticks, not "11:00:00.238Z").
+        const base = Math.floor(now.getTime() / 60000) * 60000;
+        const nowW = visitorWallOf(new Date(base));
+        const nowKey = localDateKey(nowW);
+        const tomorrowKey = localDateKey(visitorWallOf(new Date(base + 86400000)));
+        const localMinutes = nowW.h * 60 + nowW.m;
+        const firstAbs = Math.ceil((localMinutes + 120) / 30) * 30; // 2-hour lead, on the visitor's :00/:30
+        let t = base + (firstAbs - localMinutes) * 60000;
+        const out = [];
+        for (let i = 0; i < 14 * 48 && out.length < 3; i++) {
+          const inst = new Date(t);
+          const lw = visitorWallOf(inst);
+          const kw = ktmWallOf(inst);
+          const lm = lw.h * 60 + lw.m;
+          const km = kw.h * 60 + kw.m;
+          const weekday = lw.dow >= 1 && lw.dow <= 5 && kw.dow >= 1 && kw.dow <= 5;
+          if (weekday && lm >= DAY_START && lm + 30 <= DAY_END && km >= KTM_START && km + 30 <= KTM_END) {
+            const key = lw.y + "-" + lw.mo + "-" + lw.d;
+            const dateLabel = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short" }).format(inst);
+            const dayLabel = key === nowKey ? "Today · " + dateLabel : (key === tomorrowKey ? "Tomorrow · " + dateLabel : dateLabel);
+            const localSpan = hhmm(lm) + "–" + hhmm(lm + 30);
+            const ktmSpan = hhmm(km) + "–" + hhmm(km + 30);
+            out.push({
+              iso: inst.toISOString(), start: inst.getTime(), dayLabel, localSpan, ktmSpan,
+              meta: "your time · " + ktmSpan + " Kathmandu",
+              line: "Suggested call window: " + dayLabel + ", " + localSpan + " your time (" + ktmSpan + " Kathmandu).",
+            });
+          }
+          t += 30 * 60000;
+        }
+        return out;
+      };
+
+      const makeSlotButton = (key, day, time, meta, line) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "slot";
+        btn.dataset.slotKey = key;
+        btn.dataset.slotLine = line;
+        btn.setAttribute("aria-pressed", "false");
+        // No aria-label: the visible day, time and both zones are the accessible name
+        // (a custom label here trips axe's label-content-name-mismatch rule).
+        const plus = document.createElement("span"); plus.className = "slot-plus"; plus.setAttribute("aria-hidden", "true");
+        const dayEl = document.createElement("span"); dayEl.className = "slot-day"; dayEl.textContent = day;
+        const timeEl = document.createElement("strong"); timeEl.className = "slot-time"; timeEl.textContent = time;
+        const metaEl = document.createElement("span"); metaEl.className = "slot-meta"; metaEl.textContent = meta;
+        btn.append(plus, " ", dayEl, " ", timeEl, " ", metaEl);
+        return btn;
+      };
+
+      const syncSlotButtons = () => {
+        if (!slotListEl) return;
+        Array.from(slotListEl.querySelectorAll(".slot")).forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(btn.dataset.slotKey === selectedSlotKey));
+        });
+      };
+
+      const renderSlots = (now, overlapTotal, visitorOffset) => {
+        if (!slotListEl) return;
+        let slots = buildSlots(now);
+        // A slot already chosen stays visible (and toggleable) until it starts, even
+        // when the rolling 2-hour lead would otherwise drop it on the next minute tick.
+        if (selectedSlot && selectedSlotKey !== "request" && selectedSlot.start > now.getTime() && !slots.some((s) => s.iso === selectedSlot.iso)) {
+          slots = [selectedSlot].concat(slots.slice(0, 2));
+        }
+        if (slotCopyEl) {
+          let copy = DEFAULT_SLOT_COPY;
+          if (!slots.length) {
+            copy = overlapTotal > 0
+              ? "Only " + fmtDuration(overlapTotal) + " of the two standard days overlaps — too short for a 30-minute call. Ask for a window at the edge of your day; we confirm the exact time by email."
+              : "The two standard days do not overlap in your zone. Ask for a window at the edge of your day — a regional lead covers calls and we confirm the exact time by email.";
+          }
+          setClockText(slotCopyEl, copy);
+        }
+        const sig = slots.length ? slots.map((s) => s.iso).join(",") : "request:" + fmtOffset(visitorOffset || 0);
+        if (sig !== slotSignature) {
+          slotSignature = sig;
+          slotListEl.textContent = "";
+          if (slots.length) {
+            slots.forEach((s) => {
+              const btn = makeSlotButton(s.iso, s.dayLabel, s.localSpan, s.meta, s.line);
+              btn.dataset.slotStart = String(s.start || 0);
+              slotListEl.appendChild(btn);
+            });
+          } else {
+            const city = localZone && localZone.indexOf("/") !== -1 ? localZone.split("/").pop().replace(/_/g, " ") : "";
+            const offLabel = fmtOffset(visitorOffset || 0);
+            const request = "Call window request: " + (city ? "our zone is " + city + " (" + offLabel + "); " : "") + "please propose a 30-minute window at the edge of your day.";
+            slotListEl.appendChild(makeSlotButton("request", "Your zone", "Ask for a window", "We confirm the exact time by email", request));
+          }
+        }
+        syncSlotButtons();
+      };
+
+      const chooseSlot = (btn) => {
+        const key = btn.dataset.slotKey;
+        const line = btn.dataset.slotLine || "";
+        const removing = key === selectedSlotKey;
+        const dayEl = btn.querySelector(".slot-day");
+        const timeEl = btn.querySelector(".slot-time");
+        const metaEl = btn.querySelector(".slot-meta");
+        if (briefMessage) {
+          let rest = briefMessage.value;
+          if (insertedSlotLine && rest.indexOf(insertedSlotLine) !== -1) rest = rest.replace(insertedSlotLine, "");
+          rest = rest.replace(/^\n+/, "").replace(/\n+$/, "");
+          // Selecting prepends the window and opens a blank line so typing continues
+          // as a separate paragraph; only the exact line we inserted is ever removed.
+          briefMessage.value = removing || !line ? rest : line + "\n\n" + rest;
+        }
+        insertedSlotLine = removing || !line ? null : line;
+        selectedSlotKey = removing ? null : key;
+        selectedSlot = removing || !line || key === "request" ? null : {
+          iso: key,
+          start: Number(btn.dataset.slotStart || 0),
+          dayLabel: dayEl ? dayEl.textContent : "",
+          localSpan: timeEl ? timeEl.textContent : "",
+          meta: metaEl ? metaEl.textContent : "",
+          line,
+        };
+        syncSlotButtons();
+        if (slotConfirmEl) {
+          const label = key === "request"
+            ? "ask for an edge window"
+            : (dayEl ? dayEl.textContent : "") + ", " + (timeEl ? timeEl.textContent : "") + " your time";
+          slotConfirmEl.textContent = removing ? "Removed from your brief." : "Added to your brief: " + label + ".";
+        }
+        if (!removing && briefMessage) {
+          try { briefMessage.focus({ preventScroll: true }); } catch (e) { briefMessage.focus(); }
+          try { briefMessage.setSelectionRange(briefMessage.value.length, briefMessage.value.length); } catch (e) { /* noop */ }
+          if (briefMessage.scrollIntoView) briefMessage.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+        }
+      };
+
+      if (slotListEl) {
+        slotListEl.addEventListener("click", (e) => {
+          const btn = e.target && e.target.closest ? e.target.closest(".slot") : null;
+          if (btn) chooseSlot(btn);
+        });
+      }
 
       const updateClocks = () => {
         const now = new Date();
@@ -1496,6 +1658,8 @@
         let ktmWeekday = "";
         let ktmTime = "";
         let ktmKnown = false;
+        let visitorOffset = null;
+        let visitorOverlap = 0;
         clocks.forEach((c) => {
           const p = partsOf(now, c.tz);
           const time = p.hour + ":" + p.minute;
@@ -1506,13 +1670,16 @@
           const mins = Number(p.hour) * 60 + Number(p.minute) + now.getSeconds() / 60;
           c.el.style.setProperty("--now", ((mins / 1440) * 100).toFixed(2) + "%");
           if (c.isLocal) {
+            visitorOffset = offset;
             const diff = KTM_OFFSET - offset;
             if (c.relationEl) {
               setClockText(c.relationEl, diff === 0
                 ? "Same clock as Kathmandu"
                 : "Kathmandu is " + fmtDuration(Math.abs(diff)) + (diff > 0 ? " ahead of you" : " behind you"));
             }
-            if (overlapEl) setClockText(overlapEl, overlapFor(diff));
+            const info = overlapInfo(diff);
+            visitorOverlap = info.total;
+            if (overlapEl) setClockText(overlapEl, info.text);
           }
           if (c.tz === KTM_ZONE) {
             ktmKnown = true;
@@ -1521,6 +1688,7 @@
             ktmTime = time;
           }
         });
+        if (visitorOffset !== null) renderSlots(now, visitorOverlap, visitorOffset);
         if (ktmKnown && statusTitle) {
           const inside = ktmMins >= KTM_START && ktmMins < KTM_END;
           clockBand.dataset.state = inside ? "open" : "closed";

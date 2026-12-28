@@ -22,7 +22,7 @@ Live: https://arvion-technology.github.io/arvion-site/
 | `about.html` | Story, Kathmandu panel, studio photographs, habits, legal details |
 | `people.html` | Advisor, past interns, internships |
 | `process.html` | Six stages, what you keep, FAQ |
-| `contact.html` | Brief form (composes an email), one inbox, live clocks in Kathmandu, the visitor's zone and the four lead cities, three steps, FAQ |
+| `contact.html` | Brief form (composes an email), one inbox, live clocks in Kathmandu, the visitor's zone and the four lead cities, call-window planner that writes the chosen window into the brief, three steps, FAQ |
 | `careers.html` | How hiring works, what you get, internships |
 | `404.html` | Not found, with a "pick a door" grid |
 | `assets/arvion-website-advantage.pdf` | Nine-page comparison document |
@@ -83,6 +83,17 @@ it are recorded only in the design notes.
   their standard 09:00–18:00 day in their time. It links to the guide's `#overlap`
   arithmetic, and the guide links back. No dependencies or requests: `Intl` only. The
   dynamic band is `data-llms="skip"`; static copy explains the fallback without JavaScript.
+- **Call-window planner** (`/contact`, inside the clock band): the next three 30-minute
+  weekday windows that fit inside both the Kathmandu 09:30–18:30 day and the visitor's
+  09:00–18:00 day, at least two hours ahead, each labelled with the visitor's local span
+  and the Kathmandu equivalent. Choosing one prepends the window to the brief's message
+  field and focuses it; switching replaces only the inserted line, and clicking again
+  removes it, so typed text survives. Zones with no standard-day overlap (or under
+  30 minutes) get one "Ask for a window" card that inserts an edge-of-day request naming
+  the visitor's zone and offset. No booking is promised — the copy says we confirm the
+  exact time by email. A chosen future slot is pinned until it starts, so the rolling
+  two-hour lead does not drop it on the next minute tick. Axe clean with the planner
+  rendered; no-JS line invites an email.
 - **Navigation**: two dropdown menus (Services, Resources) built from the same links as
   before, a grouped mobile menu using `<details>`, and `data-section` helpers so
   `sync-shared.mjs` can mark the right top-level item active on every page.
@@ -153,6 +164,14 @@ block before `</head>` idempotently, so repeated runs leave the head byte-identi
   UTC offsets, DST (July date), the 09:30–18:30 boundaries (09:29 closed … 18:30 closed),
   the visitor's relation and overlap arithmetic, `<time datetime>` values and the track
   markers; no-JS fallback and 360 px layout checked; axe clean with the section in view.
+- Call-window planner (`/contact`): 42 deterministic Playwright checks — slot math for
+  London, Sydney, Kathmandu, New York and Honolulu; weekday skipping (Saturday, Friday
+  evening); DST; click, switch, toggle and keyboard Enter; typed-text preservation;
+  no-overlap and 15-minute-overlap request paths; focus, confirmation and accessible
+  names; axe clean in slot, request, light and mobile states; widths 1200/980/768/390/360
+  without overflow; a real submit was inspected: the `mailto:` body contains the suggested
+  call window followed by the typed brief; minute-tick stability (`runFor(61000)` and
+  `runFor(30 min)`) keeps the chosen slot pressed with stable keys.
 - No broken internal links, no `hello@` address, no em dashes.
 - Field performance on the live site (Chromium 159, fresh profile, 1440×900, 24 Dec 2026):
   largest paint 0.25 to 0.58 s, layout shift at most 0.0067, zero third-party requests.
@@ -180,6 +199,18 @@ unrelated casino site when this was measured.
   `site.webmanifest`, all generated from the gold mark on the night-sky background.
 
 ## Changelog
+
+- **Call-window planner on /contact** the clock band now ends with "Plan a call": the
+  next three 30-minute weekday windows inside both the Kathmandu 09:30–18:30 day and the
+  visitor's 09:00–18:00 day, at least two hours ahead, labelled in local time and the
+  Kathmandu equivalent. Clicking a window writes it into the brief's message field (with a
+  blank line for typing), switching slots replaces only the inserted line, and clicking
+  again removes it; a `role="status"` line confirms. Zones with no standard-day overlap
+  (New York) or under 30 minutes (Honolulu, 15 m) get an "Ask for a window" card that
+  inserts an edge-of-day request naming their zone and offset. The overlap arithmetic now
+  normalizes the shifted Kathmandu window so far-west zones report the right overlap
+  (Honolulu 17:45–18:00, 15 m; previously zero). Contact keywords add book/schedule/call
+  window terms; 42 planner checks and the 55 clock checks pass; axe clean in all states.
 
 - **Live clocks on /contact** new `#time-zones` section: six live clocks (Kathmandu, the
   visitor and the four regional-lead cities) with DST-aware UTC offsets, shaded local

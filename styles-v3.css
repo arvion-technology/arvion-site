@@ -1762,3 +1762,79 @@ main h2[id] { scroll-margin-top: calc(var(--nav-h) + 28px); }
   .clock-time { font-size: 24px; }
   .clock-zone { font-size: 7.5px; }
 }
+
+/* --------------------------------------------------------------------------
+   v15: call-window planner inside the clock band (contact page)
+   JS renders the next weekday 30-minute windows; buttons write the chosen
+   window into the brief's message field. Static copy and noscript fallback.
+   -------------------------------------------------------------------------- */
+.slot-planner {
+  display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.7fr);
+  gap: 14px 30px; align-items: center;
+  margin-top: 12px; padding: 16px 18px;
+  border: 1px solid var(--line); border-radius: 18px;
+  background: linear-gradient(180deg, rgba(245, 194, 107, 0.045), transparent 72%), rgba(255, 255, 255, 0.015);
+}
+.slot-head { min-width: 0; }
+.slot-kicker {
+  font-family: var(--font-mono); font-size: 8.5px; font-weight: 500;
+  letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold);
+}
+.slot-copy { margin-top: 5px; font-size: 12.5px; line-height: 1.55; color: var(--muted); max-width: 54ch; }
+.slot-copy a { color: var(--gold); }
+.slot-body { min-width: 0; }
+.slot-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.slot-list:empty { display: none; }
+.slot {
+  position: relative; display: flex; flex-direction: column; gap: 2px; text-align: left;
+  padding: 11px 12px 10px; border: 1px solid var(--line); border-radius: 14px;
+  background: var(--surface-2); color: var(--text); font: inherit; cursor: pointer;
+  transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s var(--ease);
+}
+.slot:hover { border-color: rgba(245, 194, 107, 0.5); transform: translateY(-1px); }
+.slot:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.slot[aria-pressed="true"] {
+  border-color: rgba(245, 194, 107, 0.75);
+  background: linear-gradient(180deg, rgba(245, 194, 107, 0.13), rgba(245, 194, 107, 0.04)), var(--surface-2);
+}
+.slot-plus {
+  position: absolute; top: 9px; right: 10px;
+  font-family: var(--font-mono); font-size: 12px; line-height: 1; color: var(--muted-2);
+}
+.slot-plus::before { content: "+"; }
+.slot[aria-pressed="true"] .slot-plus { color: var(--gold); }
+.slot[aria-pressed="true"] .slot-plus::before { content: "✓"; }
+.slot-day {
+  padding-right: 16px; font-family: var(--font-mono); font-size: 8.5px; line-height: 1.5;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted-2);
+}
+.slot-time {
+  font-family: var(--font-display); font-weight: 600; font-size: 17px; line-height: 1.2;
+  letter-spacing: -0.01em; color: var(--text); font-variant-numeric: tabular-nums;
+}
+.slot-meta {
+  margin-top: 2px; font-family: var(--font-mono); font-size: 8.5px; line-height: 1.5;
+  letter-spacing: 0.02em; color: var(--muted);
+}
+.slot-confirm { margin-top: 8px; font-size: 12px; line-height: 1.5; color: var(--gold-3); }
+.slot-confirm:empty { display: none; }
+.slot-confirm a { color: var(--gold); }
+[data-theme="light"] .slot-planner {
+  background: linear-gradient(180deg, rgba(190, 130, 35, 0.05), transparent 72%), rgba(24, 20, 14, 0.015);
+}
+[data-theme="light"] .slot:hover { border-color: rgba(133, 85, 20, 0.5); }
+[data-theme="light"] .slot[aria-pressed="true"] {
+  border-color: rgba(133, 85, 20, 0.65);
+  background: linear-gradient(180deg, rgba(190, 130, 35, 0.12), rgba(190, 130, 35, 0.03)), var(--surface-2);
+}
+[data-theme="light"] .slot-confirm { color: #7a4c12; }
+@media (max-width: 980px) {
+  .slot-planner { grid-template-columns: 1fr; gap: 12px; align-items: start; }
+}
+@media (max-width: 620px) {
+  .slot-planner { padding: 13px; border-radius: 14px; }
+  .slot-list { grid-template-columns: 1fr; gap: 7px; }
+  .slot { padding: 10px 11px 9px; }
+  .slot-time { font-size: 16px; }
+  .slot-copy { font-size: 12px; }
+}
