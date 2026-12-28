@@ -796,7 +796,7 @@
   });
   const revealHashTarget = () => {
     const raw = (location.hash || "").slice(1);
-    if (!raw || !/^(faq|person)-/.test(raw)) return;
+    if (!raw || !/^(faq|person|quick-answer)-/.test(raw)) return;
     let el = null;
     try { el = document.getElementById(decodeURIComponent(raw)); } catch (err) { el = document.getElementById(raw); }
     if (!el) return;
@@ -842,7 +842,7 @@
     const isMac = /Mac|iPhone|iPad|iPod/.test((navigator.platform || "") + " " + (navigator.userAgent || ""));
     const STOP = new Set(["the", "a", "an", "of", "to", "in", "on", "for", "and", "or", "is", "are", "was", "be", "do", "does", "did", "how", "what", "who", "why", "when", "where", "which", "can", "could", "should", "we", "you", "your", "our", "my", "i", "me", "it", "its", "with", "at", "by", "from", "as", "vs", "about", "that", "this", "have", "has", "much", "many", "there"]);
     const PRIORITY = { Home: 0, Page: 2, Service: 1, Guide: 2, "Case study": 3, Answer: 2, Person: 5, Project: 4, Labs: 5 };
-    const SUGGESTIONS = ["How much does software cost?", "Who owns the code?", "Is Nepal good for outsourcing?", "How long does a project take?", "eSewa or Khalti?", "How do you stop AI making things up?"];
+    const SUGGESTIONS = ["How much does software cost?", "Who owns the code?", "What services does Arvion provide?", "Is Nepal good for outsourcing?", "How long does a project take?", "How do you stop AI making things up?"];
     const QUICK = [
       ["services.html", "All services"],
       ["work.html", "Work and case studies"],

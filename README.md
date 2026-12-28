@@ -166,6 +166,11 @@ unrelated casino site when this was measured.
 
 ## Changelog
 
+- **Quick answers in search** all 26 page Quick answer bands are indexed as answers too
+  (full text, source name, deep link to `#quick-answer-<slug>`); question chips now mix FAQ,
+  Quick-answer and guide answers, and the in-page hash handler aligns the band under the
+  header.
+
 - **Direct answers in search** question-shaped queries now lift the matching FAQ answer
   into an expanded "Direct answer" card (full answer, highlights, source line) and the idle
   chips are real buyer questions; index carries full answer text + source names. Enter opens

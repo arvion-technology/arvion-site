@@ -1613,3 +1613,6 @@ details.faq-item[id], article.person[id] { scroll-margin-top: calc(var(--nav-h) 
   .search-best { font-size: 8px; }
   .search-source { font-size: 8.5px; }
 }
+
+/* jump links from search land the Quick answer band under the header */
+main h2[id] { scroll-margin-top: calc(var(--nav-h) + 28px); }
