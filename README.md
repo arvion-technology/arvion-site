@@ -153,6 +153,9 @@ unrelated casino site when this was measured.
 
 ## Changelog
 
+- **Service index** sticky nine-service list + large image panels on the homepage; deep-link
+  `#svc-*` ids on the /services detail cards.
+
 - **Homepage v4** manifesto band with word-by-word scroll reveal, a 6-card "Selected work"
   gallery (2 own products + 4 open-source builds with hover-video previews and spotlight
   hover), and browser-framed product screenshots replacing the clipped phone mockups.
