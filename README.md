@@ -149,10 +149,13 @@ The site is written to be read, quoted and cited by AI answer engines as well as
 - `/feed.xml` is an RSS 2.0 feed of the six guides, built from each page's own title,
   description and Article dates by `_factory/scripts/build-feed.py`; every page carries a
   discovery link (all 30 since round 33), and the feed revalidates like the HTML.
-- Every page carries a `<noscript>` reveal rule, so all animated content reads with
-  JavaScript disabled; the other five guides, the FAQ page, the contact form and all nine
-  service pages link contextually to the project-brief guide and builder (16 pages).
-  `company.json` also carries the guides feed URL.
+- No-JS fallback lives in the shared stylesheets, not inline CSS: the theme-init script
+  marks `<html class="js">` and `html:not(.js)` rules in `styles-v3.css` reveal animated
+  content, make the header opaque in both themes and hide the JS contact form (its
+  pre-filled mailto fallback shows). This keeps `style-src 'self'`. The other five guides,
+  the FAQ page, the contact form and all nine service pages link contextually to the
+  project-brief guide and builder (16 pages). `company.json` also carries the guides feed
+  URL.
 - Full notes: `_factory/docs/geo.md`.
 
 ## Build
@@ -163,7 +166,7 @@ The HTML files in this folder are the source. There is no page generator.
 node _factory/scripts/sync-shared.mjs          # copy the nav + footer from index.html into every page
 python3 _factory/scripts/add-faq-ids.py         # write static id="faq-..." anchors into every FAQ detail (run after page builders)
 python3 _factory/scripts/build-feed.py           # rebuild /feed.xml + the RSS discovery links
-python3 _factory/scripts/add-head-links.py       # add the no-JS reveal rule + RSS link to every page head
+python3 _factory/scripts/add-head-links.py       # add/repair the html.js marker + RSS link in every page head
 python3 _factory/scripts/build-search-index.py # rebuild search-index.json for the ⌘K palette
 node _factory/scripts/build-og-cards.mjs        # render missing share cards + sync og/twitter image meta
 python3 _factory/scripts/build-ai-guide.py       # rebuild the AI buyer's guide page
@@ -397,6 +400,22 @@ and `audit-claims.py` fails if they disagree).
   22/22, matrix35 clean, brief 53/53, claims/axe 36/36, nav 10/10, anchors 9/9, nojs33
   32/32, cluster34 28/28, sweep 30/30, audits OK, html-validate 0.
 
+- Strict `style-src` CSP, zero inline styles and a class-gated no-JS fallback (round 44): the
+  last `'unsafe-inline'` in the policy is gone — `style-src 'self'`, with no `'unsafe-*'`
+  source anywhere. All **50 inline `style` attributes** on 8 pages became classes /
+  `nth-child` rules, and the **30 `<noscript><style>` blocks** became `html:not(.js)` rules
+  in `styles-v3.css`, gated by `classList.add("js")` in the hashed theme-init script (hash
+  updated). Proof: a clean HEAD copy and the working tree served side by side — 16,315
+  static elements × 41 computed properties + rounded geometry, **0 differences**; 207
+  targeted records, no-JS states and link hover/focus, **0 differences**. `csp40` 8/8
+  includes an enforcement probe: an injected `<style>` and `style` attribute are blocked
+  and raise `securitypolicyviolation`, while CSSOM updates still work. `nojs33` 34/34,
+  matrix 180 checks, sweep 30/30, claims 36/36, reduced 30/30, forced 35/35, print 30/30,
+  search 29/29, audits OK, validators 0. Weight unchanged at 79 KB gzipped / 362 KB raw
+  (80,698 gzip bytes, raw 370,884 B); PDF unchanged (912,835 bytes); llms trust facts now
+  record `style-src 'self'` (llms.txt 16,723, llms-full 261,543). Live checks in
+  `deliverables/v40/verification.txt`.
+
 - Print stylesheet, sitemap image coverage and manifest polish (round 43): the site had almost no print CSS (printing home produced a 31 MB, 20-page dark PDF). Added a compact `@media print` layer: black-on-white palette, nav/menus/controls/tickers/decorative media/showcase grids hidden, hero 3D layers flattened (`t3d-layer` hidden), `.reveal` forced visible, answer boxes/clock band/guide-figure/time-fact contrast fixed, content images capped at 70 mm, compact footer, FAQ answers all printed via a `beforeprint`/print-media handler with an accordion guard. Print audit in Chromium print emulation: **30/30 pages clean** (0 low-contrast text, 0 WCAG 2.2 AA axe violations, 0 overflow). Print PDFs: home 14 pp / 1.74 MB (was 20 pp / 31 MB), brief guide 11 pp / 277 KB, FAQ 9 pp / 232 KB with all 31 answers, why-us 8 pp / 282 KB, contact 7 pp / 1.11 MB. Sitemap now carries an image entry for **all 29 URLs** (19 added; 39 image entries, all files exist); manifest gained `id`/`lang`/`dir` and its theme colour now matches the pages’ `#070a12`. Code weight is **79 KB gzipped / 362 KB raw** (80,738 gzip bytes; was 78/358 — print CSS ≈3.4 KB + print JS ≈0.96 KB, offset by trimming 519 B of old comment text). PDF rebuilt (9 pages, **912,835 bytes**, Tagged, says 79 KB/362 KB); README current figures, why-us’s 3 weight mentions, llms trust facts and measurements updated; llms sizes unchanged (16,666 / 261,486). audit guards added for print CSS/JS, sitemap image coverage and manifest. Screen styling was untouched (only `@media print` added; comments trimmed), and claims 36/36, CSP 5/5, reduced 30/30, forced-colors 35/35, sweep 30/30 and search 29/29 were rerun; CSS validators 0, ESLint 0, html-validate 0, audits OK. Live checks in `deliverables/v39/verification.txt`.
 
 - Dead-CSS cleanup, code-quality checks and media-behaviour verification (round 42): removed 35 fully dead CSS rules (old `.page-hero*`, `.stage-*`, `.step-num/.step-out`, `.service-grid`, `.contact-glow/.contact-actions`, `.hero-stats*`, `.phone-notch`, `.process-grid`, `.people-grid.solo`, `.card-media.service-media`, `.decor-idx`, `.svc-top`, `.bcard.span-7/8`…) and 5 dead selectors from grouped rules — leftovers from earlier designs, absent from every HTML page and from app.js. Code weight fell to **78 KB gzipped / 358 KB raw** (79,745 gzip bytes; was 80,312 / 361 KB); the PDF was rebuilt (9 pages, **886,720 bytes**, says 358 KB, still Tagged and titled) and README current figures, the PDF source, the llms.txt trust facts and `site-measurements.json` were updated; audit-claims passes. Proved no visual change: a computed-style snapshot of **16,183 elements** across 8 pages × 3 modes (desktop dark/mobile dark/desktop light) showed **zero static-style differences** — only animation-frame rects/opacity/a typing-cursor width and one transitioning border colour. Code quality: both stylesheets pass `csstree-validator` (0 errors), `app.js` passes ESLint `no-undef` (0 errors), people.html already carries 16 `Person` nodes with `jobTitle`/`worksFor`, and media behaviour is verified — desktop loads the hero film and loads/plays below-the-fold loops only when scrolled into view; Save-Data and reduced-motion fetch **0 mp4s** (posters only); mobile skips the hero film and plays loops on view. Tests: matrix39 180 checks clean, forced40 35/35, reduced 30/30, sweep 30/30, claims 36/36, csp40 5/5, audits OK, html-validate 0; live checks in `deliverables/v38/verification.txt`.
@@ -461,6 +480,47 @@ are measured separately by `measure-site.mjs` against the live apex.
   `site.webmanifest`, all generated from the gold mark on the night-sky background.
 
 ## Changelog
+
+- **Strict style-src CSP, zero inline styles and a class-gated no-JS fallback (round 44)**
+  **The gap.** The CSP still carried `style-src 'self' 'unsafe-inline'` — the only remaining
+  `'unsafe-inline'` in the policy. It was needed by 50 `style` attributes on 8 pages and a
+  `<noscript><style>` block on all 30.
+  **Inline styles removed.** All 50 attributes were static: 16 chart-bar heights on home
+  (`.h18`–`.h92`), 12 clock-window positions (the existing `var(--win-l, 37.5%)` fallback
+  covers the default; `.clock.is-home` sets 39.583%), 4 timezone bars (`:nth-child` rules
+  in the outsourcing guide), 6 waterfall indents and 6 3D-ring positions (`:nth-of-type`),
+  4 margins (`.mt-12`/`mt-14`/`mt-18`) and 2 gold contact links (`.link-gold`). No JS was
+  injecting inline styles: `app.js` only uses CSSOM property updates (`el.style.x`,
+  `setProperty`), which strict CSP still allows.
+  **No-JS fallback without inline CSS.** The 30 `<noscript><style>` blocks are gone. The
+  theme-init inline script now adds `class="js"` to `<html>` (new hash
+  `8BN5fWf3AUxg++Onu5q4HqU9zWB+iahheL2IHglSLZo=`), and `styles-v3.css` carries the fallback
+  as `html:not(.js)` rules for reveal content, the opaque header (both themes) and the
+  hidden JS contact form. A class toggle was chosen over `@media (scripting: none)` so it
+  works in every browser and keeps exactly two stylesheets + one script file.
+  **CSP.** `style-src 'self'`; no `unsafe-inline` and no `unsafe-hashes` anywhere.
+  `audit-claims.py` fails if `style-src` differs from `'self'`, if any page regains a
+  `style` attribute or `<style>` block, lacks the `js` marker, or loses a fallback rule;
+  `audit-site.py` also checks inline styles and the marker per page.
+  **Proof of no visual change.** A clean HEAD copy and the working tree were served side by
+  side and compared in the same Chromium on the 8 affected pages × 3 modes (desktop dark,
+  mobile dark, desktop light) with animations/transitions frozen: 16,315 static elements ×
+  41 computed properties + rounded geometry — **0 differences**; 207 targeted records (bar
+  heights, clock windows, timezone bars, waterfall margins, ring cards, margins, link
+  colours) — **0 differences**; no-JS computed styles and link hover/focus — **0
+  differences**. (150 dynamic snapshots excluded from the element diff: the auto-rotating
+  ring, live clock hands and pointer follower — unchanged code driven by time/pointer.)
+  **CSP enforcement.** `csp40` 8/8: theme-init, intro, theme toggle, five pages and the
+  search palette run with 0 `securitypolicyviolation`/console errors; a probe injects a
+  `<style>` and sets a `style` attribute — both are blocked with violations raised — while
+  `style.width` and `setProperty("--now")` still work. `nojs33` 34/34.
+  **Weight.** Unchanged at **79 KB gzipped / 362 KB raw** (80,698 gzip bytes; raw 370,884 B,
+  316 B below 362.5 KB): ~1.6 KB of new CSS, index 409 B lighter, site-wide HTML **10,081 B
+  lighter**; 674 B of stale verbose comments trimmed. PDF unchanged (912,835 bytes). llms
+  trust facts now record `style-src 'self'` (llms.txt 16,723 / llms-full 261,543;
+  company.json unchanged). Matrix 180 checks, sweep 30/30, claims 36/36, reduced 30/30,
+  forced 35/35, print 30/30, search 29/29, css validators/ESLint/html-validate/spellcheck
+  0, audits OK. Live checks in `deliverables/v40/verification.txt`.
 
 - **Print stylesheet, sitemap image coverage and manifest polish (round 43)**
   Printing the site had never been designed: the only print rules hid the search and

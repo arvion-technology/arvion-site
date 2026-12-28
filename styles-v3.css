@@ -891,8 +891,7 @@ table.compare th { font-family: var(--font-mono); font-size: 9.5px; letter-spaci
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
-/* above-the-fold hero content paints immediately (better LCP); the intro curtain and
-   the 3D type carry the entrance on the home page instead of a delayed reveal */
+/* above-the-fold hero content paints immediately (better LCP); intro and 3D type carry the entrance */
 .hero .reveal, .hero-page .reveal {
   opacity: 1 !important; transform: none !important; transition: none !important;
 }
@@ -1259,10 +1258,7 @@ main section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
 @media (max-width: 1199px) { .section-rail { display: none; } }
 [data-theme="light"] .rail-label { background: rgba(255, 253, 248, 0.9); }
 
-/* ---
-   v6: build wall — the 42 open-source projects, as a two-row moving wall
-   Without JS (or with reduced motion) the wall is a wrapped, static list.
-   --- */
+/* v6: build wall — 42 open-source projects as a moving wall; static list without JS/reduced motion. */
 .build-wall { position: relative; overflow: hidden; }
 .proj-marquee { --proj-gap: 12px; display: flex; flex-direction: column; gap: var(--proj-gap); }
 .proj-row { display: flex; }
@@ -1320,8 +1316,7 @@ main section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
 }
 .nav-search[hidden] { display: none; }
 .nav-search:hover { border-color: var(--gold); color: var(--gold); }
-/* Search and sound buttons are revealed by app.js; while pending they reserve their
-   exact width invisibly (visibility, not display) so the header never shifts. */
+/* Search and sound buttons are revealed by app.js; while pending they reserve their width invisibly. */
 .nav-search[data-pending], .nav-sound[data-pending] { visibility: hidden; pointer-events: none; }
 .nav-search svg { flex: none; opacity: 0.82; }
 .nav-search-kbd {
@@ -2006,8 +2001,7 @@ table.compare.tz-table tr.is-home td.area { color: var(--gold-3); }
 [data-theme="light"] .day-win { background: rgba(190, 130, 35, 0.22); border-color: rgba(160, 105, 25, 0.45); }
 
 @media (max-width: 1000px) {
-  /* The later base split rule in styles.css overrode its own media query; collapse
-     the split hero (about, services, work and time-in-kathmandu) properly here. */
+  /* Collapse the split hero (about, services, work, time) properly here; the base rule overrode its media query. */
   .hero-page-inner.split { grid-template-columns: 1fr; gap: 22px; }
   .time-hero { margin-top: 0; max-width: 640px; }
   .time-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -2037,9 +2031,7 @@ table.compare.tz-table tr.is-home td.area { color: var(--gold-3); }
    v20: motion controls — a brake for every moving thing, touch previews
    --- */
 
-/* Sample cards are now a wrapper: the demo link plus an explicit Preview
-   button (shown on touch devices and when reduced motion is requested). The
-   button stays hidden until app.js wires it, so it is never a dead control. */
+/* Sample cards: demo link + Preview button (touch/reduced motion), hidden until app.js wires it. */
 .sample-card { position: relative; }
 .sample-link { display: flex; flex-direction: column; flex: 1; color: inherit; text-decoration: none; }
 .sample-preview {
@@ -2254,8 +2246,7 @@ main:focus, main:focus-visible { outline: none; }
   .blink, .scroll-cue span { animation: none !important; }
 }
 
-/* Round 39: white text on gold badges/CTA/skip in light theme; 26px footer link
-   targets (WCAG 2.5.8); compact nav under 380px so controls no longer shrink. */
+/* Round 39: light-theme CTA/skip contrast; 26px footer targets; compact nav under 380px. */
 [data-theme="light"] .wf-num,[data-theme="light"] .mobile-menu .mobile-cta,[data-theme="light"] .skip{color:#fff}
 .fcol{gap:2px}
 .fcol a{display:flex;align-items:center;min-height:26px;padding:2px 0}
@@ -2271,9 +2262,34 @@ main:focus, main:focus-visible { outline: none; }
   .b-dots i.on{background:ButtonText!important;border-color:ButtonText!important}
   .b-bars i,.check li::before{background:CanvasText!important}
 }
-/* Round 40: inline links in prose keep a non-colour cue (WCAG 1.4.1); forced-colors
-   removes the gold colour difference, so axe link-in-text-block flagged these two. */
+/* Round 40: prose links keep a non-colour cue (WCAG 1.4.1); forced-colors drops the gold. */
 .career-note a,.tz-foot a{text-decoration:underline;text-underline-offset:3px}
+
+/* Round 44: inline styles are now classes / nth rules; no-JS fallback keyed on html:not(.js). */
+.h18{height:18%}.h26{height:26%}.h22{height:22%}.h38{height:38%}.h33{height:33%}.h48{height:48%}.h42{height:42%}.h56{height:56%}.h50{height:50%}.h66{height:66%}.h61{height:61%}.h74{height:74%}.h69{height:69%}.h84{height:84%}.h78{height:78%}.h92{height:92%}
+.clock.is-home{--win-l:39.583%}
+.tz-row:nth-child(1) .tz-bar{--tl:15.625%;--tw:37.5%;--ol:39.583%;--ow:13.542%}
+.tz-row:nth-child(2) .tz-bar{--tl:61.458%;--tw:37.5%;--ol:61.458%;--ow:15.625%}
+.tz-row:nth-child(3) .tz-bar{--tl:53.125%;--tw:37.5%;--ol:53.125%;--ow:23.958%}
+.tz-row:nth-child(4) .tz-bar{--tl:82.292%;--tw:17.708%;--t2l:0%;--t2w:19.792%}
+.wf-step:nth-of-type(1){--i:0}
+.wf-step:nth-of-type(2){--i:1}
+.wf-step:nth-of-type(3){--i:2}
+.wf-step:nth-of-type(4){--i:3}
+.wf-step:nth-of-type(5){--i:4}
+.wf-step:nth-of-type(6){--i:5}
+.ring-card:nth-of-type(1){--i:0}
+.ring-card:nth-of-type(2){--i:1}
+.ring-card:nth-of-type(3){--i:2}
+.ring-card:nth-of-type(4){--i:3}
+.ring-card:nth-of-type(5){--i:4}
+.ring-card:nth-of-type(6){--i:5}
+.mt-12{margin-top:12px}.mt-14{margin-top:14px}.mt-18{margin-top:18px}
+.link-gold{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+html:not(.js) .reveal{opacity:1!important;transform:none!important}
+html:not(.js) .nav{background:rgba(6,9,16,.88);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);box-shadow:0 1px 0 var(--line)}
+html[data-theme="light"]:not(.js) .nav{background:rgba(247,243,233,.95)}
+html:not(.js) #contact-form{display:none!important}
 
 /* Round 43: print — black-on-white, no nav/decor media, FAQ answers open, compact footer. */
 @media print{

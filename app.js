@@ -2099,9 +2099,7 @@
   setNav();
 })();
 
-/* ---------- Project brief builder (guide: how-to-write-a-software-project-brief) ----------
-   Runs entirely in the browser: no storage, no network. The example data ships on the
-   builder's data-example attribute so the static example and the form cannot drift. */
+/* ---------- Project brief builder (guide: how-to-write-a-software-project-brief): browser-only. ---------- */
 (() => {
   "use strict";
   const builder = document.getElementById("brief-builder");
