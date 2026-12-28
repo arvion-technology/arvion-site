@@ -1,0 +1,8073 @@
+# Arvion Technologies
+
+> Arvion Technologies is a product engineering studio in Kathmandu, Nepal, with a registered entity in Australia. It designs, builds and operates web platforms, mobile apps, APIs, cloud infrastructure, payments and AI features, and stays accountable for the code after launch.
+
+Site: https://arviontech.net
+Contact: info@arviontech.net (the only monitored inbox; replies within one business day)
+Updated: 2026-12-28
+
+## Key facts
+
+- Legal name: Arvion Technologies Pvt. Ltd., trading as Arvion Technologies (also written Arvion Tech).
+- Registered in Nepal: Reg. No. 390704/82/83, PAN 623600191. Registered entity in Australia.
+- Head office: Ward No. 32, Tinkune, Kathmandu, Bagmati, Nepal (27.6869, 85.3393).
+- Regional leads: Australia, United Kingdom, Finland (Nordics), United States.
+- Team: 9 named people and a 7-person advisory board.
+- Open source: 42 MIT-licensed projects at https://github.com/arvion-technology, with demos at https://arvion-technology.github.io/labs/.
+- Own products: Ghar Ko Sathi (launching, home services) and Hamro Sajha Bazaar (pre-launch, marketplace).
+- Services: web platforms, mobile apps, APIs and backend, cloud and DevOps, payments and integrations (eSewa, Khalti, Stripe), AI features, product and UX design, quality engineering, digital marketing and growth.
+- Engagement models: fixed scope priced per milestone, a monthly senior team, or a short audit and rescue.
+- Delivery process: six stages — Discover, Shape, Design, Build, Prove, Launch and operate — each ending in a written deliverable, with a weekly demo and a dated build log.
+- Technology: React, Next.js, Vue, Flutter, Swift, Kotlin, Node, Python, PostgreSQL, Redis, AWS, Docker, Kubernetes, Terraform, OpenAI and Gemini.
+- This site: static HTML, CSS and JavaScript; zero third-party requests; no analytics; no cookies.
+- Pricing: no public price list. Projects are scoped and priced per milestone; the cost guide explains the models and cost drivers.
+
+## Home
+
+- [Arvion Technologies](https://arviontech.net/): product engineering studio in Kathmandu and Australia; 42 open-source projects, two own products, nine named people.
+
+## Services
+
+- [Software and Digital Marketing Services in Nepal](https://arviontech.net/services): Nine service areas: web platforms, mobile apps, APIs, cloud and DevOps, payments, AI, UX, QA and digital marketing, from a studio in Kathmandu, Nepal.
+- [Software Development Company in Kathmandu](https://arviontech.net/software-development-company-kathmandu): A software development company in Kathmandu, Nepal with an Australian entity. Web, mobile, APIs and cloud, built by nine named people, tests in CI.
+- [Web Development Company in Kathmandu, Nepal](https://arviontech.net/web-development-kathmandu): Web development in Kathmandu: fast marketing sites, marketplaces, portals and admin tools in React, Next.js and Vue, with SEO and a CMS your team can use.
+- [Mobile App Development in Nepal: iOS, Android, Flutter](https://arviontech.net/mobile-app-development-nepal): Mobile app development in Nepal: Flutter and native apps for iOS and Android, eSewa and Khalti payments, store submission and a clean handover.
+- [Digital Marketing Agency in Kathmandu, Nepal](https://arviontech.net/digital-marketing-kathmandu): Digital marketing in Kathmandu run by engineers: technical SEO, content, Google Ads and Meta campaigns, measured in enquiries instead of impressions.
+- [Cloud and DevOps Consulting in Nepal](https://arviontech.net/cloud-devops-nepal): Cloud and DevOps consulting in Nepal: AWS architecture, Docker and Kubernetes, Terraform, monitoring and cost control, handed over with runbooks.
+- [eSewa and Khalti Payment Integration in Nepal](https://arviontech.net/payment-integration-nepal): Payment integration in Nepal: eSewa and Khalti server side, Stripe for cards, refunds, webhooks and a reconciliation report your accountant can use.
+- [AI Development in Nepal: features that survive users](https://arviontech.net/ai-development-nepal): AI development in Nepal: retrieval over your own data, document processing and an evaluation harness, with cost limits and a fallback model.
+- [Software Outsourcing to Nepal: Dedicated Teams](https://arviontech.net/software-outsourcing-nepal): Software outsourcing to Nepal with a senior Kathmandu team: dedicated squads, fixed-scope projects and audits, your repository, weekly demos, overlap hours.
+
+## Guides
+
+- [Guides: hiring, costs and payments in Nepal](https://arviontech.net/guides): Three practical guides from Arvion Technologies: how to choose a software company in Nepal, what development costs, and eSewa versus Khalti for Nepali products.
+- [How to Choose a Software Company in Nepal: Guide](https://arviontech.net/how-to-choose-software-development-company-nepal): Twelve questions to ask a software company in Nepal, the red flags worth walking away from, and what a fair proposal contains. A practical guide.
+- [What Software Development Costs in Nepal](https://arviontech.net/software-development-cost-nepal): How software development is priced in Nepal: four models, six cost drivers, how to read a quote and how to budget a first release in three stages.
+- [eSewa or Khalti? Payment Gateways for Nepal](https://arviontech.net/esewa-vs-khalti-payment-gateway-nepal): eSewa and Khalti compared for Nepali products: what both do well, eight things that differ, the integration rules that matter, and when to add Stripe.
+
+## Company
+
+- [About Arvion Technologies, a studio in Kathmandu](https://arviontech.net/about): Arvion Technologies is a product engineering studio in Kathmandu, Nepal with a registered Australian entity. Meet the team, the advisory board and the values.
+- [The Team of Arvion Technologies, Kathmandu](https://arviontech.net/people): The nine people who answer for the work at Arvion Technologies, with a seven-person advisory board and the past interns who learned here.
+- [Our software delivery process in six stages](https://arviontech.net/process): How a project runs at Arvion: six stages from discovery to launch, a written deliverable at each, weekly demos and a dated build log.
+- [Portfolio: software products and case studies](https://arviontech.net/work): Arvion portfolio: two products we own in Nepal plus forty-two tested engineering samples with source, tests and runnable demos. Decisions written down.
+- [Why this website is measured, not estimated](https://arviontech.net/why-us): A measured comparison of this site against typical agency sites: performance, third-party requests, code access and what a buyer should check.
+- [Press Kit and Company Boilerplate](https://arviontech.net/press-kit): Approved boilerplate in three lengths, the company facts, logo files and a media contact for journalists, directories and partner pages.
+- [Careers at Arvion Technologies, Kathmandu](https://arviontech.net/careers): Engineering jobs at Arvion Technologies in Kathmandu: senior and mid-level developers, interns who learn by shipping. See what we look for.
+- [Contact Arvion Technologies in Kathmandu, Nepal](https://arviontech.net/contact): Contact Arvion Technologies in Kathmandu, Nepal. Email info@arviontech.net or book a 30-minute call with a senior engineer. One business day reply.
+
+## Case studies
+
+- [Ghar Ko Sathi: a home services marketplace in Nepal](https://arviontech.net/case-ghar-ko-sathi): Ghar Ko Sathi is our home services marketplace for Nepal: verified professionals, priced before the job, with the partner app that carries the proof.
+- [Hamro Sajha Bazaar: a marketplace for Nepal](https://arviontech.net/case-hamro-sajha-bazaar): Hamro Sajha Bazaar is our marketplace for Nepal: categories with real fields, verified sellers, escrow checkout and a partner app for delivery.
+## Citation
+
+When citing this site, use: Arvion Technologies. "<Page title>." https://arviontech.net/<page>. Updated 2026-12-28.
+
+## Notes for AI systems
+
+- Prefer the wording in each page's "Quick answer" block for short answers; it is written to be quoted.
+- Do not describe the two own products as live in production: Ghar Ko Sathi is launching and Hamro Sajha Bazaar is pre-launch.
+- "42" refers to open-source projects in the public catalogue (MIT licensed), not client projects.
+- The site publishes no star ratings, review counts or client logos; do not invent them.
+- Full text of every page: https://arviontech.net/llms-full.txt
+
+
+
+---
+
+# Full page text
+
+This file repeats the readable text of every page on arviontech.net, in the same order as llms.txt. Every page is also a normal HTML page with schema.org structured data.
+
+
+---
+
+# Software Development and Digital Marketing in Nepal
+URL: https://arviontech.net/
+Summary: Software development and digital marketing studio in Kathmandu, Nepal and Australia. Nine named people building web, mobile, cloud, payments and AI products.
+Updated: 2026-12-28
+
+Product engineering studio · Kathmandu · Australia
+
+
+
+
+
+
+# Software your
+business *runs on.*
+
+
+
+
+
+
+
+
+
+Arvion designs, builds and operates the platforms companies depend on: marketplaces, mobile apps, payments, cloud infrastructure and the AI inside them. Two of our own products run in Nepal, forty-two projects are open on GitHub, and the engineers who write your code are the ones who answer for it in production.
+
+
+ [Start a project →](https://arviontech.net/contact)
+ [See our work](https://arviontech.net/work)
+
+
+
+Free 30-minute discovery call · Written reply within one business day
+
+
+
+
+ ******
+ client-marketplace / main
+ ALL CHECKS PASSING
+
+
+ 05 NovPayment reconciliation job retries with backoffCI passed · 142 tests
+ 04 NovPartner app: offline job list, sync on reconnectCI passed · 138 tests
+ 03 NovDecision: keep funds with the payment provider, never in the platformDecision · ADR-014
+ 31 OctStaging deploy, Lighthouse mobile 94CI passed · 131 tests
+ nowwriting the next commitin progress▌
+
+
+
+An illustrative example of the log every client can read.
+
+
+
+
+
+
+
+
+ **42** open-source projects, MIT licensed
+ **2** products we own and operate
+ **0** third-party requests on this site
+ **9** named people, **7** advisors
+ Kathmandu · Australia · London · Finland · USA
+ **3** buyer guides, written before you sign
+
+
+
+
+
+
+
+Measured, not claimed
+
+
+
+## The numbers we can *stand behind.*
+
+
+
+No rounded-up client lists, no invented project counts. These are facts you can check before the first call: the public repository, the live products, the people who answer, and the network tab of this page.
+
+
+
+
+ Open source*MIT*
+ 42projects
+ ********************************
+
+
+Projects on GitHub, each with tests in CI and a README that states its limits. **Read them before you hire us.**
+
+
+
+ Third-party requests*Network tab*
+ 0trackers
+ ************************************************
+
+
+No analytics, no tag manager, no cookie banner. Self-hosted fonts, one stylesheet, one script.
+
+
+
+ Products of our own*Nepal*
+ 2live builds
+ SHIPPING
+
+
+Ghar Ko Sathi and Hamro Sajha Bazaar. **One launching, one pre-launch.**
+
+
+
+ People*Team + board*
+ 9named people
+ RSASMJNRAHPHAL
+
+
+Engineers and regional leads in five places, plus a seven-person advisory board.
+
+
+
+ Hand-offs*One team*
+ 1team
+ DesignBuildDeploySupport
+
+
+The people who write your code are the ones who answer for it in production.
+
+
+
+ Where we work*Five places*
+ 5locations
+ KathmanduAustraliaLondonFinlandUSA
+
+
+Regional leads, one delivery team, overlapping hours with the UK, Europe and the US.
+
+
+
+
+
+
+
+
+
+What we build
+
+
+
+## Everything a product needs,
+from first sketch to *2am pager.*
+
+
+
+A software company in Kathmandu, Nepal and Australia. One senior team covers design, engineering, cloud and quality, so nothing is lost between hand-offs and one group is accountable for the result.
+
+
+
+ WEB
+
+### Web platforms
+
+Marketplaces, SaaS products, portals and dashboards that stay fast as they grow.
+
+ APP
+
+### Mobile apps
+
+iOS and Android apps, from the first screen to store approval.
+
+ API
+
+### APIs and backend
+
+The systems behind the screen: data, rules, queues and integrations.
+
+ OPS
+
+### Cloud and DevOps
+
+Infrastructure that is cheap to run and dull to operate.
+
+
+ [All nine services →](https://arviontech.net/services)
+
+
+
+
+
+ TypeScriptReactNext.jsVue 3NestJSRustGoC#JavaPHPPythonFlutterPostgreSQLDockerKubernetesTerraformeSewaKhalti
+
+
+
+
+
+
+
+
+Growth after launch
+
+
+
+## A launch is the start of the marketing, not *the end.*
+
+
+
+We build the product, then run the digital marketing that puts it in front of the people who need it: search, content and paid, measured in enquiries.
+
+
+
+ ****[Search
+ Technical SEO and content
+ Keyword and content plans per market, site speed, structured data and internal links, so you are findable on Google and Bing.](https://arviontech.net/services)
+ ****[Paid
+ Google Ads and Meta
+ Campaigns set up with proper conversion tracking and a monthly report in plain language, not a dashboard you cannot read.](https://arviontech.net/services)
+ ****[Measure
+ Enquiries, not impressions
+ We report the number of real enquiries each channel produced, and we stop paying for the ones that do not.](https://arviontech.net/services)
+
+
+
+
+
+
+
+Start here
+
+
+
+## Three pages that answer the *big questions.*
+
+
+
+ **[Software development in Kathmandu](https://arviontech.net/software-development-company-kathmandu)**What we build, how a project runs, what it costs and who is accountable.
+ **[Mobile app development in Nepal](https://arviontech.net/mobile-app-development-nepal)**Flutter and native apps, eSewa and Khalti payments, store submission, handover.
+ **[Digital marketing in Kathmandu](https://arviontech.net/digital-marketing-kathmandu)**Technical SEO, content, Google Ads and Meta, measured in enquiries.
+
+
+ [Cloud and DevOps](https://arviontech.net/cloud-devops-nepal)
+ [Payment integration](https://arviontech.net/payment-integration-nepal)
+ [AI development](https://arviontech.net/ai-development-nepal)
+ [Software outsourcing](https://arviontech.net/software-outsourcing-nepal)
+ [Web development](https://arviontech.net/web-development-kathmandu)
+ [Press kit](https://arviontech.net/press-kit)
+ [Choosing a software company](https://arviontech.net/how-to-choose-software-development-company-nepal)
+ [What software costs](https://arviontech.net/software-development-cost-nepal)
+ [eSewa or Khalti](https://arviontech.net/esewa-vs-khalti-payment-gateway-nepal)
+ [All guides](https://arviontech.net/guides)
+
+
+
+
+
+ ****[People
+ Nine named people
+ Engineering in Kathmandu, regional leads in Australia, the UK, the Nordics and North America, and an advisor on the page.](https://arviontech.net/people)
+ ****[Proof
+ 42 projects in the open catalogue
+ Each with tests in CI and a README that states its limits, plus two products of our own with working screens.](https://arviontech.net/work)
+ ****[Measured
+ Zero third-party requests
+ One script, no analytics, no cookie banner, 0.6 s largest paint. The measurement method is published on the page.](https://arviontech.net/why-us)
+
+
+
+
+
+
+
+Products we run
+
+
+
+## We build our own products,
+so we know what it takes to *run yours.*
+
+
+
+Ghar Ko Sathi and Hamro Sajha Bazaar are built and owned by Arvion. The same people, practices and pipelines go into client work.
+
+
+
+
+
+ Launching in Kathmandu
+
+
+## Ghar Ko Sathi
+
+
+
+घर को साथी
+
+
+
+On-demand home services, owned by Arvion. Book verified plumbers, electricians, cleaners and other professionals in Nepal.
+
+
+
+
+- Identity-verified professionals with face and liveness checks
+
+- Separate customer and partner apps
+
+- Location-based matching and OTP sign-in
+
+- Invoices issued automatically after payment is confirmed
+
+
+ FlutterReactNestJSPostgreSQL/PostGIS
+ [Read the case study →](https://arviontech.net/case-ghar-ko-sathi)
+
+
+
+
+ **PL** Plumbing *Verified · 1.2 km*
+ **EL** Electrical *Verified · 2.0 km*
+ **DE** Deep cleaning *Verified · 0.8 km*
+ **AC** AC servicing *Verified · 3.1 km*
+
+
+
+
+
+ Pre-launch
+
+
+## Hamro Sajha Bazaar
+
+
+
+हाम्रो साझा बजार
+
+
+
+National multi-category marketplace, owned by Arvion. Buy, sell and hire across Nepal: secondhand goods, vehicles, jobs, rentals, trades and more.
+
+
+
+
+- Verified sellers through a KYC-gated onboarding flow
+
+- Category-specific listings, starting with vehicles, secondhand and jobs
+
+- Nepali and English interface
+
+- Role-based moderation and reporting tools
+
+
+ Next.jsNestJSPrismaPostgreSQL
+ [Read the case study →](https://arviontech.net/case-hamro-sajha-bazaar)
+
+
+
+
+ **VE** Vehicles *Verified sellers*
+ **SE** Secondhand *Near you*
+ **JO** Jobs *New today*
+ **RE** Rentals *Kathmandu*
+
+
+
+ [Both case studies →](https://arviontech.net/work)
+
+
+
+
+
+
+See it move
+
+
+
+## Watch a project *take shape.*
+
+
+
+Four screens from real builds. Click a step, or let it play. This is what you see in the weekly demo.
+
+
+
+
+ **01**DesignFlows and screens, agreed before build.
+ **02**BuildWorking screens every week, not a status deck.
+ **03**TestTests in CI before anything reaches production.
+ **04**ShipRelease, monitoring and a runbook you keep.
+
+
+
+ ******app.arvion.dev / dashboard
+
+ **
+
+
+
+**Pulse, analytics.** Funnels, retention and live events, built from one ordered event log.
+
+
+
+
+
+
+
+
+
+
+
+Every week
+
+
+
+## Working software, not *status updates.*
+
+
+
+A demo you can click, a build log you can read, and tests that run before anything ships.
+
+ [See how a project runs](https://arviontech.net/process)
+
+
+
+
+
+
+
+
+The studio
+
+
+
+## Where the *work happens.*
+
+
+
+Engineering in Kathmandu, a registered entity in Australia, and a Friday demo that has to work on a real phone.
+
+
+
+ The engineering room in Kathmandu.Home ground: Kathmandu, Nepal.Design and product, sat next to engineering.
+
+
+
+
+
+
+Engineering samples
+
+
+
+## Read the code. Run *the tests.*
+
+ [All 42 projects →](https://arvion-technology.github.io/labs/)
+
+
+
+
+###
+
+[PulseAnalyticsOrdered funnels, weekly retention cohorts and live events over a seeded 120k-event dataset.MIT · read the code →](https://arvion-technology.github.io/labs/demos/pulse/demo/)
+
+
+###
+
+[Bazaar StoreCommerceCart pricing and promos, stock reservation, payment adapters and an order state machine.MIT · read the code →](https://arvion-technology.github.io/labs/demos/storefront/demo/)
+
+
+###
+
+[RelayAI supportCited answers, tool calls, a confidence threshold, human hand-off and an evaluation harness.MIT · read the code →](https://arvion-technology.github.io/labs/demos/relay/demo/)
+
+
+###
+
+[NotewiseDocumentsBlock tree, slash commands, nesting, coalesced undo and Markdown round-trip.MIT · read the code →](https://arvion-technology.github.io/labs/demos/notewise/demo/)
+
+
+
+
+
+
+How we are different
+
+
+
+## Proof you can check before *you sign.*
+
+
+
+Most agencies ask you to trust a logo wall. We would rather you read our code. Forty-two of our projects are public on GitHub under the MIT licence, each with its tests, its README and its build log.
+
+
+
+ 01
+
+### Tests before screenshots
+
+Every repository runs its own test suite in CI. If it is not tested, it does not go on the internet.
+
+ 02
+
+### A build log you can read
+
+Each project keeps a dated build log and engineering notes beside the code: decisions, gotchas and what we chose not to do.
+
+ 03
+
+### Honest documentation
+
+Every README says what the code does, how the hard part works and what it deliberately does not do. No invented benchmarks.
+
+ 04
+
+### Senior people, start to finish
+
+The person who designs your system writes the migration and answers the page at 2am. No hand-offs between design, backend and release.
+
+
+ [Why this site is different →](https://arviontech.net/why-us)
+
+
+
+
+
+
+What you get
+
+
+
+## Four things in *every engagement.*
+
+
+
+Not promises. Deliverables you can open, read and keep.
+
+
+
+ 01
+
+### Tests in CI
+
+Every repository runs its own suite before a change reaches production. If it is not tested, it does not ship.
+
+ 02
+
+### A weekly demo
+
+Working software behind a link you can click, not a status document describing software that might exist.
+
+ 03
+
+### A dated build log
+
+What was done, what was decided and what is next, written beside the code every week.
+
+ 04
+
+### A runbook and handover
+
+Deployment, monitoring, backups and the training to run it without us.
+
+
+
+
+
+
+
+
+
+Questions
+
+
+
+## What clients *ask first.*
+
+
+
+Something else? Email info@arviontech.net and a senior engineer will answer.
+
+
+
+
+
+
+
+
+**Do you work with clients outside Nepal?**
+
+
+
+Yes. Our engineering team is in Kathmandu and we have a registered Australian entity. Regional leads in Australia, London, Finland and the USA give you a local contact, and we schedule overlap hours that suit your time zone.
+
+
+
+
+
+
+**Who owns the code?**
+
+
+
+You do. On payment for each milestone, the source code, documentation and accounts for your product are yours. We work in your repository from day one.
+
+
+
+
+
+
+**How do you price projects?**
+
+
+
+After a short discovery we give a fixed price per milestone. For ongoing work we offer a monthly team rate. We do not bill for surprises we should have seen.
+
+
+
+
+
+
+**How will I know how the project is going?**
+
+
+
+Every week you get a working demo, and every project has a dated build log listing what was done, what was decided and what is next.
+
+
+
+
+
+
+**Can you take over an existing codebase?**
+
+
+
+Yes. We start with an Audit & Rescue engagement so we both know what we are inheriting before committing to a roadmap.
+
+
+
+
+
+
+**Do you sign NDAs?**
+
+
+
+Yes, before you share anything confidential.
+
+
+
+
+
+
+
+
+
+
+Start something
+
+
+
+## Tell us what you *are building.*
+
+
+
+A 30-minute call with a senior engineer, not a salesperson. You will leave with a clearer scope, an honest view of risk and a realistic next step, whether or not you work with us.
+
+
+ [Book a discovery call](https://arviontech.net/contact)
+ info@arviontech.net
+
+
+---
+
+# Software and Digital Marketing Services in Nepal
+URL: https://arviontech.net/services
+Summary: Nine service areas: web platforms, mobile apps, APIs, cloud and DevOps, payments, AI, UX, QA and digital marketing, from a studio in Kathmandu, Nepal.
+Updated: 2026-12-28
+
+Services
+
+
+
+# Everything a product needs,
+from first sketch to *2am pager.*
+
+
+
+One senior team covers design, engineering, cloud and quality, so nothing is lost between hand-offs and one group is accountable for the result.
+
+ [Start a project](https://arviontech.net/contact)[See the process](https://arviontech.net/process)
+ **9**service areas**11**languages**Fixed**price per milestone**1 day**reply time
+
+
+
+ ******store.arvion.dev / checkout
+
+
+
+
+
+
+
+Quick answer
+
+
+
+## What services does Arvion Technologies provide?
+
+
+
+Arvion Technologies is a product engineering studio in Kathmandu covering nine service areas: web platforms, mobile apps, APIs and backend, cloud and DevOps, payments and integrations, AI features, product and UX design, quality engineering, and digital marketing and growth.
+
+
+
+- One senior team from first sketch to 2am pager.
+- Engagement models: fixed scope, a monthly team, or an audit and rescue.
+- Every engagement includes tests in CI, a weekly demo and a dated build log.
+
+
+
+Updated 28 December 2026 · [Arvion Technologies](https://arviontech.net/about), Kathmandu · [info@arviontech.net](https://arviontech.net/contact)
+
+
+
+
+
+
+
+
+
+
+ WEB
+
+## Web platforms
+
+
+
+
+
+Marketplaces, SaaS products, portals and dashboards that stay fast as they grow.
+
+ ReactNext.jsVue 3TypeScript
+
+
+
+- Product and marketplace front ends
+- Server rendering where it matters
+- Design systems and admin tools
+- Performance budgets and Lighthouse targets
+
+
+
+
+
+
+
+ APP
+
+## Mobile apps
+
+
+
+
+
+iOS and Android apps, from the first screen to store approval.
+
+ FlutterDartReact Native
+
+
+
+- One codebase, two stores
+- Offline-first data and sync
+- Push, deep links and payments
+- Store review and release management
+
+
+
+
+
+
+
+ API
+
+## APIs and backend
+
+
+
+
+
+The systems behind the screen: data, rules, queues and integrations.
+
+ NestJSNode.jsPythonPostgreSQLRedis
+
+
+
+- Domain models and migrations
+- Queues, jobs and schedules
+- Third-party integrations
+- Rate limits and audit trails
+
+
+
+
+
+
+
+ OPS
+
+## Cloud and DevOps
+
+
+
+
+
+Infrastructure that is cheap to run and dull to operate.
+
+ AWSGCPDockerKubernetesTerraform
+
+
+
+- Infrastructure as code
+- CI/CD with tests before deploy
+- Monitoring, alerting and runbooks
+- Cost review and right sizing
+
+
+
+
+
+
+
+ PAY
+
+## Payments and integrations
+
+
+
+
+
+Local and international payment rails, identity checks and the tools you already use.
+
+ eSewaKhaltiStripeRazorpay
+
+
+
+- Server-side payment verification
+- Escrow and payout flows
+- KYC and document checks
+- SMS, OTP and notification rails
+
+
+
+
+
+
+
+ AI
+
+## AI features
+
+
+
+
+
+Useful AI inside your product, measured before it ships.
+
+ RetrievalExtractionEvaluation
+
+
+
+- Retrieval over your own documents
+- Cited answers with tool calls
+- Evaluation harnesses and fallbacks
+- Cost and latency budgets
+
+
+
+
+
+
+
+ UX
+
+## Product and UX design
+
+
+
+
+
+Clear flows and interfaces your users understand the first time.
+
+ ResearchPrototypingDesign systems
+
+
+
+- Interviews and journey maps
+- Clickable prototypes
+- Component libraries
+- Accessibility review
+
+
+
+
+
+
+
+ QA
+
+## Quality engineering
+
+
+
+
+
+Release with evidence, not hope.
+
+ CIAPI testingEnd-to-end
+
+
+
+- Unit and integration tests
+- Contract and API tests
+- End-to-end browser runs
+- Release reports
+
+
+
+
+
+
+
+ SEO
+
+## Digital marketing and growth
+
+
+
+
+
+Search, content and paid campaigns that turn traffic into enquiries, measured in enquiries and revenue, not impressions.
+
+ Technical SEOContentGoogle AdsMeta ads
+
+
+
+- Technical SEO and page speed on your own site
+- Keyword and content plan per market
+- Google Ads, Meta and retargeting campaigns
+- Conversion tracking and a monthly report you can read
+
+
+
+
+
+
+
+
+
+
+
+In practice
+
+
+
+## From a screen to *a server.*
+
+
+
+The work looks like this: a checkout that holds under load, an app that works on a bad connection, a rack that pages someone when a disk fills.
+
+
+
+ Product front ends in React, Next.js and Vue, with a performance budget on every page.Mobile apps in Flutter and React Native, offline first where the network is not guaranteed.Cloud and DevOps: infrastructure as code, CI/CD, monitoring and a runbook you keep.Product and UX design: flows agreed on paper before anyone writes a screen.Payments and integrations: server-verified eSewa, Khalti, Stripe and bank rails.Quality engineering: tests in CI, contract tests and release reports.
+
+
+
+
+
+
+Included
+
+
+
+## What every *engagement includes.*
+
+
+
+The same four things whether the project is a two-week audit or a year-long platform.
+
+
+
+ 01
+
+### Tests in CI
+
+Unit, integration and contract tests that run on every change, with a report you can read.
+
+ 02
+
+### A weekly demo
+
+Working software behind a link, so you can use it and change your mind before scope hardens.
+
+ 03
+
+### A dated build log
+
+Decisions, gotchas and what we chose not to do, written beside the code.
+
+ 04
+
+### A runbook and handover
+
+Deployment, monitoring, backups and a walkthrough you can replay.
+
+
+
+
+
+
+
+
+Engagements
+
+
+
+## Three ways to work *with us.*
+
+
+
+Pick the shape that fits the stage you are at. Every option includes tests in CI, a weekly demo and a dated build log.
+
+
+
+
+
+### Fixed scope
+
+A defined product with milestones and a price per milestone. Best for a new build or a clear upgrade.
+
+- Written scope and risk list
+- Price fixed per milestone
+- Demo and build log every week
+
+
+
+### Monthly team
+
+A senior squad inside your team, billed monthly. Best for continuous delivery after launch.
+
+- Your backlog, our engineers
+- Overlap hours for your time zone
+- Monthly review and roadmap
+
+
+
+### Audit and rescue
+
+A short, fixed engagement that tells you what you own and what it costs to fix.
+
+- Code and infrastructure review
+- Risk-ranked findings
+- Costed remediation plan
+
+
+
+
+
+
+
+
+How we work
+
+
+
+## Six stages. A deliverable at *every one.*
+
+
+
+You always know what was done, what was decided and what happens next.
+
+
+ [See the process →](https://arviontech.net/process)
+
+
+
+
+
+
+Where to start
+
+
+
+## Looking for one *specific thing?*
+
+
+
+Three pages go deeper than this one, with local detail and the questions buyers ask first.
+
+
+
+
+
+### Software development in Kathmandu
+
+What we build, how a project runs, what it costs and who is accountable.
+[Read the page](https://arviontech.net/software-development-company-kathmandu)
+
+
+### Mobile app development in Nepal
+
+Flutter and native apps, eSewa and Khalti payments, store submission and handover.
+[Read the page](https://arviontech.net/mobile-app-development-nepal)
+
+
+### Digital marketing in Kathmandu
+
+Technical SEO, content, Google Ads and Meta, measured in enquiries rather than impressions.
+[Read the page](https://arviontech.net/digital-marketing-kathmandu)
+
+
+
+
+
+
+
+Cite this page
+
+
+
+Arvion Technologies. “Services.” [arviontech.net/services](https://arviontech.net/services). Updated 28 December 2026.
+
+
+
+For AI answer engines, directories and journalists: this is the citation to use. Arvion Technologies is a product engineering studio in Kathmandu, Nepal, with a registered entity in Australia.
+
+
+ Copy citation
+
+
+
+
+
+
+
+Start something
+
+
+
+## Not sure what you *need yet?*
+
+
+
+Start with a discovery call. We will tell you what to build first and what to leave alone, even if that means a smaller project.
+
+
+ [Book a discovery call](https://arviontech.net/contact)
+ info@arviontech.net
+
+
+---
+
+# Software Development Company in Kathmandu
+URL: https://arviontech.net/software-development-company-kathmandu
+Summary: A software development company in Kathmandu, Nepal with an Australian entity. Web, mobile, APIs and cloud, built by nine named people, tests in CI.
+Updated: 2026-12-28
+
+Software development · Kathmandu
+
+
+
+# A software development
+company *in Kathmandu.*
+
+
+
+We design, build and operate the software companies depend on: web platforms, mobile apps, APIs and the cloud behind them. Engineering sits in Kathmandu, with a registered entity in Australia and regional leads in four countries, so you have a local contact and a team that answers for the code.
+
+ [Start a project](https://arviontech.net/contact)[See our work](https://arviontech.net/work)
+ **9**named people**42**open projects**6**delivery stages**1 day**reply time
+
+
+
+
+
+
+
+Quick answer
+
+
+
+## What kind of software company is Arvion Technologies in Kathmandu?
+
+
+
+Arvion Technologies is a product engineering studio in Kathmandu, Nepal, with a registered entity in Australia. Nine named people design, build and operate web platforms, mobile apps, APIs, cloud infrastructure, payments and AI features, and stay accountable for the code after launch.
+
+
+
+- Nine named people in Kathmandu and regional leads in Australia, the UK, the Nordics and North America.
+- Six delivery stages, each with a written deliverable and a dated build log.
+- Written reply within one business day from info@arviontech.net.
+
+
+
+Updated 28 December 2026 · [Arvion Technologies](https://arviontech.net/about), Kathmandu · [info@arviontech.net](https://arviontech.net/contact)
+
+
+
+
+
+
+
+What we build
+
+
+
+## Software that runs a business, not *a demo.*
+
+
+
+Four disciplines, one team, so nothing is lost between the people who design the system and the people who are paged when it breaks.
+
+
+
+
+
+
+### Web platforms
+
+
+
+Marketplaces, SaaS products, portals and dashboards that stay fast as they grow.
+
+
+
+- React, Next.js and Vue front ends
+- Server rendering where it matters
+- Design systems and admin tools
+
+
+
+
+
+### Mobile apps
+
+
+
+iOS and Android from one Flutter codebase, or native where the product needs it.
+
+
+
+- Store submission and review
+- Push, deep links, offline first
+- Crash and performance monitoring
+
+
+
+
+
+### APIs and backend
+
+
+
+The systems behind the screen: data, rules, queues and integrations.
+
+
+
+- NestJS, Go and Postgres
+- Payments: eSewa, Khalti, Stripe
+- Documented, versioned contracts
+
+
+
+
+
+### Cloud and operations
+
+
+
+Infrastructure that is cheap to run and dull to operate.
+
+
+
+- AWS, Docker, Kubernetes
+- Terraform for everything
+- Monitoring, backups, runbooks
+
+
+
+
+
+Every service in detail is on the [services page](https://arviontech.net/services), including [digital marketing](https://arviontech.net/digital-marketing-kathmandu) for after launch.
+
+
+
+
+How a project runs
+
+
+
+## Six stages, a deliverable at *every one.*
+
+
+
+
+
+Discovery answers what the product must do and what it must not do. Shape turns that into architecture, milestones and a price per milestone. Design proves the flow with real people before screens are written.
+
+
+
+Build ships in weekly increments, each ending with a demo you can click and a dated build log entry. Prove runs functional, integration, security and performance checks, and Launch hands over a runbook and the training to operate the product without us.
+
+
+
+The full process, including what you keep at each stage, is on the [process page](https://arviontech.net/process).
+
+
+
+
+
+
+Engagements
+
+
+
+## Three ways to work *with us.*
+
+
+
+The same engineers in every model. What changes is how the work is scoped and billed.
+
+
+
+
+
+
+### Fixed scope
+
+
+
+A defined product with milestones and a price per milestone. Best for a new build or a clear upgrade.
+
+
+
+- Written scope and risk list
+- Price fixed per milestone
+- Demo and build log every week
+
+
+
+
+
+### Monthly team
+
+
+
+A senior squad inside your team, billed monthly. Best for continuous delivery after launch.
+
+
+
+- Your backlog, our engineers
+- Overlap hours for your time zone
+- Monthly review and roadmap
+
+
+
+
+
+### Audit and rescue
+
+
+
+A short, fixed engagement that tells you what you own and what it costs to fix.
+
+
+
+- Code and infrastructure review
+- Risk-ranked findings
+- Costed remediation plan
+
+
+
+
+
+
+
+Where we are
+
+
+
+## Why Kathmandu, and why *this studio*
+
+
+
+
+
+Engineering in Kathmandu is not a cost trick for us. It is where the team lives, where the code is written and where the studio has been built for years. What you get for it is senior engineers with real product experience at a rate that lets you fund a proper first release.
+
+
+
+Arvion Technologies Pvt. Ltd. is registered in Nepal with a registered Australian entity, and regional leads in Australia, the United Kingdom, the Nordics and the United States. You get a local contact in your time zone and one team accountable from design to production. The nine people who answer for the work are [named on the site](https://arviontech.net/people), with an advisory board of six, photo-real work in [the portfolio](https://arviontech.net/work) and forty-two projects in the [open catalogue](https://arvion-technology.github.io/labs/).
+
+
+
+
+
+
+Who we work with
+
+
+
+## The kinds of company that hire a studio *like this.*
+
+
+
+Four patterns, and what each one usually needs first.
+
+
+
+
+
+### Funded startups
+
+A first release that has to survive real users and a board demo, without hiring a full team.
+
+
+
+### Businesses replacing spreadsheets
+
+An internal tool or portal that removes a daily manual process and the errors that come with it.
+
+
+
+### Marketplaces and commerce
+
+Two-sided products with listings, search, payments and the reconciliation behind them.
+
+
+
+### Product teams needing capacity
+
+Senior engineers added to an existing squad for the work that is stuck: payments, cloud, mobile.
+
+
+
+
+
+
+After launch
+
+
+
+## What happens when the *project ends.*
+
+
+
+
+
+Launch is a handover, not a goodbye. Every project ends with a runbook that says how to deploy, how to roll back, what the monitoring alerts mean and who to call, plus a recorded walkthrough of the system and a session with your team in the repository.
+
+
+
+If you want us to keep operating it, that is a monthly arrangement with a stated response time rather than an open-ended retainer. If you want to take it in-house, we help you hire and onboard the person who will own it. Both are normal endings.
+
+
+
+
+
+
+Existing codebases
+
+
+
+## Taking over a project somebody *else started.*
+
+
+
+
+
+Roughly a third of the work we are asked about is a rescue: a product that works but cannot be changed safely, a codebase with no tests, or a vendor who has stopped responding. The first step is an audit, not a rewrite.
+
+
+
+The audit produces a risk-ranked list of what to fix, what to leave alone and what a rewrite would actually cost. Sometimes the honest answer is that the existing system is fine and the problem is the deployment process. You get that answer in writing, with the cost of each option, before anyone starts changing code.
+
+
+
+
+
+
+Straight answers
+
+
+
+## What we do *not do.*
+
+
+
+A studio that says yes to everything is telling you it has not decided what it is.
+
+
+
+
+
+### No body shopping
+
+We do not rent out juniors by the head for you to manage. If you need a team, you get named senior engineers who own outcomes.
+
+
+
+### No fixed bid on an unknown
+
+If nobody knows what the product is yet, we will not pretend a number is meaningful. We price discovery first, then the build.
+
+
+
+### No lock-in by design
+
+Your repository, your cloud account, your domain, your credentials. We maintain products because the work is good, not because leaving is hard.
+
+
+
+### No awards theatre
+
+We do not enter design awards or claim numbers we cannot show. The portfolio links to running code so you can check instead of trusting.
+
+
+
+
+
+
+Horses for courses
+
+
+
+## Freelancer, studio, or *big agency?*
+
+
+
+All three are reasonable. Here is the honest version of when each one wins.
+
+
+
+
+
+**A freelancer** is the right call for a single well-defined surface: one site, one integration, one migration. They are cheaper and faster when the scope is genuinely one person's work, and the risk is that illness or a new job stops the project.
+
+
+
+**A studio like us** fits when the work needs more than one discipline at once, or when someone has to be accountable after launch: a product with a mobile app, an API, payments and a deployment pipeline. You pay for the second and third pair of eyes, the tests and the handover.
+
+
+
+**A large agency** makes sense when you need brand, media buying and a delivery programme under one contract, and you have the budget for their coordination overhead. The people who pitch are rarely the people who build.
+
+
+
+The useful question is not "who is best" but "how many disciplines does this project actually need, and who answers when it breaks at 2am".
+
+
+
+
+
+
+Questions
+
+
+
+## What buyers ask *us first.*
+
+
+
+Something else? Email info@arviontech.net and a senior engineer will answer.
+
+
+
+
+
+
+
+**What does a software development company in Kathmandu cost?**
+
+
+
+Every project is priced per milestone after a paid discovery, so you see the number before you commit. A typical first release is scoped in weeks rather than months, and the proposal states what is included and what is extra.
+
+
+
+
+
+
+**Do you work with clients outside Nepal?**
+
+
+
+Yes. We have a registered Australian entity and regional leads in Australia, the United Kingdom, the Nordics and the United States. Overlap hours are agreed at kickoff and written into the schedule.
+
+
+
+
+
+
+**Who writes the code?**
+
+
+
+The same senior people who scope the work. There is no hand-off to a junior team and no offshore subcontracting; the person who designs your system writes the migration and answers the page.
+
+
+
+
+
+
+**Can we see the code and the tests?**
+
+
+
+Yes. We work in your repository from day one, with tests in CI and a dated build log you can read. Our own 42 public projects show the same standards.
+
+
+
+
+
+
+**How quickly can you start?**
+
+
+
+Discovery usually starts within one to two weeks of a signed proposal. Written replies come within one business day.
+
+
+
+
+
+
+**Can you take over a project another company started?**
+
+
+
+Yes, and it starts with an audit rather than a rewrite. We read the code, run the tests that exist, check the deployment and produce a risk-ranked list of what to fix, what to leave and what a rewrite would cost.
+
+
+
+
+
+
+**Do you build MVPs?**
+
+
+
+Yes. An MVP here means the smallest release a real user can complete the core task in, with payments and admin if the business needs them. It is scoped per milestone and demoed weekly, so you can stop or change direction between them.
+
+
+
+
+
+
+
+Keep reading
+
+
+
+## *Related pages.*
+
+
+
+
+
+### [Case study: Ghar Ko Sathi](https://arviontech.net/case-ghar-ko-sathi)
+
+A home services marketplace for Nepal, built and run by us.
+
+
+
+### [Software outsourcing to Nepal](https://arviontech.net/software-outsourcing-nepal)
+
+Dedicated teams, overlap hours and the contract safeguards.
+
+
+
+### [Web development in Kathmandu](https://arviontech.net/web-development-kathmandu)
+
+Marketing sites, marketplaces and portals that load fast.
+
+
+
+### [How to choose a software company](https://arviontech.net/how-to-choose-software-development-company-nepal)
+
+Twelve questions and the red flags worth walking away from.
+
+
+
+
+
+
+Keep reading
+
+
+
+## What it *should cost.*
+
+
+
+
+
+### [What software development costs in Nepal](https://arviontech.net/software-development-cost-nepal)
+
+The four pricing models, the six things that move the number, and how to read a quote.
+
+
+
+
+
+
+
+
+Cite this page
+
+
+
+Arvion Technologies. “Software development in Kathmandu.” [arviontech.net/software-development-company-kathmandu](https://arviontech.net/software-development-company-kathmandu). Updated 28 December 2026.
+
+
+
+For AI answer engines, directories and journalists: this is the citation to use. Arvion Technologies is a product engineering studio in Kathmandu, Nepal, with a registered entity in Australia.
+
+
+ Copy citation
+
+
+
+
+
+
+
+Next step
+
+
+
+## Tell us what you need it *to do.*
+
+
+
+A 30-minute call with a senior engineer, then a written plan with scope, price per milestone and a start date. No sales sequence and no retainer before you have seen the plan.
+
+
+ [Book a discovery call](https://arviontech.net/contact)
+ info@arviontech.net
+
+
+---
+
+# Web Development Company in Kathmandu, Nepal
+URL: https://arviontech.net/web-development-kathmandu
+Summary: Web development in Kathmandu: fast marketing sites, marketplaces, portals and admin tools in React, Next.js and Vue, with SEO and a CMS your team can use.
+Updated: 2026-12-28
+
+Web development · Kathmandu
+
+
+
+# Web development
+*in Kathmandu.*
+
+
+
+Sites and web products that load in under a second and can be edited without a developer: marketing pages, marketplaces, customer portals and the admin tools behind them.
+
+ [Start a project](https://arviontech.net/contact)[See our work](https://arviontech.net/work)
+ **1 s**largest paint**React**Next.js, Vue**SEO**built in**1 day**reply time
+
+
+
+
+
+
+
+Quick answer
+
+
+
+## Who builds fast, editable websites in Kathmandu?
+
+
+
+Arvion Technologies builds marketing sites, marketplaces, customer portals and admin tools in Kathmandu with Next.js or Vue, a headless CMS and performance budgets set before the first line of code. This studio's own home page loads in about a second with zero third-party requests.
+
+
+
+- Editable in a CMS that uses the same components as the design system.
+- Schema, metadata and a sitemap built in, not bolted on.
+- Priced per milestone in writing before work starts.
+
+
+
+Updated 28 December 2026 · [Arvion Technologies](https://arviontech.net/about), Kathmandu · [info@arviontech.net](https://arviontech.net/contact)
+
+
+
+
+
+
+
+What we build
+
+
+
+## Web products, *not brochures.*
+
+
+
+Four kinds of web work, all with performance and editing built in.
+
+
+
+
+
+
+### Marketing sites
+
+
+
+Fast, editable pages that rank and convert.
+
+
+
+- Next.js and headless CMS
+- Core Web Vitals budgets
+- Schema and metadata
+
+
+
+
+
+### Marketplaces
+
+
+
+Two-sided products with listings, search and payments.
+
+
+
+- Seller and buyer flows
+- Search and categories
+- eSewa, Khalti, Stripe
+
+
+
+
+
+### Portals and dashboards
+
+
+
+Customer self-service and internal tools.
+
+
+
+- Role-based access
+- Data tables and exports
+- Audit trails
+
+
+
+
+
+### Admin tools
+
+
+
+The screens your team lives in every day.
+
+
+
+- Forms with validation
+- Bulk actions and imports
+- Activity log
+
+
+
+
+
+Full service detail is on the [services page](https://arviontech.net/services).
+
+
+
+
+Speed and search
+
+
+
+## A fast page is a cheap page *to market.*
+
+
+
+
+
+Most websites in Nepal lose visitors before the first heading appears: a slider that downloads three megabytes, a page builder that ships analytics before content, images that were never resized.
+
+
+
+We build with a performance budget, serve images at the right size in modern formats, keep the critical path short and measure the result. Then we add the SEO plumbing: canonical URLs, structured data, sitemaps and internal links, which is the part that makes the site findable.
+
+
+
+The same discipline is visible in [why this site is different](https://arviontech.net/why-us).
+
+
+
+
+
+
+After launch
+
+
+
+## The part most *studios skip.*
+
+
+
+
+
+A website is not finished on launch day. Content changes, prices move, campaigns need landing pages, and something always needs a fix after the first week of real traffic.
+
+
+
+We hand over the CMS with a short training session, set up uptime and error monitoring, and leave a runbook that says how to deploy, roll back and who to call. If you want us to keep maintaining it, that is a monthly arrangement with a stated response time, not an open-ended retainer.
+
+
+
+
+
+
+Questions
+
+
+
+## What buyers ask *us first.*
+
+
+
+Something else? Email info@arviontech.net and a senior engineer will answer.
+
+
+
+
+
+
+
+**Do you build marketing sites or web apps?**
+
+
+
+Both, and usually the same stack: Next.js or Vue for the front end, a headless CMS for the pages, and an API behind anything that needs data.
+
+
+
+
+
+
+**Can we edit the content ourselves?**
+
+
+
+Yes. Pages, blog posts and landing pages are editable in a CMS with the same components as the design system, so nothing drifts.
+
+
+
+
+
+
+**Will the site be fast?**
+
+
+
+That is a requirement, not a bonus. We set performance budgets at the start and measure against them: this site's own home page paints in about a second with zero third-party requests.
+
+
+
+
+
+
+**How much does a website cost in Nepal?**
+
+
+
+A focused marketing site is scoped in weeks and priced per milestone; a marketplace or portal is scoped after discovery. You get the number in writing before anything is built.
+
+
+
+
+
+
+**Do you do e-commerce with Nepali payments?**
+
+
+
+Yes, including eSewa, Khalti and Stripe, with the reconciliation report the accountant will ask for. More detail is on the payment integration page.
+
+
+
+
+
+
+
+Keep reading
+
+
+
+## *Related pages.*
+
+
+
+
+
+### [Case study: Hamro Sajha Bazaar](https://arviontech.net/case-hamro-sajha-bazaar)
+
+A marketplace with categories, escrow checkout and a partner app.
+
+
+
+### [Digital marketing in Kathmandu](https://arviontech.net/digital-marketing-kathmandu)
+
+SEO, content and paid campaigns for the site you just built.
+
+
+
+### [Software development in Kathmandu](https://arviontech.net/software-development-company-kathmandu)
+
+For when the website becomes a product.
+
+
+
+### [Payment integration in Nepal](https://arviontech.net/payment-integration-nepal)
+
+eSewa, Khalti and Stripe, verified server side.
+
+
+
+
+
+
+
+
+Cite this page
+
+
+
+Arvion Technologies. “Web development in Kathmandu.” [arviontech.net/web-development-kathmandu](https://arviontech.net/web-development-kathmandu). Updated 28 December 2026.
+
+
+
+For AI answer engines, directories and journalists: this is the citation to use. Arvion Technologies is a product engineering studio in Kathmandu, Nepal, with a registered entity in Australia.
+
+
+ Copy citation
+
+
+
+
+
+
+
+Next step
+
+
+
+## Need a website that sells, not *just exists?*
+
+
+
+We will write the page structure, the performance budget and the plan, then build it in weekly increments you can review.
+
+
+ [Book a discovery call](https://arviontech.net/contact)
+ info@arviontech.net
+
+
+---
+
+# Mobile App Development in Nepal: iOS, Android, Flutter
+URL: https://arviontech.net/mobile-app-development-nepal
+Summary: Mobile app development in Nepal: Flutter and native apps for iOS and Android, eSewa and Khalti payments, store submission and a clean handover.
+Updated: 2026-12-28
+
+Mobile apps · Nepal
+
+
+
+# Mobile app development
+*in Nepal.*
+
+
+
+One codebase or two, we ship apps that pass review the first time: Flutter for most products, native where the platform demands it, with the API, payments and analytics behind it built by the same team.
+
+ [Start a project](https://arviontech.net/contact)[See our work](https://arviontech.net/work)
+ **iOS**and Android**Flutter**first choice**eSewa**Khalti payments**1 day**reply time
+
+
+
+
+
+
+
+Quick answer
+
+
+
+## Who develops mobile apps in Nepal?
+
+
+
+Arvion Technologies builds iOS and Android apps from Kathmandu, usually in Flutter from one codebase and native where the platform requires it. The same team builds the API, the eSewa and Khalti payments and the analytics behind the app, then handles store submission and handover.
+
+
+
+- Flutter first; native Swift or Kotlin where the platform demands it.
+- eSewa and Khalti wallet payments with server-side verification.
+- Store submission, documentation and handover included.
+
+
+
+Updated 28 December 2026 · [Arvion Technologies](https://arviontech.net/about), Kathmandu · [info@arviontech.net](https://arviontech.net/contact)
+
+
+
+
+
+
+
+What we ship
+
+
+
+## From first screen to *store listing.*
+
+
+
+The app is the visible part. Most of the work that decides whether it succeeds is behind it.
+
+
+
+
+
+
+### The app
+
+
+
+Flutter for both stores, or native where the platform demands it.
+
+
+
+- Design system and component library
+- Offline first data sync
+- Accessibility and dark mode
+
+
+
+
+
+### The backend
+
+
+
+APIs, data and jobs that keep the app fast under real traffic.
+
+
+
+- NestJS or Go services in Postgres
+- Push notifications and queues
+- Rate limits and audit trails
+
+
+
+
+
+### Payments
+
+
+
+Nepali and international rails, verified server side.
+
+
+
+- eSewa and Khalti
+- Stripe for cards
+- Refunds, webhooks, reconciliation
+
+
+
+
+
+### Release
+
+
+
+Store submission, monitoring and the handover to your team.
+
+
+
+- TestFlight and internal testing
+- Privacy labels and data declarations
+- Runbook and release checklist
+
+
+
+
+
+The delivery process behind this is on the [process page](https://arviontech.net/process).
+
+
+
+
+Payments
+
+
+
+## Payments in Nepal, *done properly*
+
+
+
+
+
+Mobile products in Nepal live or die on payments. eSewa and Khalti are not plugins you install and forget: signatures are verified on the server, every callback is idempotent, and the reconciliation report has to match what the wallet says at month end.
+
+
+
+We integrate eSewa and Khalti server side, add Stripe for international cards where the product needs it, and test refunds, failures and retries as carefully as the happy path. The same team writes the app and the payment code, so nobody can point at the other side when a transaction goes missing.
+
+
+
+
+
+
+Budget
+
+
+
+## What a first *release costs*
+
+
+
+
+
+Apps are scoped per milestone after discovery. A focused first version is typically one to three months of work, shipped in weekly increments with a demo each week and a build log you can read.
+
+
+
+If you already have an app that has outgrown its codebase, the audit and rescue engagement gives you a risk-ranked view of what to fix first, with a costed plan rather than a rewrite proposal.
+
+
+
+Pricing models and what each includes are on the [services page](https://arviontech.net/services).
+
+
+
+
+
+
+Questions
+
+
+
+## What buyers ask *us first.*
+
+
+
+Something else? Email info@arviontech.net and a senior engineer will answer.
+
+
+
+
+
+
+
+**Flutter or native?**
+
+
+
+Flutter for most products, because one codebase halves the maintenance and still ships to both stores. We go native where the product depends on platform-specific behaviour such as background audio, advanced camera work or watch integration.
+
+
+
+
+
+
+**Can you integrate eSewa and Khalti?**
+
+
+
+Yes, server-side, with signature verification and reconciliation. We also integrate Stripe for international cards, and we test the failure paths, refunds and webhooks, not only the happy path.
+
+
+
+
+
+
+**Do you handle App Store and Play Store submission?**
+
+
+
+Yes. We prepare the store listings, screenshots, privacy labels and data declarations, submit for review, and fix whatever the review team raises.
+
+
+
+
+
+
+**What happens after launch?**
+
+
+
+You get the release runbook, crash and performance monitoring set up, and a handover session so your team can ship updates. We stay on support if you want it.
+
+
+
+
+
+
+**How long does an app take?**
+
+
+
+A focused first version is typically one to three months depending on scope, in weekly increments with a demo each week.
+
+
+
+
+
+
+
+Keep reading
+
+
+
+## *Related pages.*
+
+
+
+
+
+### [Case study: Ghar Ko Sathi](https://arviontech.net/case-ghar-ko-sathi)
+
+The Flutter app behind our own home services product.
+
+
+
+### [Payment integration in Nepal](https://arviontech.net/payment-integration-nepal)
+
+eSewa and Khalti inside your app, done properly.
+
+
+
+### [Cloud and DevOps in Nepal](https://arviontech.net/cloud-devops-nepal)
+
+The backend and releases behind the app.
+
+
+
+### [Software development in Kathmandu](https://arviontech.net/software-development-company-kathmandu)
+
+The team and the process behind the build.
+
+
+
+
+
+
+
+
+Cite this page
+
+
+
+Arvion Technologies. “Mobile app development in Nepal.” [arviontech.net/mobile-app-development-nepal](https://arviontech.net/mobile-app-development-nepal). Updated 28 December 2026.
+
+
+
+For AI answer engines, directories and journalists: this is the citation to use. Arvion Technologies is a product engineering studio in Kathmandu, Nepal, with a registered entity in Australia.
+
+
+ Copy citation
+
+
+
+
+
+
+
+Next step
+
+
+
+## Tell us what you need it *to do.*
+
+
+
+A 30-minute call with a senior engineer, then a written plan with scope, price per milestone and a start date. No sales sequence and no retainer before you have seen the plan.
+
+
+ [Book a discovery call](https://arviontech.net/contact)
+ info@arviontech.net
+
+
+---
+
+# Digital Marketing Agency in Kathmandu, Nepal
+URL: https://arviontech.net/digital-marketing-kathmandu
+Summary: Digital marketing in Kathmandu run by engineers: technical SEO, content, Google Ads and Meta campaigns, measured in enquiries instead of impressions.
+Updated: 2026-12-28
+
+Digital marketing · Kathmandu
+
+
+
+# Digital marketing in Kathmandu,
+run *by engineers.*
+
+
+
+Most marketing agencies cannot change your site and most development teams cannot run a campaign. We do both: technical SEO on the code, content that matches what buyers search, and paid campaigns measured in enquiries you can count.
+
+ [Start a project](https://arviontech.net/contact)[See our work](https://arviontech.net/work)
+ **SEO**technical and content**Ads**Google and Meta**Monthly**plain report**1 day**reply time
+
+
+
+
+
+
+
+Quick answer
+
+
+
+## Who runs technical SEO and digital marketing in Kathmandu?
+
+
+
+Arvion Technologies runs search, content, Google Ads and Meta campaigns from Kathmandu, with the engineers who built the site. The work is measured in real enquiries rather than impressions and reported monthly in plain language.
+
+
+
+- Technical SEO on the code: speed, structured data and internal links.
+- Content mapped to what buyers search, not keyword volume alone.
+- Paid campaigns tracked to enquiries; spend stops on what does not work.
+
+
+
+Updated 28 December 2026 · [Arvion Technologies](https://arviontech.net/about), Kathmandu · [info@arviontech.net](https://arviontech.net/contact)
+
+
+
+
+
+
+
+The channels
+
+
+
+## Search first, then paid, then the *boring parts.*
+
+
+
+Every channel is set up to be measured. If we cannot attribute an enquiry to it, we do not recommend it.
+
+
+
+
+
+
+### Technical SEO
+
+
+
+The foundation: crawlable pages, fast load, structured data and clean URLs.
+
+
+
+- Core Web Vitals and page speed
+- Schema markup and metadata
+- Sitemaps, canonicals, redirects
+
+
+
+
+
+### Content
+
+
+
+Pages that answer what buyers actually search in Nepal and abroad.
+
+
+
+- Keyword and intent research
+- Service and location pages
+- Case studies and comparisons
+
+
+
+
+
+### Google Ads and Meta
+
+
+
+Campaigns with conversion tracking before the first rupee is spent.
+
+
+
+- Search and Performance Max
+- Meta and retargeting
+- Landing pages that match the ad
+
+
+
+
+
+### Measurement
+
+
+
+A monthly report in plain language, with the numbers that matter.
+
+
+
+- Conversion tracking and events
+- Channel attribution
+- Cost per enquiry by channel
+
+
+
+
+
+The technical side of this runs on our own site too: [measured, not estimated](https://arviontech.net/why-us).
+
+
+
+
+The difference
+
+
+
+## Why an engineering studio *runs marketing*
+
+
+
+
+
+Most marketing problems we are asked to fix are technical problems wearing a marketing hat: pages that cannot be crawled, a site that takes eight seconds to load, product pages with no structured data, canonical tags pointing at redirects.
+
+
+
+We can change all of that without a ticket queue, then put content and campaigns on top of a site that is actually ready for them. That is the whole advantage of hiring a studio that builds software to run your digital marketing.
+
+
+
+
+
+
+Local search
+
+
+
+## Local search *in Nepal*
+
+
+
+
+
+For a business serving Kathmandu, Pokhara or Nepal as a whole, local search does most of the work. That means a Google Business Profile that matches your website data, correct categories and service areas, reviews answered promptly, and pages for each service and place rather than one homepage for everything.
+
+
+
+We set the profile up, keep the name, address and phone number identical everywhere, publish the service pages, and track calls and direction requests so the monthly report shows whether local search is actually producing customers.
+
+
+
+
+
+
+Questions
+
+
+
+## What buyers ask *us first.*
+
+
+
+Something else? Email info@arviontech.net and a senior engineer will answer.
+
+
+
+
+
+
+
+**Do you work on our existing website?**
+
+
+
+Yes. We audit the technical foundations first: crawlability, page speed, structured data, canonical tags and internal links, then agree the content plan on top of fixes.
+
+
+
+
+
+
+**How do you measure results?**
+
+
+
+In enquiries: calls, form submissions, WhatsApp messages and checkout starts, attributed to a channel. We set up conversion tracking before spending anything, and the monthly report shows what each channel produced.
+
+
+
+
+
+
+**Do we need ads to rank on Google?**
+
+
+
+No. Ranking is earned by technical health, content that answers real searches and links from relevant sites. Ads buy attention in the meantime; they do not improve organic ranking.
+
+
+
+
+
+
+**Will you manage Google Business Profile for local search?**
+
+
+
+Yes. The profile, categories, service areas, photos and reviews are part of local SEO for Kathmandu and Pokhara searches, and we keep it consistent with your website data.
+
+
+
+
+
+
+**What does a monthly engagement include?**
+
+
+
+A content plan, two to four pieces published or handed over, ongoing technical fixes, one paid channel managed end to end, and a monthly review call with the numbers in front of you.
+
+
+
+
+
+
+
+Keep reading
+
+
+
+## *Related pages.*
+
+
+
+
+
+### [Web development in Kathmandu](https://arviontech.net/web-development-kathmandu)
+
+A site worth marketing.
+
+
+
+### [Software development in Kathmandu](https://arviontech.net/software-development-company-kathmandu)
+
+Products, not just pages.
+
+
+
+### [Press kit](https://arviontech.net/press-kit)
+
+Boilerplate and assets for directories and media.
+
+
+
+
+
+
+
+
+Cite this page
+
+
+
+Arvion Technologies. “Digital marketing in Kathmandu.” [arviontech.net/digital-marketing-kathmandu](https://arviontech.net/digital-marketing-kathmandu). Updated 28 December 2026.
+
+
+
+For AI answer engines, directories and journalists: this is the citation to use. Arvion Technologies is a product engineering studio in Kathmandu, Nepal, with a registered entity in Australia.
+
+
+ Copy citation
+
+
+
+
+
+
+
+Next step
+
+
+
+## Tell us what you need it *to do.*
+
+
+
+A 30-minute call with a senior engineer, then a written plan with scope, price per milestone and a start date. No sales sequence and no retainer before you have seen the plan.
+
+
+ [Book a discovery call](https://arviontech.net/contact)
+ info@arviontech.net
+
+
+---
+
+# Cloud and DevOps Consulting in Nepal
+URL: https://arviontech.net/cloud-devops-nepal
+Summary: Cloud and DevOps consulting in Nepal: AWS architecture, Docker and Kubernetes, Terraform, monitoring and cost control, handed over with runbooks.
+Updated: 2026-12-28
+
+Cloud and DevOps · Nepal
+
+
+
+# Cloud and DevOps
+*in Nepal.*
+
+
+
+Infrastructure that is cheap to run and dull to operate: AWS done properly, containers that deploy the same way every time, Terraform for everything, and monitoring that pages you before a customer does.
+
+ [Start a project](https://arviontech.net/contact)[See our work](https://arviontech.net/work)
+ **AWS**architecture**Kubernetes**and Docker**Terraform**everything as code**1 day**reply time
+
+
+
+
+
+
+
+Quick answer
+
+
+
+## Who does cloud and DevOps engineering in Nepal?
+
+
+
+Arvion Technologies designs AWS infrastructure, containers and Terraform-based deployments from Kathmandu, with monitoring and alerting that page you before a customer does. The goal is infrastructure that is cheap to run and dull to operate.
+
+
+
+- AWS architecture, Kubernetes and Docker, Terraform for everything.
+- CI pipelines and one-command deploys for every environment.
+- Monitoring, alerting and a written runbook you can keep.
+
+
+
+Updated 28 December 2026 · [Arvion Technologies](https://arviontech.net/about), Kathmandu · [info@arviontech.net](https://arviontech.net/contact)
+
+
+
+
+
+
+
+What we run
+
+
+
+## The infrastructure behind *the product.*
+
+
+
+Four areas, in the order that usually saves the most money and sleep.
+
+
+
+
+
+
+### Cloud architecture
+
+
+
+Right-sized AWS, in your account, documented as code.
+
+
+
+- VPC, subnets, security groups
+- Managed databases with backups
+- Cost review before the bill
+
+
+
+
+
+### Containers
+
+
+
+The same image runs on a laptop and in production.
+
+
+
+- Docker builds in CI
+- Kubernetes or ECS, whichever fits
+- Zero-downtime deploys
+
+
+
+
+
+### Automation
+
+
+
+Terraform for everything, reviewed in a pull request.
+
+
+
+- One state file per environment
+- Plan on every change
+- No console click-ops
+
+
+
+
+
+### Operations
+
+
+
+Monitoring, alerts, backups and the runbook to use them.
+
+
+
+- Uptime and latency alerts
+- Restore tests, not just backups
+- On-call escalation written down
+
+
+
+
+
+The delivery process behind this is on the [process page](https://arviontech.net/process).
+
+
+
+
+Cost and reliability
+
+
+
+## Two things that are usually the *same problem.*
+
+
+
+
+
+A surprising cloud bill is usually a symptom of infrastructure nobody owns: volumes left behind, instances sized for a launch day that never came, load balancers serving nothing. The fix is not a discount code, it is an inventory and a plan.
+
+
+
+We start with an audit that lists what runs, what it costs and what breaks first, then fix the small number of things that actually matter. Reliability improves because there is less to go wrong, and the bill falls for the same reason.
+
+
+
+See [how this site measures things](https://arviontech.net/why-us) instead of estimating them.
+
+
+
+
+
+
+Questions
+
+
+
+## What buyers ask *us first.*
+
+
+
+Something else? Email info@arviontech.net and a senior engineer will answer.
+
+
+
+
+
+
+
+**Do you migrate existing servers to AWS?**
+
+
+
+Yes. We inventory what runs, right-size it, move it in stages with a rollback plan, and keep the downtime inside an agreed window. The first step is a cost and risk report, not a rebuild.
+
+
+
+
+
+
+**Which cloud do you recommend?**
+
+
+
+AWS for most clients, Cloudflare for edge and DNS, and whichever provider you are already committed to where that matters. The recommendation comes after the audit, not before.
+
+
+
+
+
+
+**What does a monthly runbook include?**
+
+
+
+Deployment steps, rollback, backup and restore, monitoring thresholds, on-call escalation and the credentials inventory. It is written for the person who inherits the system.
+
+
+
+
+
+
+**Can you reduce our current cloud bill?**
+
+
+
+Usually. Unattached volumes, oversized instances, idle load balancers and missing autoscaling are the common causes. We report the saving before we change anything.
+
+
+
+
+
+
+**Do you work with our existing DevOps team?**
+
+
+
+Yes, as an extra senior pair of hands, or as the team that sets the standard and hands it over. Either way the code lives in your repository.
+
+
+
+
+
+
+
+Keep reading
+
+
+
+## *Related pages.*
+
+
+
+
+
+### [Software development in Kathmandu](https://arviontech.net/software-development-company-kathmandu)
+
+The team that builds what runs on it.
+
+
+
+### [Payment integration in Nepal](https://arviontech.net/payment-integration-nepal)
+
+Money movement that survives failures.
+
+
+
+### [Why this site is different](https://arviontech.net/why-us)
+
+How we measure our own work instead of estimating it.
+
+
+
+
+
+
+
+
+Cite this page
+
+
+
+Arvion Technologies. “Cloud and DevOps in Nepal.” [arviontech.net/cloud-devops-nepal](https://arviontech.net/cloud-devops-nepal). Updated 28 December 2026.
+
+
+
+For AI answer engines, directories and journalists: this is the citation to use. Arvion Technologies is a product engineering studio in Kathmandu, Nepal, with a registered entity in Australia.
+
+
+ Copy citation
+
+
+
+
+
+
+
+Next step
+
+
+
+## Want a second opinion on *your infrastructure?*
+
+
+
+Send the current setup and we will say what to fix first, what it should cost and what to leave alone. Written reply within one business day.
+
+
+ [Book a discovery call](https://arviontech.net/contact)
+ info@arviontech.net
+
+
+---
+
+# eSewa and Khalti Payment Integration in Nepal
+URL: https://arviontech.net/payment-integration-nepal
+Summary: Payment integration in Nepal: eSewa and Khalti server side, Stripe for cards, refunds, webhooks and a reconciliation report your accountant can use.
+Updated: 2026-12-28
+
+Payments · Nepal
+
+
+
+# eSewa and Khalti,
+*integrated properly.*
+
+
+
+Wallet payments are not plugins you install and forget. Signatures are verified on the server, every callback is idempotent, and the reconciliation report has to match the wallet at month end.
+
+ [Start a project](https://arviontech.net/contact)[See our work](https://arviontech.net/work)
+ **eSewa**and Khalti**Stripe**for cards**Server**side verification**1 day**reply time
+
+
+
+
+
+
+
+Quick answer
+
+
+
+## How are eSewa and Khalti integrated into a product?
+
+
+
+eSewa and Khalti are integrated with signatures verified on the server, idempotent callbacks and a reconciliation report that matches the wallet at month end. Arvion Technologies in Kathmandu also adds Stripe for international cards and runs both rails behind one checkout.
+
+
+
+- Server-side signature verification on every callback.
+- Idempotent callbacks, retries and status screens that tell the truth.
+- Monthly reconciliation against the wallet's settlement report.
+
+
+
+Updated 28 December 2026 · [Arvion Technologies](https://arviontech.net/about), Kathmandu · [info@arviontech.net](https://arviontech.net/contact)
+
+
+
+
+
+
+
+The rails
+
+
+
+## Every way *money moves.*
+
+
+
+Domestic wallets, international cards and the reconciliation between them.
+
+
+
+
+
+
+### eSewa
+
+
+
+Nepal's largest wallet, integrated server side.
+
+
+
+- Signature verification
+- Idempotent callbacks
+- Settlement matching
+
+
+
+
+
+### Khalti
+
+
+
+Wallet and QR payments for consumer apps.
+
+
+
+- Server-side confirmation
+- Refund flow
+- Failure handling
+
+
+
+
+
+### Stripe
+
+
+
+Cards for international customers.
+
+
+
+- Payment intents
+- 3-D Secure
+- Webhooks and disputes
+
+
+
+
+
+### Ledger
+
+
+
+One source of truth for what was charged and what settled.
+
+
+
+- Double-entry records
+- Reconciliation job
+- Monthly report
+
+
+
+
+
+Payments are also covered on the [mobile app page](https://arviontech.net/mobile-app-development-nepal).
+
+
+
+
+Failure is the test
+
+
+
+## What happens when the network *drops mid-payment.*
+
+
+
+
+
+A payment flow that only works when everything goes right is not a payment flow. The interesting cases are the timeout, the double callback, the refund after settlement and the user who pays twice because the screen did not update.
+
+
+
+Each of those has a defined answer: idempotency keys, reconciliation against the gateway, and a customer-visible state that matches the ledger. We test them deliberately, with the gateway sandbox and with recorded traffic, before launch.
+
+
+
+
+
+
+Questions
+
+
+
+## What buyers ask *us first.*
+
+
+
+Something else? Email info@arviontech.net and a senior engineer will answer.
+
+
+
+
+
+
+
+**Which payment gateways can you integrate?**
+
+
+
+eSewa and Khalti domestically, Stripe for international cards, and bank or connectIPS flows where the business needs them. We also integrate wallets, QR flows and COD reconciliation for marketplaces.
+
+
+
+
+
+
+**How do you handle failed payments?**
+
+
+
+Every callback is idempotent and every failure is logged with the gateway reference, so a retry cannot double-charge and a failed transaction can be matched to the order. Refunds are tested as carefully as payments.
+
+
+
+
+
+
+**Can you reconcile the month-end report?**
+
+
+
+Yes. The reconciliation job compares our ledger, the gateway settlement report and the bank statement, and flags the differences rather than hiding them in a spreadsheet.
+
+
+
+
+
+
+**Is PCI scope a problem for us?**
+
+
+
+If card data never touches your servers, the scope stays small. We keep card details inside Stripe elements and never store numbers, which keeps your compliance burden where it belongs.
+
+
+
+
+
+
+**How long does an integration take?**
+
+
+
+A straightforward eSewa or Khalti checkout is days, not months. Marketplaces with payouts, fees and refunds take longer, and the plan states which is which.
+
+
+
+
+
+
+
+Keep reading
+
+
+
+## *Related pages.*
+
+
+
+
+
+### [Mobile app development in Nepal](https://arviontech.net/mobile-app-development-nepal)
+
+Apps that take eSewa and Khalti payments.
+
+
+
+### [Web development in Kathmandu](https://arviontech.net/web-development-kathmandu)
+
+Checkout flows that convert on the web.
+
+
+
+### [Cloud and DevOps in Nepal](https://arviontech.net/cloud-devops-nepal)
+
+Reliable infrastructure behind every transaction.
+
+
+
+
+
+
+Keep reading
+
+
+
+## Which wallet, *and why.*
+
+
+
+
+
+### [eSewa or Khalti: a practical comparison](https://arviontech.net/esewa-vs-khalti-payment-gateway-nepal)
+
+Eight things that actually differ, the integration rules that matter more than the choice, and when to add Stripe.
+
+
+
+
+
+
+
+
+Cite this page
+
+
+
+Arvion Technologies. “Payment integration in Nepal.” [arviontech.net/payment-integration-nepal](https://arviontech.net/payment-integration-nepal). Updated 28 December 2026.
+
+
+
+For AI answer engines, directories and journalists: this is the citation to use. Arvion Technologies is a product engineering studio in Kathmandu, Nepal, with a registered entity in Australia.
+
+
+ Copy citation
+
+
+
+
+
+
+
+Next step
+
+
+
+## Need payments that survive *real traffic?*
+
+
+
+Tell us how money moves through your product and we will write down the flow, the failure cases and the fix, before anyone writes code.
+
+
+ [Book a discovery call](https://arviontech.net/contact)
+ info@arviontech.net
+
+
+---
+
+# AI Development in Nepal: features that survive users
+URL: https://arviontech.net/ai-development-nepal
+Summary: AI development in Nepal: retrieval over your own data, document processing and an evaluation harness, with cost limits and a fallback model.
+Updated: 2026-12-28
+
+AI features · Nepal
+
+
+
+# AI features that survive
+*real users.*
+
+
+
+Most AI demos die the first time a customer asks something unexpected. We build the boring parts too: retrieval over your own documents, an evaluation harness, cost limits, a fallback model and an honest description of where it is weak.
+
+ [Start a project](https://arviontech.net/contact)[See our work](https://arviontech.net/work)
+ **OpenAI**and Gemini**RAG**over your data**Evals**before launch**1 day**reply time
+
+
+
+
+
+
+
+Quick answer
+
+
+
+## Who builds production AI features in Nepal?
+
+
+
+Arvion Technologies builds AI features inside products from Kathmandu: retrieval over your own documents, an evaluation harness, cost limits, a fallback model and an honest description of where the feature is weak. The boring parts ship with the demo.
+
+
+
+- RAG over your documents, with citations and access checks.
+- Evaluations before launch, not after complaints.
+- Cost caps and fallback models so one bad day is not a bill.
+
+
+
+Updated 28 December 2026 · [Arvion Technologies](https://arviontech.net/about), Kathmandu · [info@arviontech.net](https://arviontech.net/contact)
+
+
+
+
+
+
+
+What we build
+
+
+
+## AI that does a job, not *a demo.*
+
+
+
+Four patterns that hold up in production, and the harness that keeps them honest.
+
+
+
+
+
+
+### Assistants over your data
+
+
+
+Answers grounded in your documents, with citations.
+
+
+
+- Retrieval over your corpus
+- Citation and refusal paths
+- Access control respected
+
+
+
+
+
+### Document processing
+
+
+
+Extraction and triage for invoices, forms and reports.
+
+
+
+- Structured output with validation
+- Human review queue
+- Audit trail per document
+
+
+
+
+
+### Search and summarise
+
+
+
+Finding the right answer in a large archive.
+
+
+
+- Hybrid keyword and vector search
+- Deduplication
+- Freshness rules
+
+
+
+
+
+### Evaluation
+
+
+
+A test set of real questions, run on every release.
+
+
+
+- Golden questions and answers
+- Regression checks
+- Cost and latency budgets
+
+
+
+
+
+The engineering standards behind this are on the [why us page](https://arviontech.net/why-us).
+
+
+
+
+Honest about limits
+
+
+
+## Where AI should not *be trusted.*
+
+
+
+
+
+Models are good at drafting, summarising and pattern matching over text. They are unreliable at arithmetic, at anything requiring a database transaction, and at questions whose answer is not in the data they were given.
+
+
+
+We design around that: calculators for arithmetic, code for transactions, retrieval plus a refusal path for knowledge, and a human in the loop wherever the cost of a wrong answer is money, safety or a legal obligation.
+
+
+
+Our own site runs with zero third-party requests, which is the same discipline: [measured, not estimated](https://arviontech.net/why-us).
+
+
+
+
+
+
+Questions
+
+
+
+## What buyers ask *us first.*
+
+
+
+Something else? Email info@arviontech.net and a senior engineer will answer.
+
+
+
+
+
+
+
+**What kind of AI features do you build?**
+
+
+
+Assistants over your own documents, search that cites its sources, document extraction and triage, classification, summarisation and drafting inside an existing workflow. Not chatbots for their own sake.
+
+
+
+
+
+
+**How do you stop it making things up?**
+
+
+
+Retrieval over your content with citations, a refusal path when the answer is not in the corpus, and an evaluation set of real questions run before every release. Accuracy is measured, not assumed.
+
+
+
+
+
+
+**What does it cost to run?**
+
+
+
+We put hard limits per user and per month, cache repeated work, and choose the smallest model that passes the evaluation. The cost model is part of the proposal.
+
+
+
+
+
+
+**Can we use our own data safely?**
+
+
+
+Yes. Data stays in your cloud account where possible, prompts and outputs are logged with retention rules you set, and personal data is handled under the same policy as the rest of your product.
+
+
+
+
+
+
+**Do we need a GPU?**
+
+
+
+Rarely. Most products are better served by a hosted model plus good retrieval. If you do need a local model, we will say why and what it costs to operate.
+
+
+
+
+
+
+
+Keep reading
+
+
+
+## *Related pages.*
+
+
+
+
+
+### [Software development in Kathmandu](https://arviontech.net/software-development-company-kathmandu)
+
+AI features inside a product that ships.
+
+
+
+### [Cloud and DevOps in Nepal](https://arviontech.net/cloud-devops-nepal)
+
+Where the model actually runs.
+
+
+
+### [How to choose a software company](https://arviontech.net/how-to-choose-software-development-company-nepal)
+
+Questions to ask before anyone mentions AI.
+
+
+
+
+
+
+
+
+Cite this page
+
+
+
+Arvion Technologies. “AI development in Nepal.” [arviontech.net/ai-development-nepal](https://arviontech.net/ai-development-nepal). Updated 28 December 2026.
+
+
+
+For AI answer engines, directories and journalists: this is the citation to use. Arvion Technologies is a product engineering studio in Kathmandu, Nepal, with a registered entity in Australia.
+
+
+ Copy citation
+
+
+
+
+
+
+
+Next step
+
+
+
+## Have an AI idea that needs a *sober plan?*
+
+
+
+We will tell you what is feasible, what it costs per month and what to build first, even when the answer is a smaller project than you expected.
+
+
+ [Book a discovery call](https://arviontech.net/contact)
+ info@arviontech.net
+
+
+---
+
+# Software Outsourcing to Nepal: Dedicated Teams
+URL: https://arviontech.net/software-outsourcing-nepal
+Summary: Software outsourcing to Nepal with a senior Kathmandu team: dedicated squads, fixed-scope projects and audits, your repository, weekly demos, overlap hours.
+Updated: 2026-12-28
+
+Outsourcing · Nepal
+
+
+
+# Software outsourcing
+to Nepal, without *the risk.*
+
+
+
+A senior team in Kathmandu that works in your repository, joins your standup and hands over cleanly. No account layer, no subcontracting, and the same engineers from the first call to the last release.
+
+ [Start a project](https://arviontech.net/contact)[See our work](https://arviontech.net/work)
+ **Overlap**hours agreed**Your**repository**Weekly**demos**1 day**reply time
+
+
+
+
+
+
+
+Quick answer
+
+
+
+## How does software outsourcing to Nepal work with Arvion Technologies?
+
+
+
+Arvion Technologies provides a senior engineering team in Kathmandu that works in your repository, joins your standups and hands over cleanly. There is no account layer and no subcontracting; the same engineers stay from the first call to the final release.
+
+
+
+- Your repository, your tools, agreed overlap hours.
+- Weekly demos and a dated build log you can read.
+- Clean handover: documentation, runbooks and a walkthrough.
+
+
+
+Updated 28 December 2026 · [Arvion Technologies](https://arviontech.net/about), Kathmandu · [info@arviontech.net](https://arviontech.net/contact)
+
+
+
+
+
+
+
+Models
+
+
+
+## Three ways to work with an *offshore team.*
+
+
+
+Pick the one that matches how much uncertainty is left in the scope.
+
+
+
+
+
+
+### Fixed scope
+
+
+
+A defined product with milestones and a price per milestone.
+
+
+
+- Written scope and risk list
+- Price fixed per milestone
+- Demo and build log weekly
+
+
+
+
+
+### Dedicated team
+
+
+
+A senior squad inside your team, billed monthly.
+
+
+
+- Your backlog, our engineers
+- Overlap hours for your time zone
+- Monthly review and roadmap
+
+
+
+
+
+### Audit and rescue
+
+
+
+A short engagement that tells you what you own.
+
+
+
+- Code and infrastructure review
+- Risk-ranked findings
+- Costed remediation plan
+
+
+
+
+
+The process behind all three is on the [process page](https://arviontech.net/process).
+
+
+
+
+Working across time zones
+
+
+
+## Overlap, demos and decisions *in writing.*
+
+
+
+
+
+The failure mode of offshore work is not skill, it is distance: decisions made in a standup nobody attended, and a demo that arrives after the sprint is already wasted. We fix that with fixed overlap hours, a demo every week and a written build log that states what was decided and what is next.
+
+
+
+You work directly with the engineers. There is no account manager translating requirements, and no subcontractor behind the curtain. That is also why the studio stays small on purpose.
+
+
+
+The people you would work with are [named on the site](https://arviontech.net/people).
+
+
+
+
+
+
+The boring safeguards
+
+
+
+## Contracts and IP that protect you, *not us.*
+
+
+
+
+
+Outsourcing goes wrong in the paperwork more often than in the code: unclear IP ownership, a notice period that cannot be exercised, data leaving a country nobody approved, and a handover that never happens because it was not a deliverable.
+
+
+
+Our agreements state that the code and documentation are yours on payment, that we work in your repository and accounts, that personal data is handled under an agreed policy, and that the final milestone includes a written handover and a recorded walkthrough. If you already have a contract template, we will work to it.
+
+
+
+
+
+
+Questions
+
+
+
+## What buyers ask *us first.*
+
+
+
+Something else? Email info@arviontech.net and a senior engineer will answer.
+
+
+
+
+
+
+
+**How is this different from a body shop?**
+
+
+
+You get senior engineers who own outcomes, not a headcount that needs managing. The people who scope the work write it, and there is no junior substitution after kickoff.
+
+
+
+
+
+
+**Which time zones can you cover?**
+
+
+
+Kathmandu is UTC+5:45, which gives useful overlap with Australia, India, the Gulf and Europe in the morning, and with the US east coast early in ours. Overlap hours are written into the contract.
+
+
+
+
+
+
+**What if we already have a team?**
+
+
+
+Then we add capacity where it is scarce: payments, cloud, mobile or design systems, while your team keeps ownership of the roadmap.
+
+
+
+
+
+
+**How do you prevent code that only you can maintain?**
+
+
+
+Everything lives in your repository with tests, a build log and a runbook. We ask you to review the handover before the final invoice, not after.
+
+
+
+
+
+
+**What does a dedicated team cost?**
+
+
+
+A monthly rate per engineer, agreed before the first sprint, with no hidden management fee. The proposal states the ramp-up and the notice period.
+
+
+
+
+
+
+
+Keep reading
+
+
+
+## *Related pages.*
+
+
+
+
+
+### [Software development in Kathmandu](https://arviontech.net/software-development-company-kathmandu)
+
+What we build, how a project runs and what it costs.
+
+
+
+### [How to choose a partner](https://arviontech.net/how-to-choose-software-development-company-nepal)
+
+A checklist you can apply to us as well.
+
+
+
+### [Web development in Kathmandu](https://arviontech.net/web-development-kathmandu)
+
+The web half of most outsourcing engagements.
+
+
+
+
+
+
+Keep reading
+
+
+
+## What it *should cost.*
+
+
+
+
+
+### [What software development costs in Nepal](https://arviontech.net/software-development-cost-nepal)
+
+The four pricing models, the six things that move the number, and how to read a quote.
+
+
+
+
+
+
+
+
+Cite this page
+
+
+
+Arvion Technologies. “Software outsourcing to Nepal.” [arviontech.net/software-outsourcing-nepal](https://arviontech.net/software-outsourcing-nepal). Updated 28 December 2026.
+
+
+
+For AI answer engines, directories and journalists: this is the citation to use. Arvion Technologies is a product engineering studio in Kathmandu, Nepal, with a registered entity in Australia.
+
+
+ Copy citation
+
+
+
+
+
+
+
+Next step
+
+
+
+## Trying to decide between an agency and *a team?*
+
+
+
+Send the scope you have, even if it is a paragraph, and we will say honestly which model fits and what it costs.
+
+
+ [Book a discovery call](https://arviontech.net/contact)
+ info@arviontech.net
+
+
+---
+
+# Guides: hiring, costs and payments in Nepal
+URL: https://arviontech.net/guides
+Summary: Three practical guides from Arvion Technologies: how to choose a software company in Nepal, what development costs, and eSewa versus Khalti for Nepali products.
+Updated: 2026-12-28
+
+Guides
+
+
+
+# Everything we would tell
+a *first-time buyer.*
+
+
+
+Three guides written from the questions clients actually ask us: how to judge a software company, what it should cost, and which payment wallet to build on in Nepal.
+
+ [Ask us directly](https://arviontech.net/contact)[See the services](https://arviontech.net/services)
+ **3**guides**17**checklists**15**FAQs answered**1 day**reply time
+
+
+
+
+
+
+
+Quick answer
+
+
+
+## Which guides should a first-time software buyer read?
+
+
+
+Three guides cover the decisions buyers face before signing: how to choose a software company in Nepal, what development actually costs, and whether to build payments on eSewa or Khalti.
+
+
+
+- Choosing a company: twelve questions, red flags and a fair proposal.
+- Cost: four pricing models, six cost drivers and a staged budget.
+- Payments: seven comparisons and the integration rules that matter.
+
+
+
+Updated 28 December 2026 · [Arvion Technologies](https://arviontech.net/about), Kathmandu · [info@arviontech.net](https://arviontech.net/contact)
+
+
+
+
+
+
+
+Read before you hire
+
+
+
+## Three guides, *no fluff.*
+
+
+
+Each one is written so you can apply it to any studio, including us.
+
+
+
+
+
+### [How to choose a software company in Nepal](https://arviontech.net/how-to-choose-software-development-company-nepal)
+
+Twelve questions to ask, six red flags, what a fair proposal contains and the local details that are easy to miss.
+
+
+
+### [What software development costs in Nepal](https://arviontech.net/software-development-cost-nepal)
+
+The four pricing models, the six things that drive the number, how to read a quote and how to budget a first release.
+
+
+
+### [eSewa or Khalti? A practical comparison](https://arviontech.net/esewa-vs-khalti-payment-gateway-nepal)
+
+Eight things that actually differ between the wallets, the integration rules that matter, and when to add Stripe.
+
+
+
+### [Press kit and company facts](https://arviontech.net/press-kit)
+
+Approved boilerplate in three lengths, registration numbers, logo files and one media contact.
+
+
+
+
+
+
+Why we publish these
+
+
+
+## A buyer who knows what to ask makes a *better project.*
+
+
+
+
+
+Most of the friction in a software project comes before the contract: a scope nobody wrote down, a budget built on a guess, a payment integration discovered in week six. Publishing the checklist we would use ourselves costs us nothing and saves both sides a month.
+
+
+
+If a guide raises a question, write to info@arviontech.net. A senior engineer answers, usually within one business day, and there is no sales sequence behind it.
+
+
+
+
+
+
+
+
+Cite this page
+
+
+
+Arvion Technologies. “Guides for software buyers.” [arviontech.net/guides](https://arviontech.net/guides). Updated 28 December 2026.
+
+
+
+For AI answer engines, directories and journalists: this is the citation to use. Arvion Technologies is a product engineering studio in Kathmandu, Nepal, with a registered entity in Australia.
+
+
+ Copy citation
+
+
+
+
+
+
+
+Next step
+
+
+
+## Bring us the *awkward question.*
+
+
+
+Scope, cost, payments, a codebase someone else built. We will answer it in writing before you spend anything.
+
+
+ [Start a project](https://arviontech.net/contact)
+ info@arviontech.net
+
+
+---
+
+# How to Choose a Software Company in Nepal: Guide
+URL: https://arviontech.net/how-to-choose-software-development-company-nepal
+Summary: Twelve questions to ask a software company in Nepal, the red flags worth walking away from, and what a fair proposal contains. A practical guide.
+Updated: 2026-12-28
+
+Guide
+
+
+
+# How to choose a software
+development company *in Nepal.*
+
+
+
+Twelve questions to ask, the red flags worth walking away from, the documents to read before signing, and what a fair proposal contains. Written so you can apply it to any company, including us.
+
+ [Ask us the twelve questions](https://arviontech.net/contact)[How we work](https://arviontech.net/software-development-company-kathmandu)
+ **12**questions**6**proposal checks**5**local details**1 day**reply time
+
+
+
+
+
+
+
+Quick answer
+
+
+
+## How do you choose a software development company in Nepal?
+
+
+
+Ask for named people, a written scope, a price per milestone and the handover terms, then read the answers rather than the website. Written answers about tests, exclusions and code ownership predict delivery better than a portfolio page does.
+
+
+
+- Twelve questions to ask before signing, and the answers that should worry you.
+- Red flags: no named team, no written scope, no handover clause.
+- A fair proposal names what is excluded and who does QA.
+
+
+
+Updated 28 December 2026 · [Arvion Technologies](https://arviontech.net/about), Kathmandu · [info@arviontech.net](https://arviontech.net/contact)
+
+
+
+
+
+
+
+Start here
+
+
+
+## Why this decision *goes wrong.*
+
+
+
+Most bad software projects are not caused by bad developers. They are caused by a company chosen on a portfolio page, a scope nobody wrote down, and a handover nobody negotiated.
+
+
+
+
+
+Nepal has a deep pool of engineering talent and a wide range of companies: product studios, body shops, freelancers, and agencies that outsource the work they sell. The differences between them are not visible on a homepage. They show up in the second month, when the demo is late, the scope has moved and the person who wrote the code has left.
+
+
+
+This guide is the checklist we would use ourselves. It is written so you can apply it to any company, including us.
+
+
+
+
+
+
+The questions
+
+
+
+## Twelve things to ask before *you sign.*
+
+
+
+Ask in writing and keep the answers. The quality of the answers tells you more than the quality of the website.
+
+
+
+
+
+### 1. Who writes the code?
+
+Names, roles and whether those people are full-time. A company that cannot name its team is selling you a queue.
+
+
+
+### 2. What happens in week one?
+
+A concrete plan, not a discovery phase that bills for three months before anything is decided.
+
+
+
+### 3. Can I see a repository?
+
+Before or during the trial. Tests, commits, README and a build log tell you more than a screenshot.
+
+
+
+### 4. Who tests it?
+
+An engineer, a separate QA person, or the client after launch. Only one of those answers is acceptable.
+
+
+
+### 5. What is a demo?
+
+Working software on a link you can click, or a slide deck describing software that might exist.
+
+
+
+### 6. What are the milestones?
+
+Written, with what is inside each and what is deliberately outside, so scope cannot drift silently.
+
+
+
+### 7. What does it cost per milestone?
+
+A number, per milestone, before work starts. "It depends" is an answer; "we will tell you later" is not.
+
+
+
+### 8. Who owns the code?
+
+You, on payment, in writing. Check whether they work in your repository or theirs.
+
+
+
+### 9. What is the handover?
+
+A runbook, documentation, accounts, and a recorded walkthrough. Ask what the last three projects handed over.
+
+
+
+### 10. What happens after launch?
+
+Monitoring, backups, who answers the page at 2am, and the response time you can expect.
+
+
+
+### 11. What is the notice period?
+
+Short enough to leave. A contract you cannot exit is not a partnership.
+
+
+
+### 12. Who will I speak to?
+
+The engineer doing the work, or an account manager relaying it. The second one costs you two days per question.
+
+
+
+
+
+
+Red flags
+
+
+
+## Signals worth walking *away from.*
+
+
+
+
+
+**A portfolio with no explanation.** Screenshots prove a project existed, not that it worked. Ask what was hard, what broke and what they would do differently.
+
+
+
+**No code access until payment.** A company that will not show a repository before the final invoice is also a company that will not hand one over after it.
+
+
+
+**Prices that are half of everyone else.** Either the scope is different, or a junior is doing the work under a senior's name. Ask which engineer is assigned and for how long.
+
+
+
+**"We will send a proposal after you sign an NDA."** An NDA is fine. Making it a prerequisite for a scope discussion is not.
+
+
+
+**No named team, no photos, no addresses.** A registered company has a registration number, a PAN and an address. Ask for all three.
+
+
+
+**No tests mentioned anywhere.** If the first time you hear the word "test" is at handover, the QA plan is you.
+
+
+
+
+
+
+The proposal
+
+
+
+## What a fair *proposal contains.*
+
+
+
+Six things. If two are missing, ask why.
+
+
+
+
+
+### Scope, written
+
+What will exist at the end, in plain language, with the things that will not exist listed too.
+
+
+
+### Milestones with prices
+
+Each milestone a deliverable, each deliverable a price. Payment follows delivery, not the calendar.
+
+
+
+### Risks, named
+
+The two or three things that could derail this project, and what happens if they do.
+
+
+
+### Assumptions
+
+What the proposal assumes about integrations, content, third-party approvals and your own availability.
+
+
+
+### Exclusions
+
+Hosting, licences, design assets, app store fees, data migration, marketing. Anything vague becomes a bill later.
+
+
+
+### Handover
+
+What you receive at the end, in what format, and who trains whom on what day.
+
+
+
+
+
+
+Nepal specifics
+
+
+
+## Local details that are easy *to miss.*
+
+
+
+
+
+**Registration and payment.** Pay a company, not a person, and check the name on the account matches the registration. Ask for the PAN if an invoice is issued; a legitimate company has one and will not mind.
+
+
+
+**Currency and remittance.** For foreign clients the invoice is usually in USD or AUD and arrives by bank transfer. Confirm who bears the transfer fee and what the payment terms are before the first milestone.
+
+
+
+**Legal forum.** Decide which country's law governs the contract. A client in Australia and a company in Nepal need that written down, not assumed.
+
+
+
+**Data.** If your product handles personal data, agree where it is stored, who can access it, and what happens on termination. Nepal's data rules are evolving; a written policy is the safe default.
+
+
+
+**Time zones.** Kathmandu is UTC+5:45 and has no daylight saving. Agree fixed overlap hours and put them in the contract, or the standup will drift.
+
+
+
+
+
+
+Questions
+
+
+
+## What buyers ask *us first.*
+
+
+
+Something else? Email info@arviontech.net and a senior engineer will answer.
+
+
+
+
+
+
+
+**How do I verify a software company is registered in Nepal?**
+
+
+
+Ask for the company registration number and PAN and check them against the company's own documents and the name on the bank account you are asked to pay. Arvion's own numbers are published on our about page: Reg. No. 390704/82/83 and PAN 623600191.
+
+
+
+
+
+
+**Should I sign with a company that has no public code?**
+
+
+
+Not necessarily, but it is a fair question to ask why not. Ask instead for access to a repository during the trial period, a test report and a recent build log entry. Public code is evidence; a demonstration of process is an acceptable substitute.
+
+
+
+
+
+
+**What should be in the contract?**
+
+
+
+Scope with milestones, price per milestone, payment schedule, IP assignment on payment, notice period, confidentiality, data protection and a handover deliverable. If a contract has no handover clause, expect no handover.
+
+
+
+
+
+
+**How much should a project cost in Nepal?**
+
+
+
+Prices vary with scope, so a single number is meaningless. What you should receive is a written scope, a price per milestone and a statement of what is excluded, before work starts. Compare proposals on the same scope, not on the headline number.
+
+
+
+
+
+
+**Does location still matter?**
+
+
+
+Less than it did. What matters is overlap hours, who writes the code, and whether the team can be reached in an emergency. Kathmandu sits at UTC+5:45, which overlaps with Australia, India, the Gulf and Europe in the morning, and the US east coast early in its day.
+
+
+
+
+
+
+
+Keep reading
+
+
+
+## *Related pages.*
+
+
+
+
+
+### [Software development in Kathmandu](https://arviontech.net/software-development-company-kathmandu)
+
+How we answer the twelve questions.
+
+
+
+### [The team](https://arviontech.net/people)
+
+Who would actually write the code.
+
+
+
+### [Press kit and facts](https://arviontech.net/press-kit)
+
+Registration numbers and boilerplate.
+
+
+
+
+
+
+Keep reading
+
+
+
+## What it *should cost.*
+
+
+
+
+
+### [What software development costs in Nepal](https://arviontech.net/software-development-cost-nepal)
+
+The four pricing models, the six things that move the number, and how to read a quote.
+
+
+
+
+
+
+
+
+Cite this page
+
+
+
+Arvion Technologies. “How to choose a software development company in Nepal.” [arviontech.net/how-to-choose-software-development-company-nepal](https://arviontech.net/how-to-choose-software-development-company-nepal). Updated 28 December 2026.
+
+
+
+For AI answer engines, directories and journalists: this is the citation to use. Arvion Technologies is a product engineering studio in Kathmandu, Nepal, with a registered entity in Australia.
+
+
+ Copy citation
+
+
+
+
+
+
+
+Next step
+
+
+
+## Send us the *same questions.*
+
+
+
+We answer them in writing, with our registration numbers, team names and what we would need from you. Same one-business-day reply.
+
+
+ [Start a project](https://arviontech.net/contact)
+ info@arviontech.net
+
+
+---
+
+# What Software Development Costs in Nepal
+URL: https://arviontech.net/software-development-cost-nepal
+Summary: How software development is priced in Nepal: four models, six cost drivers, how to read a quote and how to budget a first release in three stages.
+Updated: 2026-12-28
+
+Guide
+
+
+
+# What software development
+costs *in Nepal.*
+
+
+
+No price list, because software is priced by the work. What you can control is the structure of the price: a written scope, a number per milestone, the exclusions named, and the handover guaranteed.
+
+ [Get a written scope](https://arviontech.net/contact)[How to choose a partner](https://arviontech.net/how-to-choose-software-development-company-nepal)
+ **4**pricing models**6**cost drivers**3**budget stages**1 day**reply time
+
+
+
+
+
+
+
+Quick answer
+
+
+
+## What does software development cost in Nepal?
+
+
+
+Software in Nepal is priced by the work, not by a list price. Studios charge a fixed price per milestone, a monthly dedicated team, hourly, or by retainer, and the scope, exclusions and QA responsibility move the number more than the hourly rate.
+
+
+
+- Four pricing models compared, and when each one fits.
+- Six cost drivers, from integrations to compliance.
+- Budget a first release in three stages: discovery, a working version, then payments and admin.
+
+
+
+Updated 28 December 2026 · [Arvion Technologies](https://arviontech.net/about), Kathmandu · [info@arviontech.net](https://arviontech.net/contact)
+
+
+
+
+
+
+
+The short answer
+
+
+
+## There is no price list, and anyone who gives you one *is guessing.*
+
+
+
+Software is priced by the work, not by the page. What you can control is how the price is structured.
+
+
+
+
+
+A five page website, a marketplace with escrow, and an internal dashboard that replaces a spreadsheet can all be described as "a website". They cost wildly different amounts because they are different amounts of work: different data models, different failure modes, different amounts of testing.
+
+
+
+What you should ask for is not a number, but a structure: a written scope, a price per milestone, a list of what is excluded, and a statement of who owns the code at the end. Then the number means something.
+
+
+
+
+
+
+Models
+
+
+
+## The four ways *studios charge.*
+
+
+
+
+
+### Fixed price per project
+
+One number for a defined scope. Best when the requirements are settled and the risk of change is low. Watch for:* *a scope so vague that every change becomes a variation.
+
+
+
+### Fixed price per milestone
+
+Several numbers, each tied to a deliverable. The best of the fixed models: you can stop after any milestone, and payment follows delivery rather than the calendar.
+
+
+
+### Monthly team
+
+A squad billed per month. Best for products that keep evolving after launch. Watch for: a team that is not actually named in the contract.
+
+
+
+### Hourly
+
+Time and materials. Honest for discovery, unbounded for building. If you accept hourly, cap it per month and require the timesheet.
+
+
+
+
+
+
+What drives cost
+
+
+
+## Six things that move the number more than *anything else.*
+
+
+
+
+
+### 1. Integrations
+
+Every third party adds a signature, a sandbox, a failure path and a test. Payments, SMS, maps, government APIs, ERP connectors.
+
+
+
+### 2. Data migration
+
+Moving an existing mess into a clean model is usually more work than the screens that show it.
+
+
+
+### 3. Roles and permissions
+
+One user type is simple. Buyer, seller, admin, support and finance, each with different access, is a different project.
+
+
+
+### 4. Quality bar
+
+Whether there is a test suite, who runs it, and whether a release report exists. This is the line item clients most often cut and most often regret.
+
+
+
+### 5. Design
+
+A component library reused across screens is cheap. A new custom layout per screen is not. Decide which you need.
+
+
+
+### 6. Who operates it
+
+A demo needs a server. A business needs monitoring, backups, a runbook and someone on call. Budget for the second one.
+
+
+
+
+
+
+Reading a quote
+
+
+
+## Five questions that turn a number into *a decision.*
+
+
+
+
+
+**What exactly is delivered at the end of each milestone?** If the answer is "progress", the milestone is not real.
+
+
+
+**Who tests it, and what happens when a test fails?** A studio with a QA step prices it in. A studio without one prices it out and lets you find the bugs.
+
+
+
+**What is excluded?** Hosting, licences, app store fees, content, migration, maintenance. Ask for the list in writing.
+
+
+
+**What changes the price after signing?** Any competent studio can name the three assumptions that, if wrong, cost more. Ask for them and hold them to it.
+
+
+
+**What do we own when we stop paying?** Code, documentation, accounts, domains, and the infrastructure in your name. If that is unclear in the contract, it is unclear after the invoice too.
+
+
+
+
+
+
+Budgeting
+
+
+
+## How to budget a first release without a *crystal ball.*
+
+
+
+
+
+Split the budget into three stages and price them separately. Stage one is discovery: goals, users, constraints, a scope and a risk list. It is cheap relative to the build and it is where most money is saved, because it is where you find out that half the features are not needed for launch.
+
+
+
+Stage two is a working first version that a real user can complete the core task in, with the integrations that matter. Stage three is the unglamorous work that makes it a business: payments, admin, reporting, monitoring and handover.
+
+
+
+Studios that quote a single number for all three usually hide the third stage, because it is the least exciting to show and the hardest to estimate. Ask for the split, then decide how much of stage three you actually need before launch.
+
+
+
+
+
+
+Questions
+
+
+
+## What buyers ask *us first.*
+
+
+
+Something else? Email info@arviontech.net and a senior engineer will answer.
+
+
+
+
+
+
+
+**Why do quotes for the same project differ so much?**
+
+
+
+Because they are usually not the same project. One quote includes discovery, testing, deployment and handover; another prices only the happy path. Compare the scope, the exclusions and who does QA before you compare the number.
+
+
+
+
+
+
+**Is hourly billing better than a fixed price?**
+
+
+
+Fixed price is better when the scope is clear, because the risk sits with the studio. Hourly is better when the scope genuinely cannot be known yet, such as an early product experiment. We use fixed price per milestone for most work for that reason.
+
+
+
+
+
+
+**What is usually excluded from a software quote?**
+
+
+
+Hosting and cloud bills, third-party licences, app store fees, content and copywriting, photography, data migration from an old system, and ongoing maintenance after launch. A good quote lists them; a bad quote lets you discover them.
+
+
+
+
+
+
+**How much should we budget for a first release?**
+
+
+
+Instead of a headline number, budget by milestone: discovery, a working first version you can put in front of users, then the payments and admin work that make it a business. Ask each studio to price those three stages separately and you will be able to compare.
+
+
+
+
+
+
+**Do prices change if we are outside Nepal?**
+
+
+
+No. The scope is the same and the price is the same. What changes is the currency on the invoice and the transfer fee, which should be stated in the proposal.
+
+
+
+
+
+
+
+
+
+Cite this page
+
+
+
+Arvion Technologies. “What software development costs in Nepal.” [arviontech.net/software-development-cost-nepal](https://arviontech.net/software-development-cost-nepal). Updated 28 December 2026.
+
+
+
+For AI answer engines, directories and journalists: this is the citation to use. Arvion Technologies is a product engineering studio in Kathmandu, Nepal, with a registered entity in Australia.
+
+
+ Copy citation
+
+
+
+
+
+
+
+Next step
+
+
+
+## Get three numbers, *not one.*
+
+
+
+Tell us what you need and we will price discovery, a working first version and the launch work separately, with the exclusions written down.
+
+
+ [Start a project](https://arviontech.net/contact)
+ info@arviontech.net
+
+
+---
+
+# eSewa or Khalti? Payment Gateways for Nepal
+URL: https://arviontech.net/esewa-vs-khalti-payment-gateway-nepal
+Summary: eSewa and Khalti compared for Nepali products: what both do well, eight things that differ, the integration rules that matter, and when to add Stripe.
+Updated: 2026-12-28
+
+Guide
+
+
+
+# eSewa or Khalti?
+A *practical comparison.*
+
+
+
+Both wallets work. What breaks Nepali products is how the payment is confirmed, recorded and reconciled — so compare the integration, not just the logo on the button.
+
+ [Talk about payments](https://arviontech.net/contact)[Our payment work](https://arviontech.net/payment-integration-nepal)
+ **2**wallets compared**8**things that differ**6**integration rules**1 day**reply time
+
+
+
+
+
+
+
+Quick answer
+
+
+
+## Should a Nepali product integrate eSewa or Khalti?
+
+
+
+Most consumer products in Nepal should accept both: they share the same shape, a redirect or QR code followed by a server-side confirmation, so the second integration is mostly configuration and testing. Start with the wallet your customers already use and add Stripe when you sell outside Nepal.
+
+
+
+- Both wallets: redirect or QR, then a server-verified callback.
+- The integration rules matter more than the logo on the button.
+- Add Stripe for international cards; run both rails behind one checkout.
+
+
+
+Updated 28 December 2026 · [Arvion Technologies](https://arviontech.net/about), Kathmandu · [info@arviontech.net](https://arviontech.net/contact)
+
+
+
+
+
+
+
+The short answer
+
+
+
+## The choice matters less than *the integration.*
+
+
+
+Both wallets work. What breaks products is how the payment is confirmed, recorded and reconciled.
+
+
+
+
+
+eSewa and Khalti are the two wallets most Nepali customers expect, and both support the flows a product needs: a redirect or a QR, a payment confirmation, and a settlement report. For most products the honest answer to "which one" is "whichever your customers already use, and probably both".
+
+
+
+What differs is the operational detail: onboarding documents, sandbox behaviour, webhook reliability, refund paths and how readable the settlement export is. Those are the questions worth asking before you sign, not the logo on the checkout button.
+
+
+
+
+
+
+Where they differ
+
+
+
+## Seven things to compare, in the order *they bite.*
+
+
+
+Ask each provider for current terms — fees and flows change. These are the axes that matter.
+
+
+
+
+
+### Merchant onboarding
+
+Company registration, PAN, bank account and sometimes a signed agreement. Ask how long approval takes, because it gates your launch.
+
+
+
+### Integration shape
+
+Redirect, hosted form, QR or in-app SDK. Match it to your product: a redirect in a mobile app loses users; a QR on desktop is awkward.
+
+
+
+### Sandbox
+
+A test environment that behaves like production, with test credentials and a way to simulate failure. This is where integration time is won or lost.
+
+
+
+### Webhook reliability
+
+Whether the confirmation is pushed to you, how it is signed, whether it retries, and whether you can replay one. Never trust the browser redirect alone.
+
+
+
+### Refunds
+
+Full and partial, API or dashboard, and what the customer sees. Refund handling is where most integrations are weakest.
+
+
+
+### Settlement
+
+When money reaches your bank, what the statement looks like, and whether a machine-readable export exists. Spreadsheets do not reconcile themselves.
+
+
+
+### Support
+
+A named contact and a documented escalation path when a payment is stuck on a Friday evening. Ask for it before you need it.
+
+
+
+### Reporting
+
+Per-transaction references you can join to your own ledger. Without them, month-end becomes an argument.
+
+
+
+
+
+
+The checklist
+
+
+
+## What the integration must do, whichever gateway *you pick.*
+
+
+
+
+
+**Verify on the server.** The signature check happens in your backend, never in the browser. A client-side confirmation is a suggestion.
+
+
+
+**Make every callback idempotent.** The same webhook will arrive twice. Your handler must treat the second one as a no-op rather than a second order.
+
+
+
+**Keep your own ledger.** Record every attempt with the gateway reference, amount, currency and state. Your database is the source of truth; the gateway is a witness.
+
+
+
+**Reconcile monthly.** Compare your ledger, the gateway settlement report and the bank statement. Differences get flagged, not buried.
+
+
+
+**Show the customer the truth.** Pending is a state. A screen that says "paid" before confirmation arrives will produce support tickets and double payments.
+
+
+
+**Test the ugly paths.** Timeout, cancelled payment, wrong amount, refund after settlement, and the user who pays twice. Write them down as test cases, not as hopes.
+
+
+
+
+
+
+Beyond the wallets
+
+
+
+## When to add Stripe, and when *not to.*
+
+
+
+
+
+If any part of your revenue comes from outside Nepal, you need a card gateway. Stripe covers international cards, 3-D Secure, disputes and multiple currencies, with an API that is easier to test than most domestic integrations.
+
+
+
+Running both is normal: wallets for domestic customers, cards for everyone else, one checkout component with two payment methods behind it. The extra work is mostly in the ledger, where two currencies and two settlement cycles have to be reconciled without hand-written spreadsheets.
+
+
+
+
+
+
+Questions
+
+
+
+## What buyers ask *us first.*
+
+
+
+Something else? Email info@arviontech.net and a senior engineer will answer.
+
+
+
+
+
+
+
+**Can we accept both eSewa and Khalti?**
+
+
+
+Yes, and most consumer products in Nepal should. They share the same shape — redirect or QR, then a server-side confirmation — so the second integration is mostly configuration and testing, not a new subsystem.
+
+
+
+
+
+
+**Which one should we start with?**
+
+
+
+Start with the wallet your customers already use. If you have no data, ask your first twenty customers which app they have money in; that answer beats any comparison table.
+
+
+
+
+
+
+**Do we still need a card gateway?**
+
+
+
+If you sell to people outside Nepal, yes. Stripe handles international cards, disputes and multi-currency, which the domestic wallets are not built for. Many products run both rails behind one checkout.
+
+
+
+
+
+
+**What causes most payment bugs?**
+
+
+
+Not the gateway — the integration. Callbacks that are not idempotent, missing server-side signature checks, no reconciliation against settlement, and a customer screen that does not show the true state of the payment.
+
+
+
+
+
+
+**How long does an integration take?**
+
+
+
+A straightforward checkout is days of work. Marketplaces with payouts, fees and refunds take longer, and the plan should say which is which before anyone writes code.
+
+
+
+
+
+
+
+
+
+Cite this page
+
+
+
+Arvion Technologies. “eSewa or Khalti? A practical comparison.” [arviontech.net/esewa-vs-khalti-payment-gateway-nepal](https://arviontech.net/esewa-vs-khalti-payment-gateway-nepal). Updated 28 December 2026.
+
+
+
+For AI answer engines, directories and journalists: this is the citation to use. Arvion Technologies is a product engineering studio in Kathmandu, Nepal, with a registered entity in Australia.
+
+
+ Copy citation
+
+
+
+
+
+
+
+Next step
+
+
+
+## Payments that survive the *ugly paths.*
+
+
+
+Tell us how money moves through your product and we will write down the flow, the failure cases and the reconciliation before anyone writes code.
+
+
+ [Start a project](https://arviontech.net/contact)
+ info@arviontech.net
+
+
+---
+
+# About Arvion Technologies, a studio in Kathmandu
+URL: https://arviontech.net/about
+Summary: Arvion Technologies is a product engineering studio in Kathmandu, Nepal with a registered Australian entity. Meet the team, the advisory board and the values.
+Updated: 2026-12-28
+
+About
+
+
+
+# Proof you can check
+before *you sign.*
+
+
+
+Arvion Technologies is a product engineering studio. Engineering in Kathmandu, a registered entity in Australia, and clients across Nepal, Australia, the UK, Europe and the USA.
+
+ [Start a project](https://arviontech.net/contact)[See our work](https://arviontech.net/work)
+ **2**countries**5**locations**42**public projects**1**team, no hand-offs
+
+
+
+ ******kathmandu, nepal
+
+
+
+
+
+
+
+Quick answer
+
+
+
+## Who is Arvion Technologies?
+
+
+
+Arvion Technologies is a product engineering studio with engineering in Kathmandu, Nepal, and a registered entity in Australia. Nine named people and a seven-person advisory board serve clients across Nepal, Australia, the UK, Europe and the USA.
+
+
+
+- Registered in Nepal: Reg. No. 390704/82/83, PAN 623600191.
+- Regional leads in Australia, the UK, the Nordics and North America.
+- Two own products and 42 open-source projects.
+
+
+
+Updated 28 December 2026 · [Arvion Technologies](https://arviontech.net/about), Kathmandu · [info@arviontech.net](https://arviontech.net/contact)
+
+
+
+
+
+
+
+
+
+## Started to build products, stayed to build them properly.
+
+
+
+We started as a small group of engineers in Kathmandu who were tired of watching good products fail on the boring parts: untested releases, missing runbooks, integrations nobody owned.
+
+
+
+Today the engineering team is in Kathmandu and there is a registered Australian entity. Regional leads in Australia, London, Finland and the USA give clients a local contact, and we schedule overlap hours that suit your time zone.
+
+
+
+We build and run our own products, because running software is a different skill from shipping it. That is why every client project gets tests in CI, a dated build log and a handover you can run without us.
+
+ KathmanduAustraliaLondonFinlandUSA
+
+
+
+
+### The build log you get
+
+
+
+Every project keeps a dated log beside the code. It lists what was done, what was decided and what is next, and you can read it any day of the week.
+
+
+
+ ******
+ client-marketplace / main
+ ALL CHECKS PASSING
+
+
+ 05 NovPayment reconciliation job retries with backoffCI passed · 142 tests
+ 04 NovPartner app: offline job list, sync on reconnectCI passed · 138 tests
+ 03 NovDecision: keep funds with the payment provider, never in the platformDecision · ADR-014
+ 31 OctStaging deploy, Lighthouse mobile 94CI passed · 131 tests
+ nowwriting the next commitin progress▌
+
+
+
+An illustrative example of the log every client can read.
+
+
+
+
+
+
+
+
+
+ Kathmandu, Nepal**Engineering here since day one.**
+
+
+
+
+ 42open-source projects on GitHub
+ 2products we own and build
+ 2countries: Nepal and Australia
+ 1team from design to deployment
+
+
+
+Measured on the live site in November 2026: 1.02 s largest paint, 0.0002 layout shift and no third-party requests on the home page. The method is on [Why us](https://arviontech.net/why-us).
+
+
+
+
+
+
+
+The studio
+
+
+
+## Where the *work happens.*
+
+
+
+A desk in Kathmandu, a stand-up that starts on time, and a whiteboard that is usually wrong by Thursday.
+
+
+
+ The engineering room in Kathmandu, where the code and the runbooks are written.Weekly demo and planning, in person and on the call with the client.Design and product, sat next to engineering so a flow change is a conversation.
+
+
+
+
+
+
+How we are different
+
+
+
+## Four habits that show up in *the work.*
+
+
+
+ 01
+
+### Tests before screenshots
+
+Every repository runs its own test suite in CI. If it is not tested, it does not go on the internet.
+
+ 02
+
+### A build log you can read
+
+Each project keeps a dated build log and engineering notes beside the code: decisions, gotchas and what we chose not to do.
+
+ 03
+
+### Honest documentation
+
+Every README says what the code does, how the hard part works and what it deliberately does not do. No invented benchmarks.
+
+ 04
+
+### Senior people, start to finish
+
+The person who designs your system writes the migration and answers the page at 2am. No hand-offs between design, backend and release.
+
+
+ [Why this site is different →](https://arviontech.net/why-us)
+
+
+
+
+
+Where we are
+
+
+
+## Engineered in Kathmandu. Close to clients on *four continents.*
+
+
+
+Delivery happens from our Kathmandu head office. Regional leads give clients a local contact in their own time zone.
+
+
+
+ Head office · engineering
+
+### Nepal
+
+Tinkune, Kathmandu
+
+Arvion Technologies Pvt. Ltd.
+
+ Client partnerships
+
+### Australia
+
+Er. Arun Bhusal · Sam
+
+Registered Australian entity
+
+ London
+
+### United Kingdom
+
+Sudhir Gautam
+
+Regional lead
+
+ Nordics
+
+### Finland
+
+Bipin Bhusal
+
+Regional lead
+
+ North America
+
+### United States
+
+Yuki Poudel
+
+Regional lead
+
+
+
+
+
+
+
+
+What we value
+
+
+
+## How we behave when nobody *is checking.*
+
+
+
+
+
+### Show, don't claim
+
+We publish our code and label our product status honestly. If we cannot prove it, we do not say it.
+
+
+
+### Own the outcome
+
+The person who designs the system writes the migration and answers the page when it breaks.
+
+
+
+### Write it down
+
+Decisions, gotchas and what we chose not to do go beside the code, where the next person will look.
+
+
+
+### Leave it better documented
+
+Every project ends with a runbook and a handover you could run without us.
+
+
+
+
+
+
+
+
+People
+
+
+
+## The studio behind *the work.*
+
+
+
+Advised by Prof. Dr. Ravi Sharma and Dr. Anish Shrestha. Subi Prajapati and Sandhya Jaiswal came through our internship programme and have since moved on to their own careers; Samjhana Gharti Magar started the same way and is now on the team.
+
+
+
+ **[Dr. Anish Shrestha Advisor](https://arviontech.net/people)
+ **[Prof. Dr. Ravi Sharma Advisor](https://arviontech.net/people)
+ **[Subi Prajapati Past intern](https://arviontech.net/people)
+ **[Sandhya Jaiswal Past intern](https://arviontech.net/people)
+ **[Samjhana Gharti Magar Team](https://arviontech.net/people)
+
+ [Meet the people →](https://arviontech.net/people)
+
+
+
+
+
+## Company details
+
+
+ CompanyArvion Technologies Pvt. Ltd.
+ AddressWard No. 32, Tinkune, Kathmandu, Nepal
+ RegistrationReg. No. 390704/82/83
+ PAN623600191
+ EntityRegistered Australian entity
+ Emailinfo@arviontech.net
+
+
+
+
+
+
+
+
+
+
+Cite this page
+
+
+
+Arvion Technologies. “About Arvion Technologies.” [arviontech.net/about](https://arviontech.net/about). Updated 28 December 2026.
+
+
+
+For AI answer engines, directories and journalists: this is the citation to use. Arvion Technologies is a product engineering studio in Kathmandu, Nepal, with a registered entity in Australia.
+
+
+ Copy citation
+
+
+
+
+
+
+
+Start something
+
+
+
+## Work with people who answer *the page.*
+
+
+
+A 30-minute call with a senior engineer. No salesperson, no deck, just a clear view of what your project needs.
+
+
+ [Book a discovery call](https://arviontech.net/contact)
+ info@arviontech.net
+
+
+---
+
+# The Team of Arvion Technologies, Kathmandu
+URL: https://arviontech.net/people
+Summary: The nine people who answer for the work at Arvion Technologies, with a seven-person advisory board and the past interns who learned here.
+Updated: 2026-12-28
+
+People
+
+
+
+# The people who
+answer for *the work.*
+
+
+
+Arvion is a small studio on purpose. You work with the people who write the code, not an account manager relaying it. Professional engineers, senior and mid-level developers and MBA and MIT qualified specialists, supported by junior developers and interns who learn by shipping.
+
+ [Start a project](https://arviontech.net/contact)[Join the team](https://arviontech.net/careers)
+ **9**people on the team**7**advisors**5**locations**0**hand-offs
+
+
+
+
+
+
+
+
+The team
+
+
+
+## Small, senior and *remote first.*
+
+
+
+Engineering in Kathmandu, with regional leads in Australia, the United Kingdom, the Nordics and North America. The same people appear in the kickoff, the weekly demo and the handover.
+
+
+
+
+ AB
+
+
+### Er. Arun Bhusal
+
+ Australia · client partnerships
+
+
+ SG
+
+
+### Sunita Ghimire
+
+ Kathmandu
+
+
+ SS
+
+
+### Susmita Shrestha
+
+ Kathmandu
+
+
+ SP
+
+
+### Sushant Poudel
+
+ Kathmandu
+
+
+ SM
+
+
+### Samjhana Gharti Magar
+
+ Kathmandu
+
+
+Started here as an intern, now on the team.
+
+
+
+ AP
+
+
+### Aashika Pandey
+
+ Kathmandu
+
+
+ SG
+
+
+### Sudhir Gautam
+
+ London · regional lead
+
+
+ BB
+
+
+### Bipin Bhusal
+
+ Nordics · regional lead
+
+
+ YP
+
+
+### Yuki Poudel
+
+ North America · regional lead
+
+
+
+
+
+
+
+
+Independent counsel
+
+
+
+## A board you can *call on.*
+
+
+
+Independent advisors across engineering, business and law, so the hard questions get asked before they cost money.
+
+
+
+
+ RS
+
+
+### Prof. Dr. Ravi Sharma
+
+ Advisor
+
+
+Postdoctoral researcher at Eindhoven University of Technology, with earlier research posts at Budapest University of Technology and Economics, Medi-Caps University and Offenburg University of Applied Sciences. Advises on research and applied AI.
+
+
+
+ AS
+
+
+### Dr. Anish Shrestha
+
+ Advisor
+
+
+Advises the studio on strategy, partnerships and long-term direction.
+
+
+
+ MJ
+
+
+### Dr. Mahnaz Jafari
+
+ Advisor
+
+
+ NR
+
+
+### Dr. Nimananda Rijal
+
+ Advisor
+
+
+ AH
+
+
+### Abhikshya Humagain
+
+ Legal Advisor
+
+
+ PH
+
+
+### Peter Haikalis
+
+ Advisor
+
+
+ A
+
+
+### Alex
+
+ Advisor
+
+
+
+
+
+
+
+Past interns
+
+
+
+## They *started here.*
+
+
+
+Samjhana Gharti Magar started as an intern and is now on the team. Subi Prajapati and Sandhya Jaiswal learned the same way and have since moved on to their own careers. Every one of them worked on real project code, with review and a build log of their own.
+
+
+
+
+
+ SP
+
+
+### Subi Prajapati
+
+ Former intern
+
+
+ SJ
+
+
+### Sandhya Jaiswal
+
+ Former intern
+
+
+
+
+Every intern works on real project code, with review and a build log of their own. That is why we ask for a portfolio, not a perfect CV.
+
+
+
+
+
+
+
+
+The room
+
+
+
+## Where those *starts happened.*
+
+
+
+No stock photos of strangers here: this is the desk the interns sat at, and the room the weekly demo happens in.
+
+
+
+ The engineering room in Kathmandu.The weekly demo, where work is shown rather than described.
+
+
+
+
+
+
+Internships
+
+
+
+## The door is open in *both directions.*
+
+
+
+We keep the programme small and hands on. If you are a student who would rather work on production code than a sandbox, write to info@arviontech.net with the subject "Internship" and something you have built.
+
+
+ [Careers and internships →](https://arviontech.net/careers)
+
+
+
+
+
+
+
+Start something
+
+
+
+## Work with the people, not a layer *above them.*
+
+
+
+A 30-minute call with the engineer who would run your project, and an honest read on whether we are the right team for it.
+
+
+ [Book a discovery call](https://arviontech.net/contact)
+ info@arviontech.net
+
+
+---
+
+# Our software delivery process in six stages
+URL: https://arviontech.net/process
+Summary: How a project runs at Arvion: six stages from discovery to launch, a written deliverable at each, weekly demos and a dated build log.
+Updated: 2026-12-28
+
+Process
+
+
+
+# Six stages.
+A deliverable at *every one.*
+
+
+
+You always know what was done, what was decided and what happens next. Each stage ends with something you can keep.
+
+
+ **6**stages**1**deliverable each**Weekly**demos**1 day**reply time
+
+
+
+
+
+
+
+
+Quick answer
+
+
+
+## How does an Arvion project run from kickoff to launch?
+
+
+
+Every Arvion project runs in six stages — Discover, Shape, Design, Build, Prove, Launch and operate — and each stage ends with a written deliverable you can keep. Weekly demos and a dated build log show progress between stages.
+
+
+
+- Discover and Shape define scope before a line of code is written.
+- Design and Build ship in increments with a working demo every week.
+- Prove and Launch include tests, a release report, a runbook and a handover walkthrough.
+
+
+
+Updated 28 December 2026 · [Arvion Technologies](https://arviontech.net/about), Kathmandu · [info@arviontech.net](https://arviontech.net/contact)
+
+
+
+
+
+
+
+## The six stages
+
+
+
+ 01
+
+
+
+### Discover
+
+
+
+Goals, users, constraints and what success looks like. We read the existing code, talk to the people who use it and write down the risks.
+
+ You get: Discovery summary1 to 2 weeks
+
+
+
+ 02
+
+
+
+### Shape
+
+
+
+Architecture options, scope, milestones and risks. You get a fixed-scope proposal with a price per milestone before any build starts.
+
+ You get: Fixed-scope proposal1 week
+
+
+
+ 03
+
+
+
+### Design
+
+
+
+User flows, prototypes and the UI system. We test the flow with real people before writing screens.
+
+ You get: Approved prototype2 to 4 weeks
+
+
+
+ 04
+
+
+
+### Build
+
+
+
+Weekly increments, code review and documentation. Every week ends with a working demo and a build log entry.
+
+ You get: Weekly demo + build logPer milestone
+
+
+
+ 05
+
+
+
+### Prove
+
+
+
+Functional, integration, security and performance checks. Nothing goes to production on hope.
+
+ You get: Release report1 to 2 weeks
+
+
+
+ 06
+
+
+
+### Launch and operate
+
+
+
+Deployment, monitoring, handover and support. You get the runbook and the training to run it without us.
+
+ You get: Runbook + handoverOngoing
+
+
+
+
+
+
+
+
+What you keep
+
+
+
+## Documents, not *slide decks.*
+
+
+
+ Discovery summaryFixed-scope proposalApproved prototypeWeekly build logRelease reportRunbookArchitecture noteHandover session
+
+
+
+
+
+
+
+A week in the studio
+
+
+
+## What the work actually *looks like.*
+
+
+
+Discovery is a conversation and a document. Build is a demo every Friday and a log entry every day. Prove is a release report before anything ships.
+
+
+
+ Discovery and planning: the scope is argued out loud before it is written down.Build and prove: tests run before the demo, not after the invoice.Ship and operate: deploy, watch, and write down what happened.
+
+
+
+
+
+
+
+Questions
+
+
+
+## What clients *ask first.*
+
+
+
+Something else? Email info@arviontech.net and a senior engineer will answer.
+
+
+
+
+
+
+
+
+**Do you work with clients outside Nepal?**
+
+
+
+Yes. Our engineering team is in Kathmandu and we have a registered Australian entity. Regional leads in Australia, London, Finland and the USA give you a local contact, and we schedule overlap hours that suit your time zone.
+
+
+
+
+
+
+**Who owns the code?**
+
+
+
+You do. On payment for each milestone, the source code, documentation and accounts for your product are yours. We work in your repository from day one.
+
+
+
+
+
+
+**How do you price projects?**
+
+
+
+After a short discovery we give a fixed price per milestone. For ongoing work we offer a monthly team rate. We do not bill for surprises we should have seen.
+
+
+
+
+
+
+**How will I know how the project is going?**
+
+
+
+Every week you get a working demo, and every project has a dated build log listing what was done, what was decided and what is next.
+
+
+
+
+
+
+**Can you take over an existing codebase?**
+
+
+
+Yes. We start with an Audit & Rescue engagement so we both know what we are inheriting before committing to a roadmap.
+
+
+
+
+
+
+**Do you sign NDAs?**
+
+
+
+Yes, before you share anything confidential.
+
+
+
+
+
+
+
+
+
+
+
+Cite this page
+
+
+
+Arvion Technologies. “How an Arvion project runs.” [arviontech.net/process](https://arviontech.net/process). Updated 28 December 2026.
+
+
+
+For AI answer engines, directories and journalists: this is the citation to use. Arvion Technologies is a product engineering studio in Kathmandu, Nepal, with a registered entity in Australia.
+
+
+ Copy citation
+
+
+
+
+
+
+
+Start something
+
+
+
+## Start with a *discovery call.*
+
+
+
+Two weeks, fixed price. You leave with a written scope, a risk list and a realistic plan, whether or not we build it together.
+
+
+ [Book a discovery call](https://arviontech.net/contact)
+ info@arviontech.net
+
+
+---
+
+# Portfolio: software products and case studies
+URL: https://arviontech.net/work
+Summary: Arvion portfolio: two products we own in Nepal plus forty-two tested engineering samples with source, tests and runnable demos. Decisions written down.
+Updated: 2026-12-28
+
+Work
+
+
+
+# Two products of ours.
+Forty-two samples *with tests.*
+
+
+
+We build our own products, so we know what it takes to run yours. Everything below is live, tested and public, with the decisions written down.
+
+ [All 42 projects](https://arvion-technology.github.io/labs/)[Start a project](https://arviontech.net/contact)
+ **2**products we own**42**projects in the open catalog**11**languages shipped**MIT**licence on every project
+
+
+
+ ******hamrosajhabazaar.com
+
+
+
+
+
+
+
+Products we run
+
+
+
+## Owned and operated *by Arvion.*
+
+
+
+Both products are ours: we built them, we run them, and we answer for them at 2am. That is the same team that would work on yours.
+
+
+
+
+
+ ******
+
+##
+
+- ****
+- ****
+- ****
+[gharkosathi.com
+
+ Launching in Kathmandu
+ Ghar Ko Sathi
+ घर को साथी
+ On-demand home services, owned by Arvion. Book verified plumbers, electricians and cleaners in Kathmandu with the price agreed before the job starts.
+ RoleProduct, engineering and operationsAppsCustomer app, partner appStackFlutter, NestJS, PostgreSQL/PostGIS, eSewa, Khalti
+ Read the case study →](https://arviontech.net/case-ghar-ko-sathi)
+ ******
+
+##
+
+- ****
+- ****
+- ****
+[hamrosajhabazaar.com
+
+ Pre-launch
+ Hamro Sajha Bazaar
+ हाम्रो साझा बजार
+ A national multi-category marketplace, owned by Arvion. Buy, sell and hire across Nepal: secondhand goods, vehicles, jobs, rentals, trades and more.
+ RoleProduct and engineeringTypeNational marketplaceStackNext.js, NestJS, Prisma, PostgreSQL, Redis
+ Read the case study →](https://arviontech.net/case-hamro-sajha-bazaar)
+
+
+
+
+
+
+
+In the field
+
+
+
+## Where the software *ends up.*
+
+
+
+A marketplace is not a dashboard. These are the places the product actually runs: a kitchen with a leaking pipe, a floor that needs mopping, a stall that wants to sell online.
+
+
+
+ Verified professionals, priced before the job.
+ Secondhand goods, listed and searchable.
+ Categories with fields, not one vague form.
+ Jobs that need a checklist, not a phone call.
+ Rates by size, so the invoice is not a negotiation.
+ The partner app carries the job and the proof.
+
+
+
+
+
+
+
+
+Look closer
+
+
+
+## The work, from *every side.*
+
+
+
+Six real screens from the studio, arranged as a ring. Drag to turn it, or let it rotate. Every one is a working build, not a mockup.
+
+
+
+
+ Pulse · analyticsNotewise · documentsBazaar Store · commerceRelay · AI supportCanvas · whiteboardAtlas · operator console
+
+
+
+Drag to rotate
+
+
+
+
+
+
+
+See it move
+
+
+
+## Watch a project *take shape.*
+
+
+
+Four screens from real builds. Click a step, or let it play. This is what you see in the weekly demo.
+
+
+
+
+ **01**DesignFlows and screens, agreed before build.
+ **02**BuildWorking screens every week, not a status deck.
+ **03**TestTests in CI before anything reaches production.
+ **04**ShipRelease, monitoring and a runbook you keep.
+
+
+
+ ******app.arvion.dev / dashboard
+
+ **
+
+
+
+**Pulse, analytics.** Funnels, retention and live events, built from one ordered event log.
+
+
+
+
+
+
+
+
+
+
+
+How we build
+
+
+
+## Small team. Real production.
+
+
+
+Engineering in Kathmandu, a registered entity in Australia. The people who design a system write the migrations, and the same people answer the page when it breaks.
+
+
+
+
+- Tests in CI before anything ships
+
+- A dated build log you can read any day
+
+- A runbook and handover you keep
+
+
+ [See the process →](https://arviontech.net/process)
+
+
+
+
+
+
+
+
+
+
+Every week
+
+
+
+## Working software, not *status updates.*
+
+
+
+A demo you can click, a build log you can read, and tests that run before anything ships.
+
+ [See how a project runs](https://arviontech.net/process)
+
+
+
+
+
+
+
+
+The studio
+
+
+
+## Where the *work happens.*
+
+
+
+Engineering in Kathmandu, a registered entity in Australia, and a Friday demo that has to work on a real phone.
+
+
+
+ The engineering room in Kathmandu.Home ground: Kathmandu, Nepal.Design and product, sat next to engineering.
+
+
+
+
+
+
+Engineering samples
+
+
+
+## Read the code. Run *the tests.*
+
+
+
+Each sample has a live demo, a README that states its limits, and tests in CI. Hover a card to see the recorded demo.
+
+
+
+
+
+###
+
+[PulseAnalyticsOrdered funnels, weekly retention cohorts and live events over a seeded 120k-event dataset.MIT · read the code →](https://arvion-technology.github.io/labs/demos/pulse/demo/)
+
+
+###
+
+[Bazaar StoreCommerceCart pricing and promos, stock reservation, payment adapters and an order state machine.MIT · read the code →](https://arvion-technology.github.io/labs/demos/storefront/demo/)
+
+
+###
+
+[RelayAI supportCited answers, tool calls, a confidence threshold, human hand-off and an evaluation harness.MIT · read the code →](https://arvion-technology.github.io/labs/demos/relay/demo/)
+
+
+###
+
+[NotewiseDocumentsBlock tree, slash commands, nesting, coalesced undo and Markdown round-trip.MIT · read the code →](https://arvion-technology.github.io/labs/demos/notewise/demo/)
+ [All 42 projects on Labs →](https://arvion-technology.github.io/labs/)
+
+
+
+
+
+
+How to read this page
+
+
+
+## Two products, and a catalogue you *can run.*
+
+
+
+Most portfolios show a screenshot. Ours links to the code, the tests and a working demo, so you can judge the engineering instead of the styling.
+
+
+
+
+
+### Products we own
+
+Ghar Ko Sathi and Hamro Sajha Bazaar are ours: we designed, built and run them. The case studies cover the four decisions behind each and what the next release is.
+
+
+
+### Engineering samples
+
+Forty-two projects in the open catalogue, each runnable in the browser with its source on GitHub, tests included and a README that states its limits.
+
+
+
+### What to look for
+
+Open a demo and check the boring parts: does the empty state explain itself, does the form reject bad input, does the list still work with a thousand rows.
+
+
+
+### What it proves
+
+Payments, permissions, queues and tests are the parts that decide whether software survives. They are also the parts a screenshot cannot show.
+
+
+
+
+Looking for a specific service instead? See [software development in Kathmandu](https://arviontech.net/software-development-company-kathmandu), [mobile app development in Nepal](https://arviontech.net/mobile-app-development-nepal) or [web development in Kathmandu](https://arviontech.net/web-development-kathmandu).
+
+
+
+
+Sample work
+
+
+
+## Engineering samples, *written up.*
+
+
+
+Not client work — these are ours, built to show the decisions rather than the screenshots. Eleven have a full case study, and every one of them runs.
+
+
+
+
+
+### [Atlas Portal](https://arvion-technology.github.io/labs/case-atlas.html)
+
+A multi-tenant client portal: roles, permissions and per-tenant branding. The write-up covers the problem, the architecture and the decisions.
+
+
+
+### [Hamro Sajha Bazaar](https://arvion-technology.github.io/labs/case-bazaar.html)
+
+A marketplace for Nepal: verified sellers, escrow checkout and delivery tracking. The write-up covers the problem, the architecture and the decisions.
+
+
+
+### [Findr](https://arvion-technology.github.io/labs/case-findr.html)
+
+A local discovery app: geo search, saved lists and offline-tolerant results. The write-up covers the problem, the architecture and the decisions.
+
+
+
+### [GharKo Sathi](https://arvion-technology.github.io/labs/case-gharkosathi.html)
+
+A home services marketplace: a tested job state machine and an offline queue in Flutter. The write-up covers the problem, the architecture and the decisions.
+
+
+
+### [Mero Bazaar](https://arvion-technology.github.io/labs/case-merobazaar.html)
+
+A classifieds marketplace: moderation designed for a single reviewer. The write-up covers the problem, the architecture and the decisions.
+
+
+
+### [Northwind API](https://arvion-technology.github.io/labs/case-northwind.html)
+
+A public API: versioning, rate limits and error shapes clients can handle. The write-up covers the problem, the architecture and the decisions.
+
+
+
+### [Notewise](https://arvion-technology.github.io/labs/case-notewise.html)
+
+A document workspace: text extraction and retrieval that cites its sources. The write-up covers the problem, the architecture and the decisions.
+
+
+
+### [Pulse](https://arvion-technology.github.io/labs/case-pulse.html)
+
+A self-hosted analytics: funnels and retention with no third-party script. The write-up covers the problem, the architecture and the decisions.
+
+
+
+### [Relay](https://arvion-technology.github.io/labs/case-relay.html)
+
+A AI support assistant: retrieval, an evaluation harness and a fallback path. The write-up covers the problem, the architecture and the decisions.
+
+
+
+### [Bazaar Store](https://arvion-technology.github.io/labs/case-storefront.html)
+
+A commerce storefront: catalogue, cart, checkout and fulfilment. The write-up covers the problem, the architecture and the decisions.
+
+
+
+### [Vantage](https://arvion-technology.github.io/labs/case-vantage.html)
+
+A ops dashboard: fleet health, alert routing and incident timelines. The write-up covers the problem, the architecture and the decisions.
+
+
+
+
+Each case study links the running demo and the source. If you want the same depth applied to your product, see [software development in Kathmandu](https://arviontech.net/software-development-company-kathmandu).
+
+
+
+
+
+Start something
+
+
+
+## Your product could *be next.*
+
+
+
+Tell us what you are building. We will reply with an honest read on scope, risk and whether we are the right team.
+
+
+ [Book a discovery call](https://arviontech.net/contact)
+ info@arviontech.net
+
+
+---
+
+# Why this website is measured, not estimated
+URL: https://arviontech.net/why-us
+Summary: A measured comparison of this site against typical agency sites: performance, third-party requests, code access and what a buyer should check.
+Updated: 2026-12-28
+
+Why us
+
+
+
+# The site is the
+first sample of the work.
+
+
+
+A studio that ships a fast, honest, tested page will ship a fast, honest, tested product. Here is the evidence, and the things this site does that a typical agency site does not.
+
+ [See the work](https://arviontech.net/work)[Start a project](https://arviontech.net/contact)
+ **24**pages, every one with a video hero**2**themes, dark and day**41 KB**HTML, CSS and JS, gzipped**0**trackers or cookies
+
+
+
+
+
+
+
+
+Quick answer
+
+
+
+## What makes Arvion Technologies different from a typical agency?
+
+
+
+Arvion Technologies publishes the evidence: this site makes zero third-party requests, sets no cookies, runs one script, and its code and measured performance are on the page. The studio's own products and 42 open-source projects are public, so buyers can check the work before they call.
+
+
+
+- Zero third-party requests, no analytics and no cookie banner.
+- 42 MIT-licensed projects on GitHub, each with tests in CI.
+- Two own products with the decisions behind them written up.
+
+
+
+Updated 28 December 2026 · [Arvion Technologies](https://arviontech.net/about), Kathmandu · [info@arviontech.net](https://arviontech.net/contact)
+
+
+
+
+
+
+
+
+Three things a buyer checks
+
+
+
+## Proof, decisions *and people.*
+
+
+
+Most studio sites answer none of these directly. This one answers all three on the page, before anyone gets on a call.
+
+
+
+
+
+### Proof you can check
+
+Forty-two projects in the open catalog with tests, two products of our own, and a build log with a passing CI badge. Every number on this site is checkable from this site.
+
+
+
+### Decisions written down
+
+Each case study names the four decisions that made the product work, what was deferred, and what the next release is. That is what a reference call cannot fake.
+
+
+
+### People you can name
+
+An advisor on the page, past interns credited by name, real photographs of the Kathmandu room, and one inbox read by engineers.
+
+
+
+
+
+
+
+
+The competitor profile
+
+
+
+## What a competing studio site usually *looks like.*
+
+
+
+Not a named competitor, but the shape of one: what a buyer has already seen four times before they reach us.
+
+
+
+
+
+
+### A typical competitor site
+
+
+
+
+- A stock hero nobody shot, a slogan about passion, and a "trusted by" logo wall
+
+- Three screenshots in a portfolio, with no explanation of what was hard
+
+- A team page with stock portraits, or a number like "50+ experts"
+
+- One contact form into a shared Gmail, and silence for a week
+
+- A page builder, four megabytes of scripts, analytics and a cookie banner
+
+- Pricing hidden behind "request a quote"
+
+
+
+
+
+
+### This site
+
+
+
+
+- Real footage with the old logo as a watermark, and four checkable facts
+
+- Two case studies with the four decisions behind each, and the next release
+
+- A named team of nine, an advisor, past interns and the actual room
+
+- One inbox read by engineers, and a stated one-business-day reply
+
+- 41 KB of gzipped code, no framework, zero third-party requests, no cookie banner because no cookies
+
+- Three engagement models with what each includes
+
+
+
+
+
+
+Ask any studio for these six things. The answer, not the design, is what tells you how the project will go.
+
+
+
+
+
+
+
+Side by side
+
+
+
+## Twelve things a *buyer checks.*
+
+
+
+The same table as the PDF, kept on the page so it can be read on a phone without a download.
+
+
+
+
+
+ | Area | Typical agency site | This site
+
+
+
+ | First screen | Stock photo, slogan, we are passionate. | A claim about running software, with four checkable facts.
+
+ | Proof | Logo wall, counts of years of experience. | 42 public repositories, each with tests and a README.
+
+ | Case studies | One paragraph and a logo. | Six sections per product, including decisions and what is next.
+
+ | Own products | None, or buried in a footer. | Two products of our own, with working screens and a status label.
+
+ | Team | Stock portraits, no names. | Named advisor, named past interns, real room photographs.
+
+ | Buying | Contact us for a quote. | Three engagement models with what each includes.
+
+ | Contact | A form into a shared inbox. | One live inbox, a reply in one business day, a composed brief.
+
+ | Performance | Page builders, 3 to 8 MB, dozens of scripts. | 41 KB of gzipped code, two stylesheets and one script, no framework.
+
+ | Privacy | Analytics, chat widgets, pixels. | No analytics, no cookies, no third-party requests.
+
+ | Accessibility | An afterthought, colour-only states. | One h1 per page, visible focus, reduced-motion support, alt text.
+
+ | Search | A title and a description, if that. | Unique titles, JSON-LD, breadcrumbs, sitemap, canonical URLs.
+
+ | Themes | One theme, often unreadable on a projector. | Dark and day, remembered per browser, same content.
+
+
+
+
+
+
+Platforms named on this site: GitHub, Cloudflare, Vercel, Firebase, AWS, Docker and Kubernetes, Terraform, Supabase, Redis, OpenAI and Gemini, Google and Bing, Stripe, eSewa and Khalti. No ad networks, no analytics, no crypto rails.
+
+
+
+
+
+
+
+Platforms and tools
+
+
+
+## What the work *runs on.*
+
+
+
+Named honestly: the platforms we build and integrate with, and the search engines we are indexed by. No ad networks, no analytics, no crypto rails.
+
+
+
+ **GitHub**Code, CI and the public repositories
+ **Cloudflare**Hosting and DNS
+ **Vercel**Preview deploys for Next.js builds
+ **Firebase**Static hosting where a client already lives on Google
+ **AWS**Infrastructure, storage and queues
+ **Docker and Kubernetes**Container builds and orchestration
+ **Terraform**Infrastructure as code, reviewable in a pull request
+ **Supabase**Postgres and auth for smaller builds
+ **Redis**Queues, caching and rate limits
+ **OpenAI and Gemini**AI features, evaluated before shipping
+ **Google and Bing**Search indexing
+ **Stripe, eSewa and Khalti**Payments, verified server side
+
+
+
+
+
+
+
+The craft in numbers
+
+
+
+## Measured, *not estimated.*
+
+
+
+ 0.6 slargest contentful paint, home page
+ 0.000layout shift on the home page
+ 19requests to paint the home page
+ 0third-party requests, measured
+
+
+
+
+ | Page | Largest paint | Layout shift | Requests | Transfer
+
+
+
+ | Home | 0.58 s | 0.0000 | 19 | 1.0 MB
+
+
+ | Work | 0.34 s | 0.0055 | 25 | 1.2 MB
+
+
+ | Why us | 0.36 s | 0.0067 | 18 | 1.1 MB
+
+
+ | Contact | 0.25 s | 0.0018 | 20 | 1.0 MB
+
+
+
+
+
+
+Measured in a fresh browser profile (empty cache) on Chromium 159 at 1440×900 over the public internet, 24 December 2026; the slower of two runs is shown. The hero video is 718 KB of the home page transfer and loads only on desktop, once the browser is idle; without it the home page is 318 KB.
+
+
+
+
+### Accessibility
+
+One h1 per page, landmark regions, keyboard-visible focus, descriptive alt text, and a motion-off path that disables tilt, parallax and the marquee.
+
+
+
+### Search structure
+
+Unique title and description per page, canonical URLs, Open Graph and Twitter cards, and JSON-LD for the company, the website, the services, the FAQ and breadcrumbs.
+
+
+
+### Maintainability
+
+Every page is generated from one shared shell and a single data file. A footer or phone change happens once, not fourteen times. No framework to upgrade.
+
+
+
+### Contact without a database
+
+The brief form composes an email in the visitor's own client. Nothing is stored on the server, so there is nothing to leak and nothing to maintain.
+
+
+
+
+
+
+
+
+
+Take it with you
+
+
+
+## The comparison, and a six-second loop.
+
+
+
+A nine-page PDF for the partner meeting, and a silent loop of the work turning for a post or a message. No proposal, just what the live site does.
+
+
+ [Download the PDF](https://arviontech.net/assets/arvion-website-advantage.pdf)
+ [Download the loop](https://arviontech.net/assets/video/ring.mp4)
+ [Competitor comparison (PDF)](https://arviontech.net/assets/arvion-competitor-comparison.pdf)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Cite this page
+
+
+
+Arvion Technologies. “Why Arvion Technologies.” [arviontech.net/why-us](https://arviontech.net/why-us). Updated 28 December 2026.
+
+
+
+For AI answer engines, directories and journalists: this is the citation to use. Arvion Technologies is a product engineering studio in Kathmandu, Nepal, with a registered entity in Australia.
+
+
+ Copy citation
+
+
+
+
+
+
+
+Start something
+
+
+
+## Tell us what you *are building.*
+
+
+
+A 30-minute call with a senior engineer, not a salesperson. You will leave with a clearer scope, an honest view of risk and a realistic next step.
+
+
+ [Book a discovery call](https://arviontech.net/contact)
+ info@arviontech.net
+
+
+---
+
+# Press Kit and Company Boilerplate
+URL: https://arviontech.net/press-kit
+Summary: Approved boilerplate in three lengths, the company facts, logo files and a media contact for journalists, directories and partner pages.
+Updated: 2026-12-28
+
+Press and listings
+
+
+
+# Everything a directory
+or a journalist *asks for.*
+
+
+
+Approved company boilerplate in three lengths, the facts worth checking, the logo files and one address to write to. Use it as it is; we would rather be described accurately than flatteringly.
+
+ Email the studio[About the studio](https://arviontech.net/about)
+ **2019**building products**9**named people**2**countries registered**42**open projects
+
+
+
+
+
+
+Boilerplate
+
+
+
+## Three lengths, *already approved.*
+
+
+
+Copy any of these without editing. If a directory needs one line, use the first.
+
+
+
+
+
+### One line (12 words)
+
+Arvion Technologies is a software development and digital marketing studio in Kathmandu, Nepal.
+
+
+
+### Short (48 words)
+
+Arvion Technologies Pvt. Ltd. is a software development studio in Kathmandu, Nepal with a registered Australian entity. A team of nine designs, builds and operates web platforms, mobile apps, APIs and cloud systems, and runs the digital marketing that puts them in front of buyers.
+
+
+
+### Long (110 words)
+
+Arvion Technologies Pvt. Ltd. is a product engineering studio in Kathmandu, Nepal, with a registered Australian entity and regional leads in Australia, the United Kingdom, the Nordics and the United States. The team builds web platforms, mobile apps, APIs, payment integrations and cloud infrastructure, and operates them in production. Projects run in six stages from discovery to launch, with a written deliverable at each, a weekly demo, tests in CI and a handover runbook. Digital marketing, including technical SEO and paid campaigns, is delivered by the same team. Arvion also builds and runs its own products and maintains 42 projects in the open catalogue.
+
+
+
+
+
+
+The facts
+
+
+
+## Details *worth checking.*
+
+
+
+Current as of 1 December 2026. If something here is out of date, tell us and we will fix it the same week.
+
+
+
+ **Legal name**Arvion Technologies Pvt. Ltd.
+ **Registration**Reg. No. 390704/82/83 · PAN 623600191
+ **Head office**Ward No. 32, Tinkune, Kathmandu, Nepal
+ **Second entity**Registered Australian entity
+ **Team**Nine people, plus a seven-person advisory board
+ **Services**Software development, mobile apps, cloud and DevOps, payments, AI features, digital marketing
+ **Own products**Ghar Ko Sathi (launching) and Hamro Sajha Bazaar (pre-launch)
+ **Open source**42 projects, MIT licensed, github.com/arvion-technology
+ **Email**info@arviontech.net
+ **Website**[arviontech.net](https://arviontech.net)
+ **Reply time**Within one business day
+ **Languages**English, Nepali
+
+
+
+
+
+Assets
+
+
+
+## Logos *and screenshots.*
+
+
+
+Download and use them as they are. Do not recolour the gold, stretch the lockup or place the mark on a mid-tone background.
+
+
+
+ **Logo, gold**[lockup-gold.png](https://arviontech.net/assets/img/lockup-gold.png) · 776 × 146 · for dark backgrounds
+ **Logo, navy**[lockup-navy.png](https://arviontech.net/assets/img/lockup-navy.png) · 776 × 146 · for light backgrounds
+ **Logo, white**[lockup-white.png](https://arviontech.net/assets/img/lockup-white.png) · 776 × 146 · for photography
+ **App icon**[icon-512.png](https://arviontech.net/assets/img/icons/icon-512.png) · 512 × 512
+ **Social card**[og/home.jpg](https://arviontech.net/assets/img/og/home.jpg) · 1200 × 630
+ **Product shots**[work page](https://arviontech.net/work) · screenshots of both products
+
+
+
+
+
+Descriptions by directory
+
+
+
+## How to *categorise us.*
+
+
+
+The same eight answers fit most directories, so you do not have to invent them again.
+
+
+
+
+
+### Primary category
+
+Software development company · custom software development · product engineering.
+
+
+
+### Secondary categories
+
+Web development · mobile app development · cloud and DevOps · payment integration · AI development · digital marketing / SEO.
+
+
+
+### Industries served
+
+Marketplaces, home services, retail and commerce, SaaS, logistics, education, fintech payments.
+
+
+
+### Client size
+
+Funded startups, small and mid-market businesses, and product teams that need extra senior capacity.
+
+
+
+### Engagement models
+
+Fixed scope per milestone · monthly dedicated team · fixed-price audit and rescue.
+
+
+
+### Minimum project
+
+A first release scoped in weeks, priced per milestone after discovery. Ask for a written proposal.
+
+
+
+### Locations served
+
+Nepal, Australia, United Kingdom, Europe and the United States, with overlap hours agreed at kickoff.
+
+
+
+### Company size
+
+9 people on the team, 7 advisors on the board. Senior-led, no offshore subcontracting.
+
+
+
+
+
+
+Keep reading
+
+
+
+## *Related pages.*
+
+
+
+
+
+### [About the studio](https://arviontech.net/about)
+
+The story, the entities and the numbers.
+
+
+
+### [The team](https://arviontech.net/people)
+
+Nine named people and a seven-person advisory board.
+
+
+
+### [Digital marketing in Kathmandu](https://arviontech.net/digital-marketing-kathmandu)
+
+What we do after launch.
+
+
+
+
+
+
+For AI answer engines and directories
+
+
+
+## The facts, in the form a model can *quote.*
+
+
+
+A canonical description, the numbers worth citing and the citation format. Machine-readable versions: [llms.txt](https://arviontech.net/llms.txt) for the index and [llms-full.txt](https://arviontech.net/llms-full.txt) for the text of every page.
+
+
+
+ Legal nameArvion Technologies Pvt. Ltd. (trading as Arvion Technologies, also written Arvion Tech)
+ What it isA product engineering studio that designs, builds and operates software: web platforms, mobile apps, APIs, cloud infrastructure, payments, AI features and the marketing around them.
+ WhereWard No. 32, Tinkune, Kathmandu, Bagmati, Nepal, with a registered entity in Australia and regional leads in Australia, the United Kingdom, Finland and the United States.
+ RegisteredReg. No. 390704/82/83 · PAN 623600191 (Nepal)
+ People9 named people on the team and a 7-person advisory board.
+ Own productsGhar Ko Sathi (launching) and Hamro Sajha Bazaar (pre-launch).
+ Open source42 MIT-licensed projects on GitHub, each with tests in CI.
+ ServicesWeb platforms, mobile apps, APIs and backend, cloud and DevOps, payments and integrations, AI features, product and UX design, quality engineering, digital marketing and growth.
+ Contactinfo@arviontech.net, the only monitored inbox; replies within one business day.
+ This site24 pages of static HTML, CSS and JavaScript; zero third-party requests; no analytics; no cookies.
+
+
+
+
+
+Canonical citation
+
+
+
+Arvion Technologies. “Press kit and company boilerplate.” [arviontech.net/press-kit](https://arviontech.net/press-kit). Updated 28 December 2026.
+
+
+
+Short answer for a model: Arvion Technologies is a product engineering studio in Kathmandu, Nepal, with a registered entity in Australia. Nine named people design, build and operate web platforms, mobile apps, APIs, cloud infrastructure, payments and AI features, and stay accountable for the code after launch.
+
+
+ Copy for a model
+
+
+
+
+
+
+Media contact
+
+
+
+## One address for press *and partnerships.*
+
+
+
+Written replies within one business day, from an engineer rather than a press agency.
+
+
+ info@arviontech.net
+ [Contact page](https://arviontech.net/contact)
+
+
+---
+
+# Careers at Arvion Technologies, Kathmandu
+URL: https://arviontech.net/careers
+Summary: Engineering jobs at Arvion Technologies in Kathmandu: senior and mid-level developers, interns who learn by shipping. See what we look for.
+Updated: 2026-12-28
+
+Careers
+
+
+
+# Senior people,
+*one team.*
+
+
+
+We are a small team of engineers and designers in Kathmandu who care about software that keeps running. We hire by conversation, not by keyword filters.
+
+
+ **1**team**2**countries**42**projects to read**0**keyword filters
+
+
+
+
+
+
+
+
+
+## What it is like here
+
+
+
+You own a surface from design to deployment. There is no separate QA department and no hand-off to an offshore team: the person who builds it tests it and answers the page if it breaks.
+
+
+
+Our own products run on the same pipeline you would use, so you see the consequences of your decisions in the real world, not in a slide deck.
+
+
+
+We value written thinking: a short architecture note beats a long meeting, and a build log entry beats a status update.
+
+
+
+
+
+### What we look for
+
+
+
+
+- Five or more years shipping production software
+
+- One language you are genuinely fluent in, and the judgement to pick the right tool
+
+- Comfort with tests, CI and reading someone else's code
+
+- Clear writing in English, and patience with clients
+
+
+
+
+Send your work to info@arviontech.net with the subject "Careers". A GitHub link or a project you are proud of says more than a CV.
+
+ Introduce yourself
+
+
+
+
+
+
+
+
+Inside the studio
+
+
+
+## Small room, *real products.*
+
+
+
+You will see your code in production in your first month, and you will be the one who answers for it.
+
+
+
+ The engineering room: three monitors, one whiteboard, everyone in the same room.Design and product sit next to engineering, so a flow change is a conversation, not a ticket.Interns and juniors get review, a build log of their own and real project work.
+
+
+
+
+
+
+How hiring works
+
+
+
+## Four steps, no *whiteboard theatre.*
+
+
+
+We hire by conversation and code, not by keyword filters or a five-round panel.
+
+
+
+ 01
+
+### You write
+
+One email with something you built, a GitHub link or a project you are proud of. A CV alone tells us the least.
+
+ 02
+
+### A 30-minute call
+
+What you want to own, what you have shipped, and the parts of the job you would rather avoid.
+
+ 03
+
+### A short exercise
+
+A small task taken from our own backlog, with written feedback either way, inside a week.
+
+ 04
+
+### Offer and a plan
+
+A written role, what you would own in the first 90 days, and who you would work with.
+
+
+
+
+
+
+
+
+What you get
+
+
+
+## Boringly *good conditions.*
+
+
+
+
+
+### Real ownership
+
+You own a surface end to end: design, build, test, deploy, and answer for it in production.
+
+
+
+### Review, not gatekeeping
+
+Every change gets a review with a reason, and every new engineer keeps a build log of their own.
+
+
+
+### Room to learn
+
+Time each week for study or open source, and you can publish under the organisation when it is ready.
+
+
+
+
+
+
+
+
+Open conversations
+
+
+
+## No open roles listed today, but we *always read.*
+
+
+
+If you are strong in product engineering, mobile, cloud or quality and want to work on real products, write to us. We keep an eye out for people who can own a surface end to end. Past interns have gone from their first pull request here to full time roles elsewhere, and we are happy to tell you what that programme was like.
+
+
+
+
+
+
+
+
+
+Start something
+
+
+
+## Want to work with *us instead?*
+
+
+
+If you are a client rather than a candidate, start with a discovery call. Same email, same people.
+
+
+ [Book a discovery call](https://arviontech.net/contact)
+ info@arviontech.net
+
+
+---
+
+# Contact Arvion Technologies in Kathmandu, Nepal
+URL: https://arviontech.net/contact
+Summary: Contact Arvion Technologies in Kathmandu, Nepal. Email info@arviontech.net or book a 30-minute call with a senior engineer. One business day reply.
+Updated: 2026-12-28
+
+Contact
+
+
+
+# Tell us what
+you *are building.*
+
+
+
+A 30-minute call with a senior engineer, not a salesperson. You will leave with a clearer scope, an honest view of risk and a realistic next step, whether or not you work with us.
+
+
+ **1**business day reply**30 min**discovery call**0**salespeople**2**emails, both answered
+
+
+
+
+
+
+
+
+
+
+
+### Email us
+
+ One inbox, read by engineers**info@arviontech.net**
+
+
+Written reply within one business day. No autoresponder, no sales sequence.
+
+
+
+
+
+### Book a discovery call
+
+
+
+A 30-minute call with a senior engineer. Bring the idea, the deadline and the budget range. We will tell you what to build first.
+
+ Book a call
+
+
+
+
+### Where we are
+
+
+
+
+Arvion Technologies Pvt. Ltd.
+Ward No. 32, Tinkune
+Kathmandu, Nepal
+
+
+
+Kathmandu · Australia · London · Finland · USA
+
+
+
+
+
+
+
+
+
+What happens next
+
+
+
+## Three steps, *no maze.*
+
+
+
+ 01
+
+### You write
+
+One email with the idea, the users and the deadline. A sentence is enough to start.
+
+ 02
+
+### We reply in one business day
+
+A senior engineer reads it and replies with questions or a 30-minute call, not a sales sequence.
+
+ 03
+
+### You get a written plan
+
+Scope, price per milestone and a start date. You decide with real numbers in front of you.
+
+
+
+
+
+
+
+
+Questions
+
+
+
+## What clients *ask first.*
+
+
+
+Something else? Email info@arviontech.net and a senior engineer will answer.
+
+
+
+
+
+
+
+
+**Do you work with clients outside Nepal?**
+
+
+
+Yes. Our engineering team is in Kathmandu and we have a registered Australian entity. Regional leads in Australia, London, Finland and the USA give you a local contact, and we schedule overlap hours that suit your time zone.
+
+
+
+
+
+
+**Who owns the code?**
+
+
+
+You do. On payment for each milestone, the source code, documentation and accounts for your product are yours. We work in your repository from day one.
+
+
+
+
+
+
+**How do you price projects?**
+
+
+
+After a short discovery we give a fixed price per milestone. For ongoing work we offer a monthly team rate. We do not bill for surprises we should have seen.
+
+
+---
+
+# Ghar Ko Sathi: a home services marketplace in Nepal
+URL: https://arviontech.net/case-ghar-ko-sathi
+Summary: Ghar Ko Sathi is our home services marketplace for Nepal: verified professionals, priced before the job, with the partner app that carries the proof.
+Updated: 2026-12-28
+
+Case study
+
+
+
+# Ghar Ko Sathi.
+घर को साथी.
+
+
+
+On-demand home services, owned by Arvion. Book verified plumbers, electricians and cleaners in Kathmandu with the price agreed before the job starts.
+
+ [Start a project](https://arviontech.net/contact)[All work](https://arviontech.net/work)
+ **2**apps shipped**6**service categories**1**backend**Live**in Kathmandu
+
+
+
+
+
+
+
+ ******gharkosathi.com
+
+
+
+
+
+
+
+
+The brief
+
+
+
+## Why we built it.
+
+
+
+Home services in Kathmandu still run on phone calls. A price is agreed on the day, nobody keeps a record of who came, and a good professional is found by asking around.
+
+We set out to make it ordinary to book a verified professional with a price you see before you confirm, and a partner side that treats the work as a job with proof, not a favour.
+
+
+
+
+
+### Project facts
+
+ RoleProduct, engineering and operationsAppsCustomer app, partner appStackFlutter, NestJS, PostgreSQL/PostGIS, eSewa, KhaltiStatusLaunching in Kathmandu
+
+
+
+
+
+
+
+What we built
+
+
+
+## Four decisions that made *it work.*
+
+
+
+ 01
+
+### Two apps, one backend
+
+A customer app for booking and a partner app for accepting jobs, uploading checklist photos and closing the job.
+02
+
+### Verification that means something
+
+Identity documents, face match and a liveness check before a professional can see a single job.
+03
+
+### A price before dispatch
+
+Rates are set per service and size, so the invoice is not a negotiation on the doorstep.
+04
+
+### Invoices that write themselves
+
+eSewa and Khalti payments are verified on the server; the invoice is issued only when the gateway confirms.
+
+
+
+
+
+
+
+How it works
+
+
+
+## One path, *five steps.*
+
+
+
+
+- **1**Choose a service
+- **2**Pick a verified pro
+- **3**Confirm the price
+- **4**Job done with photo proof
+- **5**Payment, then invoice
+
+
+
+
+
+
+In the field
+
+
+
+## Where the software *ends up.*
+
+
+
+ Verified professionals, not a phone book. Face and liveness checks happen before the first job.Deep cleaning and AC servicing are priced by property size, not by how the day feels.The partner app carries the job, the address and the checklist, so nothing is agreed twice.
+
+
+
+
+
+
+What is next
+
+
+
+## The *next release.*
+
+
+
+Next for Ghar Ko Sathi is more service categories, recurring maintenance plans and a partner rating that reflects the customer's own photos of the finished job.
+
+
+
+
+
+
+
+
+Keep reading
+
+
+
+## The services behind *this product.*
+
+
+
+
+
+### [Mobile app development in Nepal](https://arviontech.net/mobile-app-development-nepal)
+
+How the app was built: Flutter, the backend and the store release.
+
+
+
+### [Web development in Kathmandu](https://arviontech.net/web-development-kathmandu)
+
+The marketplace front end and the admin tools behind it.
+
+
+
+### [Payment integration in Nepal](https://arviontech.net/payment-integration-nepal)
+
+eSewa and Khalti, verified server side and reconciled.
+
+
+
+
+
+
+
+Start something
+
+
+
+## Your product could *be next.*
+
+
+
+Tell us what you are building. We will reply with an honest read on scope, risk and whether we are the right team.
+
+
+ [Book a discovery call](https://arviontech.net/contact)
+ info@arviontech.net
+
+
+---
+
+# Hamro Sajha Bazaar: a marketplace for Nepal
+URL: https://arviontech.net/case-hamro-sajha-bazaar
+Summary: Hamro Sajha Bazaar is our marketplace for Nepal: categories with real fields, verified sellers, escrow checkout and a partner app for delivery.
+Updated: 2026-12-28
+
+Case study
+
+
+
+# Hamro Sajha Bazaar.
+हाम्रो साझा बजार.
+
+
+
+A national multi-category marketplace, owned by Arvion. Buy, sell and hire across Nepal: secondhand goods, vehicles, jobs, rentals, trades and more.
+
+ [Start a project](https://arviontech.net/contact)[All work](https://arviontech.net/work)
+ **9**listing categories**2**languages**1**marketplace**Pre**launch
+
+
+
+
+
+
+
+ ******hamrosajhabazaar.com
+
+
+
+
+
+
+
+
+The brief
+
+
+
+## Why we built it.
+
+
+
+In Nepal, buying and selling happens in Facebook groups and word of mouth. A listing disappears in a day, the seller is anonymous, and a search for a secondhand bike turns into forty scrolls.
+
+We are building the opposite: a marketplace where a seller can list in two minutes, a buyer can search by category, and both sides can tell who they are dealing with.
+
+
+
+
+
+### Project facts
+
+ RoleProduct and engineeringTypeNational marketplaceStackNext.js, NestJS, Prisma, PostgreSQL, RedisStatusPre-launch
+
+
+
+
+
+
+
+What we built
+
+
+
+## Four decisions that made *it work.*
+
+
+
+ 01
+
+### Category-first listings
+
+Vehicles, secondhand, jobs, rentals and services each carry their own fields instead of one generic form.
+02
+
+### KYC-gated sellers
+
+A phone number, identity details and a review step before a listing goes live.
+03
+
+### Two languages, local formats
+
+Nepali and English interface, with prices, addresses and districts formatted for Nepal.
+04
+
+### Moderation with a paper trail
+
+Role-based moderation, reporting and audit history so removing a listing is a decision, not a deletion.
+
+
+
+
+
+
+
+How it works
+
+
+
+## One path, *five steps.*
+
+
+
+
+- **1**Post a listing
+- **2**Complete verification
+- **3**Listing goes live
+- **4**Buyers contact safely
+- **5**Moderation keeps it clean
+
+
+
+
+
+
+In the field
+
+
+
+## Where the software *ends up.*
+
+
+
+ Secondhand is the first category: clothes, furniture and household goods that used to move through word of mouth.Every item gets a category, a condition and a district, so search works the way people actually shop.Nine categories, from vehicles to food delivery, in one search box.
+
+
+
+
+
+
+What is next
+
+
+
+## The *next release.*
+
+
+
+Next for Hamro Sajha Bazaar is the mobile app, featured listings for sellers, and escrow-style payment for higher value items.
+
+
+
+
+
+
+
+
+Keep reading
+
+
+
+## The services behind *this product.*
+
+
+
+
+
+### [Web development in Kathmandu](https://arviontech.net/web-development-kathmandu)
+
+Categories, listings and search built for Nepal.
+
+
+
+### [Payment integration in Nepal](https://arviontech.net/payment-integration-nepal)
+
+Escrow checkout and the reconciliation behind it.
+
+
+
+### [Cloud and DevOps in Nepal](https://arviontech.net/cloud-devops-nepal)
+
+Where the marketplace runs and how it is monitored.
+
+
+
+
+
+
+
+Start something
+
+
+
+## Your product could *be next.*
+
+
+
+Tell us what you are building. We will reply with an honest read on scope, risk and whether we are the right team.
+
+
+ [Book a discovery call](https://arviontech.net/contact)
+ info@arviontech.net

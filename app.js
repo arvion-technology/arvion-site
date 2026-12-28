@@ -413,6 +413,27 @@
     }
   }
 
+  /* ---------- GEO: copy-citation buttons (clipboard, no network) ---------- */
+  document.querySelectorAll(".cite-copy").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const text = btn.dataset.copy || "";
+      let ok = false;
+      try { await navigator.clipboard.writeText(text); ok = true; } catch (e) { /* older browsers */ }
+      if (!ok) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+          ok = true;
+        } catch (e) { /* give up silently */ }
+      }
+      const label = btn.textContent;
+      btn.textContent = ok ? "Copied" : "Select and copy";
+      btn.classList.add("copied");
+      setTimeout(() => { btn.textContent = label; btn.classList.remove("copied"); }, 2200);
+    });
+  });
+
   /* ---------- mobile menu ---------- */
   const toggle = document.querySelector(".nav-toggle");
   const mobileMenu = document.getElementById("mobile-menu");

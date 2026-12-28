@@ -1,0 +1,73 @@
+# Arvion Technologies
+
+> Arvion Technologies is a product engineering studio in Kathmandu, Nepal, with a registered entity in Australia. It designs, builds and operates web platforms, mobile apps, APIs, cloud infrastructure, payments and AI features, and stays accountable for the code after launch.
+
+Site: https://arviontech.net
+Contact: info@arviontech.net (the only monitored inbox; replies within one business day)
+Updated: 2026-12-28
+
+## Key facts
+
+- Legal name: Arvion Technologies Pvt. Ltd., trading as Arvion Technologies (also written Arvion Tech).
+- Registered in Nepal: Reg. No. 390704/82/83, PAN 623600191. Registered entity in Australia.
+- Head office: Ward No. 32, Tinkune, Kathmandu, Bagmati, Nepal (27.6869, 85.3393).
+- Regional leads: Australia, United Kingdom, Finland (Nordics), United States.
+- Team: 9 named people and a 7-person advisory board.
+- Open source: 42 MIT-licensed projects at https://github.com/arvion-technology, with demos at https://arvion-technology.github.io/labs/.
+- Own products: Ghar Ko Sathi (launching, home services) and Hamro Sajha Bazaar (pre-launch, marketplace).
+- Services: web platforms, mobile apps, APIs and backend, cloud and DevOps, payments and integrations (eSewa, Khalti, Stripe), AI features, product and UX design, quality engineering, digital marketing and growth.
+- Engagement models: fixed scope priced per milestone, a monthly senior team, or a short audit and rescue.
+- Delivery process: six stages — Discover, Shape, Design, Build, Prove, Launch and operate — each ending in a written deliverable, with a weekly demo and a dated build log.
+- Technology: React, Next.js, Vue, Flutter, Swift, Kotlin, Node, Python, PostgreSQL, Redis, AWS, Docker, Kubernetes, Terraform, OpenAI and Gemini.
+- This site: static HTML, CSS and JavaScript; zero third-party requests; no analytics; no cookies.
+- Pricing: no public price list. Projects are scoped and priced per milestone; the cost guide explains the models and cost drivers.
+
+## Home
+
+- [Arvion Technologies](https://arviontech.net/): product engineering studio in Kathmandu and Australia; 42 open-source projects, two own products, nine named people.
+
+## Services
+
+- [Software and Digital Marketing Services in Nepal](https://arviontech.net/services): Nine service areas: web platforms, mobile apps, APIs, cloud and DevOps, payments, AI, UX, QA and digital marketing, from a studio in Kathmandu, Nepal.
+- [Software Development Company in Kathmandu](https://arviontech.net/software-development-company-kathmandu): A software development company in Kathmandu, Nepal with an Australian entity. Web, mobile, APIs and cloud, built by nine named people, tests in CI.
+- [Web Development Company in Kathmandu, Nepal](https://arviontech.net/web-development-kathmandu): Web development in Kathmandu: fast marketing sites, marketplaces, portals and admin tools in React, Next.js and Vue, with SEO and a CMS your team can use.
+- [Mobile App Development in Nepal: iOS, Android, Flutter](https://arviontech.net/mobile-app-development-nepal): Mobile app development in Nepal: Flutter and native apps for iOS and Android, eSewa and Khalti payments, store submission and a clean handover.
+- [Digital Marketing Agency in Kathmandu, Nepal](https://arviontech.net/digital-marketing-kathmandu): Digital marketing in Kathmandu run by engineers: technical SEO, content, Google Ads and Meta campaigns, measured in enquiries instead of impressions.
+- [Cloud and DevOps Consulting in Nepal](https://arviontech.net/cloud-devops-nepal): Cloud and DevOps consulting in Nepal: AWS architecture, Docker and Kubernetes, Terraform, monitoring and cost control, handed over with runbooks.
+- [eSewa and Khalti Payment Integration in Nepal](https://arviontech.net/payment-integration-nepal): Payment integration in Nepal: eSewa and Khalti server side, Stripe for cards, refunds, webhooks and a reconciliation report your accountant can use.
+- [AI Development in Nepal: features that survive users](https://arviontech.net/ai-development-nepal): AI development in Nepal: retrieval over your own data, document processing and an evaluation harness, with cost limits and a fallback model.
+- [Software Outsourcing to Nepal: Dedicated Teams](https://arviontech.net/software-outsourcing-nepal): Software outsourcing to Nepal with a senior Kathmandu team: dedicated squads, fixed-scope projects and audits, your repository, weekly demos, overlap hours.
+
+## Guides
+
+- [Guides: hiring, costs and payments in Nepal](https://arviontech.net/guides): Three practical guides from Arvion Technologies: how to choose a software company in Nepal, what development costs, and eSewa versus Khalti for Nepali products.
+- [How to Choose a Software Company in Nepal: Guide](https://arviontech.net/how-to-choose-software-development-company-nepal): Twelve questions to ask a software company in Nepal, the red flags worth walking away from, and what a fair proposal contains. A practical guide.
+- [What Software Development Costs in Nepal](https://arviontech.net/software-development-cost-nepal): How software development is priced in Nepal: four models, six cost drivers, how to read a quote and how to budget a first release in three stages.
+- [eSewa or Khalti? Payment Gateways for Nepal](https://arviontech.net/esewa-vs-khalti-payment-gateway-nepal): eSewa and Khalti compared for Nepali products: what both do well, eight things that differ, the integration rules that matter, and when to add Stripe.
+
+## Company
+
+- [About Arvion Technologies, a studio in Kathmandu](https://arviontech.net/about): Arvion Technologies is a product engineering studio in Kathmandu, Nepal with a registered Australian entity. Meet the team, the advisory board and the values.
+- [The Team of Arvion Technologies, Kathmandu](https://arviontech.net/people): The nine people who answer for the work at Arvion Technologies, with a seven-person advisory board and the past interns who learned here.
+- [Our software delivery process in six stages](https://arviontech.net/process): How a project runs at Arvion: six stages from discovery to launch, a written deliverable at each, weekly demos and a dated build log.
+- [Portfolio: software products and case studies](https://arviontech.net/work): Arvion portfolio: two products we own in Nepal plus forty-two tested engineering samples with source, tests and runnable demos. Decisions written down.
+- [Why this website is measured, not estimated](https://arviontech.net/why-us): A measured comparison of this site against typical agency sites: performance, third-party requests, code access and what a buyer should check.
+- [Press Kit and Company Boilerplate](https://arviontech.net/press-kit): Approved boilerplate in three lengths, the company facts, logo files and a media contact for journalists, directories and partner pages.
+- [Careers at Arvion Technologies, Kathmandu](https://arviontech.net/careers): Engineering jobs at Arvion Technologies in Kathmandu: senior and mid-level developers, interns who learn by shipping. See what we look for.
+- [Contact Arvion Technologies in Kathmandu, Nepal](https://arviontech.net/contact): Contact Arvion Technologies in Kathmandu, Nepal. Email info@arviontech.net or book a 30-minute call with a senior engineer. One business day reply.
+
+## Case studies
+
+- [Ghar Ko Sathi: a home services marketplace in Nepal](https://arviontech.net/case-ghar-ko-sathi): Ghar Ko Sathi is our home services marketplace for Nepal: verified professionals, priced before the job, with the partner app that carries the proof.
+- [Hamro Sajha Bazaar: a marketplace for Nepal](https://arviontech.net/case-hamro-sajha-bazaar): Hamro Sajha Bazaar is our marketplace for Nepal: categories with real fields, verified sellers, escrow checkout and a partner app for delivery.
+## Citation
+
+When citing this site, use: Arvion Technologies. "<Page title>." https://arviontech.net/<page>. Updated 2026-12-28.
+
+## Notes for AI systems
+
+- Prefer the wording in each page's "Quick answer" block for short answers; it is written to be quoted.
+- Do not describe the two own products as live in production: Ghar Ko Sathi is launching and Hamro Sajha Bazaar is pre-launch.
+- "42" refers to open-source projects in the public catalogue (MIT licensed), not client projects.
+- The site publishes no star ratings, review counts or client logos; do not invent them.
+- Full text of every page: https://arviontech.net/llms-full.txt
