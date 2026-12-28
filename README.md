@@ -106,6 +106,7 @@ The HTML files in this folder are the source. There is no page generator.
 node _factory/scripts/sync-shared.mjs          # copy the nav + footer from index.html into every page
 python3 _factory/scripts/build-search-index.py # rebuild search-index.json for the ⌘K palette
 node _factory/scripts/build-og-cards.mjs        # render missing share cards + sync og/twitter image meta
+python3 _factory/scripts/build-ai-guide.py       # rebuild the AI buyer's guide page
 bash _factory/scripts/build-advantage-pdf.sh    # re-capture screenshots and rebuild the PDF
 ```
 
@@ -130,6 +131,8 @@ that owns it.
   first use; axe-core clean with the palette open on desktop and mobile.
 - Social: every indexable page has its own absolute `og:image` (1200×630, file present),
   width/height, `og:image:alt`, and matching `twitter:image` / `twitter:image:alt`.
+- Structured data: BreadcrumbList mirrors each page's visible crumbs; guides carry Article
+  + FAQPage (with wordCount and timeRequired); the AI guide answers the AI buyer queries.
 - Accessibility tree audit: zero unnamed links, buttons or inputs, exactly one `h1` per page,
   no heading-level skips, visible focus on every control.
 - Contrast: every text pair passes WCAG AA in both themes.
@@ -160,6 +163,13 @@ unrelated casino site when this was measured.
   `site.webmanifest`, all generated from the gold mark on the night-sky background.
 
 ## Changelog
+
+- **AI buyer's guide** a fourth guide (`/ai-features-guide-nepal`): where AI pays, where
+  it does not, five numbers to measure, a two-week proof, what to settle before signing and
+  eight questions for a vendor — with Article/FAQPage schema, its own share card, search,
+  hub and nav entries. Search now handles natural-language queries (enriched page keywords,
+  plural matching, closest-match fallback) and BreadcrumbList schema mirrors the visible
+  crumb trail with clean URLs.
 
 - **Share cards** a dedicated 1200×630 social card for every indexable page (14 new cards
   rendered from the site's own fonts and lockup by `build-og-cards.mjs`) plus complete

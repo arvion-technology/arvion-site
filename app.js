@@ -890,6 +890,12 @@
 
     const norm = (s) => (s || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
     const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const termVariants = (term) => {
+      const out = [term];
+      if (term.length > 3 && term.endsWith("ies")) out.push(term.slice(0, -3) + "y");
+      if (term.length > 3 && term.endsWith("s") && !term.endsWith("ss")) out.push(term.slice(0, -1));
+      return out;
+    };
 
     const loadIndex = () => {
       if (!indexPromise) {
@@ -914,30 +920,38 @@
       const k = norm(item.k);
       const c = norm(item.c);
       let total = 0;
+      let matched = 0;
       for (const term of terms) {
-        const re = new RegExp("(^|[^a-z0-9])" + escRe(term));
         let best = 0;
-        if (t === term) best = 150;
-        else if (t.startsWith(term)) best = 100;
-        else if (re.test(t)) best = 76;
-        else if (t.includes(term)) best = 48;
-        if (re.test(k)) best = Math.max(best, 42);
-        if (re.test(s)) best = Math.max(best, 24);
-        if (re.test(c)) best = Math.max(best, 12);
-        if (!best) return 0;
+        for (const v of termVariants(term)) {
+          const re = new RegExp("(^|[^a-z0-9])" + escRe(v));
+          let sc = 0;
+          if (t === v) sc = 150;
+          else if (t.startsWith(v)) sc = 100;
+          else if (re.test(t)) sc = 76;
+          else if (t.includes(v)) sc = 48;
+          if (re.test(k)) sc = Math.max(sc, 42);
+          if (re.test(s)) sc = Math.max(sc, 24);
+          if (re.test(c)) sc = Math.max(sc, 12);
+          best = Math.max(best, sc);
+        }
+        if (!best) continue;
+        matched++;
         total += best;
       }
-      if (t === terms.join(" ")) total += 90;
+      if (matched === terms.length && t === terms.join(" ")) total += 90;
       total -= Math.min(t.length, 90) * 0.12;
       total += (10 - (PRIORITY[item.c] ?? 5)) * 0.5;
-      return total;
+      return { matched, score: total };
     };
 
     const highlight = (text, terms) => {
       const frag = document.createDocumentFragment();
       if (!text) return frag;
       if (!terms.length) { frag.appendChild(document.createTextNode(text)); return frag; }
-      const re = new RegExp("(^|[^A-Za-z0-9])(" + terms.map(escRe).join("|") + ")", "ig");
+      const alts = [];
+      terms.forEach((t) => termVariants(t).forEach((v) => { if (!alts.includes(v)) alts.push(v); }));
+      const re = new RegExp("(^|[^A-Za-z0-9])(" + alts.map(escRe).join("|") + ")", "ig");
       let last = 0;
       let m;
       while ((m = re.exec(text))) {
@@ -1040,7 +1054,7 @@
       active = -1;
     };
 
-    const renderResults = (list, query, terms) => {
+    const renderResults = (list, query, terms, close) => {
       resultsEl.textContent = "";
       if (!list.length) { renderEmpty(query); return; }
       list.forEach((item) => {
@@ -1058,7 +1072,9 @@
         a.addEventListener("click", () => closeSearch(false));
         resultsEl.appendChild(a);
       });
-      statusEl.textContent = list.length + (list.length === 1 ? " result" : " results") + " for " + query;
+      statusEl.textContent = close
+        ? list.length + (list.length === 1 ? " close match" : " close matches") + " for " + query
+        : list.length + (list.length === 1 ? " result" : " results") + " for " + query;
       setActive(0);
     };
 
@@ -1077,10 +1093,24 @@
         return;
       }
       const terms = termsOf(query);
-      const hits = [];
-      indexDoc.items.forEach((item) => { const sc = score(item, terms); if (sc > 0) hits.push([sc, item]); });
-      hits.sort((a, b) => b[0] - a[0] || a[1].t.length - b[1].t.length);
-      renderResults(hits.slice(0, 14).map((h) => h[1]), query, terms);
+      const exact = [];
+      const partial = [];
+      indexDoc.items.forEach((item) => {
+        const sc = score(item, terms);
+        if (!sc.matched) return;
+        if (sc.matched === terms.length) exact.push({ item, score: sc.score });
+        partial.push({ item, matched: sc.matched, score: sc.score });
+      });
+      if (exact.length) {
+        exact.sort((a, b) => b.score - a.score || a.item.t.length - b.item.t.length);
+        renderResults(exact.slice(0, 14).map((h) => h.item), query, terms, false);
+        return;
+      }
+      // No entry contains every word: show the closest matches rather than an empty state.
+      const minMatch = terms.length <= 2 ? 1 : Math.min(terms.length, 3);
+      const close = partial.filter((h) => h.matched >= minMatch);
+      close.sort((a, b) => b.matched - a.matched || b.score - a.score || a.item.t.length - b.item.t.length);
+      renderResults(close.slice(0, 14).map((h) => h.item), query, terms, true);
     }
 
     function openSearch() {

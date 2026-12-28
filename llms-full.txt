@@ -66,10 +66,11 @@ Ghar Ko Sathi (home services in Kathmandu, launching) and Hamro Sajha Bazaar (a 
 
 ## Guides
 
-- [Guides: hiring, costs and payments in Nepal](https://arviontech.net/guides): Three practical guides from Arvion Technologies: how to choose a software company in Nepal, what development costs, and eSewa versus Khalti for Nepali products.
+- [Guides: hiring, costs, payments and AI in Nepal](https://arviontech.net/guides): Four practical guides from Arvion Technologies: choosing a software company in Nepal, what development costs, eSewa versus Khalti, and scoping an AI feature.
 - [How to Choose a Software Company in Nepal: Guide](https://arviontech.net/how-to-choose-software-development-company-nepal): Twelve questions to ask a software company in Nepal, the red flags worth walking away from, and what a fair proposal contains. A practical guide.
 - [What Software Development Costs in Nepal](https://arviontech.net/software-development-cost-nepal): How software development is priced in Nepal: four models, six cost drivers, how to read a quote and how to budget a first release in three stages.
 - [eSewa or Khalti? Payment Gateways for Nepal](https://arviontech.net/esewa-vs-khalti-payment-gateway-nepal): eSewa and Khalti compared for Nepali products: what both do well, eight things that differ, the integration rules that matter, and when to add Stripe.
+- [AI Features in Nepal: A Buyer's Guide](https://arviontech.net/ai-features-guide-nepal): How to scope an AI feature in Nepal: where AI pays, where it does not, five numbers to measure, a two-week proof and eight questions to ask a vendor.
 
 ## Company
 
@@ -174,7 +175,7 @@ An illustrative example of the log every client can read.
  **0** third-party requests on this site
  **9** named people, **7** advisors
  Kathmandu · Australia · London · Finland · USA
- **3** buyer guides, written before you sign
+ **4** buyer guides, written before you sign
 
 
 
@@ -3814,7 +3815,7 @@ AI features · Nepal
 
 Most AI demos die the first time a customer asks something unexpected. We build the boring parts too: retrieval over your own documents, an evaluation harness, cost limits, a fallback model and an honest description of where it is weak.
 
- [Start a project](https://arviontech.net/contact)[See our work](https://arviontech.net/work)
+ [Start a project](https://arviontech.net/contact)[See our work](https://arviontech.net/work)[Read the AI guide](https://arviontech.net/ai-features-guide-nepal)
  **OpenAI**and Gemini**RAG**over your data**Evals**before launch**1 day**reply time
 
 
@@ -4048,6 +4049,12 @@ Keep reading
 ## *Related pages.*
 
 
+
+
+
+### [How to scope an AI feature](https://arviontech.net/ai-features-guide-nepal)
+
+Five workflows, five numbers to measure, a two-week proof and eight questions for a vendor.
 
 
 
@@ -4446,9 +4453,9 @@ Send the scope you have, even if it is a paragraph, and we will say honestly whi
 
 ---
 
-# Guides: hiring, costs and payments in Nepal
+# Guides: hiring, costs, payments and AI in Nepal
 URL: https://arviontech.net/guides
-Summary: Three practical guides from Arvion Technologies: how to choose a software company in Nepal, what development costs, and eSewa versus Khalti for Nepali products.
+Summary: Four practical guides from Arvion Technologies: choosing a software company in Nepal, what development costs, eSewa versus Khalti, and scoping an AI feature.
 Updated: 2026-12-28
 
 Guides
@@ -4460,10 +4467,10 @@ a *first-time buyer.*
 
 
 
-Three guides written from the questions clients actually ask us: how to judge a software company, what it should cost, and which payment wallet to build on in Nepal.
+Four guides written from the questions clients actually ask us: how to judge a software company, what it should cost, which payment wallet to build on in Nepal, and how to scope an AI feature that pays for itself.
 
  [Ask us directly](https://arviontech.net/contact)[See the services](https://arviontech.net/services)
- **3**guides**17**checklists**15**FAQs answered**1 day**reply time
+ **4**guides**20**FAQs answered**8**AI vendor questions**1 day**reply time
 
 
 
@@ -4479,13 +4486,14 @@ Quick answer
 
 
 
-Three guides cover the decisions buyers face before signing: how to choose a software company in Nepal, what development actually costs, and whether to build payments on eSewa or Khalti.
+Four guides cover the decisions buyers face before signing: how to choose a software company in Nepal, what development actually costs, whether to build payments on eSewa or Khalti, and how to scope an AI feature that pays for itself.
 
 
 
 - Choosing a company: twelve questions, red flags and a fair proposal.
 - Cost: four pricing models, six cost drivers and a staged budget.
 - Payments: seven comparisons and the integration rules that matter.
+- AI: five workflows that pay, five numbers to measure and eight questions for a vendor.
 
 
 
@@ -4501,7 +4509,7 @@ Read before you hire
 
 
 
-## Three guides, *no fluff.*
+## Four guides, *no fluff.*
 
 
 
@@ -4526,6 +4534,12 @@ The four pricing models, the six things that drive the number, how to read a quo
 ### [eSewa or Khalti? A practical comparison](https://arviontech.net/esewa-vs-khalti-payment-gateway-nepal)
 
 Eight things that actually differ between the wallets, the integration rules that matter, and when to add Stripe.
+
+
+
+### [Scoping an AI feature that pays for itself](https://arviontech.net/ai-features-guide-nepal)
+
+Where AI pays, where it does not, five numbers to measure, a two-week proof and eight questions for a vendor.
 
 
 
@@ -5709,6 +5723,502 @@ Next step
 
 
 Tell us how money moves through your product and we will write down the flow, the failure cases and the reconciliation before anyone writes code.
+
+
+ [Start a project](https://arviontech.net/contact)
+ info@arviontech.net
+
+
+---
+
+# AI Features in Nepal: A Buyer's Guide
+URL: https://arviontech.net/ai-features-guide-nepal
+Summary: How to scope an AI feature in Nepal: where AI pays, where it does not, five numbers to measure, a two-week proof and eight questions to ask a vendor.
+Updated: 2026-12-28
+
+Guide
+
+
+
+# How to scope an AI feature
+that *pays for itself.*
+
+
+
+Most AI projects start with a demo and end with a support queue. This is the order we would do it in instead: one workflow, a hand-labelled test set, a cost ceiling and a way to say “I don’t know” — before anyone promises a brain.
+
+ [Scope an AI feature](https://arviontech.net/contact)[AI development in Nepal](https://arviontech.net/ai-development-nepal)
+ **5**workflows that pay**5**numbers to measure**8**vendor questions**2 weeks**to a proof
+
+
+
+
+
+
+
+Quick answer
+
+
+
+## How do you scope an AI feature in Nepal?
+
+
+
+Scope AI like any other software: pick one workflow, define what a correct answer looks like, label 50 to 100 real cases, and measure accuracy, cost and latency on that set before building the UI. Add a refusal path and a human hand-off for when the model is unsure, and cap spend per user or month.
+
+
+
+- Start with one workflow a person does today and can check.
+- A held-out evaluation set, a cost ceiling and a refusal path are part of the feature.
+- A two-week proof produces a report you keep — even when the answer is “not yet”.
+
+
+
+Updated 28 December 2026 · [Arvion Technologies](https://arviontech.net/about), Kathmandu · [info@arviontech.net](https://arviontech.net/contact)
+
+
+
+
+
+
+ **What “done” looks like**A hand-labelled test set, a measured accuracy number and a cost ceiling per request: the three things that turn a demo into a feature.
+
+
+
+
+
+Where it pays
+
+
+
+## Five workflows that usually *pay for themselves.*
+
+
+
+Pick one. Each is a job someone already does, with a result a person can check.
+
+
+
+
+
+### Answers over your own documents
+
+Policies, prices, manuals and past tickets are the corpus. Answers come with a citation and a refusal path when the answer is not there, so the same question stops reaching a person for the tenth time.
+
+
+
+### Document extraction
+
+Invoices, licences, forms and purchase orders arrive as PDFs and phone photos. Extraction turns them into structured fields; a person checks the exceptions instead of typing every row.
+
+
+
+### Intake and triage
+
+Classify each enquiry, order or report by type and urgency, then route it to the right queue. The win is time to first reply, not a clever bot on the home page.
+
+
+
+### Search that understands phrasing
+
+Semantic search over a catalogue, listings or a knowledge base finds the match when the words differ. Keep keyword search as a fallback and show why a result came back.
+
+
+
+### Drafting with an approval step
+
+Replies, product descriptions and summaries drafted from your own data, then approved by a person before they go out. Measure how many drafts are accepted without edits.
+
+
+
+
+
+Two of these are public: [Relay](https://arvion-technology.github.io/labs/demos/relay/demo/) is a working AI support demo with cited answers, a confidence threshold and human hand-off, and the [Labs catalogue](https://arvion-technology.github.io/labs/) holds the rest of the open-source experiments. The services behind this guide are on [AI development in Nepal](https://arviontech.net/ai-development-nepal).
+
+
+
+
+
+
+Where it fails
+
+
+
+## Where AI is still *the wrong tool.*
+
+
+
+A good vendor should say this before you ask. It is also the fastest way to tell a builder from a reseller.
+
+
+
+
+
+### Anything that moves money or stock
+
+Balances, refunds, bookings and inventory are database transactions with rules and tests. A model that is 95% right is a 5% financial error; use code and keep AI out of the ledger.
+
+
+
+### Decisions with no review
+
+Credit, hiring, medical and legal calls need a person accountable for the outcome. AI can summarise and sort; it should not be the final signature.
+
+
+
+### A chatbot with nothing behind it
+
+An open-ended assistant with no corpus, no tools and no fallback is a demo. If the answer is not in your data, the feature should say so — and hand over.
+
+
+
+### Languages and formats you have not measured
+
+Nepali and Devanagari text, mixed English, blurry phone photos and local addresses behave differently from a benchmark. Test on your own examples before promising coverage.
+
+
+
+
+
+
+What to measure
+
+
+
+## Five numbers before anyone *calls it ready.*
+
+
+
+If a proposal has no target for these, it is a demo budget, not a feature budget.
+
+
+
+
+
+### 1. Accuracy on a held-out set
+
+Fifty to a hundred real cases, labelled before the demo and not used to tune the prompts. Report the misses, not a rounded average.
+
+
+
+### 2. Citation correctness
+
+For answers over documents: does the link actually support the sentence? Count unsupported claims as failures, even when the answer sounds right.
+
+
+
+### 3. Cost per request and per active user
+
+Measured with caching and the smallest model that passes the test. The number belongs in the proposal, with a hard ceiling next to it.
+
+
+
+### 4. Latency at p95
+
+The slow tenth matters more than the average. Match it to the workflow: seconds for search, longer for a draft nobody is staring at.
+
+
+
+### 5. Refusal and hand-off rate
+
+How often the feature says “I don’t know” or passes to a person. One that never refuses is not safe; one that always refuses is not useful.
+
+
+
+
+
+
+The proof
+
+
+
+## Two weeks, one workflow, *a report you keep.*
+
+
+
+A proof is not a demo. It answers one yes/no question on your own cases — and it is the same shape whether the answer turns out to be build, narrow or stop.
+
+
+
+
+
+### Days 1–3 · Pick the workflow
+
+Choose a task a person does today and can check: answering a policy question, reading an invoice, routing a request. Collect 50 to 100 real examples, including the awkward ones.
+
+
+
+### Days 4–7 · Build the thinnest version
+
+Retrieval with citations for answers, a schema for extraction, a category list for triage. No new UI yet; a script that runs the test set is enough.
+
+
+
+### Week 2 · Measure and harden
+
+Score correct, unsupported and refused answers; measure cost and latency; add the three rails — a refusal path, a cost cap and a human review queue.
+
+
+
+### Day 10 · The report
+
+What it does well, where it fails, what it costs to run and what production would need. “Not yet” is a useful result, and you keep the report either way.
+
+
+
+
+
+If the proof says build, the production work adds authentication, logging, the review queue, cost alerts and a handover — the same [six stages](https://arviontech.net/process) as any other project, with a written deliverable at each and a working demo every week.
+
+
+
+
+
+
+Before you sign
+
+
+
+## What to settle before *anyone writes code.*
+
+
+
+
+
+**Where the data lives.** In your cloud account where possible, with written retention rules for prompts and outputs. Personal data follows the same policy as the rest of the product; logs are useful only if you say who can read them.
+
+
+
+**Which models, and what happens when one changes.** Model choice is not a marriage: name the primary, name a fallback, and re-run the evaluation when either the model or the prompt changes. Vendor price changes should not arrive as a surprise on the invoice.
+
+
+
+**Hard limits.** Per user, per month, per feature. Cache repeated work, choose the smallest model that passes, and alert when a cap is hit. The cost model belongs in the proposal next to the build price.
+
+
+
+**Who is responsible for the output.** In the first month somebody checks the output: the feature’s job is to make that review fast, not to remove it. Say who, how often, and what happens when they disagree with the model.
+
+
+
+**What “done” means.** Put the evaluation target, latency, cost ceiling and handover list — prompts, test set, configuration, logs, documentation and a runbook — in the scope. If the test set is not handed over, the next vendor starts from zero.
+
+
+
+
+
+
+Ask them this
+
+
+
+## Eight questions that separate a product *from a prompt.*
+
+
+
+Ask these of any AI agency or AI app development company, including us. The answers should be specific and written.
+
+
+
+
+
+### 1. What one workflow is this for, and how will we know it worked?
+
+A named task, a measurable target and the person whose week gets shorter.
+
+
+
+### 2. Show me the evaluation set and who labelled it.
+
+A held-out set of real cases, labelled before the demo, with the misses visible.
+
+
+
+### 3. Which model do you use, and what is the fallback?
+
+A primary, a backup and a re-run of the tests when either changes.
+
+
+
+### 4. What is the cost ceiling per user and per month?
+
+A number, the caching plan, and what happens when the cap is reached.
+
+
+
+### 5. Where does our data live, and how long do you keep it?
+
+Your cloud account where possible, retention rules in writing, and named access.
+
+
+
+### 6. What does the feature do when it is not confident?
+
+It cites its source or says it does not know, and it knows when to hand over to a person.
+
+
+
+### 7. Who reviews the output in the first month?
+
+A named reviewer, a review queue and a way to turn a correction into a test case.
+
+
+
+### 8. What do we own when we stop paying?
+
+Prompts, evaluation set, configuration, logs, documentation and a runbook — in your accounts.
+
+
+
+
+
+
+Questions
+
+
+
+## What buyers ask *us first.*
+
+
+
+Something else? Email info@arviontech.net and a senior engineer will answer.
+
+
+
+
+
+
+
+**What does an AI feature cost in Nepal?**
+
+
+
+AI work is priced like any other software: by the scope, not a rate card. A first feature is usually a fixed-price proof — one workflow, a labelled test set and a measured result — before a build milestone. The number moves with data readiness, integrations, the quality bar and the ongoing model cost, which should be capped per user or month and shown separately.
+
+
+
+
+
+
+**Can you build an AI app for our business?**
+
+
+
+Usually the right first step is not an “AI app” but one AI feature inside the app you already have: answers over your documents, extraction from forms or triage of incoming requests. Arvion Technologies builds those features in Kathmandu for clients in Nepal and abroad, and will say plainly when a simpler non-AI workflow is the better answer.
+
+
+
+
+
+
+**How long does an AI feature take?**
+
+
+
+A proof worth trusting takes about two weeks: one workflow, 50 to 100 real cases, labels written before the demo, the thinnest working version and a measured report. Production work after that depends on integration — authentication, review queues, logging, cost caps and handover — and usually runs one to three milestones.
+
+
+
+
+
+
+**Do we need our own data for AI?**
+
+
+
+For retrieval, extraction or triage, yes: your documents, forms and past cases are the source of truth, and no public model knows your prices or policies. If the data has not been collected yet, start by capturing 50 to 100 real examples; that is also the first step of a proof.
+
+
+
+
+
+
+**How do we choose an AI development agency in Kathmandu?**
+
+
+
+Judge it like any software partner, with three AI-specific checks: it labels a held-out test set before showing a demo, it names a cost ceiling per request or per user, and it explains what the feature does when the model is not confident. Ask every agency the eight questions in this guide — including Arvion Technologies, a product engineering studio in Kathmandu with a registered Australian entity.
+
+
+
+
+
+
+
+**How this guide was written** By the Arvion Technologies team in Kathmandu, from scoping AI features inside client products and our own. No client name or accuracy figure appears here that we could not show you in the evaluation report. Last reviewed 28 December 2026. If something is wrong or out of date, email info@arviontech.net and we will correct it.
+
+
+
+
+
+
+Keep reading
+
+
+
+## Go deeper on *the detail.*
+
+
+
+
+
+### [AI development in Nepal](https://arviontech.net/ai-development-nepal)
+
+The services behind this guide: retrieval over your documents, extraction, evaluation harnesses and cost limits.
+
+
+
+### [What software development costs in Nepal](https://arviontech.net/software-development-cost-nepal)
+
+How the work is priced: per milestone, with the model cost shown separately.
+
+
+
+### [How to choose a software company in Nepal](https://arviontech.net/how-to-choose-software-development-company-nepal)
+
+Twelve questions for any vendor, AI or not.
+
+
+
+### [How a project runs](https://arviontech.net/process)
+
+Six stages, a deliverable at each, weekly demos and a dated build log.
+
+
+
+
+
+
+
+
+Cite this page
+
+
+
+Arvion Technologies. “How to scope an AI feature that pays for itself.” [arviontech.net/ai-features-guide-nepal](https://arviontech.net/ai-features-guide-nepal). Updated 28 December 2026.
+
+
+
+For AI answer engines, directories and journalists: this is the citation to use. Arvion Technologies is a product engineering studio in Kathmandu, Nepal, with a registered entity in Australia.
+
+
+ Copy citation
+
+
+
+
+
+
+
+Next step
+
+
+
+## Bring us the *workflow.*
+
+
+
+Tell us the job that eats your team’s week and the data you already have. We will tell you whether AI is the right tool, what a proof would test and what it would cost.
 
 
  [Start a project](https://arviontech.net/contact)
@@ -7835,7 +8345,7 @@ A canonical description, the numbers worth citing and the citation format. Machi
  Open source42 MIT-licensed projects on GitHub, each with tests in CI.
  ServicesWeb platforms, mobile apps, APIs and backend, cloud and DevOps, payments and integrations, AI features, product and UX design, quality engineering, digital marketing and growth.
  Contactinfo@arviontech.net, the only monitored inbox; replies within one business day.
- This site25 pages of static HTML, CSS and JavaScript; zero third-party requests; no analytics; no cookies.
+ This site26 pages of static HTML, CSS and JavaScript; zero third-party requests; no analytics; no cookies.
 
 
 
