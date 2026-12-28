@@ -400,7 +400,7 @@ and `audit-claims.py` fails if they disagree).
   22/22, matrix35 clean, brief 53/53, claims/axe 36/36, nav 10/10, anchors 9/9, nojs33
   32/32, cluster34 28/28, sweep 30/30, audits OK, html-validate 0.
 
-- Dead-asset cleanup and cross-origin isolation headers (round 46): the deployed tree carried **43 unreferenced files — 6,032,057 bytes (5.75 MB)** — that no page, stylesheet, script, manifest, machine file or sitemap referenced: 2 GIFs (2.17 MB), 10 old work JPGs (2.79 MB), 4 superseded work WebPs plus 15 old `rs/work-*` responsive variants (792 KB), `atlas-portal.png` (249 KB), 6 old logos/icons (33 KB), 4 prism brand leftovers (2.9 KB) and root `favicon.svg` (294 B). Removed them all: deployable tree **262 files / 19.21 MB → 219 files / 13.46 MB** (−43 files, −5.75 MB, −29.9 %); `assets/` 16.03 → 10.27 MB. Added a dead-asset guard to `audit-site.py` (every deployed binary must be referenced; README excluded from the corpus; root `favicon.ico` kept as the conventional fallback) and negative-tested it. Also added three headers to the `/*` block: `Cross-Origin-Embedder-Policy: require-corp`, `Origin-Agent-Cluster: ?1`, `X-DNS-Prefetch-Control: off` — pages are now **cross-origin isolated** (`crossOriginIsolated` + `originAgentCluster` true) with zero third-party resources. `audit-claims.py` requires the new headers; `isolation46` 10/10 (7 pages: fonts loaded, broken images 0, CSP violations 0, failed requests 0, same-origin only; subresources carry COEP/CORP/OAC/X-DNS); llms trust facts extended and rebuilt (llms.txt **16,819** B, llms-full **261,639** B; company.json unchanged 38,362). Local: privacy sweep 30 pages, sweep 30/30, matrix 180 checks, claims 36/36, csp40 8/8, noJS 34/34, reflow45 74/74, validators 0, audits OK. Code weight unchanged at **79 KB gzipped / 362 KB raw** (80,477 gzip bytes); HTML/sitemap/search-index/PDF unchanged (912,835 B). Live checks in `deliverables/v42/verification.txt`.
+- Dead-asset cleanup and cross-origin isolation headers (round 46): the deployed tree carried **43 unreferenced files — 6,032,057 bytes (5.75 MB)** — that no page, stylesheet, script, manifest, machine file or sitemap referenced: 2 GIFs (2.17 MB), 10 old work JPGs (2.79 MB), 4 superseded work WebPs plus 15 old `rs/work-*` responsive variants (792 KB), `atlas-portal.png` (249 KB), 6 old logos/icons (33 KB), 4 prism brand leftovers (2.9 KB) and root `favicon.svg` (294 B). Removed them all: deployable tree **262 files / 19.21 MB → 219 files / 13.46 MB** (−43 files, −5.75 MB, −29.9 %); `assets/` 16.03 → 10.27 MB. Added a dead-asset guard to `audit-site.py` (every deployed binary must be referenced; README excluded from the corpus; root `favicon.ico` kept as the conventional fallback) and negative-tested it. Also added three headers to the `/*` block: `Cross-Origin-Embedder-Policy: require-corp`, `Origin-Agent-Cluster: ?1`, `X-DNS-Prefetch-Control: off` — pages are now **cross-origin isolated** (`crossOriginIsolated` + `originAgentCluster` true) with zero third-party resources. Document responses carry all 12 `_headers` fields; `/assets/*` copies cached by Cloudflare before this deploy keep the header set from when they were cached (the three new headers are document-scoped, so isolation is unaffected; aligning legacy CORP on pre-round-40 immutable copies needs a zone-scoped purge or versioned URLs — see verification). `audit-claims.py` requires the new headers; `isolation46` 10/10 tests fresh full-policy responses (7 pages: fonts loaded, broken images 0, CSP violations 0, failed requests 0, same-origin only; subresources carry COEP/CORP/OAC/X-DNS); llms trust facts extended and rebuilt (llms.txt **16,819** B, llms-full **261,639** B; company.json unchanged 38,362). Local: privacy sweep 30 pages, sweep 30/30, matrix 180 checks, claims 36/36, csp40 8/8, noJS 34/34, reflow45 74/74, validators 0, audits OK. Live: `live46` 13/13 (all 12 headers on HTML, all 171 binaries 200 + byte-identical, deleted orphans 404, 4 pages cross-origin isolated, 0 failed requests), live45 24/24, live40 17/17, live43 12/12, live37 13/13, live38 12/12, live39 8/8, live31 23/23, live30 29/29; IndexNow 31 → 200; Lighthouse 98/100/100/100. Code weight unchanged at **79 KB gzipped / 362 KB raw** (80,477 gzip bytes); HTML/sitemap/search-index/PDF unchanged (912,835 B). Live checks in `deliverables/v42/verification.txt`.
 
 - Landscape/zoom overlay fixes: aligned mobile menu, scrollable nav dropdown, viewport-bounded search (round 45): the nav is 82 px tall but the mobile menu started at a stale 66 px (its top 16 px sat behind the nav), the Services dropdown was 394 px tall and not scrollable (clipped by up to 163 px on short desktop viewports), the search panel overflowed a 320×225 viewport by 11 px, the mobile menu let focus tab out behind the overlay while staying open, and clicking outside did not close it. Fixed: `.mobile-menu` uses `top: var(--nav-h)`, `max-height: calc(100dvh - var(--nav-h))` (+ `100vh` fallback), safe-area padding and overscroll containment; `.nav-menu` is bounded by the viewport (`calc(100dvh - var(--nav-h) - 20px)`) and scrolls; `.search-panel` is clamped with `100%`/`dvh`; app.js closes the menu on focus-out and outside click. Verified: new `reflow45` **74/74** (30 pages × 844×390, 640×450, 568×320, 512×384, 320×225 = 150 page checks with no horizontal overflow; menu/dropdown/search fit and scroll; Tab-out/Escape/outside-click; intro; axe with menu and search open), before/after metrics (menu overlap **16→0 px**; dropdown bottom **463→387** at 1280×420; search bottom **236→209** at 320×225), matrix 180 checks, a11y35 22/22, sweep 30/30, claims 36/36, reduced 30/30, forced 35/35, print 30/30, search 29/29, csp40 8/8, no-JS 34/34, validators 0, audits OK. Weight unchanged at **79 KB gzipped / 362 KB raw** (80,477 gzip bytes, raw 370,897 B; 942 B of stale comments trimmed); HTML/llms/PDF unchanged (912,835 B). Live checks in `deliverables/v41/verification.txt`.
 
@@ -514,23 +514,35 @@ are measured separately by `measure-site.mjs` against the live apex.
   `Cross-Origin-Embedder-Policy: require-corp`, `Origin-Agent-Cluster: ?1` and
   `X-DNS-Prefetch-Control: off`, alongside the existing CSP, COOP, CORP, HSTS, XFO,
   nosniff, Referrer-Policy, Permissions-Policy and X-Permitted-Cross-Domain-Policies.
-  With COOP `same-origin` + COEP `require-corp` and CORP `same-origin` on every response,
-  pages become **cross-origin isolated** — defence-in-depth against Spectre-class
-  cross-origin reads, consistent with the site's zero-third-party design. Verified by
-  `isolation46.mjs` (**10/10**; full `_headers` policy injected via route): 7 pages report
-  `crossOriginIsolated` and `originAgentCluster` true, `document.fonts` loaded, 0 broken
-  images, 0 CSP violations, 0 failed requests, only same-origin requests; CSS/JS/poster
-  subresources carry COEP `require-corp`, CORP `same-origin`, OAC `?1`, X-DNS `off`.
-  `audit-claims.py` now fails if any of the three headers is removed.
+  With COOP `same-origin` + COEP `require-corp` on documents and CORP `same-origin`
+  configured for every response, pages become **cross-origin isolated** — defence-in-depth
+  against Spectre-class cross-origin reads, consistent with the site's zero-third-party
+  design. Verified by `isolation46.mjs` (**10/10**; full `_headers` policy injected via
+  route, i.e. fresh responses): 7 pages report `crossOriginIsolated` and
+  `originAgentCluster` true, `document.fonts` loaded, 0 broken images, 0 CSP violations,
+  0 failed requests, only same-origin requests; CSS/JS/poster subresources carry COEP
+  `require-corp`, CORP `same-origin`, OAC `?1`, X-DNS `off`. `audit-claims.py` now fails
+  if any of the three headers is removed.
+  **Live cache nuance (measured).** HTML is `must-revalidate`, so every page response
+  carries all 12 fields immediately; `/assets/*` is `immutable` for a year, and copies
+  cached before this deploy keep their old header set (at verification the hero poster
+  still lacked CORP — cached before round 40 — while CSS/JS carried CORP from cache). This
+  does not affect isolation: COEP/OAC/X-DNS are document-scoped and same-origin
+  subresources are allowed under COEP `require-corp`; all four tested live pages reported
+  `crossOriginIsolated: true` with 0 failed requests, 0 broken images and fonts loaded.
+  Aligning legacy immutable cache headers needs a zone-scoped cache purge or versioned
+  asset URLs; the Pages deploy token has no zone permission (same limitation as DNS).
   **Machine facts.** llms trust section extended with "Cross-Origin-Embedder-Policy
   require-corp; Origin-Agent-Cluster ?1; X-DNS-Prefetch-Control off." and rebuilt:
   llms.txt **16,819 B** (+96), llms-full.txt **261,639 B** (+96); company.json unchanged
   (38,362 B). Tests that pin llms byte sizes (live40, live43) were updated.
   **Verification.** privacy sweep 30 pages (zero external origins/cookies/storage/errors),
   sweep 30/30, matrix39 180 checks, claims 36/36, csp40 8/8, noJS 34/34, reflow45 74/74,
-  CSS validators/ESLint/html-validate/spellcheck 0, audits OK. Live: `live46` header
-  parity for all 12 `/*` headers, all remaining binaries 200 + byte-identical to local,
-  deleted orphans 404, live isolation across 4 pages; plus live40/43/37/38/39/31/30/45.
+  CSS validators/ESLint/html-validate/spellcheck 0, audits OK. Live: `live46` **13/13** —
+  all 12 header fields present on HTML; all 171 remaining binaries 200 + byte-identical to
+  local; 10 sampled deleted orphans 404; all four HTML routes carry COEP/OAC/X-DNS/COOP/
+  CORP; live isolation on 4 pages; no failed requests/errors; plus live40/43/37/38/39/
+  31/30/45; IndexNow 31 → 200; Lighthouse 98/100/100/100.
   **Weight.** Code weight unchanged at **79 KB gzipped / 362 KB raw** (80,477 gzip bytes;
   raw 370,897 B); HTML (index 76,714 B), sitemap, search-index and PDF (9 pages,
   912,835 B) unchanged. Live checks in `deliverables/v42/verification.txt`.
