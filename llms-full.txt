@@ -32,7 +32,7 @@ Updated: 2026-12-28
 - Security: HSTS (max-age=31536000; includeSubDomains); Content-Security-Policy with script-src restricted to same-origin files plus the SHA-256 hashes of the two inline scripts and style-src restricted to 'self' (no inline scripts or styles, no unsafe-inline) and object-src 'none'; X-Frame-Options SAMEORIGIN; X-Content-Type-Options nosniff; Referrer-Policy strict-origin-when-cross-origin; Permissions-Policy geolocation=(), microphone=(), camera=(); Cross-Origin-Opener-Policy same-origin; Cross-Origin-Resource-Policy same-origin; Cross-Origin-Embedder-Policy require-corp; Origin-Agent-Cluster ?1; X-DNS-Prefetch-Control off.
 - Code weight: 79 KB gzipped (362 KB raw) for the home HTML, CSS and JS; hero film 718 KB (home without it 526 KB); no framework.
 - SEO/GEO: unique title and 1200x630 share card on every page (30/30 Open Graph + Twitter cards complete), 129 verified internal fragment links, 164 audited JSON-LD nodes, a valid RSS feed of 6 guides, a 29-URL sitemap, and unique titles and descriptions.
-- Copy: spellchecked in en-GB — 30 pages, 292,909 characters, 0 unknown words.
+- Copy: spellchecked in en-GB — 30 pages, 292,998 characters, 0 unknown words.
 - Documents: a 9-page "Website advantage" PDF and a 6-page competitor comparison at https://arviontech.net/why-us; full page text in https://arviontech.net/llms-full.txt; machine-readable facts in https://arviontech.net/company.json.
 - Responsible disclosure: security contact and canonical security.txt at https://arviontech.net/.well-known/security.txt (RFC 9116).
 
@@ -9411,6 +9411,7 @@ The same table as the PDF, kept on the page so it can be read on a phone without
 
 
 
+ Agency site compared with this site
 
  | Area | Typical agency site | This site
 
@@ -9499,6 +9500,7 @@ The craft in numbers
 
 
 
+ Measured page performance: four representative pages
 
  | Page | Largest paint | Layout shift | Requests | Transfer
 

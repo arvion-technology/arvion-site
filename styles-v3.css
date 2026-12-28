@@ -746,7 +746,7 @@ h1 .gold, h2 .gold {
 /* ---
    Intro curtain
    --- */
-/* Reserve the scrollbar gutter so the intro curtain cannot shift the page. */
+/* Reserve the scrollbar gutter so the intro cannot shift the page. */
 html { scrollbar-gutter: stable; }
 
 .intro {
@@ -833,7 +833,7 @@ table.compare th { font-family: var(--font-mono); font-size: 9.5px; letter-spaci
   .reveal, .section-head.reveal > * { transition: none; opacity: 1; transform: none; }
 }
 
-/* 3D type: touch entry, CTA dial, footer wordmark reveal. */
+/* 3D type entry, CTA dial, footer wordmark reveal. */
 @keyframes t3dIn {
   from { transform: rotateX(34deg) rotateY(-26deg) translateY(22px); opacity: 0; }
 }
@@ -889,12 +889,12 @@ table.compare th { font-family: var(--font-mono); font-size: 9.5px; letter-spaci
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
-/* above-the-fold hero content paints immediately (better LCP); intro and 3D type carry the entrance */
+/* above-the-fold hero paints immediately (LCP); intro and 3D type carry the entrance */
 .hero .reveal, .hero-page .reveal {
   opacity: 1 !important; transform: none !important; transition: none !important;
 }
 
-/* GEO: Quick answer band + citation card (28 Dec 2026). */
+/* GEO: Quick answer band + citation card. */
 .answer-band { padding-top: clamp(26px, 3.2vw, 44px); padding-bottom: clamp(26px, 3.2vw, 44px); }
 .answer-box {
   position: relative; overflow: hidden; max-width: 1080px; margin: 0 auto;
@@ -997,7 +997,7 @@ table.compare th { font-family: var(--font-mono); font-size: 9.5px; letter-spaci
 .editorial-note a { color: var(--gold-2); border-bottom: 1px solid rgba(245, 194, 107, 0.3); }
 .editorial-note a:hover { color: var(--gold); }
 
-/* v4: manifesto (word reveal) + Selected work gallery (28 Dec 2026). */
+/* v4: manifesto + Selected work gallery (28 Dec 2026). */
 .manifesto { position: relative; overflow: hidden; padding-top: clamp(72px, 8.5vw, 130px); padding-bottom: clamp(72px, 8.5vw, 130px); }
 .manifesto-glow {
   position: absolute; left: 50%; top: 42%; width: min(92vw, 1150px); height: 620px; transform: translate(-50%, -50%);
@@ -1094,7 +1094,7 @@ table.compare th { font-family: var(--font-mono); font-size: 9.5px; letter-spaci
 .show-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; z-index: -2; }
 .show-card.is-playing > img { opacity: 0; }
 
-/* v4: service index — sticky list on the left, large panels on the right. */
+/* v4: service index — sticky list left, large panels right. */
 .svc-section { position: relative; }
 .svc-index { display: grid; grid-template-columns: minmax(210px, 290px) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
 .svc-list { position: sticky; top: calc(var(--nav-h) + 26px); display: flex; flex-direction: column; gap: 2px; padding-top: 4px; }
@@ -1141,7 +1141,7 @@ table.compare th { font-family: var(--font-mono); font-size: 9.5px; letter-spaci
   .svc-panel { scroll-margin-top: calc(var(--nav-h) + 74px); }
 }
 
-/* v4: page-transition veil, cursor labels, intro skip hint. */
+/* v4: page transition veil, cursor labels, skip hint. */
 .page-veil {
   position: fixed; inset: 0; z-index: 600; display: grid; place-items: center;
   background: #05070d; opacity: 0; visibility: hidden; pointer-events: none;
@@ -1248,7 +1248,7 @@ main section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
 @media (max-width: 1199px) { .section-rail { display: none; } }
 [data-theme="light"] .rail-label { background: rgba(255, 253, 248, 0.9); }
 
-/* v6: build wall — 42 open-source projects as a moving wall; static list without JS/reduced motion. */
+/* v6: build wall — moving wall; static list without JS/reduced motion. */
 .build-wall { position: relative; overflow: hidden; }
 .proj-marquee { --proj-gap: 12px; display: flex; flex-direction: column; gap: var(--proj-gap); }
 .proj-row { display: flex; }
@@ -1294,7 +1294,7 @@ main section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
   .proj-marquee .proj-track { animation: none !important; }
 }
 
-/* v7: on-site search — nav button, palette, results (index built at publish). */
+/* v7: on-site search — nav button, palette, results (built at publish). */
 .nav-search {
   display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px;
   margin-left: -8px; flex: 0 0 auto;
@@ -1304,7 +1304,7 @@ main section[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
 }
 .nav-search[hidden] { display: none; }
 .nav-search:hover { border-color: var(--gold); color: var(--gold); }
-/* Search/sound buttons are revealed by app.js; pending they reserve width invisibly. */
+/* Search/sound buttons are revealed by app.js; pending, they reserve width. */
 .nav-search[data-pending], .nav-sound[data-pending] { visibility: hidden; pointer-events: none; }
 .nav-search svg { flex: none; opacity: 0.82; }
 .nav-search-kbd {
@@ -1439,7 +1439,7 @@ html.search-open { overflow: hidden; }
 /* stable deep-link targets for search results */
 details.faq-item[id], article.person[id] { scroll-margin-top: calc(var(--nav-h) + 24px); }
 
-/* v8: optional ambient sound — header speaker, footer toggle, equalizer bars. */
+/* v8: optional ambient sound — speaker, footer toggle, equalizer bars. */
 .nav-sound {
   display: inline-flex; align-items: center; justify-content: center;
   width: 38px; height: 38px; flex: none; margin-left: -8px;
@@ -1483,7 +1483,7 @@ details.faq-item[id], article.person[id] { scroll-margin-top: calc(var(--nav-h) 
 }
 @media print { .sound-toggle, .nav-sound { display: none !important; } }
 
-/* v11: time-zone overlap figure (IT outsourcing guide). */
+/* v11: time-zone overlap figure. */
 .tz-figure {
   margin: clamp(22px, 3vw, 40px) 0 0; padding: clamp(18px, 2.6vw, 34px);
   border: 1px solid var(--line); border-radius: 24px;
@@ -1785,9 +1785,10 @@ main h2[id] { scroll-margin-top: calc(var(--nav-h) + 28px); }
   margin-top: 2px; font-family: var(--font-mono); font-size: 8.5px; line-height: 1.5;
   letter-spacing: 0.02em; color: var(--muted);
 }
-.slot-confirm { margin-top: 8px; font-size: 12px; line-height: 1.5; color: var(--gold-3); }
-.slot-confirm:empty { display: none; }
-.slot-confirm a { color: var(--gold); }
+/* .form-status reuses slot-confirm styling (empty hidden). */
+.slot-confirm, .form-status { margin-top: 8px; font-size: 12px; line-height: 1.5; color: var(--gold-3); }
+.slot-confirm:empty, .form-status:empty { display: none; }
+.slot-confirm a, .form-status a { color: var(--gold); }
 [data-theme="light"] .slot-planner {
   background: linear-gradient(180deg, rgba(190, 130, 35, 0.05), transparent 72%), rgba(24, 20, 14, 0.015);
 }
@@ -1796,7 +1797,7 @@ main h2[id] { scroll-margin-top: calc(var(--nav-h) + 28px); }
   border-color: rgba(133, 85, 20, 0.65);
   background: linear-gradient(180deg, rgba(190, 130, 35, 0.12), rgba(190, 130, 35, 0.03)), var(--surface-2);
 }
-[data-theme="light"] .slot-confirm { color: #7a4c12; }
+[data-theme="light"] .slot-confirm, [data-theme="light"] .form-status { color: #7a4c12; }
 @media (max-width: 980px) {
   .slot-planner { grid-template-columns: 1fr; gap: 12px; align-items: start; }
 }
@@ -1833,7 +1834,7 @@ main h2[id] { scroll-margin-top: calc(var(--nav-h) + 28px); }
 [data-theme="light"] .slot-ics::before { color: var(--gold); }
 [data-theme="light"] .slot-ics:hover { border-color: rgba(133, 85, 20, 0.7); background: rgba(190, 130, 35, 0.13); }
 
-/* v17: /time-in-kathmandu — live hero clock, facts, offsets and conversion. */
+/* v17: /time-in-kathmandu — live clock, facts, offsets, conversion. */
 .time-hero {
   position: relative; display: flex; flex-direction: column; gap: 4px; min-width: 0;
   padding: clamp(20px, 2.4vw, 30px);
@@ -1983,7 +1984,7 @@ table.compare.tz-table tr.is-home td.area { color: var(--gold-3); }
 [data-theme="light"] .day-win { background: rgba(190, 130, 35, 0.22); border-color: rgba(160, 105, 25, 0.45); }
 
 @media (max-width: 1000px) {
-  /* Collapse the split hero (about, services, work, time) here; base rule overrode its query. */
+  /* Collapse the split hero here; the base rule overrode its media query. */
   .hero-page-inner.split { grid-template-columns: 1fr; gap: 22px; }
   .time-hero { margin-top: 0; max-width: 640px; }
   .time-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -2009,9 +2010,9 @@ table.compare.tz-table tr.is-home td.area { color: var(--gold-3); }
   table.compare.tz-table td:nth-child(3), table.compare.tz-table td:nth-child(4) { font-size: 11.5px; }
 }
 
-/* v20: motion controls — a brake for every moving thing, touch previews. */
+/* v20: motion controls — a brake for every moving thing. */
 
-/* Sample cards: demo link + Preview button (touch/reduced motion), hidden until app.js wires it. */
+/* Sample cards: demo link + Preview button; hidden until app.js wires it. */
 .sample-card { position: relative; }
 .sample-link { display: flex; flex-direction: column; flex: 1; color: inherit; text-decoration: none; }
 .sample-preview {
@@ -2032,7 +2033,7 @@ table.compare.tz-table tr.is-home td.area { color: var(--gold-3); }
   .sample-card[data-enhanced] .sample-preview { display: inline-flex; }
 }
 
-/* Samples copy promises only what the current device can do. */
+/* Samples copy promises only what the device can do. */
 .hint-demo, .hint-touch, .hint-calm { display: none; }
 .samples.is-live .hint-demo { display: inline; }
 @media (hover: none), (pointer: coarse) {
@@ -2044,7 +2045,7 @@ table.compare.tz-table tr.is-home td.area { color: var(--gold-3); }
   .samples.is-live .hint-calm { display: inline; }
 }
 
-/* Ring: the drag/arrow-keys copy appears only when app.js enables the 3D ring. */
+/* Ring: drag/arrow-keys copy appears only when app.js enables the ring. */
 .ring-copy-live { display: none; }
 .ring-section.ring-live .ring-copy-live { display: inline; }
 .ring-section.ring-live .ring-copy-static { display: none; }
@@ -2085,7 +2086,7 @@ table.compare.tz-table tr.is-home td.area { color: var(--gold-3); }
 .wall-toggle[hidden] { display: none; }
 .proj-marquee.is-paused .proj-track { animation-play-state: paused; }
 
-/* Round 30: project brief guide + in-browser brief builder. */
+/* Round 30: brief guide + in-browser builder. */
 #builder, #template { scroll-margin-top: calc(var(--nav-h) + 18px); }
 .brief-example {
   border: 1px solid var(--line); border-radius: var(--radius);
@@ -2194,7 +2195,7 @@ table.compare.tz-table tr.is-home td.area { color: var(--gold-3); }
   .brief-form { padding: 18px; }
 }
 
-/* Round 32: pause controls for the ticker and technology strip. */
+/* Round 32: pause controls for ticker and tech strip. */
 .ticker-shell { position: relative; }
 .marquee-wrap { position: relative; }
 .btn.ticker-toggle, .btn.tech-toggle {
@@ -2210,21 +2211,21 @@ table.compare.tz-table tr.is-home td.area { color: var(--gold-3); }
 .marquee:hover .marquee-track { animation-play-state: paused; }
 [data-theme="light"] .btn.ticker-toggle, [data-theme="light"] .btn.tech-toggle { background: #fffdf8; box-shadow: 0 6px 18px rgba(24, 20, 14, 0.12); }
 
-/* Round 35: the skip link lands focus on main, so no focus ring on the whole page. */
+/* Round 35: skip link focuses main; no focus ring on the page. */
 main:focus, main:focus-visible { outline: none; }
 
-/* Round 37: stop the log cursor and scroll cue under reduced motion. */
+/* Round 37: stop log cursor and scroll cue under reduced motion. */
 @media (prefers-reduced-motion: reduce) {
   .blink, .scroll-cue span { animation: none !important; }
 }
 
-/* Round 39: light-theme CTA/skip contrast; 26px footer targets; compact nav under 380px. */
+/* Round 39: light CTA/skip contrast; 26px footer targets; compact nav under 380px. */
 [data-theme="light"] .wf-num,[data-theme="light"] .mobile-menu .mobile-cta,[data-theme="light"] .skip{color:#fff}
 .fcol{gap:2px}
 .fcol a{display:flex;align-items:center;min-height:26px;padding:2px 0}
 @media (max-width:380px){.nav{padding:0 12px;gap:6px}.brand-lockup{height:28px}.nav-toggle{flex:none;width:40px;height:40px;margin-left:0}.nav-search,.theme-toggle{width:40px;height:40px}}
 
-/* Round 40: forced-colors (Windows high contrast) — drop decorative media, flatten gradient text. */
+/* Round 40: forced-colors — drop decorative media, flatten gradient text. */
 @media (forced-colors: active) {
   .hero-video,.hero-shade,.hero-particles,.video-band video,.kathmandu video,.k-overlay,.hero-stack{display:none!important}
   .hero,.hero-page,.video-band,.kathmandu{background:Canvas!important;background-image:none!important}
@@ -2234,10 +2235,10 @@ main:focus, main:focus-visible { outline: none; }
   .b-dots i.on{background:ButtonText!important;border-color:ButtonText!important}
   .b-bars i,.check li::before{background:CanvasText!important}
 }
-/* Round 40: prose links keep a non-colour cue (WCAG 1.4.1); forced-colors drops the gold. */
+/* Round 40: prose links keep a non-colour cue (WCAG 1.4.1); forced-colors drops gold. */
 .career-note a,.tz-foot a{text-decoration:underline;text-underline-offset:3px}
 
-/* Round 44: inline styles are now classes / nth rules; no-JS fallback keyed on html:not(.js). */
+/* Round 44: inline styles → classes/nth rules; no-JS fallback keyed on html:not(.js). */
 .h18{height:18%}.h26{height:26%}.h22{height:22%}.h38{height:38%}.h33{height:33%}.h48{height:48%}.h42{height:42%}.h56{height:56%}.h50{height:50%}.h66{height:66%}.h61{height:61%}.h74{height:74%}.h69{height:69%}.h84{height:84%}.h78{height:78%}.h92{height:92%}
 .clock.is-home{--win-l:39.583%}
 .tz-row:nth-child(1) .tz-bar{--tl:15.625%;--tw:37.5%;--ol:39.583%;--ow:13.542%}
@@ -2263,7 +2264,7 @@ html:not(.js) .nav{background:rgba(6,9,16,.88);-webkit-backdrop-filter:blur(20px
 html[data-theme="light"]:not(.js) .nav{background:rgba(247,243,233,.95)}
 html:not(.js) #contact-form{display:none!important}
 
-/* Round 43: print — black-on-white, no nav/decor media, FAQ answers open, compact footer. */
+/* Round 43: print — black-on-white; no nav/decor; FAQ open; compact footer. */
 @media print{
 :root,html,body,[data-theme="light"],.hero,.hero-page,.cta-band{--night:#fff!important;--navy:#fff!important;--surface:#fff!important;--surface-2:#fff!important;--text:#111!important;--muted:#333!important;--muted-2:#555!important;--line:#c8c8c8!important;--line-strong:#999!important;--gold:#7a4a00!important;--gold-2:#7a4a00!important;--gold-3:#7a4a00!important;--green:#14532d!important;--blue:#1e40af!important;--coral:#9a3412!important;--grad:none!important}
 *{filter:none!important;backdrop-filter:none!important;box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}

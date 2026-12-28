@@ -119,7 +119,7 @@
     });
   }
 
-  /* ---------- sample card previews: pointer hover/focus + explicit Preview button ---------- */
+  /* ---------- sample card previews: hover/focus + Preview button ---------- */
   document.querySelectorAll(".sample-card[data-loop]").forEach((card) => {
     const media = card.querySelector(".sample-media");
     if (!media) return;
@@ -211,7 +211,7 @@
     card.addEventListener("blur", hide);
   });
 
-  /* ---------- FAQ: close siblings on open (not while preparing a printout) ---------- */
+  /* ---------- FAQ: close siblings on open (not for print) ---------- */
   let printDetails = false;
   const faqItems = document.querySelectorAll(".faq-item");
   faqItems.forEach((item) => {
@@ -282,9 +282,12 @@
     }, { passive: true });
   }
 
-  /* ---------- contact form: compose an email, no backend ---------- */
+  /* ---------- contact form: compose email, no backend ---------- */
   const form = document.querySelector("#contact-form");
   if (form) {
+    // role="status" announces the result; .form-status:empty hides it; edits clear it.
+    const contactStatus = document.getElementById("contact-status");
+    if (contactStatus) form.addEventListener("input", () => { contactStatus.textContent = ""; });
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const val = (id) => (document.getElementById(id)?.value || "").trim();
@@ -301,6 +304,7 @@
         "",
         "Sent from arvion-site",
       ].filter(Boolean).join("\n");
+      if (contactStatus) contactStatus.textContent = "Opening your email app with this brief. If nothing opens, write to info@arviontech.net.";
       window.location.href = "mailto:info@arviontech.net?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
     });
   }
@@ -415,7 +419,7 @@
     }
   }
 
-  /* ---------- 3D ring gallery (drag / arrow keys / auto-rotate with pause) ---------- */
+  /* ---------- 3D ring gallery (drag / arrows / auto-rotate + pause) ---------- */
   const ring = document.getElementById("ring");
   const ringStatic = new URLSearchParams(location.search).has("ringstatic");
   const ringSection = ring ? ring.closest(".ring-section") : null;
@@ -463,7 +467,7 @@
     spin();
   }
 
-  /* ---------- marquee: duplicate track for a seamless loop (clones hidden from AT) ---------- */
+  /* ---------- marquee: duplicate track for a seamless loop (AT-hidden clones) ---------- */
   const track = document.querySelector(".marquee-track");
   if (track) {
     Array.from(track.children).forEach((el) => {
@@ -473,7 +477,7 @@
     });
   }
 
-  /* ---------- moving project carousel: autoplay, Pause, keyboard, reduced motion ---------- */
+  /* ---------- moving project carousel: autoplay, Pause, keys, reduced motion ---------- */
   const moverImg = document.getElementById("mover-img");
   if (moverImg) {
     const SLIDES = [
@@ -814,7 +818,7 @@
     }
   }
 
-  /* ---------- v4: branded page-transition veil between internal pages ---------- */
+  /* ---------- v4: page-transition veil ---------- */
   if (!SHOT && !reduceMotion) {
     const veil = document.createElement("div");
     veil.className = "page-veil";
@@ -917,7 +921,7 @@
     setSvc(svcPanels[0].dataset.svc);
   }
 
-  /* ---------- v3: 3D type — extrude the hero headline, tilt with the pointer ---------- */
+  /* ---------- v3: 3D type — extrude headline, tilt with pointer ---------- */
   const type3d = document.querySelector("[data-type3d]");
   if (type3d) {
     const front = type3d.querySelector(".t3d-front");
@@ -983,7 +987,7 @@
     window.addEventListener("scroll", () => { if (!heroTick) { heroTick = true; requestAnimationFrame(drift); } }, { passive: true });
   }
 
-  /* ---------- v7: stable ids for FAQ answers and people ---------- */
+  /* ---------- v7: stable FAQ/people ids ---------- */
   const slugId = (text) => (text || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 64).replace(/-+$/g, "");
   document.querySelectorAll("details.faq-item").forEach((item) => {
     const q = item.querySelector("summary");
@@ -1035,7 +1039,7 @@
   window.addEventListener("hashchange", revealHashTarget);
   revealHashTarget();
 
-  /* ---------- v7: on-site search palette (build-search-index.py) ---------- */
+  /* ---------- v7: search palette (build-search-index.py) ---------- */
   const searchOpeners = Array.from(document.querySelectorAll("[data-search-open]"));
   if (searchOpeners.length) {
     const isMac = /Mac|iPhone|iPad|iPod/.test((navigator.platform || "") + " " + (navigator.userAgent || ""));
@@ -2109,7 +2113,7 @@
   setNav();
 })();
 
-/* ---------- Project brief builder (how-to-write-a-software-project-brief) ---------- */
+/* ---------- Project brief builder (brief guide) ---------- */
 (() => {
   "use strict";
   const builder = document.getElementById("brief-builder");

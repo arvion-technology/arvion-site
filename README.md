@@ -400,6 +400,8 @@ and `audit-claims.py` fails if they disagree).
   22/22, matrix35 clean, brief 53/53, claims/axe 36/36, nav 10/10, anchors 9/9, nojs33
   32/32, cluster34 28/28, sweep 30/30, audits OK, html-validate 0.
 
+- Accessibility semantics: input purpose, table headers, and an announced contact-form status (round 48): the contact form now carries `autocomplete="name"` / `"email"` / `"organization"` on its personal-data fields (WCAG 1.3.5; `brief-project` already had `organization`), the two `/why-us` tables gained screen-reader captions (“Agency site compared with this site”, “Measured page performance: four representative pages”) and `scope="col"` on all 8 headers (the Kathmandu table already had both), and submitting the contact form now announces “Opening your email app with this brief. If nothing opens, write to info@arviontech.net.” through a `role="status"` / `aria-live="polite"` `.form-status` region (WCAG 4.1.3), hidden while empty and cleared when any field is edited. `audit-site.py` now guards table caption/scope, labelled `<nav>` landmarks, personal-data `autocomplete`, and the contact-status wiring: **tables 3/3 captioned, 12/12 headers scoped, autocomplete 4/4, navs 48/48 labelled**. Verified: a11y48 10/10 (45 form controls labelled, 76 nav landmarks, 0 nameless controls, status announced/cleared, axe clean with the status visible in dark desktop and light mobile, axe clean on why-us tables), alt/link audit clean (6 empty alts are redundant/decorative; no generic/filename alt, no vague link text), matrix 180 checks, sweep 30/30, claims 36/36, csp40 8/8, noJS 34/34, reflow45 74/74, meta47 11/11, audits OK, html-validate/spellcheck/CSS/ESLint 0. Weight still **79 KB gzipped / 362 KB raw** (80,463 gzip bytes; raw 371,006 B; 194 B headroom); llms-full 261,730 B (+91 from captions; trust copy count updated to 292,998 chars), llms.txt 16,819 B and company.json unchanged; PDF unchanged (912,835 B). Live checks in `deliverables/v44/verification.txt`.
+
 - GEO/social metadata completeness: `og:locale`, article OG tags, `ContactPage`/`AboutPage` subtypes and image-sitemap titles (round 47): every page now carries `og:locale` `en_GB` (30/30); the **8 Article pages** (6 guides + 2 case studies) carry matching `article:published_time`, `article:modified_time`, `article:author` and `article:section` Open Graph tags derived from their JSON-LD Article dates, and both case studies now use `og:type=article` (was `website`); the 22 non-Article pages stay `og:type=website` with no `article:*` tags. Schema: contact `WebPage` `@type` is `["WebPage","ContactPage"]`, about is `["WebPage","AboutPage"]`; guides keeps `CollectionPage` + `hasPart` (6); node count unchanged at **164**; `audit-schema.py` now understands multi-type WebPage nodes and `geo-schema.py` is idempotent again (fixed a set-of-`@type` list bug caught on rerun). Sitemap: all **39 image entries** now carry `<image:title>` from the image’s alt (OG alt for share cards, per-page alt for content images, cross-page fallback for four decorative placements; max 97 chars, no URL titles); sitemap 10,346 → **12,745 B**, XML-valid, idempotent builder `add-sitemap-image-titles.py`. `audit-site.py` now guards `og:locale`, `article:*` vs JSON-LD dates, sitemap image titles and XML parse. Also re-verified in this round: external links **55/55** + self-canonical **32/32**, a keyboard-focus crawl of **1,569 tab stops** across 13 pages × desktop/mobile with **0 obscured and 0 missing focus rings**, and axe clean on light/dark menu, search-results and dropdown states. Local: meta47 11/11, matrix 180 checks, sweep 30/30, claims 36/36, csp40 8/8, noJS 34/34, reflow45 74/74, audits OK, validators 0. Weight still **79 KB gzipped / 362 KB raw** (80,486 gzip bytes; raw 370,942 B; index 76,714 → 76,759); PDF (912,835 B), llms (16,819 / 261,639) and search-index unchanged. Live checks in `deliverables/v43/verification.txt`.
 
 - Dead-asset cleanup and cross-origin isolation headers (round 46): the deployed tree carried **43 unreferenced files — 6,032,057 bytes (5.75 MB)** — that no page, stylesheet, script, manifest, machine file or sitemap referenced: 2 GIFs (2.17 MB), 10 old work JPGs (2.79 MB), 4 superseded work WebPs plus 15 old `rs/work-*` responsive variants (792 KB), `atlas-portal.png` (249 KB), 6 old logos/icons (33 KB), 4 prism brand leftovers (2.9 KB) and root `favicon.svg` (294 B). Removed them all: deployable tree **262 files / 19.21 MB → 219 files / 13.46 MB** (−43 files, −5.75 MB, −29.9 %); `assets/` 16.03 → 10.27 MB. Added a dead-asset guard to `audit-site.py` (every deployed binary must be referenced; README excluded from the corpus; root `favicon.ico` kept as the conventional fallback) and negative-tested it. Also added three headers to the `/*` block: `Cross-Origin-Embedder-Policy: require-corp`, `Origin-Agent-Cluster: ?1`, `X-DNS-Prefetch-Control: off` — pages are now **cross-origin isolated** (`crossOriginIsolated` + `originAgentCluster` true) with zero third-party resources. Document responses carry all 12 `_headers` fields; `/assets/*` copies cached by Cloudflare before this deploy keep the header set from when they were cached (the three new headers are document-scoped, so isolation is unaffected; aligning legacy CORP on pre-round-40 immutable copies needs a zone-scoped purge or versioned URLs — see verification). `audit-claims.py` requires the new headers; `isolation46` 10/10 tests fresh full-policy responses (7 pages: fonts loaded, broken images 0, CSP violations 0, failed requests 0, same-origin only; subresources carry COEP/CORP/OAC/X-DNS); llms trust facts extended and rebuilt (llms.txt **16,819** B, llms-full **261,639** B; company.json unchanged 38,362). Local: privacy sweep 30 pages, sweep 30/30, matrix 180 checks, claims 36/36, csp40 8/8, noJS 34/34, reflow45 74/74, validators 0, audits OK. Live: `live46` 13/13 (all 12 headers on HTML, all 171 binaries 200 + byte-identical, deleted orphans 404, 4 pages cross-origin isolated, 0 failed requests), live45 24/24, live40 17/17, live43 12/12, live37 13/13, live38 12/12, live39 8/8, live31 23/23, live30 29/29; IndexNow 31 → 200; Lighthouse 98/100/100/100. Code weight unchanged at **79 KB gzipped / 362 KB raw** (80,477 gzip bytes); HTML/sitemap/search-index/PDF unchanged (912,835 B). Live checks in `deliverables/v42/verification.txt`.
@@ -486,6 +488,50 @@ are measured separately by `measure-site.mjs` against the live apex.
   `site.webmanifest`, all generated from the gold mark on the night-sky background.
 
 ## Changelog
+
+- **Accessibility semantics: input purpose, table headers, and an announced contact-form status (round 48)**
+  **The gaps.** (1) The contact form collected name, email and company without
+  `autocomplete`, so browsers could not autofill them and WCAG 1.3.5 (Identify Input
+  Purpose) was unmet on personal-data fields. (2) The two comparison tables on `/why-us`
+  had `<th>` headers without `scope` and no captions (the Kathmandu table already had
+  both). (3) Submitting the contact form opened a `mailto:` silently — no visible or
+  announced status (WCAG 4.1.3 Status Messages).
+  **Fixes.** `contact.html`: `autocomplete="name"`, `"email"`, `"organization"` on
+  `cf-name`, `cf-email`, `cf-company` (`brief-project` already carried `organization`),
+  plus `<p class="form-status" id="contact-status" role="status" aria-live="polite">`
+  after the submit button. `styles-v3.css`: `.form-status` is aliased to the existing
+  `.slot-confirm` styling (gold on dark, brown `#7a4c12` on light; `:empty` hidden).
+  `app.js`: on submit the handler sets “Opening your email app with this brief. If
+  nothing opens, write to info@arviontech.net.” before the `mailto:` navigation, and any
+  input event clears it so a stale message is never announced. `why-us.html`: `<caption
+  class="sr-only">` for both tables (“Agency site compared with this site”, “Measured
+  page performance: four representative pages”) and `scope="col"` on all 8 headers.
+  **Guards.** `audit-site.py` now checks: every `<table>` has a non-empty `<caption>`
+  and every `<th>` has `scope="col|row"`; every `<nav>` has `aria-label`/`aria-labelledby`;
+  the four personal-data fields carry the right `autocomplete` token; contact.html has
+  the status region and app.js/styles-v3.css wire/style it. Output: `tables: 3/3
+  captioned; 12/12 headers scoped`, `input purpose: autocomplete on 4/4 personal-data
+  fields`, `nav landmarks labelled: 48/48; contact status announced: yes`.
+  **Also audited, no change needed.** 1,569-tab-stop keyboard crawl (round 47) with 0
+  obscured / 0 missing rings; alt and link audit found no generic, filename, oversized or
+  vague-text issues (the 6 `alt=""` images inside `<main>` are redundant/decorative
+  placements of images described elsewhere); `aria-current="page"` is present on every
+  page with a matching nav link and correctly absent on index, careers and 404; WCAG 2.5.8
+  target-size passes via the spacing exception. On-site search still returns zero for 11
+  of 64 buyer queries (some terms are absent from the copy; a synonym/alias pass is noted
+  as a follow-up), and forced-colors colour-contrast remains the documented axe limitation.
+  **Tests.** a11y48 10/10: all 30 pages (3 tables captioned, 12 scoped headers, 45 form
+  controls labelled, 76 nav landmarks, 0 nameless controls, personal autocomplete);
+  contact status hidden→announced→cleared; axe clean with status visible (dark 1280×900,
+  light 390×844); axe clean on why-us (dark 1440×900, light 390×844). matrix39 180
+  checks, sweep 30/30, claims 36/36, csp40 8/8, noJS 34/34, reflow45 74/74, meta47 11/11,
+  audits OK, html-validate 0, spellcheck 30 pages / 292,998 chars / 0 unknown, CSS
+  validators 0, ESLint 0; geo-schema/sitemap/llms builders idempotent.
+  **Weight.** 79 KB gzipped / 362 KB raw (80,463 gzip bytes; raw 371,006 B, 194 B below
+  362.5 KB). Status CSS + JS added ~250 B net after trimming stale comments; index
+  unchanged at 76,759 B. llms.txt 16,819 B unchanged; llms-full 261,730 B (+91 B for the
+  two table captions; trust copy count updated 292,909 → 292,998); company.json 38,362 B
+  unchanged; PDF 912,835 B unchanged. Live checks in `deliverables/v44/verification.txt`.
 
 - **GEO/social metadata completeness: og:locale, article OG tags, ContactPage/AboutPage subtypes and image-sitemap titles (round 47)**
   **The gaps.** Head metadata was strong but stopped at the generic: no `og:locale` on any

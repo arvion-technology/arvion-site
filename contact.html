@@ -208,11 +208,11 @@
         <h2>Send a project brief</h2>
         <p class="form-note">This form opens your email client with the details filled in. No data is stored on this site. New to briefs? <a href="how-to-write-a-software-project-brief.html" class="link-gold">Use the guide and builder</a> first.</p>
         <div class="field-row">
-          <label class="field"><span>Your name</span><input class="input" type="text" name="name" id="cf-name" required placeholder="Full name" /></label>
-          <label class="field"><span>Email</span><input class="input" type="email" name="email" id="cf-email" required placeholder="you@company.com" /></label>
+          <label class="field"><span>Your name</span><input class="input" type="text" name="name" id="cf-name" autocomplete="name" required placeholder="Full name" /></label>
+          <label class="field"><span>Email</span><input class="input" type="email" name="email" id="cf-email" autocomplete="email" required placeholder="you@company.com" /></label>
         </div>
         <div class="field-row">
-          <label class="field"><span>Company</span><input class="input" type="text" name="company" id="cf-company" placeholder="Company or project name" /></label>
+          <label class="field"><span>Company</span><input class="input" type="text" name="company" id="cf-company" autocomplete="organization" placeholder="Company or project name" /></label>
           <label class="field"><span>Budget</span>
             <select class="input" name="budget" id="cf-budget">
               <option>Not sure yet</option>
@@ -225,6 +225,7 @@
         </div>
         <label class="field"><span>What are you building?</span><textarea class="input" name="message" id="cf-message" rows="6" required placeholder="A sentence or two about the product, the users and the deadline."></textarea></label>
         <button class="btn gold" type="submit">Send the brief</button>
+        <p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
       </form>
       <div class="contact-side">
         <div class="contact-card reveal">
