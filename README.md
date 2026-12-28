@@ -394,6 +394,8 @@ and `audit-claims.py` fails if they disagree).
   22/22, matrix35 clean, brief 53/53, claims/axe 36/36, nav 10/10, anchors 9/9, nojs33
   32/32, cluster34 28/28, sweep 30/30, audits OK, html-validate 0.
 
+- Independent Lighthouse audit, image dimensions, social-card gates and a no-JS contact/header fix (round 38): Lighthouse 13.9.1 on 8 mobile pages + 3 desktop pages — Accessibility 100 and SEO 100 on all 11; Best Practices 100 on 10/11 (contact was 77, fixed to 100); Performance 98–100 (desktop 100/100/100, home mobile 99, CLS 0 everywhere). 34 content images (17 files) across 7 pages gained explicit width/height; the contact page no longer uses `action="mailto:"` (which conflict with `form-action 'self'` and produced the Lighthouse "insecure request"/mixed-content flags) — JS form unchanged, JS-off visitors get a styled pre-filled email fallback; JS-off header now stays solid when scrolling. `audit-site.py` now requires OG/Twitter completeness (30/30, local 1200×630 cards, `og:url`=canonical), width+height+alt on all 252 content images, and unique titles/descriptions. URL matrix: all 29 pages' `.html`/trailing-slash forms 308 to the canonical clean URL; unknown paths 404 with the noindex custom page. Crawl graph: all 28 non-home pages one click from home, 29 distinct inlinks each, no orphans except 404. Code 78 KB/364 KB (79,919 gzip bytes); PDF 894,628 unchanged; tests: Lighthouse 11-run matrix, contact 100/100/100, nojs33 33/33, claims 36/36, anchors 9/9, sweep 30/30, audits OK, html-validate 0.
+
 - Privacy, reduced motion, HSTS and fragment-link integrity (round 37): site-wide network
   sweep on all 30 pages — 593 requests, 0 external origins, 0 cookies/Set-Cookie, no local
   storage, 0 console/page errors; reduced-motion sweep on all 30 pages — axe clean, no
@@ -446,6 +448,36 @@ are measured separately by `measure-site.mjs` against the live apex.
   `site.webmanifest`, all generated from the gold mark on the night-sky background.
 
 ## Changelog
+
+- **Lighthouse audit, image dimensions, OG-card gates and a no-JS contact/header fix (round 38)**
+  An independent Lighthouse 13.9.1 audit ran over eight mobile pages (home, why-us,
+  services, work, the brief guide, FAQ, contact, a case study) and three desktop pages
+  (home, why-us, brief guide). Accessibility and SEO scored 100 on all 11 runs;
+  Performance scored 98–100 (desktop runs 100/100/100; home mobile 99; LCP 2.0–2.2 s,
+  CLS 0, TBT 10–160 ms on a shared host at load ~8.6); Best Practices was 100 on 10 of
+  11. The contact page scored 77 because Chrome flagged the form's
+  `action="mailto:info@arviontech.net"` as an insecure request / mixed-content issue —
+  and that no-JS fallback also conflicted with the site's CSP `form-action 'self'`. The
+  form is now purely JS-driven (behavior unchanged): with JavaScript off, a styled card
+  replaces it with a pre-filled `mailto:` link (subject "Software project brief", brief
+  headings) and the direct inbox address; Lighthouse on contact is now 100/100/100.
+  Lighthouse's `unsized-images` finding was fixed by adding intrinsic `width`/`height`
+  to 34 content images (17 files: 1600×900, 1440×900, 1400×875, 1400×603, 1400×321)
+  across index, work, about, services, contact and both case studies — CSS containers
+  already fixed the layout, so CLS stays 0. A JS-off screenshot also caught the fixed
+  `.nav` staying transparent (JS normally adds `.solid` after 20 px): the shared
+  `<noscript>` CSS now gives the header an opaque background in both themes. `audit-site.py`
+  now enforces Open Graph/Twitter completeness on all 30 pages (local 1200×630 card
+  images, `og:url` = canonical, `twitter:image` = `og:image`), explicit width/height/alt
+  on all 252 content images, and unique titles/descriptions. Live URL checks: all 29
+  pages' `.html` and trailing-slash forms 308 to the clean canonical URL; `/index.html`
+  308 → `/`; `/404.html` 308 → `/404`; `/404` and unknown paths serve the custom 404
+  page with `noindex, follow`; `/ABOUT` and `/feed.xml/` 404. Internal link graph: all 28
+  non-home indexable pages are one click from home, every indexable page has 29 distinct
+  inlinks, no orphans except 404; 0 doubled-word issues. Code 78 KB gzipped / 364 KB raw
+  (79,919 gzip bytes); PDF 894,628 unchanged; llms-full 259,346 unchanged; counts
+  unchanged. Tests: Lighthouse 11-run matrix + contact 100/100/100, nojs33 33/33,
+  claims 36/36, anchors 9/9, sweep 30/30, audits OK, html-validate 0.
 
 - **HSTS, fragment-link integrity, site-wide privacy sweep and reduced-motion fixes (round 37)**
   `_headers` now sends `Strict-Transport-Security: max-age=31536000; includeSubDomains`
