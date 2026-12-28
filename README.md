@@ -280,7 +280,7 @@ and `audit-claims.py` fails if they disagree).
   one warm-up run discarded, slowest of three measured runs):
   home 1.00 s largest paint / 0.0000 layout shift / 22 requests / 1.2 MB; work 0.93 s /
   0.0000 / 23 / 1.1 MB; why us 0.91 s / 0.0000 / 19 / 1.0 MB; contact 0.95 s / 0.0000 /
-  19 / 1.0 MB; zero third-party requests. Code is 78 KB gzipped (361 KB raw); the hero
+  19 / 1.0 MB; zero third-party requests. Code is 78 KB gzipped (358 KB raw); the hero
   video is 718 KB and the home page without it is 526 KB. Raw runs are published at
   `/site-measurements.json` and linked from why-us; `audit-claims.py` now checks count
   claims (guides 29 FAQs, why-us 28 pages, README 28 indexable, press-kit 28 pages),
@@ -329,7 +329,7 @@ and `audit-claims.py` fails if they disagree).
   `_factory/scripts/measure-site.mjs`): largest paint 0.91–1.00 s (home 1.00 s), **layout
   shift 0.0000 on all four pages** (the sample is home, work, why-us and contact),
   19–23 requests and 1.0–1.2 MB per page, zero
-  third-party requests. Code is 78 KB gzipped (361 KB raw); the hero video is 718 KB and
+  third-party requests. Code is 78 KB gzipped (358 KB raw); the hero video is 718 KB and
   the home page without it is 526 KB. Raw runs: `_factory/docs/site-measurements.json`,
   also published at `/site-measurements.json`.
 
@@ -397,6 +397,8 @@ and `audit-claims.py` fails if they disagree).
   22/22, matrix35 clean, brief 53/53, claims/axe 36/36, nav 10/10, anchors 9/9, nojs33
   32/32, cluster34 28/28, sweep 30/30, audits OK, html-validate 0.
 
+- Dead-CSS cleanup, code-quality checks and media-behaviour verification (round 42): removed 35 fully dead CSS rules (old `.page-hero*`, `.stage-*`, `.step-num/.step-out`, `.service-grid`, `.contact-glow/.contact-actions`, `.hero-stats*`, `.phone-notch`, `.process-grid`, `.people-grid.solo`, `.card-media.service-media`, `.decor-idx`, `.svc-top`, `.bcard.span-7/8`…) and 5 dead selectors from grouped rules — leftovers from earlier designs, absent from every HTML page and from app.js. Code weight fell to **78 KB gzipped / 358 KB raw** (79,745 gzip bytes; was 80,312 / 361 KB); the PDF was rebuilt (9 pages, **886,720 bytes**, says 358 KB, still Tagged and titled) and README current figures, the PDF source, the llms.txt trust facts and `site-measurements.json` were updated; audit-claims passes. Proved no visual change: a computed-style snapshot of **16,183 elements** across 8 pages × 3 modes (desktop dark/mobile dark/desktop light) showed **zero static-style differences** — only animation-frame rects/opacity/a typing-cursor width and one transitioning border colour. Code quality: both stylesheets pass `csstree-validator` (0 errors), `app.js` passes ESLint `no-undef` (0 errors), people.html already carries 16 `Person` nodes with `jobTitle`/`worksFor`, and media behaviour is verified — desktop loads the hero film and loads/plays below-the-fold loops only when scrolled into view; Save-Data and reduced-motion fetch **0 mp4s** (posters only); mobile skips the hero film and plays loops on view. Tests: matrix39 180 checks clean, forced40 35/35, reduced 30/30, sweep 30/30, claims 36/36, csp40 5/5, audits OK, html-validate 0; live checks in `deliverables/v38/verification.txt`.
+
 - Hero-poster LCP preload, RFC 9116 security.txt, language-marked Nepali product names and a 29-page search coverage audit (round 41): every page now preloads `assets/img/hero-poster.webp` with `fetchpriority="high"` in `<head>` (the video poster is the LCP element; Lighthouse LCP insight flipped `priorityHinted` false → true and the poster request Medium → High, local LCP 3.4 → 3.2 s with a single request). Added `/security.txt` (Contact info@arviontech.net, Expires 2027-12-31, Preferred-Languages en, Canonical `/.well-known/security.txt`) with a `/.well-known/security.txt → /security.txt 200` rewrite, guarded by audit-claims; the llms.txt trust section now points to it. The six Devanagari product-name elements on index, work and the two case studies carry `lang="ne"` (screen-reader pronunciation), guarded by audit-claims. Search coverage: all 29 pages rank #1 for their own title query in the on-site palette. Re-verified external links 55/55 + 32/32; the 9-page advantage PDF is already tagged, titled and A4 (887,721 bytes); TLS is Google Trust Services WE1 on apex and www (valid to 28 Feb 2027, TLS 1.2 + 1.3). Owner-side DNS finding: SPF, Cloudflare MX and a Google site-verification TXT exist, but there is **no DMARC record, no DKIM selector and no CAA** — exact records to add are in `deliverables/v37/owner-actions.txt` (no DNS was changed here). Code 78 KB/361 KB (80,312 gzip bytes); llms.txt 16,666 and llms-full 261,486 (+133 for the disclosure line); PDF 887,721 unchanged. Tests: csp40 5/5, claims 36/36, privacy 30/30, audits OK, html-validate 0; live checks in `deliverables/v37/verification.txt`.
 
 - Hashed-script CSP, extra security headers, forced-colors support and a verified-facts llms.txt (round 40): `_headers` now sends `script-src 'self'` plus the two SHA-256 hashes of the only inline scripts (theme-init on all 30 pages, intro-init on index) — no script `'unsafe-inline'` — with `object-src 'none'`, Cross-Origin-Opener-Policy `same-origin`, Cross-Origin-Resource-Policy `same-origin` and `X-Permitted-Cross-Domain-Policies: none`. Enforced locally through a CSP-injecting Playwright route: theme restore, intro curtain, theme toggle, 5 pages and the search palette all run with 0 `securitypolicyviolation` events and 0 console errors; `audit-claims.py` guards the hashes and forbids script `unsafe-inline`. New `@media (forced-colors: active)` support drops decorative hero/video footage so copy sits on Canvas, flattens gradient text, forces CanvasText fills, keeps the hamburger bars/carousel dots/chart bars/check bullets visible with system colours, and underlines the two prose links that relied on colour alone (WCAG 1.4.1); forced-colors sweep = 35 page checks (30 desktop + 5 mobile), 0 non-contrast axe violations, 0 overflow. `llms.txt` gained a “Trust and verification (verified 29 December 2026)” section (180-check accessibility matrix, Lighthouse 100s, privacy sweep, security headers, code weight, SEO/GEO counts, spellcheck, PDFs): 16,533 bytes; llms-full 261,353. Comment banners in `styles-v3.css` were normalised (4.5 KB of dashes removed) and the forced-colors CSS added, so code weight fell to **78 KB gzipped / 361 KB raw** (80,284 gzip bytes); the PDF was rebuilt (9 pages, 887,721 bytes) and now quotes 361 KB; README current figures and PDF source updated; claims audit OK. Tests: csp40 5/5, forced40 35/35 clean, matrix39 clean (180 checks), claims 36/36, sweep 30/30, reduced 30/30, audits OK, html-validate 0; live checks in `deliverables/v36/verification.txt`.
@@ -457,6 +459,34 @@ are measured separately by `measure-site.mjs` against the live apex.
   `site.webmanifest`, all generated from the gold mark on the night-sky background.
 
 ## Changelog
+
+- **Dead-CSS removal, static code checks and media-behaviour verification (round 42)**
+  Lighthouse had been reporting unused CSS, so the stylesheets were audited against every
+  HTML page, app.js and the search index: 26 class names were never used anywhere, giving
+  35 fully dead rules plus 5 dead selectors inside grouped rules (cutting 3,615 bytes from the stylesheets: 188,396 → 184,781). Removed:
+  the old `page-hero` family, `stage-*` / `step-num` / `step-out` / `process-grid`,
+  `hero-stats*`, `service-grid` / `card-media.service-media`, `contact-glow` /
+  `contact-actions`, `phone-notch`, `people-grid.solo`, `decor-idx`, `svc-top`,
+  `bcard.span-7/8` and the dead `.serif` / `.grad` / `.grad-text` members of shared
+  rules (the live `h1 em`, `h1 .gold`, `.svc-k` members stay). Empty media blocks and an
+  orphan comment were cleaned; selector spacing kept consistent. Code weight is now
+  **78 KB gzipped / 358 KB raw** (79,745 gzip bytes; was 78 KB/361 KB, 80,312). The
+  9-page advantage PDF was rebuilt (886,720 bytes; Tagged: yes; says 358 KB, no stale
+  361), README current figures, the PDF source and the llms.txt trust facts were updated,
+  `site-measurements.json` refreshed and audit-claims passes. **Proof of no visual
+  change:** a computed-style snapshot compared 16,183 elements across 8 pages × 3 modes
+  before and after; the only differing properties were animation-frame rects (1,414),
+  opacity (224), a typing-cursor width (5) and one transitioning border colour (2) —
+  zero differences in display, position, fonts, colours, backgrounds, grid/flex, margins,
+  padding, borders or sizing. **Static checks:** both stylesheets pass `csstree-validator`
+  (0 errors) and `app.js` passes ESLint `eslint:recommended`-style `no-undef` (0 errors,
+  exit 0). **E-E-A-T:** people.html already emits 16 `Person` nodes with `jobTitle` and
+  `worksFor` in an ItemList — verified, no change needed. **Media claims verified:**
+  desktop normal loads/plays the hero film and lazy loops load/play only when scrolled
+  into view; desktop Save-Data and reduced-motion fetch 0 mp4s (posters only); mobile
+  loads the hero poster only, then plays loops when scrolled into view. Tests: matrix39
+  180 checks clean, forced40 35/35, reduced 30/30, sweep 30/30, claims 36/36, csp40 5/5,
+  audits OK, html-validate 0; live checks in `deliverables/v38/verification.txt`.
 
 - **Hero-poster LCP preload, security.txt, Devanagari language marking and search coverage (round 41)**
   **LCP preload.** Lighthouse's `lcp-discovery-insight` had been flagging the hero video
