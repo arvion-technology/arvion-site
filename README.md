@@ -153,6 +153,10 @@ unrelated casino site when this was measured.
 
 ## Changelog
 
+- **Homepage v4** manifesto band with word-by-word scroll reveal, a 6-card "Selected work"
+  gallery (2 own products + 4 open-source builds with hover-video previews and spotlight
+  hover), and browser-framed product screenshots replacing the clipped phone mockups.
+
 - **Query-driven pass (28 Dec 2026)** titles/meta aligned to Search Console queries for the
   AI, outsourcing and mobile pages and the home page; one new FAQ (+ FAQPage) on each; a
   machine-readable `company.json` fact sheet linked from the press kit, `llms.txt` and every
