@@ -4537,6 +4537,11 @@ Updated 28 December 2026 · [Arvion Technologies](https://arviontech.net/about),
 
 
 
+ **How a project starts**A scoping call. These twelve questions come from the ones clients actually ask us.
+
+
+
+
 
 Start here
 
@@ -4991,6 +4996,11 @@ Updated 28 December 2026 · [Arvion Technologies](https://arviontech.net/about),
 
 
 
+ **A quote is a scope document**The numbers follow the scope, the exclusions and who does QA. The hourly rate matters less than most buyers think.
+
+
+
+
 
 The short answer
 
@@ -5323,6 +5333,11 @@ Most consumer products in Nepal should accept both: they share the same shape, a
 Updated 28 December 2026 · [Arvion Technologies](https://arviontech.net/about), Kathmandu · [info@arviontech.net](https://arviontech.net/contact)
 
 
+
+
+
+
+ **Where the payment really happens**A redirect or QR code, then a server-side confirmation. The integration, not the logo on the button, decides whether it holds.
 
 
 

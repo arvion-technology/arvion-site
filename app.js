@@ -560,6 +560,47 @@
     });
   }
 
+  /* ---------- v5: right-side section rail (built from the section heads) ---------- */
+  const railHeads = Array.from(document.querySelectorAll(".section-head"));
+  if (railHeads.length >= 3 && window.matchMedia("(min-width: 1200px)").matches) {
+    const rail = document.createElement("nav");
+    rail.className = "section-rail";
+    rail.setAttribute("aria-label", "On this page");
+    const railItems = [];
+    const seenRail = new Set();
+    railHeads.forEach((head, i) => {
+      const titleEl = head.querySelector("h2");
+      const eyebrowEl = head.querySelector(".eyebrow");
+      let label = "";
+      if (eyebrowEl) label = (eyebrowEl.textContent || "").replace(/\s*\d{2}\s*·?\s*/, "").replace(/\s+/g, " ").trim();
+      if (!label && titleEl) label = titleEl.textContent.replace(/\s+/g, " ").trim();
+      if (!titleEl || !label) return;
+      if (seenRail.has(label)) label = titleEl.textContent.replace(/\s+/g, " ").trim().slice(0, 44);
+      seenRail.add(label);
+      const section = head.closest("section") || head;
+      if (!section.id) section.id = "section-" + (i + 1);
+      const a = document.createElement("a");
+      a.className = "rail-item";
+      a.href = "#" + section.id;
+      const dot = document.createElement("span");
+      dot.className = "rail-dot"; dot.setAttribute("aria-hidden", "true");
+      const lab = document.createElement("span");
+      lab.className = "rail-label"; lab.textContent = label;
+      a.appendChild(dot); a.appendChild(lab);
+      rail.appendChild(a);
+      railItems.push({ a, section });
+    });
+    if (railItems.length >= 3) {
+      document.body.appendChild(rail);
+      const setRail = (id) => railItems.forEach(({ a, section }) => a.classList.toggle("active", section.id === id));
+      const rio = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) setRail(e.target.id); });
+      }, { rootMargin: "-28% 0px -62% 0px", threshold: 0 });
+      railItems.forEach(({ section }) => rio.observe(section));
+      setRail(railItems[0].section.id);
+    }
+  }
+
   /* ---------- v4: branded page-transition veil between internal pages ---------- */
   if (!SHOT && !reduceMotion) {
     const veil = document.createElement("div");
