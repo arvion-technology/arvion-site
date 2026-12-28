@@ -1560,6 +1560,11 @@ Updated 28 December 2026 · [Arvion Technologies](https://arviontech.net/about),
 
 
 
+ **Kathmandu, day one**Engineering sits in Kathmandu. The people who scope the work are the people who write it.
+
+
+
+
 
 What we build
 
@@ -2151,6 +2156,11 @@ Updated 28 December 2026 · [Arvion Technologies](https://arviontech.net/about),
 
 
 
+ **Fast by budget, not by luck**Performance budgets are set before the first line of code and measured against before launch.
+
+
+
+
 
 What we build
 
@@ -2475,6 +2485,11 @@ Arvion Technologies builds iOS and Android apps from Kathmandu, usually in Flutt
 Updated 28 December 2026 · [Arvion Technologies](https://arviontech.net/about), Kathmandu · [info@arviontech.net](https://arviontech.net/contact)
 
 
+
+
+
+
+ **One codebase, two stores**Flutter is the first choice for most products; native where the platform demands it.
 
 
 
@@ -2813,6 +2828,11 @@ Updated 28 December 2026 · [Arvion Technologies](https://arviontech.net/about),
 
 
 
+ **Measured in enquiries**Technical SEO, content and paid campaigns, reported monthly in plain language.
+
+
+
+
 
 The channels
 
@@ -3131,6 +3151,11 @@ Updated 28 December 2026 · [Arvion Technologies](https://arviontech.net/about),
 
 
 
+ **Dull to operate, cheap to run**AWS, containers and Terraform, with monitoring that pages you before a customer does.
+
+
+
+
 
 What we run
 
@@ -3428,6 +3453,11 @@ eSewa and Khalti are integrated with signatures verified on the server, idempote
 Updated 28 December 2026 · [Arvion Technologies](https://arviontech.net/about), Kathmandu · [info@arviontech.net](https://arviontech.net/contact)
 
 
+
+
+
+
+ **Server-side, every time**Signatures verified on the server, idempotent callbacks and a reconciliation report that matches the wallet.
 
 
 
@@ -3748,6 +3778,11 @@ Updated 28 December 2026 · [Arvion Technologies](https://arviontech.net/about),
 
 
 
+ **Useful AI, measured**Retrieval over your own documents, an evaluation harness and a cost cap before it ships.
+
+
+
+
 
 What we build
 
@@ -4051,6 +4086,11 @@ Arvion Technologies provides a senior engineering team in Kathmandu that works i
 Updated 28 December 2026 · [Arvion Technologies](https://arviontech.net/about), Kathmandu · [info@arviontech.net](https://arviontech.net/contact)
 
 
+
+
+
+
+ **In your repository, in your standup**A senior team in Kathmandu with overlap hours for your time zone and the same engineers from first call to release.
 
 
 
