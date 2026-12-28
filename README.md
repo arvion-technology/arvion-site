@@ -394,6 +394,18 @@ and `audit-claims.py` fails if they disagree).
   22/22, matrix35 clean, brief 53/53, claims/axe 36/36, nav 10/10, anchors 9/9, nojs33
   32/32, cluster34 28/28, sweep 30/30, audits OK, html-validate 0.
 
+- Privacy, reduced motion, HSTS and fragment-link integrity (round 37): site-wide network
+  sweep on all 30 pages — 593 requests, 0 external origins, 0 cookies/Set-Cookie, no local
+  storage, 0 console/page errors; reduced-motion sweep on all 30 pages — axe clean, no
+  overflow, no hidden reveals, no infinite CSS animations, no playing videos, pause toggles
+  hidden (the `.blink` cursor and scroll cue were still animating and are now stopped);
+  HSTS (`max-age=31536000; includeSubDomains`) added to `_headers`; `audit-site.py` now
+  checks 129 internal fragment links (all resolve) and accepts `--root` for live HTML;
+  why-us accessibility evidence updated to 150 axe checks plus zero third-party
+  requests/cookies; code 78 KB/364 KB and PDF 894,628 bytes unchanged; tests: privacy 30/30,
+  reduced-motion 30/30, brief 53/53, nojs33 32/32, nav 10/10, claims 36/36, sweep 30/30,
+  audits OK, html-validate 0.
+
 - JSON-LD integrity, schema fixes and external link health (round 36): `audit-schema.py`
   passes on all 30 pages / 164 nodes (ids, refs, canonicals, breadcrumbs, FAQ anchors,
   HowTo, media, selectors, URLs); every Article now has about/isPartOf; 404 carries the
@@ -434,6 +446,30 @@ are measured separately by `measure-site.mjs` against the live apex.
   `site.webmanifest`, all generated from the gold mark on the night-sky background.
 
 ## Changelog
+
+- **HSTS, fragment-link integrity, site-wide privacy sweep and reduced-motion fixes (round 37)**
+  `_headers` now sends `Strict-Transport-Security: max-age=31536000; includeSubDomains`
+  on every response (plain `http://` already 301s to HTTPS; `audit-claims.py` fails if the
+  header is removed). `audit-site.py` now verifies internal fragment links: 129 links
+  across the site, including cross-page `page#fragment` and same-site absolute forms, all
+  resolve to real ids; it also accepts `--root` to audit fetched live HTML. A new
+  site-wide network sweep (`privacy37.mjs`) loaded all 30 pages, scrolled each to the
+  bottom and recorded 593 requests: 0 external origins, 0 cookies, 0 `Set-Cookie` headers,
+  no localStorage keys, 0 console errors and 0 page errors — "zero third-party requests"
+  is now verified on every page, not just the four measured ones. A new reduced-motion
+  sweep (`reduced37.mjs`) loaded all 30 pages with `prefers-reduced-motion: reduce`: axe
+  clean, no overflow, no hidden reveal blocks, no playing video, ticker/tech/wall pause
+  toggles hidden and no running infinite CSS animations — it caught the last two (the
+  log `.blink` cursor on about/index and the index scroll cue), which are now stopped
+  under reduced motion in `styles-v3.css` (the hero "Play demo" toggle remains as a
+  user-initiated affordance). The why-us Accessibility card now publishes the full
+  evidence: 150 axe page checks (120 cross-mode + 30 reduced-motion), no-JS readability,
+  and zero third-party requests / cookies / local storage on all 30 pages. Code weight is
+  unchanged at 78 KB gzipped (364 KB raw; 79,778 gzip bytes); the 9-page PDF (894,628
+  bytes) is unchanged; counts unchanged (30 HTML / 29 indexable / 130 FAQ anchors / 237
+  search items / 138 answers). Tests: privacy 30/30 (593 requests), reduced-motion 30/30,
+  brief 53/53, nojs 32/32, nav 10/10, claims 36/36, sweep 30/30, audits OK,
+  html-validate 0; live checks in `deliverables/v33/verification.txt`.
 
 - **JSON-LD integrity audit, external link health and two schema fixes (round 36)**
   new `_factory/scripts/audit-schema.py` validates the graph on all 30 pages: exactly one

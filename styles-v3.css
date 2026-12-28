@@ -2265,3 +2265,9 @@ table.compare.tz-table tr.is-home td.area { color: var(--gold-3); }
 /* Round 35: the skip link lands focus on the main landmark; it is not an
    interactive control, so do not draw a focus ring around the whole page. */
 main:focus, main:focus-visible { outline: none; }
+
+/* Round 37: the log cursor and scroll cue were the last infinite CSS animations;
+   stop them under reduced motion (everything else is already static). */
+@media (prefers-reduced-motion: reduce) {
+  .blink, .scroll-cue span { animation: none !important; }
+}
