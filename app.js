@@ -595,6 +595,27 @@
     });
   }
 
+  /* ---------- v4: service index — the row for the panel in view stays lit ---------- */
+  const svcRows = Array.from(document.querySelectorAll(".svc-row"));
+  const svcPanels = Array.from(document.querySelectorAll(".svc-panel"));
+  if (svcRows.length && svcPanels.length && "IntersectionObserver" in window) {
+    const svcList = document.querySelector(".svc-list");
+    const setSvc = (key) => {
+      if (!key) return;
+      svcRows.forEach((r) => r.classList.toggle("active", r.dataset.svc === key));
+      svcPanels.forEach((p) => p.classList.toggle("is-active", p.dataset.svc === key));
+      if (svcList && svcList.scrollWidth > svcList.clientWidth + 4) {
+        const row = svcRows.find((r) => r.dataset.svc === key);
+        if (row) svcList.scrollTo({ left: Math.max(0, row.offsetLeft - 24), behavior: "smooth" });
+      }
+    };
+    const sio = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) setSvc(e.target.dataset.svc); });
+    }, { rootMargin: "-40% 0px -46% 0px", threshold: 0 });
+    svcPanels.forEach((p) => sio.observe(p));
+    setSvc(svcPanels[0].dataset.svc);
+  }
+
   /* ---------- v3: 3D type — extrude the hero headline, tilt it with the pointer ---------- */
   const type3d = document.querySelector("[data-type3d]");
   if (type3d) {

@@ -370,32 +370,136 @@ A software company in Kathmandu, Nepal and Australia. One senior team covers des
 
 
 
- WEB
 
-### Web platforms
+
+
+
+
+ WEB · 01
+
+### [Web platforms](https://arviontech.net/services)
+
+
 
 Marketplaces, SaaS products, portals and dashboards that stay fast as they grow.
 
- APP
+ ReactNext.jsVue 3
 
-### Mobile apps
+
+
+
+
+ APP · 02
+
+### [Mobile apps](https://arviontech.net/services)
+
+
 
 iOS and Android apps, from the first screen to store approval.
 
- API
+ FlutterDartReact Native
 
-### APIs and backend
+
+
+
+
+ API · 03
+
+### [APIs and backend](https://arviontech.net/services)
+
+
 
 The systems behind the screen: data, rules, queues and integrations.
 
- OPS
+ NestJSNode.jsPython
 
-### Cloud and DevOps
+
+
+
+
+ OPS · 04
+
+### [Cloud and DevOps](https://arviontech.net/services)
+
+
 
 Infrastructure that is cheap to run and dull to operate.
 
+ AWSGCPDocker
 
- [All nine services →](https://arviontech.net/services)
+
+
+
+
+ PAY · 05
+
+### [Payments and integrations](https://arviontech.net/services)
+
+
+
+Local and international payment rails, identity checks and the tools you already use.
+
+ eSewaKhaltiStripe
+
+
+
+
+
+ AI · 06
+
+### [AI features](https://arviontech.net/services)
+
+
+
+Useful AI inside your product, measured before it ships.
+
+ RetrievalExtractionEvaluation
+
+
+
+
+
+ UX · 07
+
+### [Product and UX design](https://arviontech.net/services)
+
+
+
+Clear flows and interfaces your users understand the first time.
+
+ ResearchPrototypingDesign systems
+
+
+
+
+
+ QA · 08
+
+### [Quality engineering](https://arviontech.net/services)
+
+
+
+Release with evidence, not hope.
+
+ CIAPI testingEnd-to-end
+
+
+
+
+
+ SEO · 09
+
+### [Digital marketing and growth](https://arviontech.net/services)
+
+
+
+Search, content and paid campaigns that turn traffic into enquiries.
+
+ Technical SEOContentGoogle Ads
+
+
+
+
 
 
 
