@@ -102,7 +102,7 @@ Yes. We start with an Audit and Rescue engagement so we both know what we are in
 - [Why this website is measured, not estimated](https://arviontech.net/why-us): A measured comparison of this site against typical agency sites: performance, third-party requests, code access and what a buyer should check.
 - [Press Kit and Company Boilerplate](https://arviontech.net/press-kit): Approved boilerplate in three lengths, the company facts, logo files and a media contact for journalists, directories and partner pages.
 - [Careers at Arvion Technologies, Kathmandu](https://arviontech.net/careers): Engineering jobs at Arvion Technologies in Kathmandu: senior and mid-level developers, interns who learn by shipping. See what we look for.
-- [Software Development in Nepal: FAQ](https://arviontech.net/faq): Answers to the questions buyers ask a software company in Nepal: cost, timelines, code ownership, NDAs, eSewa and Khalti, AI features, outsourcing, time zones and hiring.
+- [Software Development in Nepal: FAQ](https://arviontech.net/faq): Answers to the questions buyers ask a software company in Nepal: cost, timelines, code ownership, NDAs, eSewa and Khalti, AI features, time zones and hiring.
 - [Contact Arvion Technologies in Kathmandu, Nepal](https://arviontech.net/contact): Contact Arvion Technologies in Kathmandu, Nepal. Email info@arviontech.net or book a 30-minute call with a senior engineer. One business day reply.
 
 ## Reference
@@ -393,7 +393,7 @@ Open source
 
 
 
-Every project in our public catalogue is MIT licensed, runs tests in CI and keeps a README that states its limits. Hover the wall to pause it.
+Every project in our public catalogue is MIT licensed, runs tests in CI and keeps a README that states its limits.
 
 
 
@@ -871,9 +871,13 @@ Engineering samples
 
 
 
+
 ###
 
 [PulseAnalyticsOrdered funnels, weekly retention cohorts and live events over a seeded 120k-event dataset.MIT · read the code →](https://arvion-technology.github.io/labs/demos/pulse/demo/)
+
+
+
 
 
 ###
@@ -881,14 +885,22 @@ Engineering samples
 [Bazaar StoreCommerceCart pricing and promos, stock reservation, payment adapters and an order state machine.MIT · read the code →](https://arvion-technology.github.io/labs/demos/storefront/demo/)
 
 
+
+
+
 ###
 
 [RelayAI supportCited answers, tool calls, a confidence threshold, human hand-off and an evaluation harness.MIT · read the code →](https://arvion-technology.github.io/labs/demos/relay/demo/)
 
 
+
+
+
 ###
 
 [NotewiseDocumentsBlock tree, slash commands, nesting, coalesced undo and Markdown round-trip.MIT · read the code →](https://arvion-technology.github.io/labs/demos/notewise/demo/)
+
+
 
 
 
@@ -7958,16 +7970,13 @@ Look closer
 
 
 
-Six real screens from the studio, arranged as a ring. Drag to turn it, or let it rotate. Every one is a working build, not a mockup.
+Six real screens from the studio. Every one is a working build, not a mockup.
 
 
 
 
  Pulse · analyticsNotewise · documentsBazaar Store · commerceRelay · AI supportCanvas · whiteboardAtlas · operator console
 
-
-
-Drag to rotate
 
 
 
@@ -7992,6 +8001,7 @@ Four screens from real builds. Click a step, or let it play. This is what you se
  **02**BuildWorking screens every week, not a status deck.
  **03**TestTests in CI before anything reaches production.
  **04**ShipRelease, monitoring and a runbook you keep.
+
 
 
 
@@ -8090,7 +8100,8 @@ Engineering samples
 
 
 
-Each sample has a live demo, a README that states its limits, and tests in CI. Hover a card to see the recorded demo.
+Each sample has a live demo, a README that states its limits, and tests in CI.
+
 
 
 
@@ -8101,9 +8112,15 @@ Each sample has a live demo, a README that states its limits, and tests in CI. H
 [PulseAnalyticsOrdered funnels, weekly retention cohorts and live events over a seeded 120k-event dataset.MIT · read the code →](https://arvion-technology.github.io/labs/demos/pulse/demo/)
 
 
+
+
+
 ###
 
 [Bazaar StoreCommerceCart pricing and promos, stock reservation, payment adapters and an order state machine.MIT · read the code →](https://arvion-technology.github.io/labs/demos/storefront/demo/)
+
+
+
 
 
 ###
@@ -8111,9 +8128,14 @@ Each sample has a live demo, a README that states its limits, and tests in CI. H
 [RelayAI supportCited answers, tool calls, a confidence threshold, human hand-off and an evaluation harness.MIT · read the code →](https://arvion-technology.github.io/labs/demos/relay/demo/)
 
 
+
+
+
 ###
 
 [NotewiseDocumentsBlock tree, slash commands, nesting, coalesced undo and Markdown round-trip.MIT · read the code →](https://arvion-technology.github.io/labs/demos/notewise/demo/)
+
+
  [All 42 projects on Labs →](https://arvion-technology.github.io/labs/)
 
 
@@ -9256,7 +9278,7 @@ If you are a client rather than a candidate, start with a discovery call. Same e
 
 # Software Development in Nepal: FAQ
 URL: https://arviontech.net/faq
-Summary: Answers to the questions buyers ask a software company in Nepal: cost, timelines, code ownership, NDAs, eSewa and Khalti, AI features, outsourcing, time zones and hiring.
+Summary: Answers to the questions buyers ask a software company in Nepal: cost, timelines, code ownership, NDAs, eSewa and Khalti, AI features, time zones and hiring.
 Updated: 2026-12-28
 
 FAQ

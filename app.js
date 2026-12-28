@@ -24,6 +24,10 @@
     });
   }
 
+  /* Interaction capabilities, read once. Everything moving checks these. */
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   /* ---------- scroll progress ---------- */
   const progress = document.querySelector(".scroll-progress");
   const setProgress = () => {
@@ -72,7 +76,7 @@
     };
     requestAnimationFrame(tick);
   };
-  if (SHOT) {
+  if (SHOT || reduceMotion) {
     countEls.forEach((el) => { el.textContent = el.dataset.count; });
   } else if ("IntersectionObserver" in window) {
     const cio = new IntersectionObserver((entries) => {
@@ -106,33 +110,70 @@
     });
   }
 
-  /* ---------- sample card hover preview (a short muted video, built on first hover) ---------- */
+  /* ---------- sample card previews: hover/focus on pointer devices, plus an
+     explicit Preview button for touch and reduced-motion visitors ---------- */
   document.querySelectorAll(".sample-card[data-loop]").forEach((card) => {
     const media = card.querySelector(".sample-media");
     if (!media) return;
     const src = card.dataset.loop;
+    const nameEl = card.querySelector("h3");
+    const name = nameEl ? nameEl.textContent.trim() : "sample";
+    const btn = card.querySelector(".sample-preview");
+    const label = btn ? btn.querySelector(".sp-label") : null;
+    const glyph = btn ? btn.querySelector(".sp-glyph") : null;
+    const samples = card.closest(".samples");
     let video = null;
+    let explicit = false;
+    const build = () => {
+      video = document.createElement("video");
+      video.className = "sample-video";
+      video.src = src;
+      video.muted = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.setAttribute("aria-hidden", "true");
+      video.preload = "none";
+      media.appendChild(video);
+    };
+    const sync = () => {
+      if (!btn) return;
+      btn.setAttribute("aria-pressed", String(explicit));
+      if (label) label.textContent = explicit ? "Pause" : "Preview";
+      if (glyph) glyph.textContent = explicit ? "❚❚" : "▶";
+      btn.setAttribute("aria-label", (explicit ? "Pause the " : "Preview the ") + name + (explicit ? " preview" : " demo"));
+    };
     const show = () => {
-      if (!video) {
-        video = document.createElement("video");
-        video.className = "sample-video";
-        video.src = src;
-        video.muted = true;
-        video.loop = true;
-        video.playsInline = true;
-        video.setAttribute("aria-hidden", "true");
-        video.preload = "none";
-        media.appendChild(video);
-      }
+      if (!video) build();
       const p = video.play();
       if (p && p.catch) p.catch(() => {});
       media.classList.add("is-playing");
     };
-    const hide = () => { if (video) video.pause(); media.classList.remove("is-playing"); };
-    card.addEventListener("mouseenter", show);
-    card.addEventListener("mouseleave", hide);
-    card.addEventListener("focus", show);
-    card.addEventListener("blur", hide);
+    const hide = () => {
+      if (video) video.pause();
+      media.classList.remove("is-playing");
+      if (explicit) { explicit = false; sync(); }
+    };
+    card.dataset.enhanced = "1";
+    if (samples) samples.classList.add("is-live");
+    if (btn) {
+      sync();
+      btn.addEventListener("click", () => {
+        explicit = !explicit;
+        sync();
+        if (explicit) show(); else hide();
+      });
+    }
+    if (finePointer && !reduceMotion) {
+      card.addEventListener("mouseenter", show);
+      card.addEventListener("mouseleave", () => { if (!explicit) hide(); });
+      card.addEventListener("focusin", show);
+      card.addEventListener("focusout", (e) => { if (!card.contains(e.relatedTarget) && !explicit) hide(); });
+    }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        if (!entries[0].isIntersecting) hide();
+      }, { threshold: 0 }).observe(card);
+    }
   });
 
   /* ---------- v4: showcase cards preview the live app on hover ---------- */
@@ -276,8 +317,6 @@
   }
 
   /* ---------- 3D tilt on cards and photos ---------- */
-  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (finePointer && !reduceMotion) {
     document.querySelectorAll("[data-tilt]").forEach((el) => {
       let raf = 0;
@@ -348,17 +387,36 @@
     lazyVideos.forEach((v) => { const p = v.play(); if (p && p.catch) p.catch(() => {}); });
   }
 
-  /* ---------- 3D ring gallery (drag / auto-rotate) ---------- */
+  /* ---------- 3D ring gallery (drag / arrow keys / auto-rotate with pause) ---------- */
   const ring = document.getElementById("ring");
   const ringStatic = new URLSearchParams(location.search).has("ringstatic");
+  const ringSection = ring ? ring.closest(".ring-section") : null;
   if (ring && !reduceMotion && !ringStatic && window.matchMedia("(min-width: 821px)").matches) {
-    let rot = 0, dragging = false, lastX = 0, rafId = 0, visible = true;
+    const toggle = ringSection ? ringSection.querySelector("[data-ring-toggle]") : null;
+    let rot = 0, dragging = false, lastX = 0, rafId = 0, visible = true, hovering = false, paused = false;
+    ring.tabIndex = 0;
+    ring.setAttribute("role", "group");
+    ring.setAttribute("aria-label", "Interactive ring of six product screenshots. Use the left and right arrow keys, or drag, to rotate.");
+    if (ringSection) ringSection.classList.add("ring-live");
+    if (toggle) toggle.hidden = false;
     const applyRing = () => { ring.style.transform = `rotateY(${rot.toFixed(2)}deg)`; };
     const spin = () => {
-      if (!dragging && visible) { rot += 0.06; applyRing(); }
+      if (!dragging && visible && !hovering && !paused) { rot += 0.06; applyRing(); }
       rafId = requestAnimationFrame(spin);
     };
-    ring.addEventListener("pointerdown", (e) => { dragging = true; lastX = e.clientX; ring.setPointerCapture(e.pointerId); });
+    const syncRing = () => {
+      if (ringSection) ringSection.classList.toggle("ring-paused", paused);
+      if (!toggle) return;
+      toggle.textContent = paused ? "Play rotation" : "Pause rotation";
+      toggle.title = paused ? "Let the ring rotate again" : "Stop the ring from rotating";
+    };
+    if (toggle) toggle.addEventListener("click", () => { paused = !paused; syncRing(); });
+    ring.addEventListener("dragstart", (e) => e.preventDefault());
+    ring.addEventListener("pointerenter", () => { hovering = true; });
+    ring.addEventListener("pointerleave", () => { hovering = false; });
+    ring.addEventListener("focusin", () => { hovering = true; });
+    ring.addEventListener("focusout", (e) => { if (!ring.contains(e.relatedTarget)) hovering = false; });
+    ring.addEventListener("pointerdown", (e) => { e.preventDefault(); dragging = true; lastX = e.clientX; ring.setPointerCapture(e.pointerId); });
     ring.addEventListener("pointermove", (e) => {
       if (!dragging) return;
       rot += (e.clientX - lastX) * 0.32;
@@ -373,6 +431,7 @@
     if ("IntersectionObserver" in window) {
       new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; }, { threshold: 0 }).observe(ring);
     }
+    syncRing();
     spin();
   }
 
@@ -380,7 +439,8 @@
   const track = document.querySelector(".marquee-track");
   if (track) track.innerHTML += track.innerHTML;
 
-  /* ---------- moving project carousel ---------- */
+  /* ---------- moving project carousel: auto-play with a pause control, keyboard
+     focus and reduced-motion respect ---------- */
   const moverImg = document.getElementById("mover-img");
   if (moverImg) {
     const SLIDES = [
@@ -393,11 +453,33 @@
     const url = document.getElementById("mover-url");
     const cap = document.getElementById("mover-caption");
     const bar = document.getElementById("mover-progress");
-    let idx = 0, timer = 0;
-    const restartBar = () => {
+    const mover = moverImg.closest(".mover") || moverImg;
+    const toggle = mover.querySelector("[data-mover-toggle]");
+    let idx = 0, timer = 0, userPaused = reduceMotion, hovering = false, focusWithin = false, visible = true;
+    const canRun = () => !userPaused && !hovering && !focusWithin && visible;
+    const freezeBar = () => {
+      if (!bar) return;
+      const full = bar.parentElement ? bar.parentElement.getBoundingClientRect().width : 0;
+      const w = bar.getBoundingClientRect().width;
+      bar.style.transition = "none";
+      bar.style.width = (full > 0 ? (w / full) * 100 : 0) + "%";
+    };
+    const zeroBar = () => { if (!bar) return; bar.style.transition = "none"; bar.style.width = "0%"; };
+    const startBar = () => {
+      if (!bar) return;
       bar.style.transition = "none"; bar.style.width = "0%";
       void bar.offsetWidth;
       bar.style.transition = "width 5s linear"; bar.style.width = "100%";
+    };
+    const stop = () => { clearInterval(timer); timer = 0; };
+    const syncToggle = () => {
+      if (!toggle) return;
+      toggle.hidden = false;
+      const lbl = toggle.querySelector(".mt-label");
+      const gly = toggle.querySelector(".mt-glyph");
+      if (lbl) lbl.textContent = userPaused ? "Play demo" : "Pause demo";
+      if (gly) gly.textContent = userPaused ? "▶" : "❚❚";
+      toggle.title = userPaused ? "Let the demo advance automatically" : "Stop the demo at this step";
     };
     const show = (i) => {
       idx = (i + SLIDES.length) % SLIDES.length;
@@ -406,14 +488,46 @@
       setTimeout(() => { moverImg.src = s.img; moverImg.alt = s.cap.replace(/<[^>]+>/g, ""); moverImg.style.opacity = "1"; }, 160);
       url.textContent = s.url;
       cap.innerHTML = s.cap;
-      steps.forEach((el, n) => el.classList.toggle("active", n === idx));
-      restartBar();
+      steps.forEach((el, n) => {
+        el.classList.toggle("active", n === idx);
+        if (n === idx) el.setAttribute("aria-current", "step"); else el.removeAttribute("aria-current");
+      });
     };
-    const start = () => { clearInterval(timer); timer = setInterval(() => show(idx + 1), 5000); };
-    steps.forEach((el, n) => el.addEventListener("click", () => { show(n); start(); }));
-    show(0); start();
-    document.querySelector(".mover")?.addEventListener("mouseenter", () => clearInterval(timer));
-    document.querySelector(".mover")?.addEventListener("mouseleave", start);
+    const start = () => {
+      stop();
+      if (!canRun()) { freezeBar(); return; }
+      startBar();
+      timer = setInterval(() => show(idx + 1), 5000);
+    };
+    steps.forEach((el, n) => el.addEventListener("click", () => {
+      show(n);
+      if (canRun()) start(); else { stop(); zeroBar(); }
+    }));
+    if (toggle) {
+      toggle.addEventListener("click", () => {
+        userPaused = !userPaused;
+        if (!userPaused) { hovering = false; focusWithin = false; }
+        syncToggle();
+        if (userPaused) { stop(); freezeBar(); } else { start(); }
+      });
+    }
+    mover.addEventListener("mouseenter", () => { if (finePointer) { hovering = true; stop(); freezeBar(); } });
+    mover.addEventListener("mouseleave", () => { if (finePointer) { hovering = false; start(); } });
+    mover.addEventListener("focusin", (e) => {
+      if (e.target && e.target.matches && e.target.matches(":focus-visible")) { focusWithin = true; stop(); freezeBar(); }
+    });
+    mover.addEventListener("focusout", (e) => {
+      if (!mover.contains(e.relatedTarget)) { focusWithin = false; start(); }
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        visible = entries[0].isIntersecting;
+        if (visible) start(); else stop();
+      }, { threshold: 0.15 }).observe(mover);
+    }
+    show(0);
+    syncToggle();
+    if (userPaused) zeroBar(); else start();
   }
 
   /* ---------- v3: rotating 3D type dial in the closing band ---------- */
@@ -526,10 +640,13 @@
   const tickerTrack = document.getElementById("ticker-track");
   if (tickerTrack) tickerTrack.innerHTML += tickerTrack.innerHTML;
 
-  /* ---------- v6: build wall — duplicate each row once so the loop is seamless ---------- */
+  /* ---------- v6: build wall — seamless loop, plus a Pause/Play control ---------- */
   const projMarquee = document.querySelector(".proj-marquee");
+  const wallToggle = document.querySelector("[data-wall-toggle]");
   if (projMarquee && !reduceMotion) {
     projMarquee.classList.add("is-running");
+    const wallSection = projMarquee.closest(".build-wall");
+    if (wallSection) wallSection.classList.add("is-live");
     projMarquee.querySelectorAll("[data-proj-track]").forEach((track, i) => {
       Array.from(track.children).forEach((tile) => {
         const clone = tile.cloneNode(true);
@@ -538,6 +655,16 @@
       });
       track.dataset.run = String(i + 1);
     });
+    if (wallToggle) {
+      wallToggle.hidden = false;
+      const syncWall = () => {
+        const paused = projMarquee.classList.contains("is-paused");
+        wallToggle.textContent = paused ? "Play wall" : "Pause wall";
+        wallToggle.title = paused ? "Let the wall scroll again" : "Stop the wall from scrolling";
+      };
+      wallToggle.addEventListener("click", () => { projMarquee.classList.toggle("is-paused"); syncWall(); });
+      syncWall();
+    }
   }
 
   /* ---------- v3: number every section eyebrow (01, 02, ...) ---------- */

@@ -351,7 +351,7 @@
     <div class="section-head reveal">
       <p class="eyebrow">Open source</p>
       <h2>Forty-two builds,<br /><em class="grad-serif">in the open.</em></h2>
-      <p class="sub">Every project in our public catalogue is MIT licensed, runs tests in CI and keeps a README that states its limits. Hover the wall to pause it.</p>
+      <p class="sub">Every project in our public catalogue is MIT licensed, runs tests in CI and keeps a README that states its limits.<span class="wall-hint" data-llms="skip"><span class="wall-hint-hover"> It pauses on hover or focus, or with the Pause button.</span><span class="wall-hint-touch"> Tap Pause to stop it.</span></span></p>
     </div>
     <div class="proj-marquee reveal" role="group" aria-label="The 42 open-source projects in the Arvion Labs catalogue">
       <div class="proj-row">
@@ -405,7 +405,7 @@
         </div>
       </div>
     </div>
-    <div class="section-foot reveal"><a class="btn ghost" href="https://arvion-technology.github.io/labs/" target="_blank" rel="noopener">All 42 projects <span class="arrow" aria-hidden="true">→</span></a></div>
+    <div class="section-foot reveal"><button class="btn ghost small wall-toggle" type="button" data-wall-toggle hidden data-llms="skip">Pause wall</button><a class="btn ghost" href="https://arvion-technology.github.io/labs/" target="_blank" rel="noopener">All 42 projects <span class="arrow" aria-hidden="true">→</span></a></div>
   </section>
 
 
@@ -698,22 +698,34 @@
       <div class="section-head-cta reveal"><a class="btn ghost" href="https://arvion-technology.github.io/labs/" target="_blank" rel="noopener">All 42 projects →</a></div>
     </div>
     <div class="sample-grid">
-      <a class="sample-card reveal" data-tilt href="https://arvion-technology.github.io/labs/demos/pulse/demo/" target="_blank" rel="noopener" data-loop="assets/img/pulse.mp4">
-        <div class="sample-media"><img src="assets/img/pulse.webp" alt="Pulse" loading="lazy" /></div>
-        <div class="sample-body"><h3>Pulse</h3><span class="sample-tag">Analytics</span><p>Ordered funnels, weekly retention cohorts and live events over a seeded 120k-event dataset.</p><span class="sample-foot">MIT · read the code →</span></div>
-      </a>
-      <a class="sample-card reveal" data-tilt href="https://arvion-technology.github.io/labs/demos/storefront/demo/" target="_blank" rel="noopener" data-loop="assets/img/storefront.mp4">
-        <div class="sample-media"><img src="assets/img/storefront.webp" alt="Bazaar Store" loading="lazy" /></div>
-        <div class="sample-body"><h3>Bazaar Store</h3><span class="sample-tag">Commerce</span><p>Cart pricing and promos, stock reservation, payment adapters and an order state machine.</p><span class="sample-foot">MIT · read the code →</span></div>
-      </a>
-      <a class="sample-card reveal" data-tilt href="https://arvion-technology.github.io/labs/demos/relay/demo/" target="_blank" rel="noopener" data-loop="assets/img/relay.mp4">
-        <div class="sample-media"><img src="assets/img/relay.webp" alt="Relay" loading="lazy" /></div>
-        <div class="sample-body"><h3>Relay</h3><span class="sample-tag">AI support</span><p>Cited answers, tool calls, a confidence threshold, human hand-off and an evaluation harness.</p><span class="sample-foot">MIT · read the code →</span></div>
-      </a>
-      <a class="sample-card reveal" data-tilt href="https://arvion-technology.github.io/labs/demos/notewise/demo/" target="_blank" rel="noopener" data-loop="assets/img/notewise.mp4">
-        <div class="sample-media"><img src="assets/img/notewise.webp" alt="Notewise" loading="lazy" /></div>
-        <div class="sample-body"><h3>Notewise</h3><span class="sample-tag">Documents</span><p>Block tree, slash commands, nesting, coalesced undo and Markdown round-trip.</p><span class="sample-foot">MIT · read the code →</span></div>
-      </a></div>
+      <div class="sample-card reveal" data-tilt data-loop="assets/img/pulse.mp4">
+        <a class="sample-link" href="https://arvion-technology.github.io/labs/demos/pulse/demo/" target="_blank" rel="noopener">
+          <div class="sample-media"><img src="assets/img/pulse.webp" alt="Pulse" loading="lazy" /></div>
+          <div class="sample-body"><h3>Pulse</h3><span class="sample-tag">Analytics</span><p>Ordered funnels, weekly retention cohorts and live events over a seeded 120k-event dataset.</p><span class="sample-foot">MIT · read the code →</span></div>
+        </a>
+        <button class="sample-preview" type="button" data-llms="skip" aria-label="Preview the Pulse demo" aria-pressed="false"><span class="sp-glyph" aria-hidden="true">▶</span><span class="sp-label">Preview</span></button>
+      </div>
+      <div class="sample-card reveal" data-tilt data-loop="assets/img/storefront.mp4">
+        <a class="sample-link" href="https://arvion-technology.github.io/labs/demos/storefront/demo/" target="_blank" rel="noopener">
+          <div class="sample-media"><img src="assets/img/storefront.webp" alt="Bazaar Store" loading="lazy" /></div>
+          <div class="sample-body"><h3>Bazaar Store</h3><span class="sample-tag">Commerce</span><p>Cart pricing and promos, stock reservation, payment adapters and an order state machine.</p><span class="sample-foot">MIT · read the code →</span></div>
+        </a>
+        <button class="sample-preview" type="button" data-llms="skip" aria-label="Preview the Bazaar Store demo" aria-pressed="false"><span class="sp-glyph" aria-hidden="true">▶</span><span class="sp-label">Preview</span></button>
+      </div>
+      <div class="sample-card reveal" data-tilt data-loop="assets/img/relay.mp4">
+        <a class="sample-link" href="https://arvion-technology.github.io/labs/demos/relay/demo/" target="_blank" rel="noopener">
+          <div class="sample-media"><img src="assets/img/relay.webp" alt="Relay" loading="lazy" /></div>
+          <div class="sample-body"><h3>Relay</h3><span class="sample-tag">AI support</span><p>Cited answers, tool calls, a confidence threshold, human hand-off and an evaluation harness.</p><span class="sample-foot">MIT · read the code →</span></div>
+        </a>
+        <button class="sample-preview" type="button" data-llms="skip" aria-label="Preview the Relay demo" aria-pressed="false"><span class="sp-glyph" aria-hidden="true">▶</span><span class="sp-label">Preview</span></button>
+      </div>
+      <div class="sample-card reveal" data-tilt data-loop="assets/img/notewise.mp4">
+        <a class="sample-link" href="https://arvion-technology.github.io/labs/demos/notewise/demo/" target="_blank" rel="noopener">
+          <div class="sample-media"><img src="assets/img/notewise.webp" alt="Notewise" loading="lazy" /></div>
+          <div class="sample-body"><h3>Notewise</h3><span class="sample-tag">Documents</span><p>Block tree, slash commands, nesting, coalesced undo and Markdown round-trip.</p><span class="sample-foot">MIT · read the code →</span></div>
+        </a>
+        <button class="sample-preview" type="button" data-llms="skip" aria-label="Preview the Notewise demo" aria-pressed="false"><span class="sp-glyph" aria-hidden="true">▶</span><span class="sp-label">Preview</span></button>
+      </div></div>
   </section>
 
   <section class="section about">

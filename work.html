@@ -244,13 +244,13 @@
   <div class="section-head reveal">
     <p class="eyebrow">Look closer</p>
     <h2>The work, from <em class="grad-serif">every side.</em></h2>
-    <p class="sub">Six real screens from the studio, arranged as a ring. Drag to turn it, or let it rotate. Every one is a working build, not a mockup.</p>
+    <p class="sub"><span class="ring-copy-static">Six real screens from the studio. Every one is a working build, not a mockup.</span><span class="ring-copy-live" data-llms="skip">Six real screens from the studio, arranged as a ring. Drag or use the arrow keys to turn it, or let it rotate. Every one is a working build, not a mockup.</span></p>
   </div>
   <div class="ring-wrap reveal">
-    <div class="ring" id="ring" role="group" tabindex="0" aria-label="Interactive ring of six product screenshots. Use the left and right arrow keys, or drag, to rotate.">
-      <figure class="ring-card" style="--i:0"><img src="assets/img/ring-pulse.webp" alt="Pulse · analytics" loading="lazy" width="1200" height="750" /><figcaption>Pulse · analytics</figcaption></figure><figure class="ring-card" style="--i:1"><img src="assets/img/ring-notewise.webp" alt="Notewise · documents" loading="lazy" width="1200" height="750" /><figcaption>Notewise · documents</figcaption></figure><figure class="ring-card" style="--i:2"><img src="assets/img/ring-storefront.webp" alt="Bazaar Store · commerce" loading="lazy" width="1200" height="750" /><figcaption>Bazaar Store · commerce</figcaption></figure><figure class="ring-card" style="--i:3"><img src="assets/img/ring-relay.webp" alt="Relay · AI support" loading="lazy" width="1200" height="750" /><figcaption>Relay · AI support</figcaption></figure><figure class="ring-card" style="--i:4"><img src="assets/img/ring-whiteboard.webp" alt="Canvas · whiteboard" loading="lazy" width="1200" height="750" /><figcaption>Canvas · whiteboard</figcaption></figure><figure class="ring-card" style="--i:5"><img src="assets/img/ring-atlas-portal.webp" alt="Atlas · operator console" loading="lazy" width="1200" height="750" /><figcaption>Atlas · operator console</figcaption></figure>
+    <div class="ring" id="ring" role="group" aria-label="Six product screenshots from the studio">
+      <figure class="ring-card" style="--i:0"><img draggable="false" src="assets/img/ring-pulse.webp" alt="Pulse · analytics" loading="lazy" width="1200" height="750" /><figcaption>Pulse · analytics</figcaption></figure><figure class="ring-card" style="--i:1"><img draggable="false" src="assets/img/ring-notewise.webp" alt="Notewise · documents" loading="lazy" width="1200" height="750" /><figcaption>Notewise · documents</figcaption></figure><figure class="ring-card" style="--i:2"><img draggable="false" src="assets/img/ring-storefront.webp" alt="Bazaar Store · commerce" loading="lazy" width="1200" height="750" /><figcaption>Bazaar Store · commerce</figcaption></figure><figure class="ring-card" style="--i:3"><img draggable="false" src="assets/img/ring-relay.webp" alt="Relay · AI support" loading="lazy" width="1200" height="750" /><figcaption>Relay · AI support</figcaption></figure><figure class="ring-card" style="--i:4"><img draggable="false" src="assets/img/ring-whiteboard.webp" alt="Canvas · whiteboard" loading="lazy" width="1200" height="750" /><figcaption>Canvas · whiteboard</figcaption></figure><figure class="ring-card" style="--i:5"><img draggable="false" src="assets/img/ring-atlas-portal.webp" alt="Atlas · operator console" loading="lazy" width="1200" height="750" /><figcaption>Atlas · operator console</figcaption></figure>
     </div>
-    <p class="ring-hint"><span class="ring-dot"></span>Drag to rotate</p>
+    <p class="ring-hint" data-llms="skip"><span class="ring-dot" aria-hidden="true"></span><span class="ring-hint-text">Drag or use ← → to rotate</span><button class="ring-toggle" type="button" data-ring-toggle hidden>Pause rotation</button></p>
   </div>
 </section>
 
@@ -266,6 +266,7 @@
         <button type="button" class="mstep" data-slide="1"><b>02</b><span>Build</span><small>Working screens every week, not a status deck.</small></button>
         <button type="button" class="mstep" data-slide="2"><b>03</b><span>Test</span><small>Tests in CI before anything reaches production.</small></button>
         <button type="button" class="mstep" data-slide="3"><b>04</b><span>Ship</span><small>Release, monitoring and a runbook you keep.</small></button>
+        <button class="mover-toggle" type="button" data-mover-toggle hidden data-llms="skip"><span class="mt-glyph" aria-hidden="true">❚❚</span><span class="mt-label">Pause demo</span></button>
       </div>
       <div class="mover-stage reveal">
         <div class="mover-frame">
@@ -322,25 +323,37 @@
     <div class="section-head reveal">
       <p class="eyebrow">Engineering samples</p>
       <h2>Read the code. Run <em class="grad-serif">the tests.</em></h2>
-      <p class="sub">Each sample has a live demo, a README that states its limits, and tests in CI. Hover a card to see the recorded demo.</p>
+      <p class="sub">Each sample has a live demo, a README that states its limits, and tests in CI.<span class="hint-demo" data-llms="skip"><span class="hint-hover"> Hover or focus a card to see the recorded demo.</span><span class="hint-touch"> Tap Preview on a card to see the recorded demo.</span><span class="hint-calm"> Press Preview on a card to see the recorded demo.</span></span></p>
     </div>
     <div class="sample-grid">
-      <a class="sample-card reveal" data-tilt href="https://arvion-technology.github.io/labs/demos/pulse/demo/" target="_blank" rel="noopener" data-loop="assets/img/pulse.mp4">
-        <div class="sample-media"><img src="assets/img/pulse.webp" alt="Pulse" loading="lazy" /></div>
-        <div class="sample-body"><h3>Pulse</h3><span class="sample-tag">Analytics</span><p>Ordered funnels, weekly retention cohorts and live events over a seeded 120k-event dataset.</p><span class="sample-foot">MIT · read the code →</span></div>
-      </a>
-      <a class="sample-card reveal" data-tilt href="https://arvion-technology.github.io/labs/demos/storefront/demo/" target="_blank" rel="noopener" data-loop="assets/img/storefront.mp4">
-        <div class="sample-media"><img src="assets/img/storefront.webp" alt="Bazaar Store" loading="lazy" /></div>
-        <div class="sample-body"><h3>Bazaar Store</h3><span class="sample-tag">Commerce</span><p>Cart pricing and promos, stock reservation, payment adapters and an order state machine.</p><span class="sample-foot">MIT · read the code →</span></div>
-      </a>
-      <a class="sample-card reveal" data-tilt href="https://arvion-technology.github.io/labs/demos/relay/demo/" target="_blank" rel="noopener" data-loop="assets/img/relay.mp4">
-        <div class="sample-media"><img src="assets/img/relay.webp" alt="Relay" loading="lazy" /></div>
-        <div class="sample-body"><h3>Relay</h3><span class="sample-tag">AI support</span><p>Cited answers, tool calls, a confidence threshold, human hand-off and an evaluation harness.</p><span class="sample-foot">MIT · read the code →</span></div>
-      </a>
-      <a class="sample-card reveal" data-tilt href="https://arvion-technology.github.io/labs/demos/notewise/demo/" target="_blank" rel="noopener" data-loop="assets/img/notewise.mp4">
-        <div class="sample-media"><img src="assets/img/notewise.webp" alt="Notewise" loading="lazy" /></div>
-        <div class="sample-body"><h3>Notewise</h3><span class="sample-tag">Documents</span><p>Block tree, slash commands, nesting, coalesced undo and Markdown round-trip.</p><span class="sample-foot">MIT · read the code →</span></div>
-      </a></div>
+      <div class="sample-card reveal" data-tilt data-loop="assets/img/pulse.mp4">
+        <a class="sample-link" href="https://arvion-technology.github.io/labs/demos/pulse/demo/" target="_blank" rel="noopener">
+          <div class="sample-media"><img src="assets/img/pulse.webp" alt="Pulse" loading="lazy" /></div>
+          <div class="sample-body"><h3>Pulse</h3><span class="sample-tag">Analytics</span><p>Ordered funnels, weekly retention cohorts and live events over a seeded 120k-event dataset.</p><span class="sample-foot">MIT · read the code →</span></div>
+        </a>
+        <button class="sample-preview" type="button" data-llms="skip" aria-label="Preview the Pulse demo" aria-pressed="false"><span class="sp-glyph" aria-hidden="true">▶</span><span class="sp-label">Preview</span></button>
+      </div>
+      <div class="sample-card reveal" data-tilt data-loop="assets/img/storefront.mp4">
+        <a class="sample-link" href="https://arvion-technology.github.io/labs/demos/storefront/demo/" target="_blank" rel="noopener">
+          <div class="sample-media"><img src="assets/img/storefront.webp" alt="Bazaar Store" loading="lazy" /></div>
+          <div class="sample-body"><h3>Bazaar Store</h3><span class="sample-tag">Commerce</span><p>Cart pricing and promos, stock reservation, payment adapters and an order state machine.</p><span class="sample-foot">MIT · read the code →</span></div>
+        </a>
+        <button class="sample-preview" type="button" data-llms="skip" aria-label="Preview the Bazaar Store demo" aria-pressed="false"><span class="sp-glyph" aria-hidden="true">▶</span><span class="sp-label">Preview</span></button>
+      </div>
+      <div class="sample-card reveal" data-tilt data-loop="assets/img/relay.mp4">
+        <a class="sample-link" href="https://arvion-technology.github.io/labs/demos/relay/demo/" target="_blank" rel="noopener">
+          <div class="sample-media"><img src="assets/img/relay.webp" alt="Relay" loading="lazy" /></div>
+          <div class="sample-body"><h3>Relay</h3><span class="sample-tag">AI support</span><p>Cited answers, tool calls, a confidence threshold, human hand-off and an evaluation harness.</p><span class="sample-foot">MIT · read the code →</span></div>
+        </a>
+        <button class="sample-preview" type="button" data-llms="skip" aria-label="Preview the Relay demo" aria-pressed="false"><span class="sp-glyph" aria-hidden="true">▶</span><span class="sp-label">Preview</span></button>
+      </div>
+      <div class="sample-card reveal" data-tilt data-loop="assets/img/notewise.mp4">
+        <a class="sample-link" href="https://arvion-technology.github.io/labs/demos/notewise/demo/" target="_blank" rel="noopener">
+          <div class="sample-media"><img src="assets/img/notewise.webp" alt="Notewise" loading="lazy" /></div>
+          <div class="sample-body"><h3>Notewise</h3><span class="sample-tag">Documents</span><p>Block tree, slash commands, nesting, coalesced undo and Markdown round-trip.</p><span class="sample-foot">MIT · read the code →</span></div>
+        </a>
+        <button class="sample-preview" type="button" data-llms="skip" aria-label="Preview the Notewise demo" aria-pressed="false"><span class="sp-glyph" aria-hidden="true">▶</span><span class="sp-label">Preview</span></button>
+      </div></div>
     <div class="section-foot reveal"><a class="btn ghost" href="https://arvion-technology.github.io/labs/" target="_blank" rel="noopener">All 42 projects on Labs →</a></div>
   </section>
   

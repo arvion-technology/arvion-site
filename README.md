@@ -161,10 +161,13 @@ npx html-validate --config /tmp/pw/.htmlvalidate.json *.html
 
 The navigation and footer live in `index.html` and are synced outward, so a phone number or
 nav change is made once and pushed to all pages. Everything else is edited in the page file
-that owns it. Mark JS-only dynamic blocks `data-llms="skip"` so `llms-full.txt` keeps the
-authored copy around them but not their placeholders; `geo-schema.py` places the JSON-LD
-block before `</head>` idempotently, so repeated runs leave the head byte-identical. The
-Markdown extractor renders `<dt>/<dd>` rows as `**Term** — definition`.
+that owns it. Mark JS-only dynamic blocks, alternate copy and control labels `data-llms="skip"` so both
+`llms-full.txt` and the search index (`strip_skipped()`) keep the authored copy around them
+but not their JS-only placeholders; `geo-schema.py` places the JSON-LD block before
+`</head>` idempotently, so repeated runs leave the head byte-identical. The Markdown
+extractor renders `<dt>/<dd>` rows as `**Term** — definition`. `faq.html` is edited
+directly — its original scaffold `build-faq-page.py` is not in the pipeline and predates
+the two time-zone questions; do not rerun it over the 29-answer page.
 
 ## Themes and modes
 
@@ -226,14 +229,27 @@ Markdown extractor renders `<dt>/<dd>` rows as `**Term** — definition`.
   of 204; axe clean at 390 on all four. Scrollable `.table-wrap` regions on the offset
   table and `/why-us` are keyboard-focusable (`tabindex="0"`, `role="region"`, aria-label,
   visible focus ring).
-- Agent fact pack and claims audit (round 26): `company.json` 37,367 bytes (9.1 KB gzip) —
-  `sameAs`, 28-entry page index, 29 FAQs, 28 Quick answers, `sitemap`, `citationFormat`;
-  `llms.txt` 14,211 bytes with 14 answers; `llms-full.txt` 234,476 bytes. `audit-claims.py`
-  exits 0 with "28 indexable pages, 28 sitemap URLs, 29 FAQs, 28 Quick answers, 28 page
-  index entries, 14 llms answers, one inbox, registration/PAN consistent, time zone
-  consistent, no stale counts"; press-kit AI fact sheet (with the new Machine-readable row)
-  axe-clean at 1440 and 390; full sweep 29/29; `og:image:alt` on `/time-in-kathmandu`
-  corrected to its own share card.
+- Agent fact pack and claims audit (round 26; sizes current after round 27):
+  `company.json` 37,354 bytes (9.1 KB gzip) — `sameAs`, 28-entry page index, 29 FAQs, 28
+  Quick answers, `sitemap`, `citationFormat`; `llms.txt` 14,198 bytes with 14 answers;
+  `llms-full.txt` 234,336 bytes. `audit-claims.py` exits 0 with "28 indexable pages, 28
+  sitemap URLs, 29 FAQs, 28 Quick answers, 28 page index entries, 14 llms answers, one
+  inbox, registration/PAN consistent, time zone consistent, no stale counts"; press-kit AI
+  fact sheet (with the new Machine-readable row) axe-clean at 1440 and 390; full sweep
+  29/29; `og:image:alt` on `/time-in-kathmandu` corrected to its own share card.
+- Motion controls and touch previews (round 27): 77 checks — mover Pause/Play, reduced
+  motion starting paused, hover/focus/offscreen pausing, `aria-current`; ring live-only
+  hint/attributes/copy, Pause rotation, arrow keys, hover pause and a working drag
+  (`draggable="false"` images fixed native drag stealing pointer capture); sample cards with
+  Preview/Pause on touch and reduced motion plus hover/focus on pointers; project-wall
+  Pause/Play on desktop and touch; count-up static under reduced motion; no-JS fallbacks
+  with no dead controls; axe clean on `/work` and `/` at desktop, mobile, reduced motion and
+  light theme. Machine files contain no UI-only words (`data-llms="skip"` +
+  `strip_skipped()` in the search builder).
+- `audit-site.py` prints `OK: no problems found` again: `faq.html`'s meta description was
+  170 characters (limit 162); it is now 157 with matching og/twitter text and a synced
+  builder constant. `search-index.json` 198,388 bytes / 226 items / 128 answers (37.3 KB
+  gzip).
 - No broken internal links, no `hello@` address, no em dashes.
 - Field performance on the live site (Chromium 159, fresh profile, 1440×900, 24 Dec 2026):
   largest paint 0.25 to 0.58 s, layout shift at most 0.0067, zero third-party requests.
@@ -261,6 +277,24 @@ unrelated casino site when this was measured.
   `site.webmanifest`, all generated from the gold mark on the night-sky background.
 
 ## Changelog
+
+- **Motion controls and touch previews** every auto-moving element now has a visible brake,
+  and hover-only demo previews have a tap/keyboard path. `/work`: Pause/Play for the
+  auto-advancing demo (starts paused under reduced motion, pauses on hover/focus/offscreen,
+  `aria-current="step"`); Pause rotation for the 3D ring, whose hint/tabindex/interactive
+  aria-label/copy only appear when the ring is live (static copy on mobile, reduced motion
+  and no-JS); ring drag fixed (non-draggable images, `dragstart` prevented, user-select
+  none — a 90 px drag now turns 28.8°). `/work` and home sample cards are rebuilt as a link
+  plus a Preview/Pause button shown on touch and under reduced motion; sample copy adapts
+  ("Hover or focus…", "Tap Preview…", "Press Preview…"). Home project wall gets Pause
+  wall/Play wall and device-aware copy. Count-up stats respect reduced motion. All new
+  controls are progressive enhancement (hidden until JS) and marked `data-llms="skip"`;
+  `build-search-index.py` strips skipped elements (depth-aware) so no UI words leak into
+  machine files. **Fixes:** `faq.html` description 170 → 157 chars so `audit-site.py` passes
+  again; `build-faq-page.py` carries a do-not-rerun note. Sizes: llms.txt 14,198; company.json
+  37,354; llms-full 234,336; search-index 226 items / 128 answers / 193.7 KB. Tests: 77
+  motion checks, full sweep 29/29, axe clean (desktop/mobile/reduced/light), search
+  regressions, html-validate 0.
 
 - **Agent fact pack and claims audit** `company.json` becomes the machine entry point:
   `sameAs`, `answers {faqs: 29, quickAnswers: 28}`, a 28-page `pageIndex`, all 29 FAQ

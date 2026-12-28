@@ -2043,3 +2043,85 @@ table.compare.tz-table tr.is-home td.area { color: var(--gold-3); }
   table.compare.tz-table th, table.compare.tz-table td { padding: 11px 6px; }
   table.compare.tz-table td:nth-child(3), table.compare.tz-table td:nth-child(4) { font-size: 11.5px; }
 }
+
+/* --------------------------------------------------------------------------
+   v20: motion controls — a brake for every moving thing, touch previews
+   -------------------------------------------------------------------------- */
+
+/* Sample cards are now a wrapper: the demo link plus an explicit Preview
+   button (shown on touch devices and when reduced motion is requested). The
+   button stays hidden until app.js wires it, so it is never a dead control. */
+.sample-card { position: relative; }
+.sample-link { display: flex; flex-direction: column; flex: 1; color: inherit; text-decoration: none; }
+.sample-preview {
+  display: none; position: absolute; top: 10px; right: 10px; z-index: 3;
+  align-items: center; gap: 6px; padding: 7px 11px; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28); background: rgba(6, 9, 16, 0.72); color: #fff;
+  font-family: var(--font-mono); font-size: 10px; font-weight: 500; line-height: 1;
+  letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.sample-preview:hover, .sample-preview:focus-visible { border-color: var(--gold); color: var(--gold); }
+.sample-preview .sp-glyph { font-size: 9px; color: var(--gold); }
+.sample-preview[hidden] { display: none; }
+@media (hover: none), (pointer: coarse) {
+  .sample-card[data-enhanced] .sample-preview { display: inline-flex; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sample-card[data-enhanced] .sample-preview { display: inline-flex; }
+}
+
+/* Samples copy: only promises what the current device can do, and only once
+   the previews are actually wired. */
+.hint-demo, .hint-touch, .hint-calm { display: none; }
+.samples.is-live .hint-demo { display: inline; }
+@media (hover: none), (pointer: coarse) {
+  .samples.is-live .hint-hover { display: none; }
+  .samples.is-live .hint-touch { display: inline; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .samples.is-live .hint-hover, .samples.is-live .hint-touch { display: none; }
+  .samples.is-live .hint-calm { display: inline; }
+}
+
+/* Ring: the "drag / arrow keys" copy and hint only appear when app.js has
+   actually enabled the 3D ring (wide viewport, motion allowed, no ringstatic). */
+.ring-copy-live { display: none; }
+.ring-section.ring-live .ring-copy-live { display: inline; }
+.ring-section.ring-live .ring-copy-static { display: none; }
+.ring-hint { display: none; }
+.ring-section.ring-live .ring-hint { display: flex; }
+.ring-toggle {
+  margin-left: 4px; padding: 6px 12px; border-radius: 999px;
+  border: 1px solid var(--line-strong); background: rgba(255, 255, 255, 0.04); color: var(--text);
+  font-family: var(--font-mono); font-size: 10px; font-weight: 500; line-height: 1;
+  letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer;
+}
+.ring-toggle:hover, .ring-toggle:focus-visible { border-color: var(--gold); color: var(--gold); }
+.ring-toggle[hidden] { display: none; }
+.ring-section.ring-paused .ring-dot { animation: none; opacity: 0.55; }
+.ring, .ring-card img { user-select: none; -webkit-user-select: none; }
+.ring-card img { -webkit-user-drag: none; }
+
+/* Mover (the auto-advancing demo): pause/play, hidden until wired. */
+.mover-toggle {
+  display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
+  margin-top: 4px; padding: 9px 15px; border-radius: 999px;
+  border: 1px solid var(--line-strong); background: transparent; color: var(--text);
+  font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; line-height: 1;
+  letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer;
+}
+.mover-toggle:hover, .mover-toggle:focus-visible { border-color: var(--gold); color: var(--gold); }
+.mover-toggle .mt-glyph { font-size: 9px; color: var(--gold); }
+.mover-toggle[hidden] { display: none; }
+
+/* Project wall (home): pause control, hidden until the wall is running. */
+.wall-hint { display: none; }
+.build-wall.is-live .wall-hint { display: inline; }
+.wall-hint-touch { display: none; }
+@media (hover: none), (pointer: coarse) {
+  .wall-hint-hover { display: none; }
+  .wall-hint-touch { display: inline; }
+}
+.wall-toggle[hidden] { display: none; }
+.proj-marquee.is-paused .proj-track { animation-play-state: paused; }
