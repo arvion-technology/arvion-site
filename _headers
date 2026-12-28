@@ -7,6 +7,9 @@
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+  Origin-Agent-Cluster: ?1
+  X-DNS-Prefetch-Control: off
   X-Permitted-Cross-Domain-Policies: none
   Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-cEsFsBBmA1zk0x0ua4qIBBvxcNFwFqB2N7QKW06kEoM=' 'sha256-8BN5fWf3AUxg++Onu5q4HqU9zWB+iahheL2IHglSLZo='; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'
 
