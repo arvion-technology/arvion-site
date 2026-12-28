@@ -153,6 +153,10 @@ unrelated casino site when this was measured.
 
 ## Changelog
 
+- **HTML hygiene** removed duplicate `</body></html>` before the footer on 13 generated pages,
+  added the missing `#services` anchor, `type="button"` on mover-step buttons and `type` on two
+  contact inputs; `html-validate` (recommended preset) now exits 0 on all 25 pages and an anchor
+  audit reports 0 dead fragments.
 - **GEO layer** `robots.txt` AI crawler rules, `llms.txt` + `llms-full.txt`, Quick answer bands on
   the homepage, 8 service pages, 3 guides and 4 company pages, "Cite this page" cards with copy
   buttons, an AI fact sheet on the press kit, and schema upgrades (WebPage nodes, HowTo on
