@@ -153,6 +153,10 @@ unrelated casino site when this was measured.
 
 ## Changelog
 
+- **Query-driven pass (28 Dec 2026)** titles/meta aligned to Search Console queries for the
+  AI, outsourcing and mobile pages and the home page; one new FAQ (+ FAQPage) on each; a
+  machine-readable `company.json` fact sheet linked from the press kit, `llms.txt` and every
+  page head.
 - **Search Console (28 Dec 2026)** all 24 sitemap URLs are indexed; 16 "page with redirect"
   are the `.html` variants; sitemap Success; 28 days: 8 clicks, 623 impressions, 1.3% CTR,
   average position 17. Labs property was at 1 indexed page; indexing was requested for the
