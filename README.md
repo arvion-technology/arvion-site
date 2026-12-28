@@ -153,6 +153,10 @@ unrelated casino site when this was measured.
 
 ## Changelog
 
+- **Search Console (28 Dec 2026)** all 24 sitemap URLs are indexed; 16 "page with redirect"
+  are the `.html` variants; sitemap Success; 28 days: 8 clicks, 623 impressions, 1.3% CTR,
+  average position 17. Labs property was at 1 indexed page; indexing was requested for the
+  16 top-level Labs pages (6 now report "URL is on Google").
 - **HTML hygiene** removed duplicate `</body></html>` before the footer on 13 generated pages,
   added the missing `#services` anchor, `type="button"` on mover-step buttons and `type` on two
   contact inputs; `html-validate` (recommended preset) now exits 0 on all 25 pages and an anchor
