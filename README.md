@@ -397,6 +397,8 @@ and `audit-claims.py` fails if they disagree).
   22/22, matrix35 clean, brief 53/53, claims/axe 36/36, nav 10/10, anchors 9/9, nojs33
   32/32, cluster34 28/28, sweep 30/30, audits OK, html-validate 0.
 
+- Hero-poster LCP preload, RFC 9116 security.txt, language-marked Nepali product names and a 29-page search coverage audit (round 41): every page now preloads `assets/img/hero-poster.webp` with `fetchpriority="high"` in `<head>` (the video poster is the LCP element; Lighthouse LCP insight flipped `priorityHinted` false → true and the poster request Medium → High, local LCP 3.4 → 3.2 s with a single request). Added `/security.txt` (Contact info@arviontech.net, Expires 2027-12-31, Preferred-Languages en, Canonical `/.well-known/security.txt`) with a `/.well-known/security.txt → /security.txt 200` rewrite, guarded by audit-claims; the llms.txt trust section now points to it. The six Devanagari product-name elements on index, work and the two case studies carry `lang="ne"` (screen-reader pronunciation), guarded by audit-claims. Search coverage: all 29 pages rank #1 for their own title query in the on-site palette. Re-verified external links 55/55 + 32/32; the 9-page advantage PDF is already tagged, titled and A4 (887,721 bytes); TLS is Google Trust Services WE1 on apex and www (valid to 28 Feb 2027, TLS 1.2 + 1.3). Owner-side DNS finding: SPF, Cloudflare MX and a Google site-verification TXT exist, but there is **no DMARC record, no DKIM selector and no CAA** — exact records to add are in `deliverables/v37/owner-actions.txt` (no DNS was changed here). Code 78 KB/361 KB (80,312 gzip bytes); llms.txt 16,666 and llms-full 261,486 (+133 for the disclosure line); PDF 887,721 unchanged. Tests: csp40 5/5, claims 36/36, privacy 30/30, audits OK, html-validate 0; live checks in `deliverables/v37/verification.txt`.
+
 - Hashed-script CSP, extra security headers, forced-colors support and a verified-facts llms.txt (round 40): `_headers` now sends `script-src 'self'` plus the two SHA-256 hashes of the only inline scripts (theme-init on all 30 pages, intro-init on index) — no script `'unsafe-inline'` — with `object-src 'none'`, Cross-Origin-Opener-Policy `same-origin`, Cross-Origin-Resource-Policy `same-origin` and `X-Permitted-Cross-Domain-Policies: none`. Enforced locally through a CSP-injecting Playwright route: theme restore, intro curtain, theme toggle, 5 pages and the search palette all run with 0 `securitypolicyviolation` events and 0 console errors; `audit-claims.py` guards the hashes and forbids script `unsafe-inline`. New `@media (forced-colors: active)` support drops decorative hero/video footage so copy sits on Canvas, flattens gradient text, forces CanvasText fills, keeps the hamburger bars/carousel dots/chart bars/check bullets visible with system colours, and underlines the two prose links that relied on colour alone (WCAG 1.4.1); forced-colors sweep = 35 page checks (30 desktop + 5 mobile), 0 non-contrast axe violations, 0 overflow. `llms.txt` gained a “Trust and verification (verified 29 December 2026)” section (180-check accessibility matrix, Lighthouse 100s, privacy sweep, security headers, code weight, SEO/GEO counts, spellcheck, PDFs): 16,533 bytes; llms-full 261,353. Comment banners in `styles-v3.css` were normalised (4.5 KB of dashes removed) and the forced-colors CSS added, so code weight fell to **78 KB gzipped / 361 KB raw** (80,284 gzip bytes); the PDF was rebuilt (9 pages, 887,721 bytes) and now quotes 361 KB; README current figures and PDF source updated; claims audit OK. Tests: csp40 5/5, forced40 35/35 clean, matrix39 clean (180 checks), claims 36/36, sweep 30/30, reduced 30/30, audits OK, html-validate 0; live checks in `deliverables/v36/verification.txt`.
 
 - True WCAG 2.2 matrix (incl. light theme), 320 px reflow, footer/nav fixes and a 30-page spellcheck (round 39): a corrected shot-mode axe matrix (30 pages × 1440/390/320 × dark/light = 180 page checks, plus 30 text-spacing and 30 no-JS) found and fixed three real issues — light-theme contrast on `.wf-num` workflow badges (`#17120a` on `#855514` = 2.93:1 → white = 6.35:1; also applied to the mobile-menu CTA and skip link), footer links below the 24 px WCAG 2.5.8 target minimum (18.8 px tall → 26 px targets), and the nav menu button shrinking to 20 px and sitting 4 px past a 320 px viewport (now 40×40 px in a compact ≤380 px nav). The round-35 light theme had never been truly audited: those runs waited 260 ms after DOMContentLoaded without shot mode, so axe left color-contrast in the incomplete bucket; matrix39 waits for load + 550 ms in shot mode and includes WCAG 2.2 rules. Result: 0 axe violations, 0 overflow across 180 checks; text-spacing 1.4.12 clean on 30 pages; no-JS clean on 30 pages. cspell (en-GB + 85-word allowlist): 30 pages, 292,909 characters, 0 unknown words. Code stays 78 KB/364 KB (79,977 gzip bytes); PDF 894,628 unchanged; tests: matrix39 clean, claims 36/36, a11y 22/22, nojs 33/33, reduced 30/30, sweep 30/30, nav 10/10, CLS 0.0000, audits OK, html-validate 0.
@@ -455,6 +457,34 @@ are measured separately by `measure-site.mjs` against the live apex.
   `site.webmanifest`, all generated from the gold mark on the night-sky background.
 
 ## Changelog
+
+- **Hero-poster LCP preload, security.txt, Devanagari language marking and search coverage (round 41)**
+  **LCP preload.** Lighthouse's `lcp-discovery-insight` had been flagging the hero video
+  poster as `priorityHinted: false`. Every page now preloads
+  `assets/img/hero-poster.webp` with `fetchpriority="high"` in `<head>` (after the font
+  preloads). Local Lighthouse (home, mobile throttling): `priorityHinted` false → true,
+  the poster request priority Medium → High (one request, no duplicate), LCP 3.4 s →
+  3.2 s. The 92-byte line on index keeps raw weight at 361 KB. **security.txt.** Added
+  `/security.txt` per RFC 9116 (`Contact: mailto:info@arviontech.net`, `Expires:
+  2027-12-31`, `Preferred-Languages: en`, `Canonical:
+  https://arviontech.net/.well-known/security.txt`) and a `/.well-known/security.txt
+  → /security.txt 200` rewrite in `_redirects`; audit-claims requires the file, its
+  fields and the rewrite; the llms.txt trust section points to it (+133 bytes; llms.txt
+  16,666, llms-full 261,486). **Language marking.** The six Devanagari product-name
+  elements (index ×2, work ×2, both case studies ×1) now carry `lang="ne"` so screen
+  readers switch pronunciation; audit-claims fails on any Devanagari text without it.
+  **Search coverage.** All 29 indexable pages rank **#1** in the on-site palette for
+  their own title query (29/29, no missing results). **Re-verified:** external links
+  55/55 and self-canonical URLs 32/32; the 9-page advantage PDF is already Tagged (yes),
+  titled and A4 at 887,721 bytes; TLS is Google Trust Services WE1 with separate apex and
+  www certificates (valid 30 Nov 2026 → 28 Feb 2027) and TLS 1.2 + TLS 1.3 both work.
+  **Owner-side DNS finding (not changed here):** SPF (`include:_spf.mx.cloudflare.net
+  ~all`), Cloudflare Email Routing MX and a Google site-verification TXT are present,
+  but `_dmarc.arviontech.net` has no TXT record, no DKIM selector was found, and there is
+  no CAA record — exact records to add and rollout advice are in
+  `deliverables/v37/owner-actions.txt`. Code 78 KB gzipped / 361 KB raw (80,312 gzip
+  bytes); PDF 887,721 unchanged. Tests: csp40 5/5, claims 36/36, privacy 30/30, audits
+  OK, html-validate 0; live checks in `deliverables/v37/verification.txt`.
 
 - **Hashed-script CSP, extra security headers, forced-colors support and verified facts in llms.txt (round 40)**
   **Security headers.** The Content-Security-Policy no longer allows script

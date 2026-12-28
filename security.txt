@@ -1,0 +1,6 @@
+# Arvion Technologies — security contact (RFC 9116)
+# Report suspected vulnerabilities in arviontech.net or Arvion software to the monitored inbox.
+Contact: mailto:info@arviontech.net
+Expires: 2027-12-31T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://arviontech.net/.well-known/security.txt
