@@ -27,7 +27,7 @@ Live: https://arvion-technology.github.io/arvion-site/
 | `how-to-write-a-software-project-brief.html` | Guide: the nine parts of a one-page brief, a worked example, six mistakes, a copyable template and an in-browser brief builder (copy or mailto; nothing stored) |
 | `careers.html` | How hiring works, what you get, internships |
 | `404.html` | Not found, with a "pick a door" grid |
-| `downloads/arvion-website-advantage.pdf` | Nine-page comparison document (revalidated, not immutable) |
+| `downloads/arvion-website-advantage.pdf` | Ten-page comparison document, including the generative-engine optimization (GEO) page (revalidated, not immutable) |
 | `downloads/arvion-competitor-comparison.pdf` | Six-page measured comparison against nine studios in Nepal, Australia and worldwide (30 Nov 2026 snapshot) |
 | `assets/video/ring.mp4` | Six-second seamless loop of the work ring |
 
@@ -219,20 +219,25 @@ and `audit-claims.py` fails if they disagree).
 ## Verified each release
 
 - Responsive audit at 390 / 768 / 1024 / 1440 px across all pages: no horizontal overflow.
-- Search: opens by click and Ctrl/⌘+K, traps and restores focus, fetches the index only on
-  the first query; the index covers each page's visible body copy plus grounded buyer
-  aliases (round 49), so terms the copy states in other words ("pricing", "ecommerce",
+- Search: opens by click, Ctrl/⌘+K, or a shareable `?q=` link (`/?q=pricing` opens the
+  palette with the query already run; the URL tracks the query while the palette is open
+  and Escape clears `q`), traps and restores focus, fetches the index only on the first
+  query; the index covers each page's visible body copy plus grounded buyer aliases
+  (round 49), so terms the copy states in other words ("pricing", "ecommerce",
   "security", "experience", "founders", "jobs", "hire flutter developer") reach the page
-  that answers them while unsupported terms stay empty; question queries show a Direct
-  answer card with the full answer and source; a +80 phrase bonus when a 3+ word query
-  appears whole in the question keeps "what time is it in kathmandu" on the FAQ answer
-  while "kathmandu time" returns the reference page; axe-core clean with the palette and
-  the answer card open on desktop and mobile.
+  that answers them while unsupported terms stay empty; title matching is prefix-aware
+  but never mid-word, and 3-char-or-shorter tokens must be whole words in
+  keywords/snippets (round 50), so `ios`, `sla`, `art`, `ion` and `nda` resolve cleanly;
+  question queries show a Direct answer card with the full answer and source; a +80
+  phrase bonus when a 3+ word query appears whole in the question keeps "what time is it
+  in kathmandu" on the FAQ answer while "kathmandu time" returns the reference page;
+  axe-core clean with the palette and the answer card open on desktop and mobile.
 - Social: every indexable page has its own absolute `og:image` (1200×630, file present),
   width/height, `og:image:alt`, and matching `twitter:image` / `twitter:image:alt`.
 - Structured data: BreadcrumbList mirrors each page's visible crumbs; guides carry Article
   + FAQPage (with wordCount and timeRequired), and the choosing and project-brief guides add
-  HowTo (the brief guide's nine parts); the AI guide answers the AI buyer queries.
+  HowTo (the brief guide's nine parts); the AI guide answers the AI buyer queries; the
+  WebSite node carries a SearchAction pointing at the shareable `/?q=` endpoint (round 50).
 - Accessibility tree audit: zero unnamed links, buttons or inputs, exactly one `h1` per page,
   no heading-level skips, visible focus on every control.
 - Contrast: every text pair passes WCAG AA in both themes.
@@ -404,6 +409,8 @@ and `audit-claims.py` fails if they disagree).
   22/22, matrix35 clean, brief 53/53, claims/axe 36/36, nav 10/10, anchors 9/9, nojs33
   32/32, cluster34 28/28, sweep 30/30, audits OK, html-validate 0.
 
+- Search v2: shareable `?q=` deep links, SearchAction schema, short-token precision and note refresh (round 50): `https://arviontech.net/?q=pricing` now skips the intro, opens the ⌘K palette with the query already run, and the URL follows the query while the palette is open (`history.replaceState`; Escape closes and removes `q` while keeping other params such as `?shot=1`). Every page's `WebSite` node carries a `SearchAction` (`target` EntryPoint `https://arviontech.net/?q={search_term_string}`, `query-input` `required name=search_term_string`) — 30/30 pages, node count still **164**. The scorer dropped its mid-word title fallback and requires 3-char-or-shorter tokens to be whole words in keywords/snippets: `ios` now returns Home + the mobile-app Direct answer/service instead of “Can I send the same brief to several studios?”, `sla`/`art`/`ion` return honest no-results (was Work/“start”/“Motion”), and `nda` keeps its Direct answer while dropping the “Nimananda” person match; `api`, `rag`, `mvp`, `seo`, `aws`, `ios apps`, `web apps` and the 64-query buyer matrix keep their top results. The palette note flips to “237 entries · zero trackers” as soon as the index loads, not only after returning to idle. No content/URL/index changes: `search-index.json` is byte-identical (297,011 B; 237 items / 138 answers); `app.js` +872 B of behavior offset by 1,082 B of compacted comment banners (−210 B net) and `index.html` +187 B for SearchAction. Weight still **79 KB gzipped / 362 KB raw** (80,743 gzip bytes; raw 370,983 B, 217 B headroom); llms-full 261,730 → **261,822 B** (+92 for the why-us sentence; trust copy count 293,086), llms.txt 16,819 and company.json 38,362 unchanged; `site-measurements.json` updated. The public advantage PDF is now a **10-page** document (**980,918 bytes**, was 9 pages / 912,835 B): the two stale “78 KB” stats are fixed to **79 KB**, and a new page 9 — “Built for generative search” — documents the generative-engine optimization (GEO) layer: 164 JSON-LD nodes, SearchAction, llms/company/search files, robots access, answer-first copy, grounded search, and an explicit “what we claim / what we do not” caveat; `why-us.html` and the README table now say ten-page, and `audit-claims.py` requires the GEO facts, rejects “78 KB”/“nine-page”, and expects 10 pages. Verified: search50 32/32 (schema, precision, `?q=` deep links on home and a subpage, URL sync/clear, note refresh, hostile `?q=` renders as text with no elements or script, axe clean with the palette open, lazy 0/0/1), search49 35/35, searchcov41 29/29, searcha11y31 13/13, search48 zeros 2, geo50 13/13 (PDF 10 pages/tagged/embedded fonts, 79 KB, GEO content, no stale 78 KB; why-us/README copy), matrix 180 checks, states 1,569-tab crawl, sweep 30/30, claims 36/36, csp40 8/8, noJS 34/34, reflow45 74/74, meta47 11/11, a11y48 10/10, audits OK, html-validate/spellcheck/ESLint 0. Live checks in `deliverables/v46/verification.txt`.
+
 - On-site search relevance: visible body copy, compound joins and grounded buyer aliases (round 49): the ⌘K palette returned zero for **11 of 64 realistic buyer queries** (a 103-query probe returned zero for 32) and mis-ranked `company profile` and `support after launch`. The index now also covers each page's visible body copy inside `<main>` — paragraphs, list items, table rows, definition lists and span-only tech strips — capped at 4,800 chars per page, while FAQ and Quick answers are indexed once as their own Answer entries instead of being duplicated inside page cores. Hyphenated compounds also index their closed form (`e-commerce`→`ecommerce`, `post-launch`→`postlaunch`; `timezone` is an explicit alias on the time page only, so passing "time-zone" mentions elsewhere do not outrank it). Grounded `KEYWORD_EXTRAS`/`ANSWER_KEYWORDS` route what the copy expresses in other words: `pricing`/`software pricing`→cost guide, `security`→Cloud & DevOps, `experience`→Work, `founders`→About, `jobs`→Careers, `ecommerce`→web development, `hire flutter developer`→mobile, `company profile`/`startup`/`education`/`industries`→press kit, `aws migration`/`cloud migration`→Cloud & DevOps, `warranty`/`guarantee`/`support after launch`/`postlaunch`→the after-launch answer (which promises no warranty; it states the runbook, handover, monitoring and monthly team actually provided), `ip ownership`→the code-ownership answer. Four generic words (`pricing`, `experience`, `founders`, `jobs`) are kept out of other entries' keywords so the title-weighted scorer cannot put a passing mention ahead of the page that answers it; the copy does not claim NGO/healthcare work or Django/Laravel/Shopify/WooCommerce/Figma/MySQL/PayPal/GDPR/WCAG/agile/scrum terms, so those stay honestly empty. No HTML, CSS or JS changed. Index: **237 items / 138 answers** unchanged, **297,011 bytes (290.0 KB) / 65,749 gzip / 49,896 brotli** (was 213,113 B), still fetched only on the first query. Verified: search49 **35/35** (64-query buyer matrix with expected top-1 pages, 26 recall variants, 14 absent terms stay empty, index invariants, lazy fetch, Direct answer card, no-results fallback), searchcov41 **29/29 rank #1**, searcha11y31 13/13, search48 zeros **11→2** (only NGO and healthcare), 103-query probe zeros **32→14**, searchdeep/time/focus/anchors/cluster/error suites pass, audits OK, code weight unchanged at **79 KB gzipped / 362 KB raw**. Live checks in `deliverables/v45/verification.txt`.
 
 - Accessibility semantics: input purpose, table headers, and an announced contact-form status (round 48): the contact form now carries `autocomplete="name"` / `"email"` / `"organization"` on its personal-data fields (WCAG 1.3.5; `brief-project` already had `organization`), the two `/why-us` tables gained screen-reader captions (“Agency site compared with this site”, “Measured page performance: four representative pages”) and `scope="col"` on all 8 headers (the Kathmandu table already had both), and submitting the contact form now announces “Opening your email app with this brief. If nothing opens, write to info@arviontech.net.” through a `role="status"` / `aria-live="polite"` `.form-status` region (WCAG 4.1.3), hidden while empty and cleared when any field is edited. `audit-site.py` now guards table caption/scope, labelled `<nav>` landmarks, personal-data `autocomplete`, and the contact-status wiring: **tables 3/3 captioned, 12/12 headers scoped, autocomplete 4/4, navs 48/48 labelled**. Verified: a11y48 10/10 (45 form controls labelled, 76 nav landmarks, 0 nameless controls, status announced/cleared, axe clean with the status visible in dark desktop and light mobile, axe clean on why-us tables), alt/link audit clean (6 empty alts are redundant/decorative; no generic/filename alt, no vague link text), matrix 180 checks, sweep 30/30, claims 36/36, csp40 8/8, noJS 34/34, reflow45 74/74, meta47 11/11, audits OK, html-validate/spellcheck/CSS/ESLint 0. Weight still **79 KB gzipped / 362 KB raw** (80,463 gzip bytes; raw 371,006 B; 194 B headroom); llms-full 261,730 B (+91 from captions; trust copy count updated to 292,998 chars), llms.txt 16,819 B and company.json unchanged; PDF unchanged (912,835 B). Live checks in `deliverables/v44/verification.txt`.
@@ -494,6 +501,62 @@ are measured separately by `measure-site.mjs` against the live apex.
   `site.webmanifest`, all generated from the gold mark on the night-sky background.
 
 ## Changelog
+
+- **Search v2: shareable `?q=` deep links, SearchAction schema, short-token precision and note refresh (round 50)**
+  **The gaps.** (1) The palette had no shareable URL: `?q=` was ignored, and the WebSite
+  node had no `SearchAction`. (2) The unchanged scorer awarded 48 points for a mid-word
+  title match (`t.includes(v)`) and matched 3-char tokens as prefixes in keywords/snippets,
+  so `ios` ranked “Can I send the same brief to several studios?” first (stud**ios**), `art`
+  matched “start”, `ion` matched “Motion”, `sla` matched “Slack” on Work, and `nda` pulled
+  in “Dr. Nimananda Rijal”. (3) The palette note stayed “Indexed locally · zero trackers”
+  after results rendered, only updating when the palette returned to idle.
+  **Fixes (`app.js`, `geo-schema.py`, `audit-schema.py`, `audit-site.py`).**
+  `app.js`: `SEARCH_Q` reads `?q=` at load, skips the intro and opens the palette with the
+  query; `syncUrl()` keeps `?q=` in the URL with `history.replaceState` while searching and
+  removes it on Escape/close (other params such as `?shot=1` are preserved); the scorer no
+  longer uses `t.includes(v)` and builds a boundary-enforced regex for tokens ≤3 chars in
+  keywords/snippets/title-word matches; the index loader updates the note as soon as
+  `search-index.json` resolves. `geo-schema.py`: every WebSite node gets
+  `potentialAction: SearchAction` (`target` `EntryPoint`
+  `https://arviontech.net/?q={search_term_string}`, `query-input`
+  `required name=search_term_string`); 30/30 pages, 164 nodes unchanged; reruns are
+  idempotent. `audit-schema.py` now requires the SearchAction; `audit-site.py` requires the
+  deep-link/sync/precision/note wiring in app.js and fails if `t.includes(v)` returns.
+  Comment banners in app.js were compacted (−1,082 B) to make room for +872 B of behavior
+  and +187 B of SearchAction in index.html; raw stays 362 KB (370,983 B, 217 B headroom) and
+  gzip 79 KB (80,743 bytes).
+  **Verified.** New `search50` **32/32**: schema on 30 pages; precision (`ios`, `ios apps`,
+  `sla`, `art`, `ion`, `nda`, 20 buyer top-1s); `?q=pricing`/`?q=warranty`/subpage deep
+  links; URL sync with spaces and Escape cleanup; reopening restores the last query; empty
+  `?q=` does not open; hostile `?q=` renders as literal text with no elements/script; axe
+  clean with the palette open; lazy 0/0/1; no errors/CSP violations. Regression: search49
+  35/35, searchcov41 29/29 rank #1, searcha11y31 13/13, search48 zeros 2, anchors 9/9,
+  cluster 28/28, deep-link/time/focus/error/answer-card suites clean; matrix 180 checks,
+  states 1,569-tab crawl clean, sweep 30/30, claims 36/36, csp40 8/8, noJS 34/34, reflow45
+  74/74, meta47 11/11, a11y48 10/10, audits OK, html-validate/spellcheck/ESLint 0.
+  search-index.json unchanged (297,011 B, sha 35f16277…); llms/company unchanged.
+  **GEO PDF.** The public advantage PDF was stale and silent on GEO: its stats card
+  and comparison table still said 78 KB while the site was 79 KB, and it had no page on
+  answer engines. It is now a **10-page** document (980,918 B; was 9 pages / 912,835 B; screenshots are re-captured each build):
+  both 78 KB occurrences are corrected to 79 KB, and page 9 is a new “Built for
+  generative search” (GEO) page covering 164 JSON-LD nodes, SearchAction, llms.txt /
+  llms-full.txt / company.json / search-index.json, AI crawler access, answer-first
+  copy, grounded search, and a “what we claim, and what we do not” caveat (structure
+  and verified facts, no ranking or citation promise). `why-us.html` now says
+  “ten-page PDF … built for generative search and AI answer engines”; the README table
+  says “Ten-page comparison document”; `audit-claims.py` expects 10 pages, requires the
+  GEO facts, and rejects “78 KB”/“nine-page”. `geo50` 13/13 validates page count,
+  tagging, embedded fonts, the fixed 79 KB figures, the GEO content and the copy
+  alignment; the competitor PDF (6 pages, 253,724 B) is unchanged. The why-us
+  sentence also grew the spellchecked copy by 88 characters and llms-full by 92 B, so
+  the trust count (293,086) and PDF page-9 llms sizes were refreshed too.
+  **Residuals.** `?q=` is a UI/agent deep link, not an SEO landing URL: canonicals stay
+  clean. Google retired the sitelinks search box on 21 November 2024 and says the markup
+  need not be removed (https://developers.google.com/search/blog/2024/10/sitelinks-search-box),
+  so SearchAction is an entity/agent signal and the schema twin of a working `?q=`
+  feature, not a claimed rich result. Fourteen absent terms still return no-results;
+  `age` still word-prefix matches “Agency” by design. Owner-side DNS/content items
+  unchanged. No perfection claim.
 
 - **On-site search relevance: visible body copy, compound joins and grounded buyer aliases (round 49)**
   **The gaps.** A 64-query buyer probe of the ⌘K palette returned **zero** for 11 queries —

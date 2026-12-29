@@ -24,6 +24,9 @@
     });
   }
 
+  /* Shareable search link: ?q=... opens the palette with the query (and skips the intro). */
+  const SEARCH_Q = (new URLSearchParams(location.search).get("q") || "").trim();
+
   /* Interaction capabilities, read once. Everything moving checks these. */
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -37,7 +40,7 @@
     btn.removeAttribute("tabindex");
   };
 
-  /* ---------- scroll progress ---------- */
+  /* scroll progress */
   const progress = document.querySelector(".scroll-progress");
   const setProgress = () => {
     const h = document.documentElement;
@@ -45,7 +48,7 @@
     progress.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
   };
 
-  /* ---------- nav state + active link ---------- */
+  /* nav state + active link */
   const nav = document.querySelector(".nav");
   const navLinks = Array.from(document.querySelectorAll(".nav-links a"));
   const sections = Array.from(document.querySelectorAll("section[id]"));
@@ -62,7 +65,7 @@
     hashLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + current));
   };
 
-  /* ---------- reveal on scroll ---------- */
+  /* reveal on scroll */
   const revealEls = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver((entries) => {
@@ -73,7 +76,7 @@
     revealEls.forEach((el) => el.classList.add("in"));
   }
 
-  /* ---------- count-up stats ---------- */
+  /* count-up stats */
   const countEls = document.querySelectorAll(".num[data-count]");
   const runCount = (el) => {
     const target = Number(el.dataset.count || "0");
@@ -96,7 +99,7 @@
     countEls.forEach(runCount);
   }
 
-  /* ---------- custom cursor ---------- */
+  /* custom cursor */
   if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
     const dot = document.querySelector(".cursor-dot");
     const ring = document.querySelector(".cursor-ring");
@@ -119,7 +122,7 @@
     });
   }
 
-  /* ---------- sample card previews: hover/focus + Preview button ---------- */
+  /* sample card previews: hover/focus + Preview button */
   document.querySelectorAll(".sample-card[data-loop]").forEach((card) => {
     const media = card.querySelector(".sample-media");
     if (!media) return;
@@ -184,7 +187,7 @@
     }
   });
 
-  /* ---------- v4: showcase cards preview the live app on hover ---------- */
+  /* showcase cards preview the live app on hover */
   document.querySelectorAll(".show-card[data-loop]").forEach((card) => {
     const src = card.dataset.loop;
     let video = null;
@@ -211,7 +214,7 @@
     card.addEventListener("blur", hide);
   });
 
-  /* ---------- FAQ: close siblings on open (not for print) ---------- */
+  /* FAQ: close siblings on open (not for print) */
   let printDetails = false;
   const faqItems = document.querySelectorAll(".faq-item");
   faqItems.forEach((item) => {
@@ -220,7 +223,7 @@
     });
   });
 
-  /* ---------- hero gold-dust particles ---------- */
+  /* hero gold-dust particles */
   const canvas = document.querySelector(".hero-particles");
   if (canvas && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
     const ctx = canvas.getContext("2d");
@@ -282,7 +285,7 @@
     }, { passive: true });
   }
 
-  /* ---------- contact form: compose email, no backend ---------- */
+  /* contact form: compose email, no backend */
   const form = document.querySelector("#contact-form");
   if (form) {
     // role="status" announces the result; .form-status:empty hides it; edits clear it.
@@ -309,7 +312,7 @@
     });
   }
 
-  /* ---------- theme toggle (dark / light) ---------- */
+  /* theme toggle (dark / light) */
   const themeBtn = document.querySelector(".theme-toggle");
   const rootEl = document.documentElement;
   const themeQS = new URLSearchParams(location.search).get("theme");
@@ -328,7 +331,7 @@
     });
   }
 
-  /* ---------- 3D tilt on cards and photos ---------- */
+  /* 3D tilt on cards and photos */
   if (finePointer && !reduceMotion) {
     document.querySelectorAll("[data-tilt]").forEach((el) => {
       let raf = 0;
@@ -345,7 +348,7 @@
     });
   }
 
-  /* ---------- parallax on photo bands ---------- */
+  /* parallax on photo bands */
   const parallaxEls = Array.from(document.querySelectorAll("[data-parallax]"));
   if (parallaxEls.length && !reduceMotion) {
     let ticking = false;
@@ -367,7 +370,7 @@
     updateParallax();
   }
 
-  /* ---------- print: open every <details> so FAQ answers print ---------- */
+  /* print: open every <details> so FAQ answers print */
   const openForPrint = () => {
     printDetails = true;
     document.querySelectorAll("details").forEach((d) => { if (!d.open) d.open = true; });
@@ -384,8 +387,8 @@
     if (printMQ.matches) openForPrint();
   } catch (e) { /* older browsers */ }
 
-  /* ---------- section videos: load and play only when visible ---------- */
-  /* ---------- hero video: poster first, film when idle ---------- */
+  /* section videos: load and play only when visible */
+  /* hero video: poster first, film when idle */
   const heroVideo = document.querySelector("video[data-hero-video]");
   if (heroVideo) {
     const small = window.matchMedia("(max-width: 720px)").matches;
@@ -419,7 +422,7 @@
     }
   }
 
-  /* ---------- 3D ring gallery (drag / arrows / auto-rotate + pause) ---------- */
+  /* 3D ring gallery (drag / arrows / auto-rotate + pause) */
   const ring = document.getElementById("ring");
   const ringStatic = new URLSearchParams(location.search).has("ringstatic");
   const ringSection = ring ? ring.closest(".ring-section") : null;
@@ -467,7 +470,7 @@
     spin();
   }
 
-  /* ---------- marquee: duplicate track for a seamless loop (AT-hidden clones) ---------- */
+  /* marquee: duplicate track for a seamless loop (AT-hidden clones) */
   const track = document.querySelector(".marquee-track");
   if (track) {
     Array.from(track.children).forEach((el) => {
@@ -477,7 +480,7 @@
     });
   }
 
-  /* ---------- moving project carousel: autoplay, Pause, keys, reduced motion ---------- */
+  /* moving project carousel: autoplay, Pause, keys, reduced motion */
   const moverImg = document.getElementById("mover-img");
   if (moverImg) {
     const SLIDES = [
@@ -567,7 +570,7 @@
     if (userPaused) zeroBar(); else start();
   }
 
-  /* ---------- v3: rotating 3D type dial in the closing band ---------- */
+  /* rotating 3D type dial in the closing band */
   document.querySelectorAll(".cta-band .cta-inner").forEach((inner) => {
     if (inner.querySelector(".dial")) return;
     const text = "ARVION · DESIGN · BUILD · OPERATE · KATHMANDU · AUSTRALIA · ";
@@ -589,7 +592,7 @@
     inner.insertBefore(dial, inner.firstChild);
   });
 
-  /* ---------- v3: footer wordmark rises into place ---------- */
+  /* footer wordmark rises into place */
   const footerMark = document.querySelector(".footer-mark");
   if (footerMark) {
     if (SHOT || reduceMotion || !("IntersectionObserver" in window)) footerMark.classList.add("in");
@@ -601,7 +604,7 @@
     }
   }
 
-  /* ---------- GEO: copy-citation buttons (clipboard, no network) ---------- */
+  /* GEO: copy-citation buttons (clipboard, no network) */
   document.querySelectorAll(".cite-copy").forEach((btn) => {
     btn.addEventListener("click", async () => {
       const text = btn.dataset.copy || "";
@@ -622,7 +625,7 @@
     });
   });
 
-  /* ---------- mobile menu ---------- */
+  /* mobile menu */
   const toggle = document.querySelector(".nav-toggle");
   const mobileMenu = document.getElementById("mobile-menu");
   if (toggle && mobileMenu) {
@@ -653,12 +656,12 @@
     window.addEventListener("resize", () => { if (window.innerWidth > 1239) close(); }, { passive: true });
   }
 
-  /* ---------- v3: intro curtain (first visit, home only) ---------- */
+  /* intro curtain (first visit, home only) */
   const introEl = document.getElementById("intro");
   if (introEl) {
     let seen = false;
     try { seen = sessionStorage.getItem("arvion-intro") === "1"; } catch (e) { /* private mode */ }
-    if (SHOT || reduceMotion || seen) {
+    if (SHOT || reduceMotion || seen || SEARCH_Q) {
       rootEl.classList.remove("intro-on");
       introEl.remove();
     } else {
@@ -686,11 +689,11 @@
     }
   }
 
-  /* ---------- v3: ticker needs two copies for a seamless loop ---------- */
+  /* ticker needs two copies for a seamless loop */
   const tickerTrack = document.getElementById("ticker-track");
   if (tickerTrack) tickerTrack.innerHTML += tickerTrack.innerHTML;
 
-  /* ---------- v6: build wall — seamless loop + Pause/Play ---------- */
+  /* build wall — seamless loop + Pause/Play */
   const projMarquee = document.querySelector(".proj-marquee");
   const wallToggle = document.querySelector("[data-wall-toggle]");
   if (projMarquee && !reduceMotion) {
@@ -717,7 +720,7 @@
     }
   }
 
-  /* ---------- ticker and technology strip: local pause controls ---------- */
+  /* ticker and technology strip: local pause controls */
   const tickerEl = document.querySelector(".ticker");
   const tickerToggle = document.querySelector("[data-ticker-toggle]");
   if (tickerEl && tickerToggle && !reduceMotion) {
@@ -743,7 +746,7 @@
     syncTech();
   }
 
-  /* ---------- v3: number every section eyebrow (01, 02, ...) ---------- */
+  /* number every section eyebrow (01, 02, ...) */
   document.querySelectorAll(".section-head .eyebrow").forEach((el, i) => {
     if (el.querySelector(".eyebrow-n")) return;
     const n = document.createElement("span");
@@ -753,7 +756,7 @@
     el.insertBefore(n, el.firstChild);
   });
 
-  /* ---------- v3: dropdown menus announce their state ---------- */
+  /* dropdown menus announce their state */
   document.querySelectorAll(".nav-item").forEach((item) => {
     const link = item.querySelector(".nav-link");
     if (!link) return;
@@ -764,7 +767,7 @@
     item.addEventListener("focusout", (e) => { if (!item.contains(e.relatedTarget)) set(false); });
   });
 
-  /* ---------- v3: magnetic buttons (fine pointers only) ---------- */
+  /* magnetic buttons (fine pointers only) */
   if (finePointer && !reduceMotion) {
     document.querySelectorAll(".btn").forEach((btn) => {
       btn.addEventListener("pointermove", (e) => {
@@ -777,7 +780,7 @@
     });
   }
 
-  /* ---------- v5: right-side section rail ---------- */
+  /* right-side section rail */
   const railHeads = Array.from(document.querySelectorAll(".section-head"));
   if (railHeads.length >= 3 && window.matchMedia("(min-width: 1200px)").matches) {
     const rail = document.createElement("nav");
@@ -818,7 +821,7 @@
     }
   }
 
-  /* ---------- v4: page-transition veil ---------- */
+  /* page-transition veil */
   if (!SHOT && !reduceMotion) {
     const veil = document.createElement("div");
     veil.className = "page-veil";
@@ -855,7 +858,7 @@
     window.addEventListener("pageshow", () => { leaving = false; veil.classList.remove("on"); });
   }
 
-  /* ---------- v4: manifesto word reveal ---------- */
+  /* manifesto word reveal */
   document.querySelectorAll("[data-words]").forEach((el) => {
     if (!("IntersectionObserver" in window) || reduceMotion || SHOT) { el.classList.add("in"); return; }
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
@@ -889,7 +892,7 @@
     io.observe(el);
   });
 
-  /* ---------- v4: spotlight on the work cards ---------- */
+  /* spotlight on the work cards */
   if (finePointer && !reduceMotion) {
     document.querySelectorAll(".show-card").forEach((card) => {
       card.addEventListener("pointermove", (e) => {
@@ -900,7 +903,7 @@
     });
   }
 
-  /* ---------- v4: service index row highlight ---------- */
+  /* service index row highlight */
   const svcRows = Array.from(document.querySelectorAll(".svc-row"));
   const svcPanels = Array.from(document.querySelectorAll(".svc-panel"));
   if (svcRows.length && svcPanels.length && "IntersectionObserver" in window) {
@@ -921,7 +924,7 @@
     setSvc(svcPanels[0].dataset.svc);
   }
 
-  /* ---------- v3: 3D type — extrude headline, tilt with pointer ---------- */
+  /* 3D type — extrude headline, tilt with pointer */
   const type3d = document.querySelector("[data-type3d]");
   if (type3d) {
     const front = type3d.querySelector(".t3d-front");
@@ -971,7 +974,7 @@
     }
   }
 
-  /* ---------- v3: hero drifts as you scroll away ---------- */
+  /* hero drifts as you scroll away */
   const heroEl = document.querySelector(".hero");
   if (heroEl && !reduceMotion && !SHOT) {
     const heroInner = heroEl.querySelector(".hero-inner");
@@ -987,7 +990,7 @@
     window.addEventListener("scroll", () => { if (!heroTick) { heroTick = true; requestAnimationFrame(drift); } }, { passive: true });
   }
 
-  /* ---------- v7: stable FAQ/people ids ---------- */
+  /* stable FAQ/people ids */
   const slugId = (text) => (text || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 64).replace(/-+$/g, "");
   document.querySelectorAll("details.faq-item").forEach((item) => {
     const q = item.querySelector("summary");
@@ -1039,7 +1042,7 @@
   window.addEventListener("hashchange", revealHashTarget);
   revealHashTarget();
 
-  /* ---------- v7: search palette (build-search-index.py) ---------- */
+  /* search palette (build-search-index.py) */
   const searchOpeners = Array.from(document.querySelectorAll("[data-search-open]"));
   if (searchOpeners.length) {
     const isMac = /Mac|iPhone|iPad|iPod/.test((navigator.platform || "") + " " + (navigator.userAgent || ""));
@@ -1119,7 +1122,7 @@
       if (!indexPromise) {
         indexPromise = fetch("search-index.json")
           .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-          .then((doc) => { indexDoc = doc; return doc; })
+          .then((doc) => { indexDoc = doc; noteEl.textContent = doc.items.length + " entries · zero trackers"; return doc; })
           .catch((err) => { indexFailed = true; throw err; });
       }
       return indexPromise;
@@ -1143,14 +1146,15 @@
         let best = 0;
         for (const v of termVariants(term)) {
           const re = new RegExp("(^|[^a-z0-9])" + escRe(v));
+          // 3-char-or-shorter tokens must be whole words in k/s ("ios" ≠ "studios").
+          const reW = v.length <= 3 ? new RegExp(re.source + "(?![a-z0-9])") : re;
           let sc = 0;
           if (t === v) sc = 150;
           else if (t.startsWith(v)) sc = 100;
           else if (re.test(t)) sc = 76;
-          else if (t.includes(v)) sc = 48;
-          if (re.test(k)) sc = Math.max(sc, 42);
-          if (re.test(s)) sc = Math.max(sc, 24);
-          if (re.test(c)) sc = Math.max(sc, 12);
+          if (reW.test(k)) sc = Math.max(sc, 42);
+          if (reW.test(s)) sc = Math.max(sc, 24);
+          if (reW.test(c)) sc = Math.max(sc, 12);
           best = Math.max(best, sc);
         }
         if (!best) continue;
@@ -1336,8 +1340,17 @@
       setActive(0, false);
     };
 
+    const syncUrl = (q) => {
+      try {
+        const u = new URL(location.href);
+        if (q) u.searchParams.set("q", q); else u.searchParams.delete("q");
+        history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+      } catch (e) { /* file:// or restricted history */ }
+    };
+
     function run() {
       const query = (input.value || "").trim();
+      syncUrl(query);
       if (!query) { renderIdle(); return; }
       if (indexFailed) { renderError(); return; }
       if (!indexDoc) {
@@ -1394,6 +1407,7 @@
     function closeSearch(restoreFocus) {
       if (!isOpen) return;
       isOpen = false;
+      syncUrl("");
       setExpanded(false);
       resultsEl.removeAttribute("role");
       resultsEl.removeAttribute("aria-label");
@@ -1446,9 +1460,10 @@
       }
       if (e.key === "Escape" && isOpen) { e.preventDefault(); closeSearch(); }
     });
+    if (SEARCH_Q) { input.value = SEARCH_Q; openSearch(); }
   }
 
-  /* ---------- v8: optional ambient sound (WebAudio, no audio files) ---------- */
+  /* optional ambient sound (WebAudio, no audio files) */
   const soundButtons = Array.from(document.querySelectorAll("[data-sound-toggle]"));
   if (soundButtons.length && (window.AudioContext || window.webkitAudioContext)) {
     const SOUND_TARGET = 0.2;
@@ -1648,7 +1663,7 @@
     }
   }
 
-  /* ---------- v14: live clocks on the contact page ---------- */
+  /* live clocks on the contact page */
   const clockBand = document.querySelector("[data-clocks]");
   if (clockBand && typeof Intl !== "undefined" && Intl.DateTimeFormat) {
     const clockNodes = Array.from(clockBand.querySelectorAll("[data-clock]"));
@@ -2113,7 +2128,7 @@
   setNav();
 })();
 
-/* ---------- Project brief builder (brief guide) ---------- */
+/* Project brief builder (brief guide) */
 (() => {
   "use strict";
   const builder = document.getElementById("brief-builder");
